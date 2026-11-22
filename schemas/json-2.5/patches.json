@@ -515,7 +515,7 @@
     "structures": {
         "MFR_M04": {
             "source": "HL7 8.10.1",
-            "comment": "No LCH, as the message grammar of 8.10.1 ({MFE CDM [{PRC}]}), MFN_M04 and Caristix; the XSD give [{LCH}].",
+            "comment": "No LCH, as the message grammar of 8.10.1 ({MFE CDM [{PRC}]}) and MFN_M04; the XSD give [{LCH}].",
             "MF_QUERY": {
                 "elements": [
                     {
@@ -1228,7 +1228,7 @@
         },
         "SUR_P09": {
             "source": "HL7 7.11.2",
-            "comment": "No ED: the message grammar of 7.11.2 ends the facility group with \"ED Encapsulated Data\", but ED is a data type, not a segment (a segment ID has three characters; no ED segment is defined); as Caristix and HL7 v2.3 to v2.4.",
+            "comment": "No ED: the message grammar of 7.11.2 ends the facility group with \"ED Encapsulated Data\", but ED is a data type, not a segment (a segment ID has three characters; no ED segment is defined); as HL7 v2.3 to v2.4.",
             "FACILITY": {
                 "elements": [
                     {
