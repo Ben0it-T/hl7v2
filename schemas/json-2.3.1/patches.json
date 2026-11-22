@@ -4,6 +4,8 @@
     },
     "dataTypes": {
         "CM_ABS_RANGE": {
+            "source": "HL7 8.7.4.8",
+            "comment": "Absolute range of OM2-8: <range> ^ <numeric change> ^ <%/a change> ^ <days>; absent from the XSD.",
             "components": [
                 {
                     "dataType": "CM_ABS_RANGE.1",
@@ -28,30 +30,40 @@
             ]
         },
         "CM_ABS_RANGE.1": {
+            "source": "HL7 8.7.4.8",
+            "comment": "Absolute range of OM2-8: <range> ^ <numeric change> ^ <%/a change> ^ <days>; absent from the XSD.",
             "Type": "CM_RANGE",
             "Table": "",
             "LongName": "range",
             "maxLength": ""
         },
         "CM_ABS_RANGE.2": {
+            "source": "HL7 8.7.4.8",
+            "comment": "Absolute range of OM2-8: <range> ^ <numeric change> ^ <%/a change> ^ <days>; absent from the XSD.",
             "Type": "NM",
             "Table": "",
             "LongName": "numeric change",
             "maxLength": ""
         },
         "CM_ABS_RANGE.3": {
+            "source": "HL7 8.7.4.8",
+            "comment": "Absolute range of OM2-8: <range> ^ <numeric change> ^ <%/a change> ^ <days>; absent from the XSD.",
             "Type": "NM",
             "Table": "",
             "LongName": "percent per change",
             "maxLength": ""
         },
         "CM_ABS_RANGE.4": {
+            "source": "HL7 8.7.4.8",
+            "comment": "Absolute range of OM2-8: <range> ^ <numeric change> ^ <%/a change> ^ <days>; absent from the XSD.",
             "Type": "NM",
             "Table": "",
             "LongName": "days",
             "maxLength": ""
         },
         "CM_RANGE": {
+            "source": "HL7 8.7.4.6",
+            "comment": "Range of OM2-8.1, <low value & high value> as in 8.7.4.6.1 (types not written); absent from the XSD.",
             "components": [
                 {
                     "dataType": "CM_RANGE.1",
@@ -66,12 +78,16 @@
             ]
         },
         "CM_RANGE.1": {
+            "source": "HL7 8.7.4.6",
+            "comment": "Range of OM2-8.1, <low value & high value> as in 8.7.4.6.1 (types not written); absent from the XSD.",
             "Type": "CE",
             "Table": "",
             "LongName": "low value",
             "maxLength": ""
         },
         "CM_RANGE.2": {
+            "source": "HL7 8.7.4.6",
+            "comment": "Range of OM2-8.1, <low value & high value> as in 8.7.4.6.1 (types not written); absent from the XSD.",
             "Type": "CE",
             "Table": "",
             "LongName": "high value",

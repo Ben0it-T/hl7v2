@@ -13,9 +13,6 @@
             "comment": "Type of the CE definition (2.8.3.4, alternate components defined analogously); the CE fields of 2.3 write alternate identifier (ID).",
             "Type": "ST"
         },
-        "CM_ABS_RANGE.1": {
-            "Type": "CM_RANGE"
-        },
         "CM_ABS_RANGE.3": {
             "Type": "NM",
             "Table": "",
@@ -33,6 +30,8 @@
             "comment": "DT, as the components of IN1-14 (<date (DT)>)."
         },
         "CM_CCP": {
+            "source": "HL7 7.15.3.4",
+            "comment": "Channel calibration parameters of CD: sensitivity correction factor, baseline, time skew (NM, 7.15.3.4.1 to 7.15.3.4.3); the XSD give the type without components.",
             "dataType": null,
             "components": [
                 {
@@ -53,24 +52,32 @@
             ]
         },
         "CM_CCP.1": {
+            "source": "HL7 7.15.3.4",
+            "comment": "Channel calibration parameters of CD: sensitivity correction factor, baseline, time skew (NM, 7.15.3.4.1 to 7.15.3.4.3); the XSD give the type without components.",
             "Type": "NM",
             "Table": "",
             "LongName": "sensitivity correction factor",
             "maxLength": ""
         },
         "CM_CCP.2": {
+            "source": "HL7 7.15.3.4",
+            "comment": "Channel calibration parameters of CD: sensitivity correction factor, baseline, time skew (NM, 7.15.3.4.1 to 7.15.3.4.3); the XSD give the type without components.",
             "Type": "NM",
             "Table": "",
             "LongName": "baseline",
             "maxLength": ""
         },
         "CM_CCP.3": {
+            "source": "HL7 7.15.3.4",
+            "comment": "Channel calibration parameters of CD: sensitivity correction factor, baseline, time skew (NM, 7.15.3.4.1 to 7.15.3.4.3); the XSD give the type without components.",
             "Type": "NM",
             "Table": "",
             "LongName": "time skew",
             "maxLength": ""
         },
         "CM_CD_ELECTRODE": {
+            "source": "HL7 7.15.3.2",
+            "comment": "Waveform source of CD (<source1> & <source2>, the two waveform sources connected to the channel); the XSD give the type without components.",
             "dataType": null,
             "components": [
                 {
@@ -86,18 +93,24 @@
             ]
         },
         "CM_CD_ELECTRODE.1": {
+            "source": "HL7 7.15.3.2",
+            "comment": "Waveform source of CD (<source1> & <source2>, the two waveform sources connected to the channel); the XSD give the type without components.",
             "Type": "ST",
             "Table": "",
             "LongName": "source name 1",
             "maxLength": ""
         },
         "CM_CD_ELECTRODE.2": {
+            "source": "HL7 7.15.3.2",
+            "comment": "Waveform source of CD (<source1> & <source2>, the two waveform sources connected to the channel); the XSD give the type without components.",
             "Type": "ST",
             "Table": "",
             "LongName": "source name 2",
             "maxLength": ""
         },
         "CM_CSU": {
+            "source": "HL7 7.15.3.3",
+            "comment": "Channel sensitivity and units of CD: sensitivity (NM), then the units as the six components of a CE; the XSD give the type without components.",
             "dataType": null,
             "components": [
                 {
@@ -138,42 +151,56 @@
             ]
         },
         "CM_CSU.1": {
+            "source": "HL7 7.15.3.3",
+            "comment": "Channel sensitivity and units of CD: sensitivity (NM), then the units as the six components of a CE; the XSD give the type without components.",
             "Type": "NM",
             "Table": "",
             "LongName": "sensitivity",
             "maxLength": ""
         },
         "CM_CSU.2": {
+            "source": "HL7 7.15.3.3",
+            "comment": "Channel sensitivity and units of CD: sensitivity (NM), then the units as the six components of a CE; the XSD give the type without components.",
             "Type": "ID",
             "Table": "",
             "LongName": "unit identifier",
             "maxLength": ""
         },
         "CM_CSU.3": {
+            "source": "HL7 7.15.3.3",
+            "comment": "Channel sensitivity and units of CD: sensitivity (NM), then the units as the six components of a CE; the XSD give the type without components.",
             "Type": "ST",
             "Table": "",
             "LongName": "unit text",
             "maxLength": ""
         },
         "CM_CSU.4": {
+            "source": "HL7 7.15.3.3",
+            "comment": "Channel sensitivity and units of CD: sensitivity (NM), then the units as the six components of a CE; the XSD give the type without components.",
             "Type": "ST",
             "Table": "",
             "LongName": "units name of coding system",
             "maxLength": ""
         },
         "CM_CSU.5": {
+            "source": "HL7 7.15.3.3",
+            "comment": "Channel sensitivity and units of CD: sensitivity (NM), then the units as the six components of a CE; the XSD give the type without components.",
             "Type": "ID",
             "Table": "",
             "LongName": "units alternate identifier",
             "maxLength": ""
         },
         "CM_CSU.6": {
+            "source": "HL7 7.15.3.3",
+            "comment": "Channel sensitivity and units of CD: sensitivity (NM), then the units as the six components of a CE; the XSD give the type without components.",
             "Type": "ST",
             "Table": "",
             "LongName": "units alternate text",
             "maxLength": ""
         },
         "CM_CSU.7": {
+            "source": "HL7 7.15.3.3",
+            "comment": "Channel sensitivity and units of CD: sensitivity (NM), then the units as the six components of a CE; the XSD give the type without components.",
             "Type": "ST",
             "Table": "",
             "LongName": "units name of alternate coding system",
@@ -186,9 +213,6 @@
             "maxLength": "",
             "source": "HL7 3.3.3.37",
             "comment": "IS, as the components of PV1-37 (<discharge location (IS)>)."
-        },
-        "CM_DLT.1": {
-            "Type": "CM_RANGE"
         },
         "CM_LA1": {
             "source": "HL7 4.8.2.8",
@@ -321,6 +345,8 @@
             "comment": "Component of RXO-8."
         },
         "CM_LA2": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
             "components": [
                 {
                     "dataType": "CM_LA2.1",
@@ -413,60 +439,80 @@
             "comment": "As the components of RXE-8, RXD-13 and RXG-11; RXA-11 (4.8.14.11) gives point of care (IS) and location status (IS)."
         },
         "CM_LA2.10": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
             "Type": "ST",
             "Table": "",
             "LongName": "other designation",
             "maxLength": ""
         },
         "CM_LA2.11": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
             "Type": "ST",
             "Table": "",
             "LongName": "city",
             "maxLength": ""
         },
         "CM_LA2.12": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
             "Type": "ST",
             "Table": "",
             "LongName": "state or province",
             "maxLength": ""
         },
         "CM_LA2.13": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
             "Type": "ST",
             "Table": "",
             "LongName": "zip or postal code",
             "maxLength": ""
         },
         "CM_LA2.14": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
             "Type": "ID",
             "Table": "",
             "LongName": "country",
             "maxLength": ""
         },
         "CM_LA2.15": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
             "Type": "ID",
             "Table": "",
             "LongName": "address type",
             "maxLength": ""
         },
         "CM_LA2.16": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
             "Type": "ST",
             "Table": "",
             "LongName": "other geographic designation",
             "maxLength": ""
         },
         "CM_LA2.2": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
             "Type": "IS",
             "Table": "",
             "LongName": "room",
             "maxLength": ""
         },
         "CM_LA2.3": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
             "Type": "IS",
             "Table": "",
             "LongName": "bed",
             "maxLength": ""
         },
         "CM_LA2.4": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
             "Type": "HD",
             "Table": "",
             "LongName": "facility",
@@ -489,24 +535,32 @@
             "comment": "As the components of RXE-8, RXD-13 and RXG-11; RXA-11 (4.8.14.11) gives point of care (IS) and location status (IS)."
         },
         "CM_LA2.7": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
             "Type": "IS",
             "Table": "",
             "LongName": "building",
             "maxLength": ""
         },
         "CM_LA2.8": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
             "Type": "IS",
             "Table": "",
             "LongName": "floor",
             "maxLength": ""
         },
         "CM_LA2.9": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
             "Type": "ST",
             "Table": "",
             "LongName": "street address",
             "maxLength": ""
         },
         "CM_MDV": {
+            "source": "HL7 7.15.3.6",
+            "comment": "Minimum and maximum data values of CD (NM); the XSD give the type without components.",
             "dataType": null,
             "components": [
                 {
@@ -522,12 +576,16 @@
             ]
         },
         "CM_MDV.1": {
+            "source": "HL7 7.15.3.6",
+            "comment": "Minimum and maximum data values of CD (NM); the XSD give the type without components.",
             "Type": "NM",
             "Table": "",
             "LongName": "minimum value",
             "maxLength": ""
         },
         "CM_MDV.2": {
+            "source": "HL7 7.15.3.6",
+            "comment": "Minimum and maximum data values of CD (NM); the XSD give the type without components.",
             "Type": "NM",
             "Table": "",
             "LongName": "maximum value",
@@ -550,6 +608,8 @@
             "comment": "Name of the components of OBR-32 to OBR-35."
         },
         "CM_OSD": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
             "dataType": null,
             "components": [
                 {
@@ -610,66 +670,88 @@
             ]
         },
         "CM_OSD.1": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
             "Type": "ID",
             "Table": "",
             "LongName": "sequence/results flag",
             "maxLength": ""
         },
         "CM_OSD.10": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
             "Type": "ST",
             "Table": "",
             "LongName": "filler order number: universal ID",
             "maxLength": ""
         },
         "CM_OSD.11": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
             "Type": "ID",
             "Table": "",
             "LongName": "filler order number: universal ID type",
             "maxLength": ""
         },
         "CM_OSD.2": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
             "Type": "ST",
             "Table": "",
             "LongName": "placer order number: entity identifier",
             "maxLength": ""
         },
         "CM_OSD.3": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
             "Type": "IS",
             "Table": "",
             "LongName": "placer order number: namespace ID",
             "maxLength": ""
         },
         "CM_OSD.4": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
             "Type": "ST",
             "Table": "",
             "LongName": "filler order number: entity identifier",
             "maxLength": ""
         },
         "CM_OSD.5": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
             "Type": "IS",
             "Table": "",
             "LongName": "filler order number: namespace ID",
             "maxLength": ""
         },
         "CM_OSD.6": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
             "Type": "ST",
             "Table": "",
             "LongName": "sequence condition value",
             "maxLength": ""
         },
         "CM_OSD.7": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
             "Type": "NM",
             "Table": "",
             "LongName": "maximum number of repeats",
             "maxLength": ""
         },
         "CM_OSD.8": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
             "Type": "ST",
             "Table": "",
             "LongName": "placer order number: universal ID",
             "maxLength": ""
         },
         "CM_OSD.9": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
             "Type": "ID",
             "Table": "",
             "LongName": "placer order number: universal ID type",
@@ -684,19 +766,14 @@
             "comment": "Name of the components of IN3-20."
         },
         "CM_RANGE.1": {
+            "source": "HL7 8.7.4.6",
+            "comment": "Low value and high value of a range (8.7.4.6.1: <low value & high value>, types not written); ST, as the values are written in the reporting units (the XSD give CE).",
             "Type": "ST"
         },
         "CM_RANGE.2": {
+            "source": "HL7 8.7.4.6",
+            "comment": "Low value and high value of a range (8.7.4.6.1: <low value & high value>, types not written); ST, as the values are written in the reporting units (the XSD give CE).",
             "Type": "ST"
-        },
-        "CM_RFR.1": {
-            "Type": "CM_RANGE"
-        },
-        "CM_RFR.3": {
-            "Type": "CM_RANGE"
-        },
-        "CM_RFR.4": {
-            "Type": "CM_RANGE"
         },
         "CM_SPD.3": {
             "Type": "IS",
@@ -1035,9 +1112,13 @@
             "Table": "HL70334"
         },
         "ERR.1": {
+            "source": "HL7 2.24.3.1",
+            "comment": "No table: the fourth component references \"a locally-defined error table\"; the XSD give HL70060, a table HL7 2.3 does not define.",
             "Table": ""
         },
         "NSC.9": {
+            "source": "HL7 C.2.3.9",
+            "comment": "Field of the NSC attribute table (Appendix C), absent from the XSD.",
             "Item": "01196",
             "Type": "ST",
             "Table": "",
@@ -1067,6 +1148,8 @@
             "Item": "01293"
         },
         "PRA.8": {
+            "source": "HL7 8.6.3.8",
+            "comment": "Field of the PRA attribute table (8.6.3), absent from the XSD.",
             "Item": "01296",
             "Type": "DT",
             "Table": "",
@@ -1202,6 +1285,8 @@
             ]
         },
         "DB1": {
+            "source": "HL7 3.3.10",
+            "comment": "Name and chapter of the segment (3.3.10 DB1 - Disability segment); absent from the XSD.",
             "LongName": "Disability Segment",
             "Chapter": "3"
         },
@@ -1326,10 +1411,14 @@
             ]
         },
         "GOL": {
+            "source": "HL7 12.3.1",
+            "comment": "Name and chapter of the segment (12.3.1 GOL - goal detail segment); absent from the XSD.",
             "LongName": "Goal detail segment",
             "Chapter": "12"
         },
         "NCK": {
+            "source": "HL7 C.2.1",
+            "comment": "Name and chapter of the segment (C.2.1 NCK - system clock segment, Appendix C); absent from the XSD.",
             "LongName": "System clock segment",
             "Chapter": "C"
         },
@@ -1590,6 +1679,8 @@
             ]
         },
         "PRA": {
+            "source": "HL7 8.6.3",
+            "comment": "Eight fields and their usages, as the PRA attribute table; the XSD have seven fields and no usage.",
             "fields": [
                 {
                     "field": "PRA.1",
@@ -1642,26 +1733,38 @@
             ]
         },
         "PRB": {
+            "source": "HL7 12.3.2",
+            "comment": "Name and chapter of the segment (12.3.2 PRB - problem detail segment); absent from the XSD.",
             "LongName": "Problem detail segment",
             "Chapter": "12"
         },
         "PSH": {
+            "source": "HL7 7.11.4",
+            "comment": "Name and chapter of the segment (7.11.4 PSH - product summary header segment); absent from the XSD.",
             "LongName": "Product summary header segment",
             "Chapter": "7"
         },
         "PTH": {
+            "source": "HL7 12.3.4",
+            "comment": "Name and chapter of the segment (12.3.4 PTH - pathway segment); absent from the XSD.",
             "LongName": "Pathway segment",
             "Chapter": "12"
         },
         "RGS": {
+            "source": "HL7 10.5.3",
+            "comment": "Name and chapter of the segment (10.5.3 RGS - resource group segment); absent from the XSD.",
             "LongName": "Resource group segment",
             "Chapter": "10"
         },
         "ROL": {
+            "source": "HL7 12.3.3",
+            "comment": "Name and chapter of the segment (12.3.3 ROL - role segment); absent from the XSD.",
             "LongName": "Role segment",
             "Chapter": "12"
         },
         "VAR": {
+            "source": "HL7 12.3.5",
+            "comment": "Name and chapter of the segment (12.3.5 VAR - variance segment); absent from the XSD.",
             "LongName": "Variance segment",
             "Chapter": "12"
         }

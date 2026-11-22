@@ -36,9 +36,10 @@ declare(strict_types=1);
  *   key by key; lists are replaced as a whole and a null value removes the key.
  *   Under `structures`, each entry is a message structure (structures/<name>.json)
  *   whose groups are merged the same way.
- *   Each entry (a data type, a field, a segment, a structure) may carry a `source` and a
- *   `comment`, which are checked and never written to the schema:
- *   - source: a document code declared in `documents`, a space, then a
+ *   Each entry (a data type, a field, a segment, a structure) carries a `source`, and may
+ *   carry a `comment`, which are checked and never written to the schema; an entry set to
+ *   null (a removal) carries neither:
+ *   - source (required): a document code declared in `documents`, a space, then a
  *     section (e.g. "HL7 2.8.8.10");
  *   - comment: free text.
  *   `documents` (optional): the documents cited by the sources, by code.
@@ -267,7 +268,7 @@ function saveJson(string $filename, array $data): void
  * @return array<string, array<mixed>> Patches, by schema name.
  *
  * @throws RuntimeException On an unknown schema, a malformed document list,
- *                          or a malformed source or comment.
+ *                          a missing or malformed source, or a malformed comment.
  */
 function readPatches(array $file): array
 {
@@ -296,14 +297,15 @@ function readPatches(array $file): array
             }
             $where = "{$schemaName}.{$name}";
 
-            if (array_key_exists('source', $entry)) {
-                $source = $entry['source'];
-                if (!is_string($source) || preg_match('/^(\S+) \S/', $source, $matches) !== 1) {
-                    throw new RuntimeException("Invalid schema patch: {$where}.source is not '<document> <section>'.");
-                }
-                if (!isset($documents[$matches[1]])) {
-                    throw new RuntimeException("Invalid schema patch: {$where}.source cites an unknown document '{$matches[1]}'.");
-                }
+            if (!array_key_exists('source', $entry)) {
+                throw new RuntimeException("Invalid schema patch: {$where} has no source.");
+            }
+            $source = $entry['source'];
+            if (!is_string($source) || preg_match('/^(\S+) \S/', $source, $matches) !== 1) {
+                throw new RuntimeException("Invalid schema patch: {$where}.source is not '<document> <section>'.");
+            }
+            if (!isset($documents[$matches[1]])) {
+                throw new RuntimeException("Invalid schema patch: {$where}.source cites an unknown document '{$matches[1]}'.");
             }
             if (array_key_exists('comment', $entry) && (!is_string($entry['comment']) || $entry['comment'] === '')) {
                 throw new RuntimeException("Invalid schema patch: {$where}.comment must be a non-empty string.");
