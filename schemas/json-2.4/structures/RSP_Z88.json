@@ -158,11 +158,6 @@
                 "group": "ALLERGY",
                 "minOccurs": "0",
                 "maxOccurs": "1"
-            },
-            {
-                "group": "COMMON_ORDER",
-                "minOccurs": "1",
-                "maxOccurs": "unbounded"
             }
         ]
     },
@@ -172,6 +167,11 @@
                 "group": "PATIENT",
                 "minOccurs": "0",
                 "maxOccurs": "1"
+            },
+            {
+                "group": "COMMON_ORDER",
+                "minOccurs": "1",
+                "maxOccurs": "unbounded"
             }
         ]
     },

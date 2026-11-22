@@ -79,16 +79,16 @@
         },
         "CM_RANGE.1": {
             "source": "HL7 8.7.4.6",
-            "comment": "Range of OM2-8.1, <low value & high value> as in 8.7.4.6.1 (types not written); absent from the XSD.",
-            "Type": "CE",
+            "comment": "Low value and high value of the range of OM2-8.1 (8.7.4.6.1: <low value & high value>, types not written); ST, as HL7 2.3 and Caristix (hl7workbench: CE).",
+            "Type": "ST",
             "Table": "",
             "LongName": "low value",
             "maxLength": ""
         },
         "CM_RANGE.2": {
             "source": "HL7 8.7.4.6",
-            "comment": "Range of OM2-8.1, <low value & high value> as in 8.7.4.6.1 (types not written); absent from the XSD.",
-            "Type": "CE",
+            "comment": "Low value and high value of the range of OM2-8.1 (8.7.4.6.1: <low value & high value>, types not written); ST, as HL7 2.3 and Caristix (hl7workbench: CE).",
+            "Type": "ST",
             "Table": "",
             "LongName": "high value",
             "maxLength": ""
@@ -1052,6 +1052,510 @@
                         "segment": "IN3",
                         "minOccurs": "0",
                         "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "PGL_PC6": {
+            "source": "HL7 12.2.1",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.1 (\"OBR, etc.\": \"all possible combinations of pharmacy and other order detail segments\", note of chapter 12) and the choice made for HL7 v2.3; the XSD give OBR or RXO.",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PPG_PCG": {
+            "source": "HL7 12.2.4",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.4 (\"OBR, etc.\": \"all possible combinations of pharmacy and other order detail segments\", note of chapter 12) and the choice made for HL7 v2.3; the XSD give OBR or RXO.",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PPP_PCB": {
+            "source": "HL7 12.2.3",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.3 (\"OBR, etc.\": \"all possible combinations of pharmacy and other order detail segments\", note of chapter 12) and the choice made for HL7 v2.3; the XSD give OBR or RXO.",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PPR_PC1": {
+            "source": "HL7 12.2.2",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.2 (\"OBR, etc.\": \"all possible combinations of pharmacy and other order detail segments\", note of chapter 12) and the choice made for HL7 v2.3; the XSD give OBR or RXO.",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PPT_PCL": {
+            "source": "HL7 12.2.12",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.12 (\"OBR, etc.\": \"all possible combinations of pharmacy and other order detail segments\", note of chapter 12) and the choice made for HL7 v2.3; the XSD give OBR or RXO.",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PPV_PCA": {
+            "source": "HL7 12.2.8",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.8 (\"OBR, etc.\": \"all possible combinations of pharmacy and other order detail segments\", note of chapter 12) and the choice made for HL7 v2.3; the XSD give OBR or RXO.",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PRR_PC5": {
+            "source": "HL7 12.2.6",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.6 (\"OBR, etc.\": \"all possible combinations of pharmacy and other order detail segments\", note of chapter 12) and the choice made for HL7 v2.3; the XSD give OBR or RXO.",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PTR_PCF": {
+            "source": "HL7 12.2.10",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.10 (\"OBR, etc.\": \"all possible combinations of pharmacy and other order detail segments\", note of chapter 12) and the choice made for HL7 v2.3; the XSD give OBR or RXO.",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
                     }
                 ]
             }

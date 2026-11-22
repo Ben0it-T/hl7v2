@@ -112,21 +112,6 @@
             }
         ]
     },
-    "OBRanyHL7Segment_SUPPGRP": {
-        "elements": [
-            {
-                "segment": "OBR",
-                "minOccurs": "1",
-                "maxOccurs": "1"
-            },
-            {
-                "group": "anyHL7Segment",
-                "minOccurs": "1",
-                "maxOccurs": "1"
-            }
-        ],
-        "type": "choice"
-    },
     "ORDER_OBSERVATION": {
         "elements": [
             {
@@ -149,7 +134,7 @@
     "ORDER_DETAIL": {
         "elements": [
             {
-                "group": "OBRanyHL7Segment_SUPPGRP",
+                "group": "CHOICE",
                 "minOccurs": "1",
                 "maxOccurs": "1"
             },
@@ -285,5 +270,40 @@
                 "maxOccurs": "unbounded"
             }
         ]
+    },
+    "CHOICE": {
+        "elements": [
+            {
+                "segment": "OBR",
+                "minOccurs": "1",
+                "maxOccurs": "1"
+            },
+            {
+                "segment": "RQD",
+                "minOccurs": "1",
+                "maxOccurs": "1"
+            },
+            {
+                "segment": "RQ1",
+                "minOccurs": "1",
+                "maxOccurs": "1"
+            },
+            {
+                "segment": "RXO",
+                "minOccurs": "1",
+                "maxOccurs": "1"
+            },
+            {
+                "segment": "ODS",
+                "minOccurs": "1",
+                "maxOccurs": "1"
+            },
+            {
+                "segment": "ODT",
+                "minOccurs": "1",
+                "maxOccurs": "1"
+            }
+        ],
+        "type": "choice"
     }
 }

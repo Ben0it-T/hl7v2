@@ -11952,7 +11952,7 @@
             },
             {
                 "code": "Q<integer>J<day#>",
-                "description": "repeats on a particular day of the week, from the French jour (day).  If  is missing, the repeat rate is assumed to be 1.  Day numbers are counted from 1=Monday to 7=Sunday.  So Q2J2 means every second Tuesday; Q1J6 means every Saturday."
+                "description": "repeats on a particular day of the week, from the French jour (day).  If <integer> is missing, the repeat rate is assumed to be 1.  Day numbers are counted from 1=Monday to 7=Sunday.  So Q2J2 means every second Tuesday; Q1J6 means every Saturday."
             },
             {
                 "code": "Q<integer>L",

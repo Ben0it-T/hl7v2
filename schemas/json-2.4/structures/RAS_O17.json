@@ -140,18 +140,8 @@
                 "maxOccurs": "1"
             },
             {
-                "segment": "RXA",
+                "group": "ADMINISTRATION",
                 "minOccurs": "1",
-                "maxOccurs": "unbounded"
-            },
-            {
-                "segment": "RXR",
-                "minOccurs": "1",
-                "maxOccurs": "1"
-            },
-            {
-                "group": "OBSERVATION",
-                "minOccurs": "0",
                 "maxOccurs": "unbounded"
             },
             {
@@ -181,6 +171,25 @@
             {
                 "group": "ORDER",
                 "minOccurs": "1",
+                "maxOccurs": "unbounded"
+            }
+        ]
+    },
+    "ADMINISTRATION": {
+        "elements": [
+            {
+                "segment": "RXA",
+                "minOccurs": "1",
+                "maxOccurs": "unbounded"
+            },
+            {
+                "segment": "RXR",
+                "minOccurs": "1",
+                "maxOccurs": "1"
+            },
+            {
+                "group": "OBSERVATION",
+                "minOccurs": "0",
                 "maxOccurs": "unbounded"
             }
         ]
