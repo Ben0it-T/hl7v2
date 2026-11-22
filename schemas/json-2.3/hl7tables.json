@@ -128,7 +128,7 @@
             },
             {
                 "code": "A19",
-                "description": "QRY/ACK -  Patient query"
+                "description": "QRY/ADR - Patient query"
             },
             {
                 "code": "A20",
@@ -228,7 +228,7 @@
             },
             {
                 "code": "A44",
-                "description": "ADT/ACK - Move account information - internal ID"
+                "description": "ADT/ACK - Move account information - patient account number"
             },
             {
                 "code": "A45",
@@ -260,35 +260,35 @@
             },
             {
                 "code": "C01",
-                "description": "SRM - Register a patient on a clinical trial"
+                "description": "CRM - Register a patient on a clinical trial"
             },
             {
                 "code": "C02",
-                "description": "SRM - Cancel a patient registration on clinical trial (for clerical mistakes only)"
+                "description": "CRM - Cancel a patient registration on clinical trial (for clerical mistakes only)"
             },
             {
                 "code": "C03",
-                "description": "SRM - Correct/update registration information"
+                "description": "CRM - Correct/update registration information"
             },
             {
                 "code": "C04",
-                "description": "SRM - Patient has gone off a clinical trial"
+                "description": "CRM - Patient has gone off a clinical trial"
             },
             {
                 "code": "C05",
-                "description": "SRM - Patient enters phase of clinical trial"
+                "description": "CRM - Patient enters phase of clinical trial"
             },
             {
                 "code": "C06",
-                "description": "SRM - Cancel patient entering a phase (clerical mistake)"
+                "description": "CRM - Cancel patient entering a phase (clerical mistake)"
             },
             {
                 "code": "C07",
-                "description": "SRM - Correct/update phase information"
+                "description": "CRM - Correct/update phase information"
             },
             {
                 "code": "C08",
-                "description": "SRM - Patient has gone off phase of clinical trial"
+                "description": "CRM - Patient has gone off phase of clinical trial"
             },
             {
                 "code": "C09",
@@ -376,7 +376,7 @@
             },
             {
                 "code": "M02",
-                "description": "MFN/MFK - Master file - Staff Practioner"
+                "description": "MFN/MFK - Master file - Staff Practitioner"
             },
             {
                 "code": "M03",
@@ -384,7 +384,7 @@
             },
             {
                 "code": "M04",
-                "description": "MFD/ACK - Master files delayed application acknowledgement"
+                "description": "MFD/ACK - Master files delayed application acknowledgment"
             },
             {
                 "code": "M05",
@@ -400,7 +400,7 @@
             },
             {
                 "code": "M08",
-                "description": "MFN/MFK - Test/Observation (Nurmeric) master file"
+                "description": "MFN/MFK - Test/Observation (Numeric) master file"
             },
             {
                 "code": "M09",
@@ -412,7 +412,7 @@
             },
             {
                 "code": "M11",
-                "description": "MFN/MFK - Test/calculated observation master file"
+                "description": "MFN/MFK - Test/Calculated observations master file"
             },
             {
                 "code": "O01",
@@ -460,83 +460,83 @@
             },
             {
                 "code": "PC1",
-                "description": "PPR - PC/Problem Add"
+                "description": "PPR - PC/ Problem Add"
             },
             {
                 "code": "PC2",
-                "description": "PPR - PC/Problem Update"
+                "description": "PPR - PC/ Problem Update"
             },
             {
                 "code": "PC3",
-                "description": "PPR - PC/Problem Delete"
+                "description": "PPR - PC/ Problem Delete"
             },
             {
                 "code": "PC4",
-                "description": "PPR - PC/Problem Query"
+                "description": "PRQ - PC/ Problem Query"
             },
             {
                 "code": "PC5",
-                "description": "PPR - PC/Problem Reponse"
+                "description": "PRR - PC/ Problem Response"
             },
             {
                 "code": "PC6",
-                "description": "PGL - PC/Goal Add"
+                "description": "PGL - PC/ Goal Add"
             },
             {
                 "code": "PC7",
-                "description": "PGL - PC/Goal Update"
+                "description": "PGL - PC/ Goal Update"
             },
             {
                 "code": "PC8",
-                "description": "PGL - PC/Goal Delete"
+                "description": "PGL - PC/ Goal Delete"
             },
             {
                 "code": "PC9",
-                "description": "PGL - PC/Goal Query"
+                "description": "PGQ - PC/ Goal Query"
             },
             {
                 "code": "PCA",
-                "description": "PGL - PC/Goal Response"
+                "description": "PGR - PC/ Goal Response"
             },
             {
                 "code": "PCB",
-                "description": "PPP - PC/Pathway (Problem Oriented) Add"
+                "description": "PPP - PC/ Pathway (Problem-Oriented) Add"
             },
             {
                 "code": "PCC",
-                "description": "PPP - PC/Pathway (Problem Oriented) Update"
+                "description": "PPP - PC/ Pathway (Problem-Oriented) Update"
             },
             {
                 "code": "PCD",
-                "description": "PPP - PC/Pathway (Problem Oriented) Delete"
+                "description": "PPP - PC/ Pathway (Problem-Oriented) Delete"
             },
             {
                 "code": "PCE",
-                "description": "PPP - PC/Pathway (Problem Oriented) Query"
+                "description": "PTQ - PC/ Pathway (Problem-Oriented) Query"
             },
             {
                 "code": "PCF",
-                "description": "PPP - PC/Pathway (Problem Oriented) Query Response"
+                "description": "PTR - PC/ Pathway (Problem-Oriented) Query Response"
             },
             {
                 "code": "PCG",
-                "description": "PPP - PC/Pathway (Goal Oriented) Add"
+                "description": "PPG - PC/ Pathway (Goal-Oriented) Add"
             },
             {
                 "code": "PCH",
-                "description": "PPP - PC/Pathway (Goal Oriented) Update"
+                "description": "PPG - PC/ Pathway (Goal-Oriented) Update"
             },
             {
                 "code": "PCJ",
-                "description": "PPP - PC/Pathway (Goal Oriented) Delete"
+                "description": "PPG - PC/ Pathway (Goal-Oriented) Delete"
             },
             {
                 "code": "PCK",
-                "description": "PPP - PC/Pathway (Goal Oriented) Query"
+                "description": "PTU - PC/ Pathway (Goal-Oriented) Query"
             },
             {
                 "code": "PCL",
-                "description": "PPP - PC/Pathway (Goal Oriented) Query Response"
+                "description": "PTV - PC/ Pathway (Goal-Oriented) Query Response"
             },
             {
                 "code": "Q01",
@@ -576,11 +576,15 @@
             },
             {
                 "code": "R05",
-                "description": "QRY/DSR- query für display results"
+                "description": "QRY/DSR - query for display results"
             },
             {
                 "code": "R06",
-                "description": "UDM-unsolicited update/display results"
+                "description": "UDM - unsolicited update/display results"
+            },
+            {
+                "code": "R0R",
+                "description": "R0R - Pharmacy prescription order query response"
             },
             {
                 "code": "RAR",
@@ -636,15 +640,15 @@
             },
             {
                 "code": "S09",
-                "description": "SRM/SRR - Request cancellation of servic/resource on appointment"
+                "description": "SRM/SRR - Request cancellation of service/resource on appointment"
             },
             {
                 "code": "S10",
-                "description": "SRM/SRR - Request discontinuation of servic/resource on appointment"
+                "description": "SRM/SRR - Request discontinuation of service/resource on appointment"
             },
             {
                 "code": "S11",
-                "description": "SRM/SRR - Request deletion of servic/resource on appointment"
+                "description": "SRM/SRR - Request deletion of service/resource on appointment"
             },
             {
                 "code": "S12",
@@ -668,7 +672,7 @@
             },
             {
                 "code": "S17",
-                "description": "SIU/ACK - Notification of appointmentdeletion"
+                "description": "SIU/ACK - Notification of appointment deletion"
             },
             {
                 "code": "S18",
@@ -676,7 +680,7 @@
             },
             {
                 "code": "S19",
-                "description": "SIU/ACK - Notification ofmodification of service/resource on appointment"
+                "description": "SIU/ACK - Notification of modification of service/resource on appointment"
             },
             {
                 "code": "S20",
@@ -696,7 +700,7 @@
             },
             {
                 "code": "S24",
-                "description": "SIU/ACK - Notification of open (unblocked) schedule time slot(s)"
+                "description": "SIU/ACK - Notification of open (\"unblocked\") schedule time slot(s)"
             },
             {
                 "code": "S25",
@@ -779,10 +783,6 @@
                 "description": "QRF - Waveform result, response to query"
             },
             {
-                "code": "X01",
-                "description": "PEX - Product experience"
-            },
-            {
                 "code": "varies",
                 "description": "MFQ/MFR - Master files query (use event same as asking for e.g., M05 - location)"
             }
@@ -856,32 +856,32 @@
     },
     "0008": {
         "id": "0008",
-        "name": "Acknowledgement Code",
+        "name": "Acknowledgment Code",
         "type": "HL7",
         "codes": [
             {
                 "code": "AA",
-                "description": "Original mode:  Application Accept / Enhanced mode:  Application acknowledgement:  Accept"
+                "description": "Original mode:  Application Accept / Enhanced mode:  Application acknowledgment:  Accept"
             },
             {
                 "code": "AE",
-                "description": "Original mode:  Application Error / Enhanced mode:  Application acknowledgement:  Error"
+                "description": "Original mode:  Application Error / Enhanced mode:  Application acknowledgment:  Error"
             },
             {
                 "code": "AR",
-                "description": "Original mode:  Application Reject / Enhanced mode:  Application acknowledgement:  Reject"
+                "description": "Original mode:  Application Reject / Enhanced mode:  Application acknowledgment:  Reject"
             },
             {
                 "code": "CA",
-                "description": "Enhanced mode:  Application acknowledgement:  Commit Accept"
+                "description": "Enhanced mode:  Application acknowledgment:  Commit Accept"
             },
             {
                 "code": "CE",
-                "description": "Enhanced mode:  Application acknowledgement:  Commit Error"
+                "description": "Enhanced mode:  Application acknowledgment:  Commit Error"
             },
             {
                 "code": "CR",
-                "description": "Enhanced mode:  Application acknowledgement:  Commit Reject"
+                "description": "Enhanced mode:  Application acknowledgment:  Commit Reject"
             }
         ]
     },
@@ -924,7 +924,7 @@
             },
             {
                 "code": "A8",
-                "description": "Nonenglish Speaking"
+                "description": "Non-English Speaking"
             },
             {
                 "code": "A9",
@@ -1237,6 +1237,30 @@
                 "description": "Pharmacy prescription information"
             },
             {
+                "code": "SAL",
+                "description": "All schedule related information, including open slots, booked slots, blocked slots"
+            },
+            {
+                "code": "SBK",
+                "description": "Booked slots on the identified schedule"
+            },
+            {
+                "code": "SBL",
+                "description": "Blocked slots on the identified schedule"
+            },
+            {
+                "code": "SOP",
+                "description": "Open slots on the identified schedule"
+            },
+            {
+                "code": "SSA",
+                "description": "Time slots available for a single appointment"
+            },
+            {
+                "code": "SSR",
+                "description": "Time slots available for a recurring appointment"
+            },
+            {
                 "code": "STA",
                 "description": "Status"
             },
@@ -1285,8 +1309,8 @@
     },
     "0053": {
         "id": "0053",
-        "name": "Diagnosis Coding Methed",
-        "type": "User",
+        "name": "Diagnosis Coding Method",
+        "type": "HL7",
         "codes": []
     },
     "0055": {
@@ -1396,7 +1420,7 @@
     },
     "0068": {
         "id": "0068",
-        "name": "Guarantor Relationship",
+        "name": "Guarantor Type",
         "type": "User",
         "codes": []
     },
@@ -2114,16 +2138,16 @@
                 "description": "Cancel query"
             },
             {
+                "code": "CRM",
+                "description": "Clinical study registration"
+            },
+            {
                 "code": "CSU",
                 "description": "Unsolicited clinical study data"
             },
             {
                 "code": "DFT",
                 "description": "Detail financial transaction"
-            },
-            {
-                "code": "DOC",
-                "description": "Document Response"
             },
             {
                 "code": "DSR",
@@ -2155,11 +2179,11 @@
             },
             {
                 "code": "MFD",
-                "description": "Master files delayed application ack"
+                "description": "Master files delayed application acknowledgment"
             },
             {
                 "code": "MFK",
-                "description": "Master files application ack"
+                "description": "Master files application acknowledgment"
             },
             {
                 "code": "MFN",
@@ -2175,7 +2199,7 @@
             },
             {
                 "code": "ORF",
-                "description": "Observ. result/record response"
+                "description": "Observation result/record response"
             },
             {
                 "code": "ORM",
@@ -2187,7 +2211,7 @@
             },
             {
                 "code": "ORU",
-                "description": "Observ result/unsolicited"
+                "description": "Observation result/unsolicited"
             },
             {
                 "code": "OSQ",
@@ -2206,12 +2230,24 @@
                 "description": "Patient goal"
             },
             {
+                "code": "PGQ",
+                "description": "Patient goal query"
+            },
+            {
+                "code": "PGR",
+                "description": "Patient goal response"
+            },
+            {
                 "code": "PIN",
-                "description": "Patient information"
+                "description": "Patient Insurance Information"
             },
             {
                 "code": "PPG",
                 "description": "Patient Pathway (goal-oriented) message"
+            },
+            {
+                "code": "PPP",
+                "description": "Patient pathway (problem-oriented)"
             },
             {
                 "code": "PPR",
@@ -2226,12 +2262,28 @@
                 "description": "Patient Goal Response"
             },
             {
+                "code": "PRQ",
+                "description": "Patient care problem query"
+            },
+            {
                 "code": "PRR",
                 "description": "Patient Problem Response"
             },
             {
+                "code": "PTQ",
+                "description": "Patient pathway (problem-oriented) query"
+            },
+            {
                 "code": "PTR",
                 "description": "Patient Pathway (problem-oriented) response"
+            },
+            {
+                "code": "PTU",
+                "description": "Patient pathway (goal-oriented) query"
+            },
+            {
+                "code": "PTV",
+                "description": "Patient pathway (goal-oriented) response"
             },
             {
                 "code": "QCK",
@@ -2291,7 +2343,7 @@
             },
             {
                 "code": "ROD",
-                "description": "Request pateint demographics"
+                "description": "Request patient demographics"
             },
             {
                 "code": "ROR",
@@ -2374,6 +2426,10 @@
                 "description": "Scheduled request response"
             },
             {
+                "code": "SUR",
+                "description": "Summary product experience report"
+            },
+            {
                 "code": "TBR",
                 "description": "Tabular response"
             },
@@ -2395,7 +2451,7 @@
             },
             {
                 "code": "VXU",
-                "description": "Unsolicited vaccinnation record update"
+                "description": "Unsolicited vaccination record update"
             },
             {
                 "code": "VXX",
@@ -2422,7 +2478,7 @@
             },
             {
                 "code": "AA",
-                "description": "Very abnormal (applies to non-numeric units, analagous to panic limits for numeric units)"
+                "description": "Very abnormal (applies to non-numeric units, analogous to panic limits for numeric units)"
             },
             {
                 "code": "B",
@@ -2442,7 +2498,7 @@
             },
             {
                 "code": "I",
-                "description": "Intermediate (microbiology sensitivies only)"
+                "description": "Intermediate (microbiology sensitivities only)"
             },
             {
                 "code": "L",
@@ -2454,7 +2510,7 @@
             },
             {
                 "code": "MS",
-                "description": "Moderately sensitive (microbiology sensitivies only)"
+                "description": "Moderately sensitive (microbiology sensitivities only)"
             },
             {
                 "code": "N",
@@ -2462,11 +2518,11 @@
             },
             {
                 "code": "R",
-                "description": "Resistant (microbiology sensitivies only)"
+                "description": "Resistant (microbiology sensitivities only)"
             },
             {
                 "code": "S",
-                "description": "Sensitive (microbiology sensitivies only)"
+                "description": "Sensitive (microbiology sensitivities only)"
             },
             {
                 "code": "U",
@@ -2474,7 +2530,7 @@
             },
             {
                 "code": "VS",
-                "description": "Very sensitive (microbiology sensitivies only)"
+                "description": "Very sensitive (microbiology sensitivities only)"
             },
             {
                 "code": "W",
@@ -2519,7 +2575,16 @@
         "id": "0083",
         "name": "Outlier Type",
         "type": "User",
-        "codes": []
+        "codes": [
+            {
+                "code": "C",
+                "description": "outlier cost"
+            },
+            {
+                "code": "D",
+                "description": "outlier days"
+            }
+        ]
     },
     "0084": {
         "id": "0084",
@@ -2563,6 +2628,10 @@
             {
                 "code": "U",
                 "description": "Results status change to Final.  Results did not change (don't transmit test).  E.g., radiology changes status from preliminary to final"
+            },
+            {
+                "code": "W",
+                "description": "Post original as wrong, e.g., transmitted for wrong patient"
             },
             {
                 "code": "X",
@@ -2689,7 +2758,7 @@
     },
     "0102": {
         "id": "0102",
-        "name": "Delayed Acknowledgement Type",
+        "name": "Delayed Acknowledgment Type",
         "type": "HL7",
         "codes": [
             {
@@ -2698,7 +2767,7 @@
             },
             {
                 "code": "F",
-                "description": "Acknowledgement after processing"
+                "description": "Acknowledgment after processing"
             }
         ]
     },
@@ -2925,7 +2994,7 @@
         "codes": [
             {
                 "code": "AF",
-                "description": "Order refille request approval"
+                "description": "Order refill request approval"
             },
             {
                 "code": "CA",
@@ -2970,6 +3039,10 @@
             {
                 "code": "HR",
                 "description": "On hold as requested"
+            },
+            {
+                "code": "LI",
+                "description": "Link order to patient care message"
             },
             {
                 "code": "NA",
@@ -3082,6 +3155,10 @@
             {
                 "code": "UM",
                 "description": "Unable to replace"
+            },
+            {
+                "code": "UN",
+                "description": "Unlink order from patient care message"
             },
             {
                 "code": "UR",
@@ -3793,7 +3870,7 @@
     },
     "0155": {
         "id": "0155",
-        "name": "Accept/Application Acknowledgement Conditions",
+        "name": "Accept/Application Acknowledgment Conditions",
         "type": "HL7",
         "codes": [
             {
@@ -3841,7 +3918,7 @@
             },
             {
                 "code": "REP",
-                "description": "Report date/time, report date/time at filiing ancillary (i.e., Lab)"
+                "description": "Report date/time, report date/time at filling ancillary (i.e., Lab)"
             },
             {
                 "code": "SCHED",
@@ -4026,12 +4103,52 @@
                 "description": "Inhalation"
             },
             {
+                "code": "IHA",
+                "description": "Intrahepatic Artery"
+            },
+            {
+                "code": "IM",
+                "description": "Intramuscular"
+            },
+            {
                 "code": "IMR",
                 "description": "Immerse (Soak) Body Part"
             },
             {
+                "code": "IN",
+                "description": "Intranasal"
+            },
+            {
+                "code": "IO",
+                "description": "Intraocular"
+            },
+            {
+                "code": "IP",
+                "description": "Intraperitoneal"
+            },
+            {
+                "code": "IS",
+                "description": "Intrasynovial"
+            },
+            {
+                "code": "IT",
+                "description": "Intrathecal"
+            },
+            {
+                "code": "IU",
+                "description": "Intrauterine"
+            },
+            {
+                "code": "IV",
+                "description": "Intravenous"
+            },
+            {
                 "code": "MM",
                 "description": "Mucous Membrane"
+            },
+            {
+                "code": "MTH",
+                "description": "Mouth/Throat"
             },
             {
                 "code": "NG",
@@ -4356,7 +4473,7 @@
     },
     "0164": {
         "id": "0164",
-        "name": "Adminstration Device",
+        "name": "Administration Device",
         "type": "HL7",
         "codes": [
             {
@@ -4416,7 +4533,7 @@
             },
             {
                 "code": "IF",
-                "description": "Inflitrate"
+                "description": "Infiltrate"
             },
             {
                 "code": "IR",
@@ -4484,6 +4601,38 @@
         "name": "Substitution Status",
         "type": "HL7",
         "codes": [
+            {
+                "code": "0",
+                "description": "No product selection indicated"
+            },
+            {
+                "code": "1",
+                "description": "Substitution not allowed by prescriber"
+            },
+            {
+                "code": "2",
+                "description": "Substitution allowed - patient requested product dispensed"
+            },
+            {
+                "code": "3",
+                "description": "Substitution allowed - pharmacist selected product dispensed"
+            },
+            {
+                "code": "4",
+                "description": "Substitution allowed - generic drug not in stock"
+            },
+            {
+                "code": "5",
+                "description": "Substitution allowed - brand drug dispensed as a generic"
+            },
+            {
+                "code": "7",
+                "description": "Substitution not allowed - brand drug mandated by law"
+            },
+            {
+                "code": "8",
+                "description": "Substitution allowed - generic drug not available in marketplace"
+            },
             {
                 "code": "G",
                 "description": "A generic substitution was dispensed"
@@ -4569,7 +4718,7 @@
     },
     "0171": {
         "id": "0171",
-        "name": "Country Code",
+        "name": "Citizenship",
         "type": "User",
         "codes": []
     },
@@ -4628,59 +4777,43 @@
         "codes": [
             {
                 "code": "CDM",
-                "description": "Charge description master file (see Chapter 6, Appendix)"
+                "description": "Charge description master file"
             },
             {
-                "code": "CM0",
-                "description": "Clinical study master"
+                "code": "CMA",
+                "description": "Clinical study with phases and scheduled master file"
             },
             {
-                "code": "CM1",
-                "description": "Clinical study phase master"
-            },
-            {
-                "code": "CM2",
-                "description": "Clinical study Data Schedule Master"
+                "code": "CMB",
+                "description": "Clinical study without phases but with scheduled master file"
             },
             {
                 "code": "LOC",
-                "description": "Location master file (see Chapter 3, Appendix)"
+                "description": "Location master file"
             },
             {
-                "code": "OM1",
-                "description": "Observation text master file segments (e.g., Lab) (see Chapter 87, Appendix B):"
+                "code": "OMA",
+                "description": "Numerical observation master file"
             },
             {
-                "code": "OM1-OM6",
-                "description": "Observation text master file segments (e.g., Lab) (see Chapter 87, Appendix B):"
+                "code": "OMB",
+                "description": "Categorical observation master file"
             },
             {
-                "code": "OM2",
-                "description": "Observation text master file segments (e.g., Lab) (see Chapter 87, Appendix B):"
+                "code": "OMC",
+                "description": "Observation batteries master file"
             },
             {
-                "code": "OM3",
-                "description": "Observation text master file segments (e.g., Lab) (see Chapter 87, Appendix B):"
-            },
-            {
-                "code": "OM4",
-                "description": "Observation text master file segments (e.g., Lab) (see Chapter 87, Appendix B):"
-            },
-            {
-                "code": "OM5",
-                "description": "Observation text master file segments (e.g., Lab) (see Chapter 87, Appendix B):"
-            },
-            {
-                "code": "OM6",
-                "description": "Observation text master file segments (e.g., Lab) (see Chapter 87, Appendix B):"
+                "code": "OMD",
+                "description": "Calculated observations master file"
             },
             {
                 "code": "PRA",
-                "description": "Practitioner master file (see Chapter 8, Appendix)"
+                "description": "Practitioner master file"
             },
             {
                 "code": "STF",
-                "description": "Staff Master File (see Chapter 8, Appendix)"
+                "description": "Staff master file"
             }
         ]
     },
@@ -4759,11 +4892,11 @@
         "codes": [
             {
                 "code": "AL",
-                "description": "Always. All MFA segments (whether denoting errors or not) must be returned via the application level acknowledgement message"
+                "description": "Always. All MFA segments (whether denoting errors or not) must be returned via the application level acknowledgment message"
             },
             {
                 "code": "ER",
-                "description": "Error/Reject conditions only.  Only MFA segments denoting errors must be returned via the application level acknowledgement for this message"
+                "description": "Error/Reject conditions only. Only MFA segments denoting errors must be returned via the application level acknowledgment for this message"
             },
             {
                 "code": "NE",
@@ -4771,7 +4904,7 @@
             },
             {
                 "code": "SU",
-                "description": "Success.  Only MFA segments denoting success must be returned via the application level acknowledgement for this message"
+                "description": "Success. Only MFA segments denoting success must be returned via the application level acknowledgment for this message"
             }
         ]
     },
@@ -4870,6 +5003,10 @@
                 "description": "Home Phone Number"
             },
             {
+                "code": "M",
+                "description": "Mail"
+            },
+            {
                 "code": "O",
                 "description": "Office Phone Number"
             }
@@ -4877,7 +5014,7 @@
     },
     "0186": {
         "id": "0186",
-        "name": "Practioner Category",
+        "name": "Practitioner Category",
         "type": "User",
         "codes": []
     },
@@ -4934,6 +5071,10 @@
                 "description": "Mailing"
             },
             {
+                "code": "N",
+                "description": "Birth (nee)"
+            },
+            {
                 "code": "O",
                 "description": "Office"
             },
@@ -4946,7 +5087,7 @@
     "0191": {
         "id": "0191",
         "name": "Main type of referenced Data",
-        "type": "User",
+        "type": "HL7",
         "codes": [
             {
                 "code": "AP",
@@ -4957,12 +5098,24 @@
                 "description": "Audio Data"
             },
             {
+                "code": "Application",
+                "description": "Other application data, typically uninterpreted binary data (HL7 v 2.3)"
+            },
+            {
+                "code": "Audio",
+                "description": "Audio data (HL7 v 2.3)"
+            },
+            {
                 "code": "FT",
                 "description": "Formatted Text"
             },
             {
                 "code": "IM",
                 "description": "Image Data"
+            },
+            {
+                "code": "Image",
+                "description": "Image data (HL7 v 2.3)"
             },
             {
                 "code": "NS",
@@ -5050,6 +5203,10 @@
             {
                 "code": "ASN",
                 "description": "Answering Service Number"
+            },
+            {
+                "code": "BPN",
+                "description": "Beeper Number"
             },
             {
                 "code": "EMR",
@@ -5182,6 +5339,10 @@
                 "description": "Patient Internal Identifier"
             },
             {
+                "code": "PN",
+                "description": "Person Number"
+            },
+            {
                 "code": "PT",
                 "description": "Patient External Identifier"
             },
@@ -5194,6 +5355,10 @@
                 "description": "Social Security Number"
             },
             {
+                "code": "UPIN",
+                "description": "Medicare/HCFA's Universal Physician Identification Numbers"
+            },
+            {
                 "code": "VN",
                 "description": "Visit Number"
             },
@@ -5203,7 +5368,7 @@
             },
             {
                 "code": "XX",
-                "description": "Organizaiton Indentifier"
+                "description": "Organization Identifier"
             }
         ]
     },
@@ -5298,20 +5463,28 @@
                 "description": "Initial Load"
             },
             {
-                "code": "Not present",
-                "description": "Not Present (the default, meaning current processing)"
-            },
-            {
                 "code": "R",
                 "description": "Restore from Archive"
+            },
+            {
+                "code": "not present",
+                "description": "Not Present (the default, meaning current processing)"
             }
         ]
     },
     "0208": {
         "id": "0208",
         "name": "Query Response Status",
-        "type": "User",
+        "type": "HL7",
         "codes": [
+            {
+                "code": "AE",
+                "description": "Application error"
+            },
+            {
+                "code": "AR",
+                "description": "Application reject"
+            },
             {
                 "code": "NF",
                 "description": "No data found, no errors"
@@ -5498,7 +5671,7 @@
     },
     "0220": {
         "id": "0220",
-        "name": "Living Arrangements",
+        "name": "Living Arrangement",
         "type": "User",
         "codes": [
             {
@@ -5519,7 +5692,7 @@
             },
             {
                 "code": "S",
-                "description": "Spouse"
+                "description": "Spouse Only"
             },
             {
                 "code": "U",
@@ -7608,7 +7781,7 @@
     },
     "0270": {
         "id": "0270",
-        "name": "Report Type Code",
+        "name": "Document Type",
         "type": "User",
         "codes": [
             {
@@ -7621,7 +7794,7 @@
             },
             {
                 "code": "CN",
-                "description": "Consult"
+                "description": "Consultation"
             },
             {
                 "code": "DI",
@@ -7710,27 +7883,15 @@
         "type": "HL7",
         "codes": [
             {
-                "code": "1",
-                "description": "ASTM Level 1"
-            },
-            {
-                "code": "2",
-                "description": "ASTM Level 2"
-            },
-            {
-                "code": "3",
-                "description": "ASTM Level 3"
-            },
-            {
-                "code": "RE",
+                "code": "R",
                 "description": "Restricted"
             },
             {
-                "code": "UC",
+                "code": "U",
                 "description": "Usual control"
             },
             {
-                "code": "VR",
+                "code": "V",
                 "description": "Very restricted"
             }
         ]
@@ -7743,6 +7904,14 @@
             {
                 "code": "AV",
                 "description": "Available for patient care"
+            },
+            {
+                "code": "CA",
+                "description": "Deleted"
+            },
+            {
+                "code": "OB",
+                "description": "Obsolete"
             },
             {
                 "code": "UN",
@@ -7815,7 +7984,7 @@
             },
             {
                 "code": "TENTATIVE",
-                "description": "A request for a tentative (e.g., penciled in) appointment"
+                "description": "A request for a tentative (e.g., \"penciled in\") appointment"
             }
         ]
     },
@@ -7826,7 +7995,7 @@
         "codes": [
             {
                 "code": "BLOCKED",
-                "description": "The indicated time slot(s) is(are) blocked."
+                "description": "The indicated time slot(s) is(are) blocked. Not used in the AIS, AIG, AIL, AIP segments."
             },
             {
                 "code": "BOOKED",
@@ -7841,12 +8010,12 @@
                 "description": "The indicated appointment has completed normally (was not discontinued, canceled, or deleted)"
             },
             {
-                "code": "DELETED",
-                "description": "The indicated appointment was deleted from the filler application"
+                "code": "DC",
+                "description": "The indicated appointment was discontinued (DC'ed while in progress, discontinued parent appointment, or discontinued child appointment)"
             },
             {
-                "code": "Discontinued",
-                "description": "The indicated appointment was discontinued (DCed while in progress, discontinued parent appointment, or discontinued child appointment)"
+                "code": "DELETED",
+                "description": "The indicated appointment was deleted from the filler application"
             },
             {
                 "code": "OVERBOOK",
@@ -7862,7 +8031,7 @@
             },
             {
                 "code": "WAITLIST",
-                "description": "Appointment has been placed on a waiting list for a paricular slot, or set of slots"
+                "description": "Appointment has been placed on a waiting list for a particular slot, or set of slots"
             }
         ]
     },
@@ -8469,11 +8638,11 @@
             },
             {
                 "code": "15",
-                "description": "Influenzasplit (incl. purified surface antigen)"
+                "description": "Influenza-split (incl. purified surface antigen)"
             },
             {
                 "code": "16",
-                "description": "Influenzawhole"
+                "description": "Influenza-whole"
             },
             {
                 "code": "17",
@@ -8481,7 +8650,7 @@
             },
             {
                 "code": "18",
-                "description": "Rabiesintramuscular injection"
+                "description": "Rabies-intramuscular injection"
             },
             {
                 "code": "19",
@@ -8509,7 +8678,7 @@
             },
             {
                 "code": "25",
-                "description": "Typhoidoral"
+                "description": "Typhoid-oral"
             },
             {
                 "code": "26",
@@ -8569,15 +8738,15 @@
             },
             {
                 "code": "40",
-                "description": "Rabiesintradermal injection"
+                "description": "Rabies-intradermal injection"
             },
             {
                 "code": "41",
-                "description": "Typhoidparenteral"
+                "description": "Typhoid-parenteral"
             },
             {
                 "code": "42",
-                "description": "Hep B- adolescent/high risk infant"
+                "description": "Hep B - adolescent/high risk infant"
             },
             {
                 "code": "43",
@@ -8634,15 +8803,15 @@
         "codes": [
             {
                 "code": "FRI",
-                "description": "An indicator that Friday is or is not preferred for the day on which the appointment will occur.  OK = Preferred appointment dayNO = Day is not preferred"
+                "description": "An indicator that Friday is or is not preferred for the day on which the appointment will occur. OK = Preferred appointment day NO = Day is not preferred"
             },
             {
                 "code": "MON",
-                "description": "An indicator that Monday is or is not preferred for the day on which the appointment will occur.  OK = Preferred appointment dayNO = Day is not preferred"
+                "description": "An indicator that Monday is or is not preferred for the day on which the appointment will occur. OK = Preferred appointment day NO = Day is not preferred"
             },
             {
                 "code": "PREFEND",
-                "description": "The preferred start time for the appointment request, service or resource.  Any legal time specification in the format HHMM, using 24-hour clock notation"
+                "description": "The preferred end time for the appointment request, service or resource. Any legal time specification in the format HHMM, using 24-hour clock notation"
             },
             {
                 "code": "PREFSTART",
@@ -8654,19 +8823,19 @@
             },
             {
                 "code": "SUN",
-                "description": "An indicator that Sunday is or is not preferred for the day on which the appointment will occur.  OK = Preferred appointment dayNO = Day is not preferred"
+                "description": "An indicator that Sunday is or is not preferred for the day on which the appointment will occur. OK = Preferred appointment day NO = Day is not preferred"
             },
             {
                 "code": "THU",
-                "description": "An indicator that Thursday is or is not preferred for the day on which the appointment will occur.  OK = Preferred appointment dayNO = Day is not preferred"
+                "description": "An indicator that Thursday is or is not preferred for the day on which the appointment will occur. OK = Preferred appointment day NO = Day is not preferred"
             },
             {
                 "code": "TUE",
-                "description": "An indicator that Tuesday is or is not preferred for the day on which the appointment will occur.  OK = Preferred appointment dayNO = Day is not preferred"
+                "description": "An indicator that Tuesday is or is not preferred for the day on which the appointment will occur. OK = Preferred appointment day NO = Day is not preferred"
             },
             {
                 "code": "WED",
-                "description": "An indicator that Wednesday is or is not preferred for the day on which the appointment will occur. OK = Preferred appointment dayNO = Day is not preferred"
+                "description": "An indicator that Wednesday is or is not preferred for the day on which the appointment will occur. OK = Preferred appointment day NO = Day is not preferred"
             }
         ]
     },
@@ -8691,7 +8860,7 @@
     "0298": {
         "id": "0298",
         "name": "CP Range Type",
-        "type": "User",
+        "type": "HL7",
         "codes": [
             {
                 "code": "F",
@@ -8706,7 +8875,7 @@
     "0299": {
         "id": "0299",
         "name": "Encoding",
-        "type": "User",
+        "type": "HL7",
         "codes": [
             {
                 "code": "A",
@@ -8714,7 +8883,7 @@
             },
             {
                 "code": "Base64",
-                "description": "encoding as defined by MIME (Multipurpose Internet Mail Extensions) standard RFC 1521.  Four consecutive ASCII characters represent three consecutive octets of binary data."
+                "description": "encoding as defined by MIME (Multipurpose Internet Mail Extensions) standard RFC 1521. Four consecutive ASCII characters represent three consecutive octets of binary data. Base64 utilizes a 65-character subset of US-ASCII, consisting of both the upper and lower case alphabetic characters, digits \"0\" through \"9,\" \"+,\" \"/,\" and \"=.\"."
             },
             {
                 "code": "Hex",
@@ -8731,7 +8900,7 @@
     "0301": {
         "id": "0301",
         "name": "Universal ID type",
-        "type": "User",
+        "type": "HL7",
         "codes": [
             {
                 "code": "DNS",
@@ -8771,7 +8940,7 @@
             },
             {
                 "code": "Random",
-                "description": "Usually a base64 encoded string of random bits."
+                "description": "Usually a base64 encoded string of random bits. The uniqueness depends on the length of the bits. Mail systems often generate ASCII string \"unique names,\" from a combination of random bits and system names. Obviously, such identifiers will not be constrained to the base64 character set."
             },
             {
                 "code": "UUID",
@@ -9014,7 +9183,7 @@
         "codes": [
             {
                 "code": "A",
-                "description": "Add/Insert"
+                "description": "Add"
             },
             {
                 "code": "D",
@@ -9150,7 +9319,7 @@
         "codes": [
             {
                 "code": "A",
-                "description": "Acutal Count"
+                "description": "Actual Count"
             },
             {
                 "code": "E",
@@ -9355,6 +9524,19 @@
         "id": "4000",
         "name": "Name Representation",
         "type": "User",
-        "codes": []
+        "codes": [
+            {
+                "code": "A",
+                "description": "Alphabetic (i.e., Default or some single-byte)"
+            },
+            {
+                "code": "I",
+                "description": "Ideographic (i.e., Kanji)"
+            },
+            {
+                "code": "P",
+                "description": "Phonetic (i.e., ASCII, Katakana, Hirigana, etc.)"
+            }
+        ]
     }
 }
