@@ -16,6 +16,22 @@
         "CM_ABS_RANGE.1": {
             "Type": "CM_RANGE"
         },
+        "CM_ABS_RANGE.3": {
+            "Type": "NM",
+            "Table": "",
+            "LongName": "%/a change",
+            "maxLength": "",
+            "source": "HL7 8.7.4.8",
+            "comment": "Name of the components of OM2-8."
+        },
+        "CM_AUI.2": {
+            "Type": "DT",
+            "Table": "",
+            "LongName": "date",
+            "maxLength": "",
+            "source": "HL7 6.4.6.14",
+            "comment": "DT, as the components of IN1-14 (<date (DT)>)."
+        },
         "CM_CCP": {
             "dataType": null,
             "components": [
@@ -163,8 +179,146 @@
             "LongName": "units name of alternate coding system",
             "maxLength": ""
         },
+        "CM_DLD.1": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "discharge location",
+            "maxLength": "",
+            "source": "HL7 3.3.3.37",
+            "comment": "IS, as the components of PV1-37 (<discharge location (IS)>)."
+        },
         "CM_DLT.1": {
             "Type": "CM_RANGE"
+        },
+        "CM_LA1": {
+            "source": "HL7 4.8.2.8",
+            "comment": "Nine components, the last one an address (AD), as the components of RXO-8; the XSD give the 16 components of an address written out, which RXE-8, RXD-13, RXG-11 and RXA-11 use (CM_LA2). As Caristix.",
+            "components": [
+                {
+                    "dataType": "CM_LA1.1",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA1.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA1.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA1.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA1.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA1.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA1.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA1.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA1.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                }
+            ]
+        },
+        "CM_LA1.1": {
+            "Type": "ST",
+            "Table": "",
+            "LongName": "point of care",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA1.10": null,
+        "CM_LA1.11": null,
+        "CM_LA1.12": null,
+        "CM_LA1.13": null,
+        "CM_LA1.14": null,
+        "CM_LA1.15": null,
+        "CM_LA1.16": null,
+        "CM_LA1.2": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "room",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA1.3": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "bed",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA1.4": {
+            "Type": "HD",
+            "Table": "",
+            "LongName": "facility",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA1.5": {
+            "Type": "ID",
+            "Table": "",
+            "LongName": "location status",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA1.6": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "patient location type",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA1.7": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "building",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA1.8": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "floor",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA1.9": {
+            "Type": "AD",
+            "Table": "",
+            "LongName": "address",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
         },
         "CM_LA2": {
             "components": [
@@ -251,10 +405,12 @@
             ]
         },
         "CM_LA2.1": {
-            "Type": "IS",
+            "Type": "ST",
             "Table": "",
             "LongName": "point of care",
-            "maxLength": ""
+            "maxLength": "",
+            "source": "HL7 4.8.10.13",
+            "comment": "As the components of RXE-8, RXD-13 and RXG-11; RXA-11 (4.8.14.11) gives point of care (IS) and location status (IS)."
         },
         "CM_LA2.10": {
             "Type": "ST",
@@ -317,16 +473,20 @@
             "maxLength": ""
         },
         "CM_LA2.5": {
-            "Type": "IS",
+            "Type": "ID",
             "Table": "",
             "LongName": "location status",
-            "maxLength": ""
+            "maxLength": "",
+            "source": "HL7 4.8.10.13",
+            "comment": "As the components of RXE-8, RXD-13 and RXG-11; RXA-11 (4.8.14.11) gives point of care (IS) and location status (IS)."
         },
         "CM_LA2.6": {
             "Type": "IS",
             "Table": "",
-            "LongName": "person location type",
-            "maxLength": ""
+            "LongName": "patient location type",
+            "maxLength": "",
+            "source": "HL7 4.8.10.13",
+            "comment": "As the components of RXE-8, RXD-13 and RXG-11; RXA-11 (4.8.14.11) gives point of care (IS) and location status (IS)."
         },
         "CM_LA2.7": {
             "Type": "IS",
@@ -372,6 +532,22 @@
             "Table": "",
             "LongName": "maximum value",
             "maxLength": ""
+        },
+        "CM_NDL.11": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "floor",
+            "maxLength": "",
+            "source": "HL7 4.5.1.32",
+            "comment": "IS, as the components of OBR-32 to OBR-35 (<floor (IS)>)."
+        },
+        "CM_NDL.9": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "patient location type",
+            "maxLength": "",
+            "source": "HL7 4.5.1.32",
+            "comment": "Name of the components of OBR-32 to OBR-35."
         },
         "CM_OSD": {
             "dataType": null,
@@ -499,6 +675,14 @@
             "LongName": "placer order number: universal ID type",
             "maxLength": ""
         },
+        "CM_PCF.3": {
+            "Type": "TS",
+            "Table": "",
+            "LongName": "pre-certification window",
+            "maxLength": "",
+            "source": "HL7 6.4.8.20",
+            "comment": "Name of the components of IN3-20."
+        },
         "CM_RANGE.1": {
             "Type": "ST"
         },
@@ -513,6 +697,30 @@
         },
         "CM_RFR.4": {
             "Type": "CM_RANGE"
+        },
+        "CM_SPD.3": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "eligible or certified",
+            "maxLength": "",
+            "source": "HL7 8.6.3.5",
+            "comment": "IS, as the components of PRA-5 (<eligible or certified (IS)>)."
+        },
+        "CM_SPS.6": {
+            "Type": "CE",
+            "Table": "",
+            "LongName": "collection method modifier code",
+            "maxLength": "",
+            "source": "HL7 4.5.1.15",
+            "comment": "Name of the components of OBR-15."
+        },
+        "CM_VR.2": {
+            "Type": "ST",
+            "Table": "",
+            "LongName": "last data code value",
+            "maxLength": "",
+            "source": "HL7 2.24.4.11",
+            "comment": "Name of the components of QRD-11."
         },
         "CP": {
             "source": "HL7 2.8.8",
@@ -875,6 +1083,26 @@
             "source": "HL7 10.5.3.2",
             "comment": "Table 0206: the attribute table gives none; the field definition refers to HL7 table 0206 - Segment action code.",
             "Table": "HL70206"
+        },
+        "RXA.11": {
+            "source": "HL7 4.8.14.11",
+            "comment": "CM_LA2: the field definition lists the 16 components of a location with its address written out (the XSD give CM_LA1 to every location field). As Caristix.",
+            "Type": "CM_LA2"
+        },
+        "RXD.13": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the field definition lists the 16 components of a location with its address written out (the XSD give CM_LA1 to every location field). As Caristix.",
+            "Type": "CM_LA2"
+        },
+        "RXE.8": {
+            "source": "HL7 4.8.7.8",
+            "comment": "CM_LA2: the field definition lists the 16 components of a location with its address written out (the XSD give CM_LA1 to every location field). As Caristix.",
+            "Type": "CM_LA2"
+        },
+        "RXG.11": {
+            "source": "HL7 4.8.12.11",
+            "comment": "CM_LA2: the field definition lists the 16 components of a location with its address written out (the XSD give CM_LA1 to every location field). As Caristix.",
+            "Type": "CM_LA2"
         },
         "TXA.22": {
             "source": "HL7 9.5.1.22",

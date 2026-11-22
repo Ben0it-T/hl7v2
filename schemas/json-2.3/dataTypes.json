@@ -418,7 +418,7 @@
     "CM_ABS_RANGE.3": {
         "Type": "NM",
         "Table": "",
-        "LongName": "Percent per Change",
+        "LongName": "%/a change",
         "maxLength": ""
     },
     "CM_ABS_RANGE.4": {
@@ -453,7 +453,7 @@
         "maxLength": ""
     },
     "CM_AUI.2": {
-        "Type": "TS",
+        "Type": "DT",
         "Table": "",
         "LongName": "date",
         "maxLength": ""
@@ -712,7 +712,7 @@
         ]
     },
     "CM_DLD.1": {
-        "Type": "ID",
+        "Type": "IS",
         "Table": "",
         "LongName": "discharge location",
         "maxLength": ""
@@ -917,90 +917,13 @@
                 "dataType": "CM_LA1.9",
                 "minOccurs": "0",
                 "maxOccurs": "1"
-            },
-            {
-                "dataType": "CM_LA1.10",
-                "minOccurs": "0",
-                "maxOccurs": "1"
-            },
-            {
-                "dataType": "CM_LA1.11",
-                "minOccurs": "0",
-                "maxOccurs": "1"
-            },
-            {
-                "dataType": "CM_LA1.12",
-                "minOccurs": "0",
-                "maxOccurs": "1"
-            },
-            {
-                "dataType": "CM_LA1.13",
-                "minOccurs": "0",
-                "maxOccurs": "1"
-            },
-            {
-                "dataType": "CM_LA1.14",
-                "minOccurs": "0",
-                "maxOccurs": "1"
-            },
-            {
-                "dataType": "CM_LA1.15",
-                "minOccurs": "0",
-                "maxOccurs": "1"
-            },
-            {
-                "dataType": "CM_LA1.16",
-                "minOccurs": "0",
-                "maxOccurs": "1"
             }
         ]
     },
     "CM_LA1.1": {
         "Type": "ST",
         "Table": "",
-        "LongName": "point of care (ST)",
-        "maxLength": ""
-    },
-    "CM_LA1.10": {
-        "Type": "ST",
-        "Table": "",
-        "LongName": "other designation",
-        "maxLength": ""
-    },
-    "CM_LA1.11": {
-        "Type": "ST",
-        "Table": "",
-        "LongName": "city",
-        "maxLength": ""
-    },
-    "CM_LA1.12": {
-        "Type": "ST",
-        "Table": "",
-        "LongName": "state or province",
-        "maxLength": ""
-    },
-    "CM_LA1.13": {
-        "Type": "ST",
-        "Table": "",
-        "LongName": "zip or postal code",
-        "maxLength": ""
-    },
-    "CM_LA1.14": {
-        "Type": "ID",
-        "Table": "",
-        "LongName": "country",
-        "maxLength": ""
-    },
-    "CM_LA1.15": {
-        "Type": "ID",
-        "Table": "",
-        "LongName": "address type",
-        "maxLength": ""
-    },
-    "CM_LA1.16": {
-        "Type": "ST",
-        "Table": "",
-        "LongName": "other geographic designation",
+        "LongName": "point of care",
         "maxLength": ""
     },
     "CM_LA1.2": {
@@ -1018,11 +941,11 @@
     "CM_LA1.4": {
         "Type": "HD",
         "Table": "",
-        "LongName": "facility (HD)",
+        "LongName": "facility",
         "maxLength": ""
     },
     "CM_LA1.5": {
-        "Type": "IS",
+        "Type": "ID",
         "Table": "",
         "LongName": "location status",
         "maxLength": ""
@@ -1030,7 +953,7 @@
     "CM_LA1.6": {
         "Type": "IS",
         "Table": "",
-        "LongName": "person location type",
+        "LongName": "patient location type",
         "maxLength": ""
     },
     "CM_LA1.7": {
@@ -1040,15 +963,15 @@
         "maxLength": ""
     },
     "CM_LA1.8": {
-        "Type": "ST",
+        "Type": "IS",
         "Table": "",
         "LongName": "floor",
         "maxLength": ""
     },
     "CM_LA1.9": {
-        "Type": "ST",
+        "Type": "AD",
         "Table": "",
-        "LongName": "street address",
+        "LongName": "address",
         "maxLength": ""
     },
     "CM_LA2": {
@@ -1136,7 +1059,7 @@
         ]
     },
     "CM_LA2.1": {
-        "Type": "IS",
+        "Type": "ST",
         "Table": "",
         "LongName": "point of care",
         "maxLength": ""
@@ -1202,7 +1125,7 @@
         "maxLength": ""
     },
     "CM_LA2.5": {
-        "Type": "IS",
+        "Type": "ID",
         "Table": "",
         "LongName": "location status",
         "maxLength": ""
@@ -1210,7 +1133,7 @@
     "CM_LA2.6": {
         "Type": "IS",
         "Table": "",
-        "LongName": "person location type",
+        "LongName": "patient location type",
         "maxLength": ""
     },
     "CM_LA2.7": {
@@ -1381,7 +1304,7 @@
         "maxLength": ""
     },
     "CM_NDL.11": {
-        "Type": "ST",
+        "Type": "IS",
         "Table": "",
         "LongName": "floor",
         "maxLength": ""
@@ -1431,7 +1354,7 @@
     "CM_NDL.9": {
         "Type": "IS",
         "Table": "",
-        "LongName": "person location type",
+        "LongName": "patient location type",
         "maxLength": ""
     },
     "CM_OCD": {
@@ -1656,7 +1579,7 @@
     "CM_PCF.3": {
         "Type": "TS",
         "Table": "",
-        "LongName": "pre-certification windwow",
+        "LongName": "pre-certification window",
         "maxLength": ""
     },
     "CM_PEN": {
@@ -2099,7 +2022,7 @@
         "maxLength": ""
     },
     "CM_SPD.3": {
-        "Type": "ID",
+        "Type": "IS",
         "Table": "",
         "LongName": "eligible or certified",
         "maxLength": ""
@@ -2177,7 +2100,7 @@
     "CM_SPS.6": {
         "Type": "CE",
         "Table": "",
-        "LongName": "collection modifier method code",
+        "LongName": "collection method modifier code",
         "maxLength": ""
     },
     "CM_UVC": {
@@ -2229,7 +2152,7 @@
     "CM_VR.2": {
         "Type": "ST",
         "Table": "",
-        "LongName": "Last data code calue",
+        "LongName": "last data code value",
         "maxLength": ""
     },
     "CM_WVI": {
