@@ -128,7 +128,7 @@
         "maxLength": ""
     },
     "AUI.2": {
-        "Type": "TS",
+        "Type": "DT",
         "Table": "",
         "LongName": "date",
         "maxLength": ""
@@ -400,7 +400,7 @@
         ]
     },
     "CF.1": {
-        "Type": "ST",
+        "Type": "ID",
         "Table": "",
         "LongName": "identifier",
         "maxLength": ""
@@ -418,7 +418,7 @@
         "maxLength": ""
     },
     "CF.4": {
-        "Type": "ST",
+        "Type": "ID",
         "Table": "",
         "LongName": "alternate identifier",
         "maxLength": ""
@@ -1261,7 +1261,7 @@
         "maxLength": ""
     },
     "CX.2": {
-        "Type": "NM",
+        "Type": "ST",
         "Table": "",
         "LongName": "check digit",
         "maxLength": ""
@@ -1411,7 +1411,7 @@
     "DLN.1": {
         "Type": "ST",
         "Table": "",
-        "LongName": "Driver's License Number",
+        "LongName": "license number",
         "maxLength": ""
     },
     "DLN.2": {
@@ -1457,7 +1457,7 @@
     "DLT.1": {
         "Type": "NR",
         "Table": "",
-        "LongName": "Range",
+        "LongName": "low & high",
         "maxLength": ""
     },
     "DLT.2": {
@@ -1469,7 +1469,7 @@
     "DLT.3": {
         "Type": "ST",
         "Table": "",
-        "LongName": "change computation",
+        "LongName": "change",
         "maxLength": ""
     },
     "DLT.4": {
@@ -1960,7 +1960,7 @@
     "LA1.6": {
         "Type": "IS",
         "Table": "HL70305",
-        "LongName": "person location type",
+        "LongName": "patient location type",
         "maxLength": ""
     },
     "LA1.7": {
@@ -2156,7 +2156,7 @@
     "LA2.6": {
         "Type": "IS",
         "Table": "HL70305",
-        "LongName": "person location type",
+        "LongName": "patient location type",
         "maxLength": ""
     },
     "LA2.7": {
@@ -2328,13 +2328,13 @@
     "MOP.1": {
         "Type": "IS",
         "Table": "HL70148",
-        "LongName": "money or percentage indicator",
+        "LongName": "penalty type",
         "maxLength": ""
     },
     "MOP.2": {
         "Type": "NM",
         "Table": "",
-        "LongName": "money or percentage quantity",
+        "LongName": "penalty amount",
         "maxLength": ""
     },
     "MSG": {
@@ -2562,7 +2562,7 @@
     "NDL.9": {
         "Type": "IS",
         "Table": "HL70305",
-        "LongName": "person location type",
+        "LongName": "patient location type",
         "maxLength": ""
     },
     "NM": {
@@ -2613,7 +2613,7 @@
         ]
     },
     "OCD.1": {
-        "Type": "ID",
+        "Type": "IS",
         "Table": "",
         "LongName": "occurrence code",
         "maxLength": ""
@@ -2826,7 +2826,7 @@
     "PCF.3": {
         "Type": "TS",
         "Table": "",
-        "LongName": "pre-certification window",
+        "LongName": "precertification window",
         "maxLength": ""
     },
     "PI": {
@@ -3140,7 +3140,7 @@
     "PN.1": {
         "Type": "FN",
         "Table": "",
-        "LongName": "family+last name",
+        "LongName": "family name",
         "maxLength": ""
     },
     "PN.2": {
@@ -3324,7 +3324,7 @@
     "PPN.2": {
         "Type": "FN",
         "Table": "",
-        "LongName": "family+last name",
+        "LongName": "family name",
         "maxLength": ""
     },
     "PPN.3": {
@@ -3394,13 +3394,13 @@
     "PRL.1": {
         "Type": "CE",
         "Table": "",
-        "LongName": "OBX-3 observation identifier of parent result",
+        "LongName": "OBX-3-observation identifier of parent result",
         "maxLength": ""
     },
     "PRL.2": {
         "Type": "ST",
         "Table": "",
-        "LongName": "OBX-4 sub-ID of parent result",
+        "LongName": "OBX-4-sub-ID of parent result",
         "maxLength": ""
     },
     "PRL.3": {
@@ -3496,7 +3496,7 @@
     "QIP.1": {
         "Type": "ST",
         "Table": "",
-        "LongName": "field name",
+        "LongName": "segment field name",
         "maxLength": ""
     },
     "QIP.2": {
@@ -3588,7 +3588,7 @@
     "RCD.2": {
         "Type": "ST",
         "Table": "",
-        "LongName": "HL7 date type",
+        "LongName": "HL7 data type",
         "maxLength": ""
     },
     "RCD.3": {
@@ -3828,7 +3828,7 @@
         "maxLength": ""
     },
     "SCV.2": {
-        "Type": "IS",
+        "Type": "ST",
         "Table": "HL70294",
         "LongName": "parameter value",
         "maxLength": ""
@@ -3879,7 +3879,7 @@
     "SN.3": {
         "Type": "ST",
         "Table": "",
-        "LongName": "separator or suffix",
+        "LongName": "separator/suffix",
         "maxLength": ""
     },
     "SN.4": {
@@ -3977,12 +3977,6 @@
                 "minOccurs": "0",
                 "maxOccurs": "1",
                 "usage": "O"
-            },
-            {
-                "dataType": "SPS.7",
-                "minOccurs": "0",
-                "maxOccurs": "1",
-                "usage": "O"
             }
         ]
     },
@@ -4019,13 +4013,7 @@
     "SPS.6": {
         "Type": "CE",
         "Table": "",
-        "LongName": "collection modifier method code",
-        "maxLength": ""
-    },
-    "SPS.7": {
-        "Type": "CE",
-        "Table": "",
-        "LongName": "specimen role",
+        "LongName": "collection method modifier code",
         "maxLength": ""
     },
     "ST": {
@@ -4387,7 +4375,7 @@
     "VR.2": {
         "Type": "ST",
         "Table": "",
-        "LongName": "Last data code calue",
+        "LongName": "last data code value",
         "maxLength": ""
     },
     "WVI": {
@@ -4721,7 +4709,7 @@
     "XCN.2": {
         "Type": "FN",
         "Table": "",
-        "LongName": "family+last name",
+        "LongName": "family name",
         "maxLength": ""
     },
     "XCN.3": {
@@ -4933,7 +4921,7 @@
     "XPN.1": {
         "Type": "FN",
         "Table": "",
-        "LongName": "family+last name",
+        "LongName": "family name",
         "maxLength": ""
     },
     "XPN.2": {
@@ -5039,7 +5027,7 @@
     "XTN.1": {
         "Type": "TN",
         "Table": "",
-        "LongName": "[(999)] 999-9999 [X99999][C any text]",
+        "LongName": "[NNN] [(999)]999-9999 [X99999] [B99999] [C any text]",
         "maxLength": ""
     },
     "XTN.2": {

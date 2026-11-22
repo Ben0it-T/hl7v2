@@ -51,7 +51,7 @@
     },
     "0003": {
         "id": "0003",
-        "name": "Event",
+        "name": "Event Type",
         "type": "HL7",
         "codes": [
             {
@@ -136,11 +136,11 @@
             },
             {
                 "code": "A21",
-                "description": "ADT/ACK -  Patient goes on a leave of absence"
+                "description": "ADT/ACK - Patient goes on a \"leave of absence\""
             },
             {
                 "code": "A22",
-                "description": "ADT/ACK -  Patient returns from a leave of absence"
+                "description": "ADT/ACK - Patient returns from a \"leave of absence\""
             },
             {
                 "code": "A23",
@@ -208,7 +208,7 @@
             },
             {
                 "code": "A39",
-                "description": "ADT/ACK - Merge person  patient ID"
+                "description": "ADT/ACK - Merge person - patient ID"
             },
             {
                 "code": "A40",
@@ -224,7 +224,7 @@
             },
             {
                 "code": "A43",
-                "description": "ADT/ACK - Move patient information  patient identifier list"
+                "description": "ADT/ACK - Move patient information - patient identifier list"
             },
             {
                 "code": "A44",
@@ -436,11 +436,11 @@
             },
             {
                 "code": "P04",
-                "description": "QRY/DSP  Generate bill and A/R statements"
+                "description": "QRY/DSP - Generate bill and A/R statements"
             },
             {
                 "code": "P05",
-                "description": "BAR/ACK  Update account"
+                "description": "BAR/ACK - Update account"
             },
             {
                 "code": "P06",
@@ -552,7 +552,7 @@
             },
             {
                 "code": "Q04",
-                "description": "EQQ  Embedded query language query"
+                "description": "EQQ - Embedded query language query"
             },
             {
                 "code": "Q05",
@@ -564,15 +564,15 @@
             },
             {
                 "code": "Q07",
-                "description": "VQQ  Virtual table query"
+                "description": "VQQ - Virtual table query"
             },
             {
                 "code": "Q08",
-                "description": "SPQ  Stored procedure request"
+                "description": "SPQ - Stored procedure request"
             },
             {
                 "code": "Q09",
-                "description": "RQQ  event replay query"
+                "description": "RQQ - event replay query"
             },
             {
                 "code": "R01",
@@ -600,15 +600,15 @@
             },
             {
                 "code": "R07",
-                "description": "EDR  enhanced display response"
+                "description": "EDR - enhanced display response"
             },
             {
                 "code": "R08",
-                "description": "TBR  tabular data response"
+                "description": "TBR - tabular data response"
             },
             {
                 "code": "R09",
-                "description": "ERP  event replay response"
+                "description": "ERP - event replay response"
             },
             {
                 "code": "R0R",
@@ -629,10 +629,6 @@
             {
                 "code": "RGR",
                 "description": "RGR - Pharmacy dose information query response"
-            },
-            {
-                "code": "ROR",
-                "description": "R0R - Pharmacy prescription order query response"
             },
             {
                 "code": "S01",
@@ -728,7 +724,7 @@
             },
             {
                 "code": "S24",
-                "description": "SIU/ACK - Notification of opened (unblocked) schedule time slot(s)"
+                "description": "SIU/ACK - Notification of opened (\"unblocked\") schedule time slot(s)"
             },
             {
                 "code": "S25",
@@ -809,10 +805,6 @@
             {
                 "code": "W02",
                 "description": "QRF - Waveform result, response to query"
-            },
-            {
-                "code": "X01",
-                "description": ""
             },
             {
                 "code": "varies",
@@ -1251,7 +1243,7 @@
             },
             {
                 "code": "19",
-                "description": "Child retains mothers name"
+                "description": "Child retains mother's name"
             },
             {
                 "code": "20",
@@ -1271,11 +1263,11 @@
             },
             {
                 "code": "28",
-                "description": "Patient and/or spouses EGHP is secondary to Medicare"
+                "description": "Patient and/or spouse's EGHP is secondary to Medicare"
             },
             {
                 "code": "29",
-                "description": "Disabled beneficiary and/or family members LGHP is secondary to Medicare"
+                "description": "Disabled beneficiary and/or family member's LGHP is secondary to Medicare"
             },
             {
                 "code": "31",
@@ -2047,7 +2039,7 @@
             },
             {
                 "code": "PPP",
-                "description": "Patelet poor plasma"
+                "description": "Platelet poor plasma"
             },
             {
                 "code": "PRP",
@@ -2915,7 +2907,7 @@
             },
             {
                 "code": "U",
-                "description": "Results status change to final without retransmitting results already sent as preliminary.  E.g., radiology changes status from preliminary to final"
+                "description": "Results status change to final without retransmitting results already sent as 'preliminary.' E.g., radiology changes status from preliminary to final"
             },
             {
                 "code": "W",
@@ -2941,7 +2933,7 @@
     },
     "0088": {
         "id": "0088",
-        "name": "Procedure Code",
+        "name": "Procedure code",
         "type": "User",
         "codes": []
     },
@@ -3454,7 +3446,7 @@
     },
     "0119": {
         "id": "0119",
-        "name": "Order control codes",
+        "name": "Order control codes and their meaning",
         "type": "HL7",
         "codes": [
             {
@@ -3775,7 +3767,7 @@
             },
             {
                 "code": "PORT",
-                "description": "The examining device goes to patients location"
+                "description": "The examining device goes to patient's location"
             },
             {
                 "code": "WALK",
@@ -4516,7 +4508,7 @@
             },
             {
                 "code": "15",
-                "description": "Workers Compensation"
+                "description": "Worker's Compensation"
             },
             {
                 "code": "16",
@@ -6148,11 +6140,11 @@
             },
             {
                 "code": "DI",
-                "description": "Diners Club card"
+                "description": "Diner's Club card"
             },
             {
                 "code": "DL",
-                "description": "Drivers license number"
+                "description": "Driver's license number"
             },
             {
                 "code": "DN",
@@ -6268,7 +6260,7 @@
             },
             {
                 "code": "UPIN",
-                "description": "Medicare/HCFAs Universal Physician Identification numbers"
+                "description": "Medicare/HCFA's Universal Physician Identification numbers"
             },
             {
                 "code": "VN",
@@ -6512,11 +6504,11 @@
             },
             {
                 "code": "ASCII",
-                "description": "The printable 7-bit ASCII character set . (This is the default if this field is omitted)"
+                "description": "The printable 7-bit ASCII character set. (This is the default if this field is omitted)"
             },
             {
                 "code": "ISO IR14",
-                "description": "Code for Information Exchange (one byte)(JIS X 0201-1976),  Note that the code contains a  space, i.e. \"ISO IR14\"."
+                "description": "Code for Information Exchange (one byte)(JIS X 0201-1976). Note that the code contains a space, i.e. \"ISO IR14\"."
             },
             {
                 "code": "ISO IR159",
@@ -6714,7 +6706,7 @@
             },
             {
                 "code": "AR",
-                "description": "Armour (Inactive  use CEN)"
+                "description": "Armour (Inactive - use CEN)"
             },
             {
                 "code": "AVI",
@@ -6730,7 +6722,7 @@
             },
             {
                 "code": "BP",
-                "description": "Berna Products (Inactive  use BPC)"
+                "description": "Berna Products (Inactive - use BPC)"
             },
             {
                 "code": "BPC",
@@ -6746,7 +6738,7 @@
             },
             {
                 "code": "CON",
-                "description": "Connaught (inactive  use PMC)"
+                "description": "Connaught (inactive - use PMC)"
             },
             {
                 "code": "EVN",
@@ -6762,7 +6754,7 @@
             },
             {
                 "code": "IM",
-                "description": "Merieux (inactive  Use PMC)"
+                "description": "Merieux (inactive - Use PMC)"
             },
             {
                 "code": "IUS",
@@ -6778,7 +6770,7 @@
             },
             {
                 "code": "LED",
-                "description": "Lederle (inactive  use WAL)"
+                "description": "Lederle (inactive - use WAL)"
             },
             {
                 "code": "MA",
@@ -6790,7 +6782,7 @@
             },
             {
                 "code": "MIL",
-                "description": "Miles (inactive  use BAY)"
+                "description": "Miles (inactive - use BAY)"
             },
             {
                 "code": "MIP",
@@ -6838,7 +6830,7 @@
             },
             {
                 "code": "PRX",
-                "description": "Praxis Biologics (inactive  use WAL)"
+                "description": "Praxis Biologics (inactive - use WAL)"
             },
             {
                 "code": "SCL",
@@ -6846,7 +6838,7 @@
             },
             {
                 "code": "SI",
-                "description": "Swiss Serum and Vaccine Inst. (inactive  use BPC)"
+                "description": "Swiss Serum and Vaccine Inst. (inactive - use BPC)"
             },
             {
                 "code": "SKB",
@@ -6862,7 +6854,7 @@
             },
             {
                 "code": "WA",
-                "description": "Wyeth-Ayerst (inactive  use WAL)"
+                "description": "Wyeth-Ayerst (inactive - use WAL)"
             },
             {
                 "code": "WAL",
@@ -7269,7 +7261,7 @@
     },
     "0242": {
         "id": "0242",
-        "name": "Primary observers qualification",
+        "name": "Primary observer's qualification",
         "type": "HL7",
         "codes": [
             {
@@ -7722,7 +7714,7 @@
             },
             {
                 "code": "LIQ",
-                "description": "*Liquifaction"
+                "description": "*Liquefaction"
             },
             {
                 "code": "MASS",
@@ -8001,7 +7993,7 @@
             },
             {
                 "code": "2.5H",
-                "description": "2 1/2 hours"
+                "description": "2½ hours"
             },
             {
                 "code": "24H",
@@ -8916,27 +8908,27 @@
     },
     "0276": {
         "id": "0276",
-        "name": "Appointment reason codes",
+        "name": "Appointment reason code",
         "type": "User",
         "codes": [
             {
-                "code": "CHECKUP",
+                "code": "Checkup",
                 "description": "A routine check-up, such as an annual physical"
             },
             {
-                "code": "EMERGENCY",
+                "code": "Emergency",
                 "description": "Emergency appointment"
             },
             {
-                "code": "FOLLOWUP",
+                "code": "Followup",
                 "description": "A follow up visit from a previous appointment"
             },
             {
-                "code": "ROUTINE",
+                "code": "Routine",
                 "description": "Routine appointment - default if not valued"
             },
             {
-                "code": "WALKIN",
+                "code": "Walkin",
                 "description": "A previously unscheduled walk-in visit"
             }
         ]
@@ -8956,7 +8948,7 @@
             },
             {
                 "code": "Tentative",
-                "description": "A request for a tentative (e.g., penciled in) appointment"
+                "description": "A request for a tentative (e.g., \"penciled in\") appointment"
             }
         ]
     },
@@ -8982,12 +8974,12 @@
                 "description": "The indicated appointment has completed normally (was not discontinued, canceled, or deleted)"
             },
             {
-                "code": "Deleted",
-                "description": "The indicated appointment was deleted from the filler application"
+                "code": "Dc",
+                "description": "The indicated appointment was discontinued (DCed while in progress, discontinued parent appointment, or discontinued child appointment)"
             },
             {
-                "code": "Discontinued",
-                "description": "The indicated appointment was discontinued (DCed while in progress, discontinued parent appointment, or discontinued child appointment)"
+                "code": "Deleted",
+                "description": "The indicated appointment was deleted from the filler application"
             },
             {
                 "code": "Overbook",
@@ -9557,7 +9549,7 @@
     },
     "0292": {
         "id": "0292",
-        "name": "Vaccines administered",
+        "name": "Vaccines administered (code=CVX) (parenteral, unless oral is noted)",
         "type": "HL7",
         "codes": [
             {
@@ -9618,11 +9610,11 @@
             },
             {
                 "code": "15",
-                "description": "Influenzasplit (incl. purified surface antigen)"
+                "description": "Influenza-split (incl. purified surface antigen)"
             },
             {
                 "code": "16",
-                "description": "Influenzawhole"
+                "description": "Influenza-whole"
             },
             {
                 "code": "17",
@@ -9658,7 +9650,7 @@
             },
             {
                 "code": "25",
-                "description": "Typhoidoral"
+                "description": "Typhoid-oral"
             },
             {
                 "code": "26",
@@ -9722,7 +9714,7 @@
             },
             {
                 "code": "41",
-                "description": "Typhoidparenteral"
+                "description": "Typhoid-parenteral"
             },
             {
                 "code": "42",
@@ -10317,7 +10309,7 @@
         "codes": [
             {
                 "code": "A",
-                "description": "Add/Insert"
+                "description": "Add"
             },
             {
                 "code": "D",
@@ -10532,7 +10524,7 @@
     },
     "0333": {
         "id": "0333",
-        "name": "Drivers license issuing authority",
+        "name": "Driver's license issuing authority",
         "type": "User",
         "codes": []
     },
@@ -10703,7 +10695,7 @@
     },
     "0344": {
         "id": "0344",
-        "name": "Patients relationship to insured",
+        "name": "Patient's relationship to insured",
         "type": "User",
         "codes": [
             {
@@ -10813,7 +10805,7 @@
             },
             {
                 "code": "02",
-                "description": "Physically handicapped childrens program"
+                "description": "Physically handicapped children's program"
             },
             {
                 "code": "03",
@@ -10955,7 +10947,7 @@
             },
             {
                 "code": "28",
-                "description": "Spouses date of birth"
+                "description": "Spouse's date of birth"
             },
             {
                 "code": "29",
@@ -11941,7 +11933,7 @@
             },
             {
                 "code": "BSL",
-                "description": "Bachelor of Science  Law"
+                "description": "Bachelor of Science - Law"
             },
             {
                 "code": "BT",
@@ -12021,7 +12013,7 @@
             },
             {
                 "code": "MSL",
-                "description": "Master of Science  Law"
+                "description": "Master of Science - Law"
             },
             {
                 "code": "MT",

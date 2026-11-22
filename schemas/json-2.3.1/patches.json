@@ -370,6 +370,49 @@
                 }
             ]
         },
+        "SPS": {
+            "source": "HL7 4.5.1.15",
+            "comment": "Six components, as OBR-15 lists them (<specimen source name or code (CE)> ... <collection method modifier code (CE)>); the seventh, specimen role, comes from later versions.",
+            "components": [
+                {
+                    "dataType": "SPS.1",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "SPS.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "SPS.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "SPS.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "SPS.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "SPS.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                }
+            ]
+        },
+        "SPS.7": null,
         "TS": {
             "source": "HL7 2.8.44",
             "comment": "TS.2 B: the degree of precision \"is retained only for purposes of backward compatibility\" (as in v2.4, where TS.2 is B).",
@@ -488,6 +531,614 @@
                     "usage": "O"
                 }
             ]
+        }
+    },
+    "fields": {
+        "NSC.1": {
+            "source": "HL7 C.2.3.1",
+            "comment": "Table 0409 (Application change type, as HL7 v2.4 and later): HL7 v2.3.1 gives table 0333, named \"Network change type\" in Appendices A and C (SU, SD, M), while chapter 2 (2.8.13.2, DLN-2) names table 0333 \"Driver's license issuing authority\". Table 0333 keeps the meaning of DLN-2.",
+            "Table": "HL70409"
+        }
+    },
+    "segments": {
+        "DG1": {
+            "source": "HL7 6.4.2.2",
+            "comment": "DG1.2 B: the attribute table gives \"(B) R\", a required field kept for backward compatibility only (\"This field has been retained for backward compatibility only\").",
+            "fields": [
+                {
+                    "field": "DG1.1",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "DG1.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "DG1.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "DG1.6",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "DG1.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.10",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.11",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.12",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.13",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.14",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.15",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "DG1.16",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "O"
+                },
+                {
+                    "field": "DG1.17",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "DG1.18",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "DG1.19",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                }
+            ]
+        },
+        "NSC": {
+            "source": "HL7 C.2.3",
+            "comment": "NSC.2 to NSC.9 O: the attribute table leaves R/O blank; the usage notes say these fields are \"not applicable\" when the change is a start-up or a shut-down.",
+            "fields": [
+                {
+                    "field": "NSC.1",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "NSC.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NSC.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NSC.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NSC.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NSC.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NSC.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NSC.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NSC.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                }
+            ]
+        },
+        "NST": {
+            "source": "HL7 C.2.2",
+            "comment": "NST.2 to NST.15 O: the attribute table leaves R/O blank; the usage notes say \"These are all marked optional\".",
+            "fields": [
+                {
+                    "field": "NST.1",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "NST.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.10",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.11",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.12",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.13",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.14",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.15",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                }
+            ]
+        },
+        "PR1": {
+            "source": "HL7 6.4.4.2",
+            "comment": "PR1.2 B: the attribute table gives \"(B) R\", a required field kept for backward compatibility only (\"This field has been retained for backward compatibility only\").",
+            "fields": [
+                {
+                    "field": "PR1.1",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "PR1.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "PR1.3",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "PR1.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "PR1.5",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "PR1.6",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "PR1.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PR1.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "B"
+                },
+                {
+                    "field": "PR1.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PR1.10",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PR1.11",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "B"
+                },
+                {
+                    "field": "PR1.12",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "B"
+                },
+                {
+                    "field": "PR1.13",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PR1.14",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PR1.15",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PR1.16",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "O"
+                }
+            ]
+        }
+    },
+    "structures": {
+        "ADT_A18": {
+            "source": "HL7 3.2.18",
+            "comment": "MRG required, as the message grammar of 3.2.18 (the XSD and the HL7 database give [MRG]).",
+            "ADT_A18": {
+                "elements": [
+                    {
+                        "segment": "MSH",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "EVN",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "PID",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "PD1",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "MRG",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "PV1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "ADT_A38": {
+            "source": "HL7 3.2.38",
+            "comment": "DRG optional, as the message grammar of 3.2.38 (\"[DRG]\"; the XSD and the HL7 database give DRG required).",
+            "ADT_A38": {
+                "elements": [
+                    {
+                        "segment": "MSH",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "EVN",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "PID",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "PD1",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "PV1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "PV2",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "DB1",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "OBX",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "DG1",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "DRG",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "ORM_O01": {
+            "source": "HL7 4.2.1",
+            "comment": "IN3 not repeated, as the message grammar of 4.2.1 (\"[IN3]\"; the XSD and the HL7 database give [{IN3}]).",
+            "INSURANCE": {
+                "elements": [
+                    {
+                        "segment": "IN1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "IN2",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "IN3",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "RDE_O01": {
+            "source": "HL7 4.8.6",
+            "comment": "OBSERVATION required and repeated, OBX optional, as the message grammar of 4.8.6 (\"{[OBX] [{NTE}]}\"; the XSD and the HL7 database give [{OBX [{NTE}]}]).",
+            "ORDER": {
+                "elements": [
+                    {
+                        "segment": "ORC",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "ORDER_DETAIL",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXR",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "RXC",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "OBSERVATION",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "CTI",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            },
+            "OBSERVATION": {
+                "elements": [
+                    {
+                        "segment": "OBX",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "RDS_O01": {
+            "source": "HL7 4.8.9",
+            "comment": "OBSERVATION required and repeated, as the message grammar of 4.8.9 (\"{[OBX] [{NTE}]}\"; the XSD and the HL7 database give [{[OBX] [{NTE}]}]).",
+            "ORDER": {
+                "elements": [
+                    {
+                        "segment": "ORC",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "ORDER_DETAIL",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "ENCODING",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXR",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "RXC",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "OBSERVATION",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
         }
     }
 }

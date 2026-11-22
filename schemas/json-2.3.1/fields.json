@@ -1803,7 +1803,7 @@
         "Item": "00697",
         "Type": "ID",
         "Table": "HL70106",
-        "LongName": "Query/ Response Format Code",
+        "LongName": "Query/Response Format Code",
         "maxLength": "1",
         "Chapter": "2.24.16.2"
     },
@@ -2859,7 +2859,7 @@
         "Item": "01299",
         "Type": "XON",
         "Table": "",
-        "LongName": "Guarantor Employer's OrganizationName",
+        "LongName": "Guarantor Employer's Organization Name",
         "maxLength": "130",
         "Chapter": "6.4.5.51"
     },
@@ -4987,7 +4987,7 @@
         "Item": "00751",
         "Type": "CX",
         "Table": "",
-        "LongName": "Next of Kin/Associated Party'sIdentifiers",
+        "LongName": "Next of Kin/Associated Party's Identifiers",
         "maxLength": "32",
         "Chapter": "3.3.5.33"
     },
@@ -5052,7 +5052,7 @@
         "Type": "CE",
         "Table": "HL70131",
         "LongName": "Contact Role",
-        "maxLength": "200",
+        "maxLength": "60",
         "Chapter": "3.3.5.7"
     },
     "NK1.8": {
@@ -5090,7 +5090,7 @@
     "NSC.1": {
         "Item": "01188",
         "Type": "IS",
-        "Table": "HL70333",
+        "Table": "HL70409",
         "LongName": "Network Change Type",
         "maxLength": "4",
         "Chapter": "C.2.3.1"
@@ -5643,7 +5643,7 @@
         "Item": "00240",
         "Type": "TS",
         "Table": "",
-        "LongName": "Requested Date/time",
+        "LongName": "Requested Date/Time",
         "maxLength": "26",
         "Chapter": "4.5.1.6"
     },
@@ -6019,7 +6019,7 @@
         "Item": "00612",
         "Type": "CE",
         "Table": "",
-        "LongName": "Outside Site(s) Where Observation maybe Performed",
+        "LongName": "Outside Site(s) Where Observation may be Performed",
         "maxLength": "200",
         "Chapter": "8.7.3.27"
     },
@@ -6169,7 +6169,7 @@
     },
     "OM1.44": {
         "Item": "00939",
-        "Type": "TX_CHALLENGE",
+        "Type": "TX",
         "Table": "HL70256",
         "LongName": "Challenge Information",
         "maxLength": "200",
@@ -10931,7 +10931,7 @@
         "Item": "00697",
         "Type": "ID",
         "Table": "HL70106",
-        "LongName": "Query/ Response Format Code",
+        "LongName": "Query/Response Format Code",
         "maxLength": "1",
         "Chapter": "2.24.20.2"
     },
@@ -11419,7 +11419,7 @@
         "Item": "00547",
         "Type": "DT",
         "Table": "",
-        "LongName": "Occur Span Start Date (33)",
+        "LongName": "Occur Span Start Date(33)",
         "maxLength": "8",
         "Chapter": "6.4.10.18"
     },
@@ -11491,7 +11491,7 @@
         "Item": "00534",
         "Type": "NM",
         "Table": "",
-        "LongName": "Blood Not Replaced-Pints (42)",
+        "LongName": "Blood Not Replaced - Pints(42)",
         "maxLength": "2",
         "Chapter": "6.4.10.5"
     },
@@ -11515,7 +11515,7 @@
         "Item": "00537",
         "Type": "NM",
         "Table": "",
-        "LongName": "Covered Days (23)",
+        "LongName": "Covered Days - (23)",
         "maxLength": "3",
         "Chapter": "6.4.10.8"
     },
@@ -11523,7 +11523,7 @@
         "Item": "00538",
         "Type": "NM",
         "Table": "",
-        "LongName": "Non Covered Days (24)",
+        "LongName": "Non Covered Days - (24)",
         "maxLength": "3",
         "Chapter": "6.4.10.9"
     },
