@@ -17,6 +17,11 @@
                 "maxOccurs": "1"
             },
             {
+                "group": "QBP",
+                "minOccurs": "0",
+                "maxOccurs": "1"
+            },
+            {
                 "segment": "RDF",
                 "minOccurs": "0",
                 "maxOccurs": "1"
@@ -28,6 +33,15 @@
             },
             {
                 "segment": "DSC",
+                "minOccurs": "0",
+                "maxOccurs": "1"
+            }
+        ]
+    },
+    "QBP": {
+        "elements": [
+            {
+                "group": "anyHL7Segment",
                 "minOccurs": "0",
                 "maxOccurs": "1"
             }

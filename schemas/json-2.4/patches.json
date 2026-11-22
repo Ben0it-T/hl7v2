@@ -1491,6 +1491,48 @@
                 ]
             }
         },
+        "QBP_Q11": {
+            "source": "HL7 5.4.1",
+            "comment": "Optional query by example segments after QPD, as the message grammar of 5.4.1 (\"[...] Optional query by example segments\"), as QBP_Q13.",
+            "QBP": {
+                "elements": [
+                    {
+                        "group": "anyZSegment",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            },
+            "QBP_Q11": {
+                "elements": [
+                    {
+                        "segment": "MSH",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "QPD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "QBP",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RCP",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "DSC",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
         "RAS_O17": {
             "source": "HL7 4.13.11",
             "comment": "Administration group repeated, as the message grammar of 4.13.11 (\"{{RXA} RXR {[OBX {[NTE]}]}}\"), as RAS_O17 of HL7 v2.5; the XSD give {RXA} RXR [{OBX [{NTE}]}] in the order group.",

@@ -513,6 +513,29 @@
         }
     },
     "structures": {
+        "MFR_M04": {
+            "source": "HL7 8.10.1",
+            "comment": "No LCH, as the message grammar of 8.10.1 ({MFE CDM [{PRC}]}), MFN_M04 and Caristix; the XSD give [{LCH}].",
+            "MF_QUERY": {
+                "elements": [
+                    {
+                        "segment": "MFE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "CDM",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "PRC",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
         "PGL_PC6": {
             "source": "HL7 12.3.1",
             "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.3.1 (\"OBR, etc.\": \"all possible combinations of pharmacy and other order detail segments\", note of chapter 12) and the choice made for HL7 v2.3; the XSD give OBR or anyHL7Segment.",
@@ -1018,6 +1041,163 @@
                 ]
             }
         },
+        "QBP_Q11": {
+            "source": "HL7 5.4.1",
+            "comment": "Optional query by example segments after QPD, as the message grammar of 5.4.1 (\"[ --- QBP begin [...] Optional query by example segments ]\"), as QVR_Q17.",
+            "QBP": {
+                "elements": [
+                    {
+                        "group": "anyHL7Segment",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            },
+            "QBP_Q11": {
+                "elements": [
+                    {
+                        "segment": "MSH",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "SFT",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "QPD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "QBP",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RCP",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "DSC",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "QBP_Q13": {
+            "source": "HL7 5.4.2",
+            "comment": "Optional query by example segments after QPD, as the message grammar of 5.4.2 (\"[ --- QBP begin [...] Optional query by example segments ]\"), as QVR_Q17.",
+            "QBP": {
+                "elements": [
+                    {
+                        "group": "anyHL7Segment",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            },
+            "QBP_Q13": {
+                "elements": [
+                    {
+                        "segment": "MSH",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "SFT",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "QPD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "QBP",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RDF",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RCP",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "DSC",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "RSP_K11": {
+            "source": "HL7 5.4.1",
+            "comment": "Any segment pattern after QPD, as the message grammar of 5.4.1 (\"[ --- SEGMENT_PATTERN begin ... Segment Pattern from Conformance Statement ]\") and HL7 v2.7 and later; the XSD give the row definition of RTB_K13 ([RDF [{RDT}]]).",
+            "ROW_DEFINITION": null,
+            "SEGMENT_PATTERN": {
+                "elements": [
+                    {
+                        "group": "anyHL7Segment",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            },
+            "RSP_K11": {
+                "elements": [
+                    {
+                        "segment": "MSH",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "SFT",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "MSA",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ERR",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "QAK",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "QPD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "SEGMENT_PATTERN",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "DSC",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
         "RSP_K21": {
             "source": "HL7 3.3.57",
             "comment": "QRI optional: RSP_K21 answers K21 (3.3.56: one QUERY_RESPONSE, QRI required) and K22 (3.3.57: repeated QUERY_RESPONSE, \"[QRI]\"); the structure takes the wider of the two grammars.",
@@ -1042,6 +1222,34 @@
                         "segment": "QRI",
                         "minOccurs": "0",
                         "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "SUR_P09": {
+            "source": "HL7 7.11.2",
+            "comment": "No ED: the message grammar of 7.11.2 ends the facility group with \"ED Encapsulated Data\", but ED is a data type, not a segment (a segment ID has three characters; no ED segment is defined); as Caristix and HL7 v2.3 to v2.4.",
+            "FACILITY": {
+                "elements": [
+                    {
+                        "segment": "FAC",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "PRODUCT",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "PSH",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "FACILITY_DETAIL",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
                     }
                 ]
             }
