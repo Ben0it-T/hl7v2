@@ -459,7 +459,7 @@
         "Item": "00205",
         "Type": "CE",
         "Table": "",
-        "LongName": "Allergy Code/Mnemonic/ Description",
+        "LongName": "Allergy Code/Mnemonic/Description",
         "maxLength": "60",
         "Chapter": "3.3.6.3"
     },
@@ -539,7 +539,7 @@
         "Item": "00869",
         "Type": "CE",
         "Table": "",
-        "LongName": "Appointment Reason",
+        "LongName": "Appointment Duration Units",
         "maxLength": "200",
         "Chapter": "10.5.1.10"
     },
@@ -664,7 +664,7 @@
         "Chapter": "10.5.1.3"
     },
     "ARQ.4": {
-        "Item": "00863",
+        "Item": "00218",
         "Type": "EI",
         "Table": "",
         "LongName": "Placer Group Number",
@@ -715,7 +715,7 @@
         "Item": "01146",
         "Type": "CE",
         "Table": "HL70072",
-        "LongName": "Authorizing Payor, Plan Code",
+        "LongName": "Authorizing Payor, Plan ID",
         "maxLength": "200",
         "Chapter": "11.5.2.1"
     },
@@ -936,7 +936,7 @@
         "Chapter": "2.24.14.3"
     },
     "CDM.1": {
-        "Item": "00982",
+        "Item": "01306",
         "Type": "CE",
         "Table": "HL70132",
         "LongName": "Primary Key Value - CDM",
@@ -1027,7 +1027,7 @@
         "Item": "00675",
         "Type": "ID",
         "Table": "HL70183",
-        "LongName": "Active/Inactive Flag",
+        "LongName": "Active/Inactive Indicator",
         "maxLength": "1",
         "Chapter": "8.9.2.8"
     },
@@ -1075,7 +1075,7 @@
         "Item": "01012",
         "Type": "CE",
         "Table": "",
-        "LongName": "Alternate Study ID",
+        "LongName": "Alternate Study ID's",
         "maxLength": "60",
         "Chapter": "8.10.2.3"
     },
@@ -1136,7 +1136,7 @@
         "Chapter": "8.10.3.1"
     },
     "CM1.2": {
-        "Item": "01051",
+        "Item": "01022",
         "Type": "CE",
         "Table": "",
         "LongName": "Study Phase Identifier",
@@ -1243,7 +1243,7 @@
         "Item": "01046",
         "Type": "CE",
         "Table": "",
-        "LongName": "Study Randomized Arm",
+        "LongName": "Randomized Study Arm",
         "maxLength": "200",
         "Chapter": "7.7.1.12"
     },
@@ -1315,7 +1315,7 @@
         "Item": "01040",
         "Type": "TS",
         "Table": "",
-        "LongName": "Date/Time of Patient Study Registration",
+        "LongName": "Date/Time Of Patient Study Registration",
         "maxLength": "26",
         "Chapter": "7.7.1.6"
     },
@@ -1555,7 +1555,7 @@
         "Item": "00388",
         "Type": "ST",
         "Table": "",
-        "LongName": "Grouper Version and Type",
+        "LongName": "Grouper Version And Type",
         "maxLength": "4",
         "Chapter": "6.4.2.14"
     },
@@ -1563,7 +1563,7 @@
         "Item": "00389",
         "Type": "NM",
         "Table": "",
-        "LongName": "Diagnosis/DRG Priority",
+        "LongName": "Diagnosis Priority",
         "maxLength": "2",
         "Chapter": "6.4.2.15"
     },
@@ -1635,7 +1635,7 @@
         "Item": "00380",
         "Type": "IS",
         "Table": "HL70052",
-        "LongName": "Diagnosis/DRG Type",
+        "LongName": "Diagnosis Type",
         "maxLength": "2",
         "Chapter": "6.4.2.6"
     },
@@ -1683,7 +1683,7 @@
         "Item": "00769",
         "Type": "TS",
         "Table": "",
-        "LongName": "DRG Assigned Date/Time",
+        "LongName": "DRG A ssigned Date/Time",
         "maxLength": "26",
         "Chapter": "6.4.3.2"
     },
@@ -1803,7 +1803,7 @@
         "Item": "00697",
         "Type": "ID",
         "Table": "HL70106",
-        "LongName": "Query/Response Format Code",
+        "LongName": "Query/ Response Format Code",
         "maxLength": "1",
         "Chapter": "2.24.16.2"
     },
@@ -1867,7 +1867,7 @@
         "Item": "00100",
         "Type": "TS",
         "Table": "",
-        "LongName": "Date/Time of Event",
+        "LongName": "Recorded Date/Time",
         "maxLength": "26",
         "Chapter": "3.3.1.2"
     },
@@ -2451,7 +2451,7 @@
         "Item": "00821",
         "Type": "NM",
         "Table": "",
-        "LongName": "Master Goal List Number",
+        "LongName": "Goal List Priority",
         "maxLength": "60",
         "Chapter": "12.3.1.6"
     },
@@ -2459,7 +2459,7 @@
         "Item": "00822",
         "Type": "TS",
         "Table": "",
-        "LongName": "Date/Time Goal Established",
+        "LongName": "Goal Established Date/Time",
         "maxLength": "26",
         "Chapter": "12.3.1.7"
     },
@@ -2467,7 +2467,7 @@
         "Item": "00824",
         "Type": "TS",
         "Table": "",
-        "LongName": "Expected Goal Achievement Date/Time",
+        "LongName": "Expected Goal Achieve Date/Time",
         "maxLength": "26",
         "Chapter": "12.3.1.8"
     },
@@ -2555,7 +2555,7 @@
         "Item": "00422",
         "Type": "XTN",
         "Table": "",
-        "LongName": "Guarantor Employ Phone Number",
+        "LongName": "Guarantor Employer Phone Number",
         "maxLength": "40",
         "Chapter": "6.4.5.18"
     },
@@ -2587,7 +2587,7 @@
         "Item": "00425",
         "Type": "XON",
         "Table": "",
-        "LongName": "Guarantor Organization",
+        "LongName": "Guarantor Organization Name",
         "maxLength": "130",
         "Chapter": "6.4.5.21"
     },
@@ -2819,7 +2819,7 @@
         "Item": "00784",
         "Type": "IS",
         "Table": "HL70063",
-        "LongName": "Contact Relationship Code",
+        "LongName": "Contact Relationship",
         "maxLength": "2",
         "Chapter": "6.4.5.48"
     },
@@ -2858,7 +2858,7 @@
     "GT1.52": {
         "Item": "00753",
         "Type": "IS",
-        "Table": "HL70295",
+        "Table": "HL70310",
         "LongName": "Handicap",
         "maxLength": "2",
         "Chapter": "6.4.5.52"
@@ -2907,7 +2907,7 @@
         "Item": "00412",
         "Type": "TS",
         "Table": "",
-        "LongName": "Guarantor Date/Time of Birth",
+        "LongName": "Guarantor Date/Time Of Birth",
         "maxLength": "26",
         "Chapter": "6.4.5.8"
     },
@@ -2931,7 +2931,7 @@
         "Item": "00435",
         "Type": "CX",
         "Table": "",
-        "LongName": "Insured's Group Emp Name",
+        "LongName": "Insured's Group Emp ID",
         "maxLength": "12",
         "Chapter": "6.4.6.10"
     },
@@ -2939,7 +2939,7 @@
         "Item": "00436",
         "Type": "XON",
         "Table": "",
-        "LongName": "Insured's Group Emp ID",
+        "LongName": "Insured's Group Emp Name",
         "maxLength": "130",
         "Chapter": "6.4.6.11"
     },
@@ -2979,7 +2979,7 @@
         "Item": "00441",
         "Type": "XPN",
         "Table": "",
-        "LongName": "Name of Insured",
+        "LongName": "Name Of Insured",
         "maxLength": "48",
         "Chapter": "6.4.6.16"
     },
@@ -2987,7 +2987,7 @@
         "Item": "00442",
         "Type": "IS",
         "Table": "HL70063",
-        "LongName": "Insured's Relationship to Patient",
+        "LongName": "Insured's Relationship To Patient",
         "maxLength": "2",
         "Chapter": "6.4.6.17"
     },
@@ -2995,7 +2995,7 @@
         "Item": "00443",
         "Type": "TS",
         "Table": "",
-        "LongName": "Insured's Date of Birth",
+        "LongName": "Insured's Date Of Birth",
         "maxLength": "26",
         "Chapter": "6.4.6.18"
     },
@@ -3019,7 +3019,7 @@
         "Item": "00445",
         "Type": "IS",
         "Table": "HL70135",
-        "LongName": "Assignment of Benefits",
+        "LongName": "Assignment Of Benefits",
         "maxLength": "2",
         "Chapter": "6.4.6.20"
     },
@@ -3027,7 +3027,7 @@
         "Item": "00446",
         "Type": "IS",
         "Table": "HL70173",
-        "LongName": "Coordination of Benefits",
+        "LongName": "Coordination Of Benefits",
         "maxLength": "2",
         "Chapter": "6.4.6.21"
     },
@@ -3035,7 +3035,7 @@
         "Item": "00447",
         "Type": "ST",
         "Table": "",
-        "LongName": "Coord of Ben. Priority",
+        "LongName": "Coord Of Ben. Priority",
         "maxLength": "2",
         "Chapter": "6.4.6.22"
     },
@@ -3043,7 +3043,7 @@
         "Item": "00448",
         "Type": "ID",
         "Table": "HL70136",
-        "LongName": "Notice of Admission Flag",
+        "LongName": "Notice Of Admission Flag",
         "maxLength": "2",
         "Chapter": "6.4.6.23"
     },
@@ -3051,7 +3051,7 @@
         "Item": "00449",
         "Type": "DT",
         "Table": "",
-        "LongName": "Notice of Admission Date",
+        "LongName": "Notice Of Admission Date",
         "maxLength": "8",
         "Chapter": "6.4.6.24"
     },
@@ -3059,7 +3059,7 @@
         "Item": "00450",
         "Type": "ID",
         "Table": "HL70136",
-        "LongName": "Rpt of Eligibility Flag",
+        "LongName": "Report Of Eligibility Flag",
         "maxLength": "2",
         "Chapter": "6.4.6.25"
     },
@@ -3067,7 +3067,7 @@
         "Item": "00451",
         "Type": "DT",
         "Table": "",
-        "LongName": "Rpt of Eligibility Date",
+        "LongName": "Report Of Eligibility Date",
         "maxLength": "8",
         "Chapter": "6.4.6.26"
     },
@@ -3115,7 +3115,7 @@
         "Item": "00456",
         "Type": "IS",
         "Table": "HL70098",
-        "LongName": "Type of Agreement Code",
+        "LongName": "Type Of Agreement Code",
         "maxLength": "2",
         "Chapter": "6.4.6.31"
     },
@@ -3139,7 +3139,7 @@
         "Item": "00459",
         "Type": "NM",
         "Table": "",
-        "LongName": "Delay Before L. R. Day",
+        "LongName": "Delay Before L.R. Day",
         "maxLength": "4",
         "Chapter": "6.4.6.34"
     },
@@ -3248,7 +3248,7 @@
         "Chapter": "6.4.6.46"
     },
     "IN1.47": {
-        "Item": "01277",
+        "Item": "01227",
         "Type": "IS",
         "Table": "HL70309",
         "LongName": "Coverage Type",
@@ -3258,7 +3258,7 @@
     "IN1.48": {
         "Item": "00753",
         "Type": "IS",
-        "Table": "HL70295",
+        "Table": "HL70310",
         "LongName": "Handicap",
         "maxLength": "2",
         "Chapter": "6.4.6.48"
@@ -3331,7 +3331,7 @@
         "Item": "00482",
         "Type": "CE",
         "Table": "",
-        "LongName": "Dependent of Champus Recipient",
+        "LongName": "Dependent Of Champus Recipient",
         "maxLength": "80",
         "Chapter": "6.4.7.11"
     },
@@ -3387,7 +3387,7 @@
         "Item": "00489",
         "Type": "ID",
         "Table": "HL70136",
-        "LongName": "Champus Non-Avail Cert on File",
+        "LongName": "Champus Non - Avail Cert On File",
         "maxLength": "1",
         "Chapter": "6.4.7.18"
     },
@@ -3619,7 +3619,7 @@
         "Item": "00787",
         "Type": "DT",
         "Table": "",
-        "LongName": "Employment Start Date",
+        "LongName": "Insured's Employment Start Date",
         "maxLength": "8",
         "Chapter": "6.4.7.44"
     },
@@ -3627,7 +3627,7 @@
         "Item": "00783",
         "Type": "DT",
         "Table": "",
-        "LongName": "Employment Stop Date",
+        "LongName": "Insured's Employment Stop Date",
         "maxLength": "8",
         "Chapter": "6.4.7.45"
     },
@@ -3658,7 +3658,7 @@
     "IN2.49": {
         "Item": "00789",
         "Type": "XPN",
-        "Table": "HL70311",
+        "Table": "",
         "LongName": "Employer Contact Person Name",
         "maxLength": "48",
         "Chapter": "6.4.7.49"
@@ -3986,7 +3986,7 @@
     "IN3.20": {
         "Item": "00521",
         "Type": "CM_PCF",
-        "Table": "HL70150",
+        "Table": "",
         "LongName": "Pre-Certification Req/Window",
         "maxLength": "40",
         "Chapter": "6.4.8.20"
@@ -4336,7 +4336,7 @@
         "Chapter": "8.8.4.3"
     },
     "LRL.4": {
-        "Item": "01227",
+        "Item": "01230",
         "Type": "CE",
         "Table": "HL70325",
         "LongName": "Location Relationship ID",
@@ -4387,7 +4387,7 @@
         "Item": "00669",
         "Type": "CE",
         "Table": "HL70181",
-        "LongName": "Error Return Code and/or Text",
+        "LongName": "Error Return Code And/Or Text",
         "maxLength": "60",
         "Chapter": "8.4.3.4"
     },
@@ -4425,7 +4425,7 @@
     },
     "MFE.4": {
         "Item": "00667",
-        "Type": "CE",
+        "Type": "varies",
         "Table": "",
         "LongName": "Primary Key Value - MFE",
         "maxLength": "200",
@@ -4667,7 +4667,7 @@
         "Item": "00693",
         "Type": "CE",
         "Table": "",
-        "LongName": "Principal Language of Message",
+        "LongName": "Principal Language Of Message",
         "maxLength": "60",
         "Chapter": "2.24.1.19"
     },
@@ -4715,7 +4715,7 @@
         "Item": "00007",
         "Type": "TS",
         "Table": "",
-        "LongName": "Date/Time of Message",
+        "LongName": "Date/Time Of Message",
         "maxLength": "26",
         "Chapter": "2.24.1.7"
     },
@@ -4755,7 +4755,7 @@
         "Item": "00199",
         "Type": "ST",
         "Table": "",
-        "LongName": "Next of Kin/Associated Parties Job Title",
+        "LongName": "Next of Kin / Associated Parties Job Title",
         "maxLength": "60",
         "Chapter": "3.3.5.10"
     },
@@ -4763,7 +4763,7 @@
         "Item": "00200",
         "Type": "JCC",
         "Table": "",
-        "LongName": "Next of Kin Job/Associated Parties Code/Class",
+        "LongName": "Next of Kin / Associated Parties Job Code/Class",
         "maxLength": "20",
         "Chapter": "3.3.5.11"
     },
@@ -4771,7 +4771,7 @@
         "Item": "00201",
         "Type": "CX",
         "Table": "",
-        "LongName": "Next of Kin/Associated Parties Employee Number",
+        "LongName": "Next of Kin / Associated Parties Employee Number",
         "maxLength": "20",
         "Chapter": "3.3.5.12"
     },
@@ -4860,7 +4860,7 @@
         "Type": "CE",
         "Table": "HL70215",
         "LongName": "Publicity Indicator",
-        "maxLength": "80",
+        "maxLength": "1",
         "Chapter": "3.3.5.22"
     },
     "NK1.23": {
@@ -4955,7 +4955,7 @@
         "Item": "00751",
         "Type": "CX",
         "Table": "",
-        "LongName": "Associated Party\u2019s Identifiers",
+        "LongName": "Next of Kin/Associated Party's Identifiers",
         "maxLength": "32",
         "Chapter": "3.3.5.33"
     },
@@ -5347,7 +5347,7 @@
         "Item": "00251",
         "Type": "ST",
         "Table": "",
-        "LongName": "Placer Field 1",
+        "LongName": "Placer field 1",
         "maxLength": "60",
         "Chapter": "4.5.1.18"
     },
@@ -5355,7 +5355,7 @@
         "Item": "00252",
         "Type": "ST",
         "Table": "",
-        "LongName": "Placer Field 2",
+        "LongName": "Placer field 2",
         "maxLength": "60",
         "Chapter": "4.5.1.19"
     },
@@ -5395,7 +5395,7 @@
         "Item": "00256",
         "Type": "CM_MOC",
         "Table": "",
-        "LongName": "Charge To Practice",
+        "LongName": "Charge to Practice",
         "maxLength": "40",
         "Chapter": "4.5.1.23"
     },
@@ -5443,7 +5443,7 @@
         "Item": "00261",
         "Type": "CM_EIP",
         "Table": "",
-        "LongName": "Parent Number",
+        "LongName": "Parent",
         "maxLength": "150",
         "Chapter": "4.5.1.29"
     },
@@ -5467,7 +5467,7 @@
         "Item": "00263",
         "Type": "CE",
         "Table": "",
-        "LongName": "Reason For Study",
+        "LongName": "Reason for Study",
         "maxLength": "300",
         "Chapter": "4.5.1.31"
     },
@@ -5515,7 +5515,7 @@
         "Item": "01028",
         "Type": "NM",
         "Table": "",
-        "LongName": "Number Of Sample Containers",
+        "LongName": "Number of Sample Containers",
         "maxLength": "4",
         "Chapter": "4.5.1.37"
     },
@@ -5523,7 +5523,7 @@
         "Item": "01029",
         "Type": "CE",
         "Table": "",
-        "LongName": "Transport Logistics Of Collected Sample",
+        "LongName": "Transport Logistics of Collected Sample",
         "maxLength": "60",
         "Chapter": "4.5.1.38"
     },
@@ -5539,7 +5539,7 @@
         "Item": "00238",
         "Type": "CE",
         "Table": "",
-        "LongName": "Universal Service Identifier",
+        "LongName": "Universal Service ID",
         "maxLength": "200",
         "Chapter": "4.5.1.4"
     },
@@ -5587,7 +5587,7 @@
         "Item": "00240",
         "Type": "TS",
         "Table": "",
-        "LongName": "Requested Date/Time",
+        "LongName": "Requested Date/time",
         "maxLength": "26",
         "Chapter": "4.5.1.6"
     },
@@ -5811,7 +5811,7 @@
         "Item": "00586",
         "Type": "NM",
         "Table": "",
-        "LongName": "Sequence Number - Test/ Observation Master File",
+        "LongName": "Sequence Number",
         "maxLength": "4",
         "Chapter": "8.7.3.1"
     },
@@ -5868,7 +5868,7 @@
         "Type": "CE",
         "Table": "",
         "LongName": "Observation Producing Department/Section",
-        "maxLength": "60",
+        "maxLength": "1",
         "Chapter": "8.7.3.16"
     },
     "OM1.17": {
@@ -5915,7 +5915,7 @@
         "Item": "00606",
         "Type": "TS",
         "Table": "",
-        "LongName": "Date/Time Stamp for Any Change in Def Attri for Obs",
+        "LongName": "Date/Time Stamp for any change in Def Attri for Obs",
         "maxLength": "26",
         "Chapter": "8.7.3.21"
     },
@@ -5923,7 +5923,7 @@
         "Item": "00607",
         "Type": "TS",
         "Table": "",
-        "LongName": "Effective Date/Time of Change in Test Procedure that Make Results Non-Comparable",
+        "LongName": "Effective Date/Time of Change",
         "maxLength": "26",
         "Chapter": "8.7.3.22"
     },
@@ -6131,7 +6131,7 @@
         "Item": "00941",
         "Type": "CE",
         "Table": "",
-        "LongName": "Target Anatomic Site of Test",
+        "LongName": "Target Anatomic Site Of Test",
         "maxLength": "200",
         "Chapter": "8.7.3.46"
     },
@@ -6139,7 +6139,7 @@
         "Item": "00942",
         "Type": "CE",
         "Table": "HL70259",
-        "LongName": "Modality of Imaging Measurement",
+        "LongName": "Modality Of Imaging Measurement",
         "maxLength": "200",
         "Chapter": "8.7.3.47"
     },
@@ -6187,7 +6187,7 @@
         "Item": "00586",
         "Type": "NM",
         "Table": "",
-        "LongName": "Sequence Number - Test/ Observation Master File",
+        "LongName": "Sequence Number",
         "maxLength": "4",
         "Chapter": "8.7.4.1"
     },
@@ -6267,7 +6267,7 @@
         "Item": "00586",
         "Type": "NM",
         "Table": "",
-        "LongName": "Sequence Number - Test/ Observation Master File",
+        "LongName": "Sequence Number",
         "maxLength": "4",
         "Chapter": "8.7.5.1"
     },
@@ -6323,7 +6323,7 @@
         "Item": "00586",
         "Type": "NM",
         "Table": "",
-        "LongName": "Sequence Number - Test/ Observation Master File",
+        "LongName": "Sequence Number",
         "maxLength": "4",
         "Chapter": "8.7.6.1"
     },
@@ -6435,7 +6435,7 @@
         "Item": "00586",
         "Type": "NM",
         "Table": "",
-        "LongName": "Sequence Number - Test/ Observation Master File",
+        "LongName": "Sequence Number",
         "maxLength": "4",
         "Chapter": "8.7.7.1"
     },
@@ -6459,7 +6459,7 @@
         "Item": "00586",
         "Type": "NM",
         "Table": "",
-        "LongName": "Sequence Number - Test/ Observation Master File",
+        "LongName": "Sequence Number",
         "maxLength": "4",
         "Chapter": "8.7.8.1"
     },
@@ -6795,7 +6795,7 @@
         "Item": "01105",
         "Type": "TS",
         "Table": "",
-        "LongName": "Product Explanation Date",
+        "LongName": "Product Explantation Date",
         "maxLength": "26",
         "Chapter": "7.11.3.8"
     },
@@ -6828,7 +6828,7 @@
         "Type": "CE",
         "Table": "HL70215",
         "LongName": "Publicity Indicator",
-        "maxLength": "80",
+        "maxLength": "1",
         "Chapter": "3.3.9.11"
     },
     "PD1.12": {
@@ -6923,7 +6923,7 @@
         "Item": "01257",
         "Type": "ST",
         "Table": "",
-        "LongName": "Marketing Approval Identifier",
+        "LongName": "Marketing Approval ID",
         "maxLength": "60",
         "Chapter": "7.11.5.11"
     },
@@ -7083,7 +7083,7 @@
         "Item": "01088",
         "Type": "FT",
         "Table": "",
-        "LongName": "Event Description From Practitioner",
+        "LongName": "Ev ent Description From Practitioner",
         "maxLength": "600",
         "Chapter": "7.11.2.16"
     },
@@ -7163,7 +7163,7 @@
         "Item": "01097",
         "Type": "ID",
         "Table": "HL70243",
-        "LongName": "Primary Observer\u2019s Identity May Be Divulged",
+        "LongName": "Primary Observer's identity May Be Divulged",
         "maxLength": "1",
         "Chapter": "7.11.2.25"
     },
@@ -7331,7 +7331,7 @@
         "Item": "00104",
         "Type": "SI",
         "Table": "",
-        "LongName": "Set ID - PID",
+        "LongName": "Set ID - Patient ID",
         "maxLength": "4",
         "Chapter": "3.3.2.1"
     },
@@ -7427,7 +7427,7 @@
         "Item": "00123",
         "Type": "DLN",
         "Table": "",
-        "LongName": "Driver's License - Patient",
+        "LongName": "Driver's License Number - Patient",
         "maxLength": "25",
         "Chapter": "3.3.2.20"
     },
@@ -7659,7 +7659,7 @@
         "Item": "00396",
         "Type": "IS",
         "Table": "HL70230",
-        "LongName": "Procedure Type",
+        "LongName": "Procedure Functional Type",
         "maxLength": "2",
         "Chapter": "6.4.4.6"
     },
@@ -7912,7 +7912,7 @@
         "Chapter": "12.3.2.4"
     },
     "PRB.5": {
-        "Item": "00820",
+        "Item": "00840",
         "Type": "EI",
         "Table": "",
         "LongName": "Episode of Care ID",
@@ -7923,7 +7923,7 @@
         "Item": "00841",
         "Type": "NM",
         "Table": "",
-        "LongName": "Master Problem List Number",
+        "LongName": "Problem List Priority",
         "maxLength": "60",
         "Chapter": "12.3.2.6"
     },
@@ -7931,7 +7931,7 @@
         "Item": "00842",
         "Type": "TS",
         "Table": "",
-        "LongName": "Date/Time Problem Established",
+        "LongName": "Problem Established Date/Time",
         "maxLength": "26",
         "Chapter": "12.3.2.7"
     },
@@ -8048,7 +8048,7 @@
         "Chapter": "8.9.3.3"
     },
     "PRC.4": {
-        "Item": "00967",
+        "Item": "00997",
         "Type": "IS",
         "Table": "HL70004",
         "LongName": "Valid Patient Classes",
@@ -8240,7 +8240,7 @@
         "Chapter": "7.11.4.4"
     },
     "PSH.5": {
-        "Item": "01237",
+        "Item": "01294",
         "Type": "TS",
         "Table": "",
         "LongName": "Report Interval End Date",
@@ -8315,7 +8315,7 @@
         "Item": "01210",
         "Type": "CE",
         "Table": "",
-        "LongName": "Pathway Lifecycle Status",
+        "LongName": "Pathway Life Cycle Status",
         "maxLength": "80",
         "Chapter": "12.3.4.5"
     },
@@ -8323,7 +8323,7 @@
         "Item": "01211",
         "Type": "TS",
         "Table": "",
-        "LongName": "Change Pathway Lifecycle Status Date/Time",
+        "LongName": "Change Pathway Life Cycle Status Date/Time",
         "maxLength": "26",
         "Chapter": "12.3.4.6"
     },
@@ -8704,7 +8704,7 @@
         "Chapter": "3.3.3.51"
     },
     "PV1.52": {
-        "Item": "01274",
+        "Item": "01224",
         "Type": "XCN",
         "Table": "HL70010",
         "LongName": "Other Healthcare Provider",
@@ -8971,7 +8971,7 @@
         "Item": "00736",
         "Type": "ID",
         "Table": "HL70136",
-        "LongName": "Military Non-Availabiltiy Code",
+        "LongName": "Military Non - Availability Code",
         "maxLength": "2",
         "Chapter": "3.3.4.35"
     },
@@ -9027,7 +9027,7 @@
         "Item": "00188",
         "Type": "TS",
         "Table": "",
-        "LongName": "Expected Admit Date",
+        "LongName": "Expected Admit Date/Time",
         "maxLength": "26",
         "Chapter": "3.3.4.8"
     },
@@ -9035,7 +9035,7 @@
         "Item": "00189",
         "Type": "TS",
         "Table": "",
-        "LongName": "Expected Discharge Date",
+        "LongName": "Expected Discharge Date/Time",
         "maxLength": "26",
         "Chapter": "3.3.4.9"
     },
@@ -9419,7 +9419,7 @@
         "Item": "01205",
         "Type": "CE",
         "Table": "",
-        "LongName": "Role Assumption Reason",
+        "LongName": "Role Action Reason",
         "maxLength": "80",
         "Chapter": "12.3.3.8"
     },
@@ -10235,7 +10235,7 @@
         "Item": "01303",
         "Type": "CM_LA1",
         "Table": "",
-        "LongName": "Dispense-to Location",
+        "LongName": "Dispense - To Location",
         "maxLength": "200",
         "Chapter": "4.8.11"
     },
@@ -10427,7 +10427,7 @@
         "Item": "00304",
         "Type": "NM",
         "Table": "",
-        "LongName": "Number of Refills",
+        "LongName": "Number Of Refills",
         "maxLength": "3",
         "Chapter": "4.8.2.13"
     },
@@ -10539,7 +10539,7 @@
         "Item": "00297",
         "Type": "CE",
         "Table": "",
-        "LongName": "Provider's Pharmacy Instructions",
+        "LongName": "Provider's Pharmacy/Treatment Instructions",
         "maxLength": "200",
         "Chapter": "4.8.2.6"
     },
@@ -10555,7 +10555,7 @@
         "Item": "00299",
         "Type": "CM_LA1",
         "Table": "",
-        "LongName": "Deliver-to Location",
+        "LongName": "Deliver - To Location",
         "maxLength": "200",
         "Chapter": "4.8.2.8"
     },
@@ -10752,7 +10752,7 @@
         "Chapter": "10.5.2.3"
     },
     "SCH.4": {
-        "Item": "00218",
+        "Item": "00863",
         "Type": "EI",
         "Table": "",
         "LongName": "Placer Group Number",
@@ -10811,7 +10811,7 @@
         "Item": "00697",
         "Type": "ID",
         "Table": "HL70106",
-        "LongName": "Query/Response Format Code",
+        "LongName": "Query/ Response Format Code",
         "maxLength": "1",
         "Chapter": "2.24.20.2"
     },
@@ -10883,7 +10883,7 @@
         "Item": "00683",
         "Type": "ST",
         "Table": "",
-        "LongName": "E-mail Address",
+        "LongName": "E - Mail Address",
         "maxLength": "40",
         "Chapter": "8.6.2.15"
     },
@@ -10891,7 +10891,7 @@
         "Item": "00684",
         "Type": "ID",
         "Table": "HL70185",
-        "LongName": "Preferred Method of Contact",
+        "LongName": "Preferred Method Of Contact",
         "maxLength": "1",
         "Chapter": "8.6.2.16"
     },
@@ -10947,7 +10947,7 @@
         "Item": "01302",
         "Type": "DLN",
         "Table": "",
-        "LongName": "Driver's License - Staff",
+        "LongName": "Driver's License Number - Staff",
         "maxLength": "25",
         "Chapter": "8.6.2.22"
     },
@@ -11011,7 +11011,7 @@
         "Item": "00110",
         "Type": "TS",
         "Table": "",
-        "LongName": "Date/Time of Birth",
+        "LongName": "Date/Time Of Birth",
         "maxLength": "26",
         "Chapter": "8.6.2.6"
     },
@@ -11019,7 +11019,7 @@
         "Item": "00675",
         "Type": "ID",
         "Table": "HL70183",
-        "LongName": "Active/Inactive Flag",
+        "LongName": "Active/Inactive",
         "maxLength": "1",
         "Chapter": "8.6.2.7"
     },
@@ -11267,7 +11267,7 @@
         "Item": "00543",
         "Type": "DT",
         "Table": "",
-        "LongName": "PSRO/UR Approved Stay Fm (88)",
+        "LongName": "PSRO/UR Approved Stay - Fm (88)",
         "maxLength": "8",
         "Chapter": "6.4.10.14"
     },
@@ -11275,7 +11275,7 @@
         "Item": "00544",
         "Type": "DT",
         "Table": "",
-        "LongName": "PSRO/UR Approved Stay To (89)",
+        "LongName": "PSRO/UR Approved Stay - To (89)",
         "maxLength": "8",
         "Chapter": "6.4.10.15"
     },
@@ -11283,7 +11283,7 @@
         "Item": "00545",
         "Type": "CM_OCD",
         "Table": "",
-        "LongName": "Occurrence (28 32)",
+        "LongName": "Occurrence (28 - 32)",
         "maxLength": "20",
         "Chapter": "6.4.10.16"
     },
@@ -11323,7 +11323,7 @@
         "Item": "00549",
         "Type": "ST",
         "Table": "",
-        "LongName": "UB 82 Locator 2",
+        "LongName": "UB - 82 Locator 2",
         "maxLength": "30",
         "Chapter": "6.4.10.20"
     },
@@ -11331,7 +11331,7 @@
         "Item": "00550",
         "Type": "ST",
         "Table": "",
-        "LongName": "UB 82 Locator 9",
+        "LongName": "UB - 82 Locator 9",
         "maxLength": "7",
         "Chapter": "6.4.10.21"
     },
@@ -11339,7 +11339,7 @@
         "Item": "00551",
         "Type": "ST",
         "Table": "",
-        "LongName": "UB 82 Locator 27",
+        "LongName": "UB - 82 Locator 27",
         "maxLength": "8",
         "Chapter": "6.4.10.22"
     },
@@ -11347,7 +11347,7 @@
         "Item": "00552",
         "Type": "ST",
         "Table": "",
-        "LongName": "UB 82 Locator 45",
+        "LongName": "UB - 82 Locator 45",
         "maxLength": "17",
         "Chapter": "6.4.10.23"
     },
@@ -11355,7 +11355,7 @@
         "Item": "00532",
         "Type": "NM",
         "Table": "",
-        "LongName": "Blood Furnished Pints Of (40)",
+        "LongName": "Blood Furnished - Pints Of (40)",
         "maxLength": "2",
         "Chapter": "6.4.10.3"
     },
@@ -11363,7 +11363,7 @@
         "Item": "00533",
         "Type": "NM",
         "Table": "",
-        "LongName": "Blood Replaced Pints (41)",
+        "LongName": "Blood Replaced - Pints (41)",
         "maxLength": "2",
         "Chapter": "6.4.10.4"
     },
@@ -11371,7 +11371,7 @@
         "Item": "00534",
         "Type": "NM",
         "Table": "",
-        "LongName": "Blood Not Replaced Pints(42)",
+        "LongName": "Blood Not Replaced - Pints(42)",
         "maxLength": "2",
         "Chapter": "6.4.10.5"
     },
@@ -11379,7 +11379,7 @@
         "Item": "00535",
         "Type": "NM",
         "Table": "",
-        "LongName": "Co Insurance Days (25)",
+        "LongName": "Co - Insurance Days (25)",
         "maxLength": "2",
         "Chapter": "6.4.10.6"
     },
@@ -11395,7 +11395,7 @@
         "Item": "00537",
         "Type": "NM",
         "Table": "",
-        "LongName": "Covered Days (23)",
+        "LongName": "Covered Days - (23)",
         "maxLength": "3",
         "Chapter": "6.4.10.8"
     },
@@ -11403,7 +11403,7 @@
         "Item": "00538",
         "Type": "NM",
         "Table": "",
-        "LongName": "Non Covered Days (24)",
+        "LongName": "Non Covered Days - (24)",
         "maxLength": "3",
         "Chapter": "6.4.10.9"
     },
@@ -11514,7 +11514,7 @@
     "UB2.6": {
         "Item": "00558",
         "Type": "CM_UVC",
-        "Table": "",
+        "Table": "HL70153",
         "LongName": "Value Amount & Code",
         "maxLength": "11",
         "Chapter": "6.4.11.6"
@@ -11522,7 +11522,7 @@
     "UB2.7": {
         "Item": "00559",
         "Type": "CM_OCD",
-        "Table": "HL70153",
+        "Table": "",
         "LongName": "Occurrence Code & Date (32-35)",
         "maxLength": "11",
         "Chapter": "6.4.11.7"
@@ -11700,7 +11700,7 @@
         "Type": "XCN",
         "Table": "",
         "LongName": "Variance Originator",
-        "maxLength": "860",
+        "maxLength": "80",
         "Chapter": "12.3.5.4"
     },
     "VAR.5": {

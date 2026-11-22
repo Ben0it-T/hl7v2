@@ -117,6 +117,28 @@ function saveJsonSchema(string $name, array $data, string $directory): void
 }
 
 /**
+ * Composite type of an XSD complexType that extends one: the base of its extension
+ * ("<xsd:extension base="CM_CCD">"), or an empty string.
+ * HL7 2.3 XSD annotate these fields and components with the type CM.
+ *
+ * @param DOMXPath $xpath XPath of the XSD schema.
+ * @param string $complexType Name of the complexType ("BLG.1.CONTENT").
+ * @param DOMNode $contextNode Root node of the XSD schema.
+ *
+ * @return string
+ */
+function extensionBase(DOMXPath $xpath, string $complexType, DOMNode $contextNode): string
+{
+    $nodes = xpathElements(
+        $xpath,
+        'xsd:complexType[@name="' . $complexType . '"]/xsd:complexContent/xsd:extension[@base]',
+        $contextNode
+    );
+
+    return $nodes === [] ? '' : $nodes[0]->getAttribute('base');
+}
+
+/**
  * Run an XPath query and return the matching elements.
  *
  * Nodes that are not elements (attributes, text…) are ignored.
@@ -279,6 +301,7 @@ foreach ($nodes as $node) {
 // xsd:complexType
 $nodes = xpathElements($xpath, 'xsd:complexType[@name]', $contextNode);
 $attributes = [];
+$contentTypes = [];
 foreach ($nodes as $node) {
     $type = $node->getAttribute("name");
     $name = $elements[$type] ?? null;
@@ -286,6 +309,7 @@ foreach ($nodes as $node) {
     if ($name === null) {
         continue;
     }
+    $contentTypes[$name] = $type;
     $attributeGroup = xpathElements($xpath, 'xsd:complexType[@name="'.$type.'"]//xsd:attributeGroup[@ref]', $contextNode);
     if ($attributeGroup !== []) {
         $attributes[$attributeGroup[0]->getAttribute("ref")] = $name;
@@ -313,6 +337,14 @@ foreach ($nodes as $node) {
 
     foreach ($node->getElementsByTagName('attribute') as $elmt) {
         $data[$elmt->getAttribute("name")] = $elmt->getAttribute("fixed");
+    }
+
+    // HL7 2.3: a CM field extends its composite type (BLG.1 extends CM_CCD).
+    if ($data['Type'] === 'CM') {
+        $base = extensionBase($xpath, $contentTypes[$name] ?? '', $contextNode);
+        if ($base !== '' && $base !== 'CM') {
+            $data['Type'] = $base;
+        }
     }
     $fields[$name] = $data;
 }
@@ -434,6 +466,14 @@ foreach ($nodes as $node) {
             ];
             foreach ($node->getElementsByTagName('attribute') as $elmt) {
                 $data[$elmt->getAttribute("name")] = $elmt->getAttribute("fixed");
+            }
+
+            // HL7 2.3: a CM component extends its composite type (CD.1 extends CM_WVI).
+            if ($data['Type'] === 'CM') {
+                $base = extensionBase($xpath, $ref, $contextNode);
+                if ($base !== '' && $base !== 'CM') {
+                    $data['Type'] = $base;
+                }
             }
             $dataTypes[$name] = $data;
         }

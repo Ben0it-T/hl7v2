@@ -362,7 +362,7 @@
         "maxLength": ""
     },
     "CK.2": {
-        "Type": "ST",
+        "Type": "NM",
         "Table": "",
         "LongName": "check digit",
         "maxLength": ""
@@ -2359,7 +2359,7 @@
         "maxLength": ""
     },
     "CN.8": {
-        "Type": "ID",
+        "Type": "IS",
         "Table": "HL70297",
         "LongName": "source table",
         "maxLength": ""
@@ -2575,7 +2575,7 @@
     "DLN.1": {
         "Type": "ST",
         "Table": "",
-        "LongName": "Driver's License Number",
+        "LongName": "license number",
         "maxLength": ""
     },
     "DLN.2": {
@@ -3249,7 +3249,7 @@
     "PPN.15": {
         "Type": "TS",
         "Table": "",
-        "LongName": "Date/Time Action Performed",
+        "LongName": "date/time action performed",
         "maxLength": ""
     },
     "PPN.2": {
@@ -3289,7 +3289,7 @@
         "maxLength": ""
     },
     "PPN.8": {
-        "Type": "ID",
+        "Type": "IS",
         "Table": "HL70297",
         "LongName": "source table",
         "maxLength": ""
@@ -3317,13 +3317,13 @@
         ]
     },
     "PT.1": {
-        "Type": "ST",
+        "Type": "ID",
         "Table": "HL70103",
         "LongName": "processing ID",
         "maxLength": ""
     },
     "PT.2": {
-        "Type": "ST",
+        "Type": "ID",
         "Table": "HL70207",
         "LongName": "processing mode",
         "maxLength": ""
@@ -3439,7 +3439,7 @@
     "RCD.2": {
         "Type": "ST",
         "Table": "",
-        "LongName": "HL7 date type",
+        "LongName": "HL7 data type",
         "maxLength": ""
     },
     "RCD.3": {
@@ -3602,7 +3602,7 @@
     "SN.3": {
         "Type": "ST",
         "Table": "",
-        "LongName": "separator or suffix",
+        "LongName": "separator/suffix",
         "maxLength": ""
     },
     "SN.4": {
@@ -4048,7 +4048,7 @@
     "XCN.10": {
         "Type": "ID",
         "Table": "HL70200",
-        "LongName": "name type",
+        "LongName": "name type code",
         "maxLength": ""
     },
     "XCN.11": {
@@ -4194,7 +4194,7 @@
         "maxLength": ""
     },
     "XON.4": {
-        "Type": "ST",
+        "Type": "NM",
         "Table": "",
         "LongName": "check digit",
         "maxLength": ""
@@ -4384,7 +4384,7 @@
     "XTN.1": {
         "Type": "TN",
         "Table": "",
-        "LongName": "[(999)] 999-9999 [X99999][C any text]",
+        "LongName": "[NNN] [(999)]999-9999 [X99999] [B99999] [C any text]",
         "maxLength": ""
     },
     "XTN.2": {

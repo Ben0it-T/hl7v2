@@ -796,6 +796,36 @@
         }
     },
     "fields": {
+        "AIG.2": {
+            "source": "HL7 10.5.5.2",
+            "comment": "Table 0206: the attribute table gives none; the field definition refers to HL7 table 0206 - Segment action code.",
+            "Table": "HL70206"
+        },
+        "APR.1": {
+            "source": "HL7 10.5.8",
+            "comment": "SCV: the attribute table and the field definition give \"SVC\", which is not a data type; the components listed, <parameter class (IS)> ^ <parameter value (ST)>, are those of SCV (2.8.35).",
+            "Type": "SCV"
+        },
+        "APR.2": {
+            "source": "HL7 10.5.8",
+            "comment": "SCV: the attribute table and the field definition give \"SVC\", which is not a data type; the components listed, <parameter class (IS)> ^ <parameter value (ST)>, are those of SCV (2.8.35).",
+            "Type": "SCV"
+        },
+        "APR.3": {
+            "source": "HL7 10.5.8",
+            "comment": "SCV: the attribute table and the field definition give \"SVC\", which is not a data type; the components listed, <parameter class (IS)> ^ <parameter value (ST)>, are those of SCV (2.8.35).",
+            "Type": "SCV"
+        },
+        "APR.5": {
+            "source": "HL7 10.5.8",
+            "comment": "SCV: the attribute table and the field definition give \"SVC\", which is not a data type; the components listed, <parameter class (IS)> ^ <parameter value (ST)>, are those of SCV (2.8.35).",
+            "Type": "SCV"
+        },
+        "DB1.2": {
+            "source": "HL7 3.3.10.2",
+            "comment": "Table 0334: the attribute table prints 33; the field definition refers to user-defined table 0334 - Disabled person.",
+            "Table": "HL70334"
+        },
         "ERR.1": {
             "Table": ""
         },
@@ -807,10 +837,26 @@
             "maxLength": "30",
             "Chapter": "C"
         },
+        "NST.3": {
+            "source": "HL7 C.2.2.3",
+            "comment": "Table 0332: the attribute table gives none; the field definition refers to HL7 table 0332 - Network source type.",
+            "Table": "HL70332"
+        },
         "OBX.2": {
             "source": "HL7 7.3.2.2",
             "comment": "Length 3, as HL7 v2.3.1 (7.3.2.2): HL7 v2.3 gives 2, but table 0125 has codes of 3 letters (XAD, XCN, XON, XPN, XTN), which a length of 2 would refuse.",
             "maxLength": "3"
+        },
+        "PD1.11": {
+            "source": "HL7 3.3.9.11",
+            "comment": "Table 0215: the attribute table gives 0125; the field definition refers to user-defined table 0215 - Publicity code.",
+            "Table": "HL70215"
+        },
+        "PD1.12": {
+            "source": "HL7 3.3.9.12",
+            "comment": "Table 0136 and item 01293: the attribute table prints 0129 and 01283; the field definition (3.3.9.12, item 01293) refers to HL7 table 0136 - Yes/no indicator.",
+            "Table": "HL70136",
+            "Item": "01293"
         },
         "PRA.8": {
             "Item": "01296",
@@ -819,12 +865,237 @@
             "LongName": "Date Entered Practice",
             "maxLength": "8",
             "Chapter": "8.6.3.8"
+        },
+        "QRD.11": {
+            "source": "HL7 2.24.4.11",
+            "comment": "CM_VR: the attribute table gives ST, the field definition gives CM with two components, <first data code value (ST)> ^ <last data code value (ST)>.",
+            "Type": "CM_VR"
+        },
+        "RGS.2": {
+            "source": "HL7 10.5.3.2",
+            "comment": "Table 0206: the attribute table gives none; the field definition refers to HL7 table 0206 - Segment action code.",
+            "Table": "HL70206"
+        },
+        "TXA.22": {
+            "source": "HL7 9.5.1.22",
+            "comment": "PPN: the attribute table and the field definition give \"PTS\", which is not a data type; the components listed are those of PPN (2.8.27).",
+            "Type": "PPN"
         }
     },
     "segments": {
+        "AIG": {
+            "source": "HL7 10.5.5.2",
+            "comment": "AIG.2 C: the attribute table leaves R/O/C blank; the segment action code is C in AIS, AIL and AIP (chapter 10) and in AIG from HL7 v2.3.1.",
+            "fields": [
+                {
+                    "field": "AIG.1",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "AIG.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "field": "AIG.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "field": "AIG.4",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "AIG.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "O"
+                },
+                {
+                    "field": "AIG.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "AIG.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "AIG.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "field": "AIG.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "field": "AIG.10",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "field": "AIG.11",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "AIG.12",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "AIG.13",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "field": "AIG.14",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                }
+            ]
+        },
         "DB1": {
             "LongName": "Disability Segment",
             "Chapter": "3"
+        },
+        "DG1": {
+            "source": "HL7 6.4.2.2",
+            "comment": "DG1.2 B: the attribute table gives \"(B) R\", a required field kept for backward compatibility only (\"This field has been retained for backward compatibility only\").",
+            "fields": [
+                {
+                    "field": "DG1.1",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "DG1.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "DG1.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "DG1.6",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "DG1.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.10",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.11",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.12",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.13",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.14",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.15",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.16",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "O"
+                },
+                {
+                    "field": "DG1.17",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "DG1.18",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "DG1.19",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                }
+            ]
         },
         "GOL": {
             "LongName": "Goal detail segment",
@@ -892,11 +1163,203 @@
                 }
             ],
             "LongName": "Status change segment",
-            "Chapter": "C"
+            "Chapter": "C",
+            "source": "HL7 C.2.3",
+            "comment": "NSC.2 to NSC.9 O: the attribute table leaves OPT blank; the usage notes say these fields are \"not applicable\" when the change is a start-up or a shut-down."
         },
         "NST": {
             "LongName": "Statistics segment",
-            "Chapter": "C"
+            "Chapter": "C",
+            "source": "HL7 C.2.2",
+            "comment": "NST.2 to NST.15 O: the attribute table leaves OPT blank; the usage notes say \"These are all marked optional\".",
+            "fields": [
+                {
+                    "field": "NST.1",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "NST.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.10",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.11",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.12",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.13",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.14",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.15",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                }
+            ]
+        },
+        "PR1": {
+            "source": "HL7 6.4.4.2",
+            "comment": "PR1.2 B: the attribute table gives \"(B) R\", a required field kept for backward compatibility only (\"This field has been retained for backward compatibility only\").",
+            "fields": [
+                {
+                    "field": "PR1.1",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "PR1.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "PR1.3",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "PR1.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "PR1.5",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "PR1.6",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "PR1.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PR1.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "B"
+                },
+                {
+                    "field": "PR1.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PR1.10",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PR1.11",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "B"
+                },
+                {
+                    "field": "PR1.12",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "B"
+                },
+                {
+                    "field": "PR1.13",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PR1.14",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PR1.15",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                }
+            ]
         },
         "PRA": {
             "fields": [

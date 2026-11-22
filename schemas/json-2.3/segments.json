@@ -1150,7 +1150,7 @@
             {
                 "field": "CTD.1",
                 "minOccurs": "1",
-                "maxOccurs": "1",
+                "maxOccurs": "unbounded",
                 "usage": "R"
             },
             {
@@ -2716,7 +2716,7 @@
             {
                 "field": "IN2.1",
                 "minOccurs": "0",
-                "maxOccurs": "1",
+                "maxOccurs": "unbounded",
                 "usage": "O"
             },
             {
@@ -8500,7 +8500,7 @@
             {
                 "field": "RXO.20",
                 "minOccurs": "0",
-                "maxOccurs": "1",
+                "maxOccurs": "unbounded",
                 "usage": "O"
             },
             {
@@ -8693,7 +8693,7 @@
                 "field": "SCH.24",
                 "minOccurs": "0",
                 "maxOccurs": "1",
-                "usage": "C"
+                "usage": "O"
             },
             {
                 "field": "SCH.25",
