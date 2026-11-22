@@ -10214,12 +10214,12 @@
                 "description": "The indicated appointment has completed normally (was not discontinued, canceled, or deleted)"
             },
             {
-                "code": "Deleted",
-                "description": "The indicated appointment was deleted from the filler application"
+                "code": "Dc",
+                "description": "The indicated appointment was discontinued (DC'ed while in progress, discontinued parent appointment, or discontinued child appointment)"
             },
             {
-                "code": "Discontinued",
-                "description": "The indicated appointment was discontinued (DC'ed while in progress, discontinued parent appointment, or discontinued child appointment)"
+                "code": "Deleted",
+                "description": "The indicated appointment was deleted from the filler application"
             },
             {
                 "code": "Overbook",

@@ -6582,7 +6582,7 @@
     "0162": {
         "id": "0162",
         "name": "Route of Administration",
-        "type": "HL7",
+        "type": "User",
         "codes": [
             {
                 "code": "AP",
@@ -7000,7 +7000,7 @@
     "0164": {
         "id": "0164",
         "name": "Administration Device",
-        "type": "HL7",
+        "type": "User",
         "codes": [
             {
                 "code": "AP",
@@ -7043,7 +7043,7 @@
     "0165": {
         "id": "0165",
         "name": "Administration Method",
-        "type": "HL7",
+        "type": "User",
         "codes": [
             {
                 "code": "CH",
@@ -11013,10 +11013,6 @@
                 "description": "The indicated appointment was deleted from the filler application"
             },
             {
-                "code": "Discontinued",
-                "description": "The indicated appointment was discontinued (DC'ed while in progress, discontinued parent appointment, or discontinued child appointment)"
-            },
-            {
                 "code": "Noshow",
                 "description": "The patient did not show up for the appointment"
             },
@@ -12195,7 +12191,7 @@
     },
     "0322": {
         "id": "0322",
-        "name": "Completion Status for valid values.",
+        "name": "Completion Status",
         "type": "HL7",
         "codes": [
             {
@@ -14690,7 +14686,7 @@
     "0376": {
         "id": "0376",
         "name": "Special Handling Code",
-        "type": "HL7",
+        "type": "User",
         "codes": [
             {
                 "code": "AMB",
@@ -15336,7 +15332,7 @@
             },
             {
                 "code": "LN",
-                "description": "Logical Observation Identifier Names and Codes (LOINC\u00ae)"
+                "description": "Logical Observation Identifier Names and Codes (LOINC®)"
             },
             {
                 "code": "MCD",
@@ -17213,7 +17209,7 @@
     "0460": {
         "id": "0460",
         "name": "Denial or Rejection Code",
-        "type": "HL7",
+        "type": "User",
         "codes": [
             {
                 "code": "0",
@@ -17275,7 +17271,7 @@
     "0466": {
         "id": "0466",
         "name": "Ambulatory Payment Classification Code",
-        "type": "HL7",
+        "type": "User",
         "codes": [
             {
                 "code": "031",
@@ -17294,7 +17290,7 @@
     "0467": {
         "id": "0467",
         "name": "Modifier Edit Code",
-        "type": "HL7",
+        "type": "User",
         "codes": [
             {
                 "code": "0",
@@ -17325,7 +17321,7 @@
     "0468": {
         "id": "0468",
         "name": "Payment Adjustment Code",
-        "type": "HL7",
+        "type": "User",
         "codes": [
             {
                 "code": "1",
@@ -17371,7 +17367,7 @@
     "0470": {
         "id": "0470",
         "name": "Reimbursement Type Code",
-        "type": "HL7",
+        "type": "User",
         "codes": [
             {
                 "code": "Crnl",
@@ -19137,7 +19133,7 @@
     "0491": {
         "id": "0491",
         "name": "Specimen Quality",
-        "type": "HL7",
+        "type": "User",
         "codes": [
             {
                 "code": "E",
@@ -19160,7 +19156,7 @@
     "0492": {
         "id": "0492",
         "name": "Specimen Appropriateness",
-        "type": "HL7",
+        "type": "User",
         "codes": [
             {
                 "code": "??",

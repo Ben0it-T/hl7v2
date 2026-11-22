@@ -1599,7 +1599,7 @@
     },
     "0053": {
         "id": "0053",
-        "name": "Diagnosis Coding Methed",
+        "name": "Diagnosis Coding Method",
         "type": "User",
         "codes": []
     },
@@ -2504,6 +2504,22 @@
                 "description": "Network management response"
             },
             {
+                "code": "OMD",
+                "description": "Dietary order"
+            },
+            {
+                "code": "OMN",
+                "description": "Nonstock requisition order message"
+            },
+            {
+                "code": "OMS",
+                "description": "Stock requisition order message"
+            },
+            {
+                "code": "ORD",
+                "description": "Dietary order - General order acknowledgment message"
+            },
+            {
                 "code": "ORF",
                 "description": "Observ. result/record response"
             },
@@ -2512,8 +2528,16 @@
                 "description": "Order message"
             },
             {
+                "code": "ORN",
+                "description": "Nonstock requisition - General order acknowledgment message"
+            },
+            {
                 "code": "ORR",
                 "description": "Order acknowledgment message"
+            },
+            {
+                "code": "ORS",
+                "description": "Stock requisition - General order acknowledgment message"
             },
             {
                 "code": "ORU",
@@ -2576,6 +2600,10 @@
                 "description": "Query, original mode"
             },
             {
+                "code": "R0R",
+                "description": "Pharmacy/treatment order response"
+            },
+            {
                 "code": "RAR",
                 "description": "Pharmacy administration information"
             },
@@ -2594,6 +2622,10 @@
             {
                 "code": "RDE",
                 "description": "Pharmacy encoded order message"
+            },
+            {
+                "code": "RDO",
+                "description": "Pharmacy/treatment order message"
             },
             {
                 "code": "RDR",
@@ -2678,6 +2710,10 @@
             {
                 "code": "RRI",
                 "description": "Return patient referral"
+            },
+            {
+                "code": "RRO",
+                "description": "ORR message for pharmacy/treatment"
             },
             {
                 "code": "SIU",
@@ -5832,7 +5868,7 @@
     },
     "0186": {
         "id": "0186",
-        "name": "Practioner Category",
+        "name": "Practitioner Category",
         "type": "User",
         "codes": []
     },
@@ -8908,27 +8944,27 @@
     },
     "0276": {
         "id": "0276",
-        "name": "Appointment reason code",
+        "name": "Appointment reason codes",
         "type": "User",
         "codes": [
             {
-                "code": "Checkup",
+                "code": "CHECKUP",
                 "description": "A routine check-up, such as an annual physical"
             },
             {
-                "code": "Emergency",
+                "code": "EMERGENCY",
                 "description": "Emergency appointment"
             },
             {
-                "code": "Followup",
+                "code": "FOLLOWUP",
                 "description": "A follow up visit from a previous appointment"
             },
             {
-                "code": "Routine",
+                "code": "ROUTINE",
                 "description": "Routine appointment - default if not valued"
             },
             {
-                "code": "Walkin",
+                "code": "WALKIN",
                 "description": "A previously unscheduled walk-in visit"
             }
         ]
@@ -10555,7 +10591,120 @@
         "id": "0335",
         "name": "Repeat Pattern",
         "type": "User",
-        "codes": []
+        "codes": [
+            {
+                "code": "A",
+                "description": "Ante (before)"
+            },
+            {
+                "code": "BID",
+                "description": "twice a day at institution-specified times (e.g., 9AM-4PM)"
+            },
+            {
+                "code": "C",
+                "description": "service is provided continuously between start time and stop time"
+            },
+            {
+                "code": "D",
+                "description": "Cibus Diurnus (lunch)"
+            },
+            {
+                "code": "I",
+                "description": "Inter (e.g., between this meal and the next, between dinner and sleep"
+            },
+            {
+                "code": "M",
+                "description": "Cibus Matutinus (breakfast)"
+            },
+            {
+                "code": "Meal Related Timings",
+                "description": "<timing>C (\"cum\")<meal>"
+            },
+            {
+                "code": "Once",
+                "description": "one time only. This is also the default when this component is null."
+            },
+            {
+                "code": "P",
+                "description": "Post (after)"
+            },
+            {
+                "code": "PRN",
+                "description": "given as needed"
+            },
+            {
+                "code": "PRNxxx",
+                "description": "where xxx is some frequency code (e.g., PRNQ6H); given as needed over the frequency period."
+            },
+            {
+                "code": "Q<integer>D",
+                "description": "every <integer> days"
+            },
+            {
+                "code": "Q<integer>H",
+                "description": "every <integer> hours"
+            },
+            {
+                "code": "Q<integer>J<day#>",
+                "description": "repeats on a particular day of the week, from the French jour (day). If <integer> is missing, the repeat rate is assumed to be 1. Day numbers are counted from 1=Monday to 7=Sunday. So Q2J2 means every second Tuesday; Q1J6 means every Saturday."
+            },
+            {
+                "code": "Q<integer>L",
+                "description": "every <integer> months (Lunar cycle)"
+            },
+            {
+                "code": "Q<integer>M",
+                "description": "every <integer> minutes"
+            },
+            {
+                "code": "Q<integer>S",
+                "description": "every <integer> seconds"
+            },
+            {
+                "code": "Q<integer>W",
+                "description": "every <integer> weeks"
+            },
+            {
+                "code": "QAM",
+                "description": "in the morning at institution-specified time"
+            },
+            {
+                "code": "QHS",
+                "description": "every day before the hour of sleep"
+            },
+            {
+                "code": "QID",
+                "description": "four times a day at institution-specified times (e.g., 9AM-11AM-4PM-9PM)"
+            },
+            {
+                "code": "QOD",
+                "description": "every other day (same as Q2D)"
+            },
+            {
+                "code": "QPM",
+                "description": "in the evening at institution-specified time"
+            },
+            {
+                "code": "QSHIFT",
+                "description": "during each of three eight-hour shifts at institution-specified times"
+            },
+            {
+                "code": "TID",
+                "description": "three times a day at institution-specified times (e.g., 9AM-4PM-9PM)"
+            },
+            {
+                "code": "U <spec>",
+                "description": "for future use, where <spec> is an interval specification as defined by the UNIX cron specification."
+            },
+            {
+                "code": "V",
+                "description": "Cibus Vespertinus (dinner)"
+            },
+            {
+                "code": "xID",
+                "description": "\"X\" times per day at institution-specified times, where X is a numeral 5 or greater. E.g., 5ID=five times per day; 8ID=8 times per day"
+            }
+        ]
     },
     "0336": {
         "id": "0336",
@@ -11800,7 +11949,7 @@
     },
     "0357": {
         "id": "0357",
-        "name": "Message error condition  codes",
+        "name": "Message error condition codes",
         "type": "HL7",
         "codes": [
             {
