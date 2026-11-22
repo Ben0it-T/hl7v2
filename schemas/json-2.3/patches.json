@@ -192,7 +192,7 @@
         },
         "CM_LA1": {
             "source": "HL7 4.8.2.8",
-            "comment": "Nine components, the last one an address (AD), as the components of RXO-8; the XSD give the 16 components of an address written out, which RXE-8, RXD-13, RXG-11 and RXA-11 use (CM_LA2). As Caristix.",
+            "comment": "Nine components, the last one an address (AD), as the components of RXO-8; the XSD gives the 16 components of an address written out, which RXE-8, RXD-13, RXG-11 and RXA-11 use (CM_LA2).",
             "components": [
                 {
                     "dataType": "CM_LA1.1",
@@ -1086,22 +1086,22 @@
         },
         "RXA.11": {
             "source": "HL7 4.8.14.11",
-            "comment": "CM_LA2: the field definition lists the 16 components of a location with its address written out (the XSD give CM_LA1 to every location field). As Caristix.",
+            "comment": "CM_LA2: the field definition lists the 16 components of a location with its address written out (the XSD gives CM_LA1 to every location field).",
             "Type": "CM_LA2"
         },
         "RXD.13": {
             "source": "HL7 4.8.10.13",
-            "comment": "CM_LA2: the field definition lists the 16 components of a location with its address written out (the XSD give CM_LA1 to every location field). As Caristix.",
+            "comment": "CM_LA2: the field definition lists the 16 components of a location with its address written out (the XSD gives CM_LA1 to every location field).",
             "Type": "CM_LA2"
         },
         "RXE.8": {
             "source": "HL7 4.8.7.8",
-            "comment": "CM_LA2: the field definition lists the 16 components of a location with its address written out (the XSD give CM_LA1 to every location field). As Caristix.",
+            "comment": "CM_LA2: the field definition lists the 16 components of a location with its address written out (the XSD gives CM_LA1 to every location field).",
             "Type": "CM_LA2"
         },
         "RXG.11": {
             "source": "HL7 4.8.12.11",
-            "comment": "CM_LA2: the field definition lists the 16 components of a location with its address written out (the XSD give CM_LA1 to every location field). As Caristix.",
+            "comment": "CM_LA2: the field definition lists the 16 components of a location with its address written out (the XSD gives CM_LA1 to every location field).",
             "Type": "CM_LA2"
         },
         "TXA.22": {
@@ -1664,6 +1664,970 @@
         "VAR": {
             "LongName": "Variance segment",
             "Chapter": "12"
+        }
+    },
+    "structures": {
+        "MFN_M01": {
+            "source": "HL7 8.3.1",
+            "comment": "Z segments after MFE, as the message grammar of 8.3.1 (\"{MFE [Z..]}\"; the XSD gives MFE alone).",
+            "MF": {
+                "elements": [
+                    {
+                        "segment": "MFE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "anyZSegment",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "MFN_M09": {
+            "source": "HL7 8.7.2",
+            "comment": "OM1 after MFE, as the message grammar of 8.7.2 (\"{MFE OM1 [other segments]}\", OMB: \"[OM3 [{OM4}]]\"; the XSD gives MFE alone).",
+            "MF_TEST_CATEGORICAL": {
+                "elements": [
+                    {
+                        "segment": "MFE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "OM1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "MF_TEST_CAT_DETAIL",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "MFN_M10": {
+            "source": "HL7 8.7.2",
+            "comment": "MFE and OM1 before OM5, as the message grammar of 8.7.2 (\"{MFE OM1 [other segments]}\", OMC: \"[OM5 [{OM4}]]\"; the XSD gives neither MFE nor OM1).",
+            "MF_TEST_BATTERIES": {
+                "elements": [
+                    {
+                        "segment": "MFE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "OM1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "MF_TEST_BATT_DETAIL",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "ORM_O01": {
+            "source": "HL7 4.2.1",
+            "comment": "CTI repeated, as the message grammar of 4.2.1 (\"{[CTI]}\"; the XSD gives [CTI]).",
+            "ORDER": {
+                "elements": [
+                    {
+                        "segment": "ORC",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "ORDER_DETAIL",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "CTI",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "BLG",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "ORR_O02": {
+            "source": "HL7 4.2.2",
+            "comment": "Order detail segment optional, as the message grammar of 4.2.2 (\"[Order Detail Segment]\"; the XSD gives it required).",
+            "ORDER": {
+                "elements": [
+                    {
+                        "segment": "ORC",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "CTI",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "OSR_Q06": {
+            "source": "HL7 4.2.3",
+            "comment": "Optional order detail segment, any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 4.2.3 (\"[Order Detail Segment] OBR, etc.\"; the XSD gives [OBR]).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER": {
+                "elements": [
+                    {
+                        "segment": "ORC",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "CTI",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PGL_PC6": {
+            "source": "HL7 12.2.1",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.1 (\"OBR, etc. Order Detail Segment, etc.\"; the XSD gives OBR).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PPG_PCG": {
+            "source": "HL7 12.2.4",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.4 (\"OBR, etc. Order Detail Segment, etc.\"; the XSD gives OBR).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PPP_PCB": {
+            "source": "HL7 12.2.3",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.3 (\"OBR, etc. Order Detail Segment, etc.\"; the XSD gives OBR).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PPR_PC1": {
+            "source": "HL7 12.2.2",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.2 (\"OBR, etc. Order Detail Segment, etc.\"; the XSD gives OBR).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PPT_PCL": {
+            "source": "HL7 12.2.12",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.12 (\"OBR, etc. Order Detail Segment, etc.\"; the XSD gives OBR).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PPV_PCA": {
+            "source": "HL7 12.2.8",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.8 (\"OBR, etc. Order Detail Segment, etc.\"; the XSD gives OBR).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PRR_PC5": {
+            "source": "HL7 12.2.6",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.6 (\"OBR, etc. Order Detail Segment, etc.\"; the XSD gives OBR).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PTR_PCF": {
+            "source": "HL7 12.2.10",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.10 (\"OBR, etc. Order Detail Segment, etc.\"; the XSD gives OBR).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "RAR_RAR": {
+            "source": "HL7 4.8.18",
+            "comment": "RXR after the RXA segments, as the message grammar of 4.8.18 (\"{RXA} RXR\"; the XSD has no RXR).",
+            "ORDER": {
+                "elements": [
+                    {
+                        "segment": "ORC",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "ENCODING",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXA",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "RXR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "RDE_O01": {
+            "source": "HL7 4.8.6",
+            "comment": "CTI repeated, as the message grammar of 4.8.6 (\"{[CTI]}\"; the XSD gives [CTI]).",
+            "ORDER": {
+                "elements": [
+                    {
+                        "segment": "ORC",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "ORDER_DETAIL",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXR",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "RXC",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "OBSERVATION",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "CTI",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "RDR_RDR": {
+            "source": "HL7 4.8.19",
+            "comment": "RXR repeated after RXE, as the message grammar of 4.8.19 (\"RXE {RXR}\"; the XSD gives RXE RXR).",
+            "ENCODING": {
+                "elements": [
+                    {
+                        "segment": "RXE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXR",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "RXC",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "RGV_O01": {
+            "source": "HL7 4.8.11",
+            "comment": "OBSERVATION required and repeated, OBX optional, as the message grammar of 4.8.11 (\"{[OBX] [{NTE}]}\"; the XSD gives [{OBX [{NTE}]}]).",
+            "OBSERVATION": {
+                "elements": [
+                    {
+                        "segment": "OBX",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            },
+            "GIVE": {
+                "elements": [
+                    {
+                        "segment": "RXG",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXR",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "RXC",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "OBSERVATION",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "RPA_I08": {
+            "source": "HL7 11.3.1",
+            "comment": "NTE after the visit group, as the message grammar of 11.3.1 (\"[PV1 [PV2]] [{NTE}]\"; the XSD puts NTE in the visit group).",
+            "VISIT": {
+                "elements": [
+                    {
+                        "segment": "PV1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "PV2",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            },
+            "RPA_I08": {
+                "elements": [
+                    {
+                        "segment": "MSH",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "MSA",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RF1",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "AUTHORIZATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "PROVIDER",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "PID",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NK1",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "GT1",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "INSURANCE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "ACC",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "DG1",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "DRG",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "AL1",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "PROCEDURE",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "VISIT",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "RRA_O02": {
+            "source": "HL7 4.8.13",
+            "comment": "RXA repeated and RXR once, in an optional group, as the message grammar of 4.8.13 (\"[{RXA} RXR]\"; the XSD gives [{RXA RXR}]).",
+            "ADMINISTRATION": {
+                "elements": [
+                    {
+                        "segment": "RXA",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "RXR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ]
+            },
+            "ORDER": {
+                "elements": [
+                    {
+                        "segment": "ORC",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "ADMINISTRATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
         }
     }
 }

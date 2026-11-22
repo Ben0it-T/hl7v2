@@ -16,6 +16,16 @@
     "MF_TEST_BATTERIES": {
         "elements": [
             {
+                "segment": "MFE",
+                "minOccurs": "1",
+                "maxOccurs": "1"
+            },
+            {
+                "segment": "OM1",
+                "minOccurs": "1",
+                "maxOccurs": "1"
+            },
+            {
                 "group": "MF_TEST_BATT_DETAIL",
                 "minOccurs": "0",
                 "maxOccurs": "1"

@@ -18,7 +18,7 @@
             {
                 "segment": "RXA",
                 "minOccurs": "1",
-                "maxOccurs": "1"
+                "maxOccurs": "unbounded"
             },
             {
                 "segment": "RXR",
@@ -37,7 +37,7 @@
             {
                 "group": "ADMINISTRATION",
                 "minOccurs": "0",
-                "maxOccurs": "unbounded"
+                "maxOccurs": "1"
             }
         ]
     },

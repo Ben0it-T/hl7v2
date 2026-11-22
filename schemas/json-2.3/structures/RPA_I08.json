@@ -118,11 +118,6 @@
                 "segment": "PV2",
                 "minOccurs": "0",
                 "maxOccurs": "1"
-            },
-            {
-                "segment": "NTE",
-                "minOccurs": "0",
-                "maxOccurs": "unbounded"
             }
         ]
     },
@@ -207,6 +202,11 @@
                 "group": "VISIT",
                 "minOccurs": "0",
                 "maxOccurs": "1"
+            },
+            {
+                "segment": "NTE",
+                "minOccurs": "0",
+                "maxOccurs": "unbounded"
             }
         ]
     }
