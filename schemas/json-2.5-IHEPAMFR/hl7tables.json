@@ -6,15 +6,15 @@
         "codes": [
             {
                 "code": "F",
-                "description": "Female"
+                "description": "Féminin"
             },
             {
                 "code": "M",
-                "description": "Male"
+                "description": "Masculin"
             },
             {
                 "code": "U",
-                "description": "Unknown"
+                "description": "Inconnu"
             }
         ]
     },
@@ -25,35 +25,35 @@
         "codes": [
             {
                 "code": "A",
-                "description": "Separated"
+                "description": "Séparé"
             },
             {
                 "code": "D",
-                "description": "Divorced"
+                "description": "Divorcé"
             },
             {
                 "code": "G",
-                "description": "Living together"
+                "description": "Concubin"
             },
             {
                 "code": "M",
-                "description": "Married"
+                "description": "Marié"
             },
             {
                 "code": "P",
-                "description": "Domestic partner"
+                "description": "PACS"
             },
             {
                 "code": "S",
-                "description": "Single"
+                "description": "Célibataire"
             },
             {
                 "code": "U",
-                "description": "Unknown"
+                "description": "Inconnu"
             },
             {
                 "code": "W",
-                "description": "Widowed"
+                "description": "Veuf/Veuve"
             }
         ]
     },
@@ -1215,27 +1215,27 @@
         "codes": [
             {
                 "code": "E",
-                "description": "Emergency"
+                "description": "Passage aux Urgences"
             },
             {
                 "code": "I",
-                "description": "Inpatient"
+                "description": "Hospitalisation"
             },
             {
                 "code": "N",
-                "description": "Not Applicable"
+                "description": "Non applicable"
             },
             {
                 "code": "O",
-                "description": "Outpatient"
+                "description": "Actes et Consultation Externe"
             },
             {
                 "code": "R",
-                "description": "Recurring patient"
+                "description": "Séances"
             },
             {
                 "code": "V",
-                "description": "Virtual"
+                "description": "Télésurveillance médicale"
             }
         ]
     },
@@ -1616,19 +1616,19 @@
         "codes": [
             {
                 "code": "C",
-                "description": "Elective"
+                "description": "Confort (chirurgie esthétique)"
             },
             {
                 "code": "IE",
-                "description": "InterFacility (Prestation inter établissement)"
+                "description": "Prestation inter établissements"
             },
             {
                 "code": "L",
-                "description": "Labor and Delivery"
+                "description": "Accouchement maternité"
             },
             {
                 "code": "N",
-                "description": "Newborn (Birth in healthcare facility)"
+                "description": "Nouveau né"
             },
             {
                 "code": "R",
@@ -1636,11 +1636,11 @@
             },
             {
                 "code": "RM",
-                "description": "Delivery (Rétrocession)"
+                "description": "Rétrocession de médicament"
             },
             {
                 "code": "U",
-                "description": "Urgent"
+                "description": "Caractère d'urgence aigue du problème quel que soit le service d'entrée"
             }
         ]
     },
@@ -1810,35 +1810,35 @@
         "codes": [
             {
                 "code": "1",
-                "description": "Physician referral"
+                "description": "Envoyé par un médecin extérieur"
             },
             {
                 "code": "3",
-                "description": "HMO referral"
+                "description": "Convocation à l'hôpital"
             },
             {
                 "code": "4",
-                "description": "Transfer from a hospital"
+                "description": "Transfert depuis un autre centre hospitalier"
             },
             {
                 "code": "6",
-                "description": "Transfer from another health care facility"
+                "description": "Entrée par transfert interne"
             },
             {
                 "code": "7",
-                "description": "Emergency room"
+                "description": "Entrée en urgence"
             },
             {
                 "code": "8",
-                "description": "Court/law enforcement"
+                "description": "Entrée sous contrainte des forces de l'ordre"
             },
             {
                 "code": "90",
-                "description": "Planned stay"
+                "description": "Séjour programmé"
             },
             {
                 "code": "91",
-                "description": "Personal decision"
+                "description": "Décision personnelle"
             }
         ]
     },
@@ -2064,11 +2064,11 @@
         "codes": [
             {
                 "code": "N",
-                "description": "No"
+                "description": "Pas de demande de chambre particulière"
             },
             {
                 "code": "Y",
-                "description": "Yes"
+                "description": "Demande de chambre particulière"
             }
         ]
     },
@@ -2244,35 +2244,35 @@
             },
             {
                 "code": "C",
-                "description": "Assault and battery"
+                "description": "Coups et Blessures"
             },
             {
                 "code": "D",
-                "description": "Accident in the home"
+                "description": "Accident domestique"
             },
             {
                 "code": "J",
-                "description": "Commuting accident"
+                "description": "Accident de trajet"
             },
             {
                 "code": "L",
-                "description": "School accident"
+                "description": "Accident Scolaire"
             },
             {
                 "code": "P",
-                "description": "Accident on public road"
+                "description": "Accident voie publique"
             },
             {
                 "code": "S",
-                "description": "Sport accident"
+                "description": "Accident de sport"
             },
             {
                 "code": "T",
-                "description": "Occupational accident"
+                "description": "Accident du travail"
             },
             {
                 "code": "U",
-                "description": "Unknown accident nature"
+                "description": "Nature d'accident inconnue"
             }
         ]
     },
@@ -2382,11 +2382,11 @@
         "codes": [
             {
                 "code": "ASC",
-                "description": "Associate"
+                "description": "Collègue"
             },
             {
                 "code": "BRO",
-                "description": "Brother"
+                "description": "Frère"
             },
             {
                 "code": "CGV",
@@ -2394,123 +2394,123 @@
             },
             {
                 "code": "CHD",
-                "description": "Child"
+                "description": "Enfant"
             },
             {
                 "code": "CUR",
-                "description": "Legal Guardian"
+                "description": "Curateur"
             },
             {
                 "code": "DEP",
-                "description": "Handicapped dependent"
+                "description": "Dépendant handicapé"
             },
             {
                 "code": "DOM",
-                "description": "Life partner"
+                "description": "Compagnon"
             },
             {
                 "code": "EMC",
-                "description": "Emergency contact"
+                "description": "Contact d'urgence"
             },
             {
                 "code": "EME",
-                "description": "Employee"
+                "description": "Employé"
             },
             {
                 "code": "EMR",
-                "description": "Employer"
+                "description": "Employeur"
             },
             {
                 "code": "EXF",
-                "description": "Extended family"
+                "description": "Proche"
             },
             {
                 "code": "FCH",
-                "description": "Foster child"
+                "description": "Enfant adoptif"
             },
             {
                 "code": "FND",
-                "description": "Friend"
+                "description": "Ami"
             },
             {
                 "code": "FTH",
-                "description": "Father"
+                "description": "Père"
             },
             {
                 "code": "GCH",
-                "description": "Grandchild"
+                "description": "Petits-enfants"
             },
             {
                 "code": "GRD",
-                "description": "Guardian"
+                "description": "Tuteur"
             },
             {
                 "code": "GRP",
-                "description": "Grandparent"
+                "description": "Grand-parent"
             },
             {
                 "code": "MGR",
-                "description": "Manager"
+                "description": "Directeur"
             },
             {
                 "code": "MTH",
-                "description": "Mother"
+                "description": "Mère"
             },
             {
                 "code": "NCH",
-                "description": "Natural child"
+                "description": "Enfant naturel"
             },
             {
                 "code": "NON",
-                "description": "None"
+                "description": "Aucun"
             },
             {
                 "code": "OAD",
-                "description": "Other adult"
+                "description": "Autre adulte"
             },
             {
                 "code": "OTH",
-                "description": "Other"
+                "description": "Autre"
             },
             {
                 "code": "OWN",
-                "description": "Owner"
+                "description": "Propriétaire"
             },
             {
                 "code": "PAR",
-                "description": "Parent"
+                "description": "Parent proche"
             },
             {
                 "code": "SCH",
-                "description": "Stepchild"
+                "description": "Beau-fils"
             },
             {
                 "code": "SEL",
-                "description": "Self"
+                "description": "Elle-même"
             },
             {
                 "code": "SIB",
-                "description": "Sibling"
+                "description": "Frère et soeur"
             },
             {
                 "code": "SIS",
-                "description": "Sister"
+                "description": "Soeur"
             },
             {
                 "code": "SPO",
-                "description": "Spouse"
+                "description": "Epoux"
             },
             {
                 "code": "TRA",
-                "description": "Trainer"
+                "description": "Entraineur"
             },
             {
                 "code": "UNK",
-                "description": "Unknown"
+                "description": "Inconnu"
             },
             {
                 "code": "WRD",
-                "description": "Ward of court"
+                "description": "Tutelle judiciaire"
             }
         ]
     },
@@ -2610,52 +2610,7 @@
         "id": "0068",
         "name": "Guarantor Type",
         "type": "User",
-        "codes": [
-            {
-                "code": "AMC",
-                "description": "Complementary Private Health Insurance"
-            },
-            {
-                "code": "AME",
-                "description": "State Medical Assistance"
-            },
-            {
-                "code": "AMEC",
-                "description": "Complementary State Medical Assistance"
-            },
-            {
-                "code": "AMO",
-                "description": "Compulsary Health Assurance"
-            },
-            {
-                "code": "ASS",
-                "description": "Insured"
-            },
-            {
-                "code": "CMU",
-                "description": "CMU caisse"
-            },
-            {
-                "code": "CMUC",
-                "description": "Universal Complementary Health Cover"
-            },
-            {
-                "code": "DEP",
-                "description": "County"
-            },
-            {
-                "code": "EMP",
-                "description": "Employer"
-            },
-            {
-                "code": "ETB",
-                "description": "External facility"
-            },
-            {
-                "code": "PAT",
-                "description": "Patient"
-            }
-        ]
+        "codes": []
     },
     "0069": {
         "id": "0069",
@@ -5065,7 +5020,7 @@
     },
     "0072": {
         "id": "0072",
-        "name": "Type de débiteur",
+        "name": "Insurance Plan ID",
         "type": "User",
         "codes": [
             {
@@ -5922,15 +5877,15 @@
         "codes": [
             {
                 "code": "R",
-                "description": "Results entered -- not verified"
+                "description": "Observation renseignée mais non validée."
             },
             {
                 "code": "F",
-                "description": "Final results; Can only be changed with a corrected result."
+                "description": "Observation renseignée et validée."
             },
             {
                 "code": "D",
-                "description": "Deletes the OBX record"
+                "description": "Supprime l'observation envoyée dans le segment OBX."
             }
         ]
     },
@@ -6228,35 +6183,35 @@
         "codes": [
             {
                 "code": "2",
-                "description": "Disciplinary measures"
+                "description": "Mesures disciplinaires"
             },
             {
                 "code": "3",
-                "description": "Medical decision (default value)"
+                "description": "Décision médicale (valeur par défaut)"
             },
             {
                 "code": "4",
-                "description": "Against medical advice"
+                "description": "Contre avis médical"
             },
             {
                 "code": "5",
-                "description": "Awaiting medical tests"
+                "description": "En attente d'examen"
             },
             {
                 "code": "6",
-                "description": "Personal reasons"
+                "description": "Convenances personnelles"
             },
             {
                 "code": "A",
-                "description": "Absence (<12h)"
+                "description": "Absence ( < 12h)"
             },
             {
                 "code": "B",
-                "description": "Transfer to a MCO (Medical, Surgery, Obstetric) facility"
+                "description": "Départ vers MCO"
             },
             {
                 "code": "E",
-                "description": "Escape"
+                "description": "Evasion"
             },
             {
                 "code": "F",
@@ -6264,7 +6219,7 @@
             },
             {
                 "code": "P",
-                "description": "Permission (<72h)"
+                "description": "Permission ( <72h)"
             },
             {
                 "code": "PSA",
@@ -6272,7 +6227,7 @@
             },
             {
                 "code": "R",
-                "description": "Trial (Psychiatric context)"
+                "description": "Essai (Contexte Psychiatrique)"
             },
             {
                 "code": "REO",
@@ -6280,7 +6235,7 @@
             },
             {
                 "code": "S",
-                "description": "Discharge with care program"
+                "description": "Sortie avec programme de soins"
             }
         ]
     },
@@ -6309,11 +6264,11 @@
         "codes": [
             {
                 "code": "O",
-                "description": "Occupied"
+                "description": "occupé"
             },
             {
                 "code": "U",
-                "description": "Unoccupied"
+                "description": "libre"
             }
         ]
     },
@@ -6324,11 +6279,11 @@
         "codes": [
             {
                 "code": "D",
-                "description": "It was the last visit for this account"
+                "description": "C'était la dernière venue pour ce dossier administratif"
             },
             {
                 "code": "N",
-                "description": "It was not the last visit for the account"
+                "description": "Ce n'était pas la dernière venue pour ce dossier administratif"
             }
         ]
     },
@@ -6903,115 +6858,115 @@
         "codes": [
             {
                 "code": "1C",
-                "description": "1ère officially declared referring doctor consultation for opinion"
+                "description": "1ère consultation du médecin traitant pour avis"
             },
             {
                 "code": "AG",
-                "description": "The patient is less than 16 at the time of the consultation"
+                "description": "le patient a moins de 16 ans au moment de la consultation"
             },
             {
                 "code": "AL",
-                "description": "Acts & consultations planned in the scope of ALD D162-1-6, 3rd paragraph care protocol"
+                "description": "Actes et consultations prévus dans le cadre du protocole de soins ALD D162-1-6 Alinéa 3"
             },
             {
                 "code": "AM",
-                "description": "State Medical Support (SMS)"
+                "description": "Aide médicale d'état (AME)"
             },
             {
                 "code": "AS",
-                "description": "Any other circumstances"
+                "description": "Autre situation"
             },
             {
                 "code": "CI",
-                "description": "Foreigner taken care of in the scope of international conventions."
+                "description": "Etranger pris en charge dans le cadre de conventions internationales"
             },
             {
                 "code": "CS",
-                "description": "Out coordination admit"
+                "description": "accès hors coordination (accès sur initiative du patient sans consultation du médecin traitant)"
             },
             {
                 "code": "DT",
-                "description": "Non active care pathway (Care pathway that began before the implementation date of the regulation)"
+                "description": "Parcours de soins non actif (parcours de soins débuté avant la date d'application de la réglementation)"
             },
             {
                 "code": "EM",
-                "description": "Medical exclusion (smoking, alcoholism, ...)"
+                "description": "Exclusion médicale (tabagisme, alcoolisme, ..) (Art D162-1-6 SS) (patient non envoyé par le médecin traitant)"
             },
             {
                 "code": "ET",
-                "description": "Foreigner taken care of - other circumstances (regular status)"
+                "description": "Etranger pris en charge – autres situations (situation régulière)"
             },
             {
                 "code": "IT",
-                "description": "Recurring care in accordance with the officially declared referring doctor"
+                "description": "soins itératifs en accord avec le médecin traitant (D162-1-6 Alinéas 1 ou 2)"
             },
             {
                 "code": "MA",
-                "description": "Special case of Mayotte's fund"
+                "description": "Cas particulier de la caisse de Mayotte"
             },
             {
                 "code": "ME",
-                "description": "consultation of the officially declared referring doctor = consulted doctor"
+                "description": "consultation du médecin traitant = médecin consulté"
             },
             {
                 "code": "MI",
-                "description": "Passage migrant (L254-1)"
+                "description": "Migrants de passage (L254-1)"
             },
             {
                 "code": "ML",
-                "description": "A military person, under army medical prescription (D162-1-6 SS Article)"
+                "description": "Militaire sur prescription médicale des armées (Art D162-1-6 SS)(patient non envoyé par le médecin traitant)"
             },
             {
                 "code": "MR",
-                "description": "Consulted doctor: officially declared referring doctor's substitute"
+                "description": "Médecin consulté = remplaçant du médecin traitant"
             },
             {
                 "code": "MT",
-                "description": "The patient is referred by the hospital company works doctor"
+                "description": "le patient est envoyé par le médecin du travail de l'hôpital"
             },
             {
                 "code": "NT",
-                "description": "The patient is referred by a physician who is not their officially declared physician"
+                "description": "Le patient est orienté par un médecin qui n'est pas son médecin traitant"
             },
             {
                 "code": "PI",
-                "description": "The performer is a general practitioner who has recently been installed."
+                "description": "L'exécutant est un médecin généraliste primo installé récemment"
             },
             {
                 "code": "PS",
-                "description": "Acts & consultations in the scope of ALD D162-1-6, 5th paragraph care protocol (permanence de soins)"
+                "description": "Actes et consultations intervenant dans le cadre de la permanence de soins ALD D162-1-6 Alinéa 5"
             },
             {
                 "code": "SM",
-                "description": "The patient has not declared any officially declared referring doctor"
+                "description": "le patient n'a pas de médecin traitant"
             },
             {
                 "code": "TD",
-                "description": "Specific direct admit"
+                "description": "accès direct spécifique"
             },
             {
                 "code": "TH",
-                "description": "Outside usual home"
+                "description": "hors résidence habituelle"
             },
             {
                 "code": "TN",
-                "description": "New officially declared referring physician"
+                "description": "nouveau médecin traitant (le patient a changé de médecin traitant ou déclaré ce médecin pour la 1ère fois)"
             },
             {
                 "code": "TO",
-                "description": "patient referred by the officially declared referring doctor"
+                "description": "patient orienté par le médecin traitant (le patient consulte un autre médecin sur conseil du médecin traitant: (séq. de soins))"
             },
             {
                 "code": "TR",
-                "description": "The patient is referred by the officially declared referring doctor's substitute"
+                "description": "le patient est envoyé par le remplaçant du médecin traitant"
             },
             {
                 "code": "TU",
-                "description": "Emergency"
+                "description": "urgence: (le patient arrive aux urgences, sans recommandation du médecin traitant)"
             },
             {
                 "code": "ZD",
-                "description": "The performer is a general practitioner who has recently moved in a medical deficit area"
+                "description": "L'exécutant est un médecin généraliste s'installant en zone médicalement déficitaire"
             }
         ]
     },
@@ -7022,31 +6977,31 @@
         "codes": [
             {
                 "code": "C",
-                "description": "Emergency Contact"
+                "description": "Personne à contacter en cas d'urgence"
             },
             {
                 "code": "E",
-                "description": "Employer"
+                "description": "Employeur"
             },
             {
                 "code": "F",
-                "description": "Federal Agency"
+                "description": "Agence fédérale"
             },
             {
                 "code": "I",
-                "description": "Insurance Company"
+                "description": "Compagnie d'assurances"
             },
             {
                 "code": "K",
-                "description": "Confidence contact"
+                "description": "Personne de confiance"
             },
             {
                 "code": "N",
-                "description": "Next-of-Kin"
+                "description": "Parent proche"
             },
             {
                 "code": "O",
-                "description": "Other"
+                "description": "Autre"
             },
             {
                 "code": "P",
@@ -7058,11 +7013,11 @@
             },
             {
                 "code": "S",
-                "description": "State Agency"
+                "description": "Agence d'État"
             },
             {
                 "code": "U",
-                "description": "Unknown"
+                "description": "Inconnu"
             }
         ]
     },
@@ -7135,11 +7090,11 @@
         "codes": [
             {
                 "code": "N",
-                "description": "No"
+                "description": "Non"
             },
             {
                 "code": "Y",
-                "description": "Yes"
+                "description": "Oui"
             }
         ]
     },
@@ -7427,28 +7382,28 @@
     },
     "0146": {
         "id": "0146",
-        "name": "User amount type",
+        "name": "Amount type",
         "type": "User",
         "codes": [
             {
-                "code": "AT",
-                "description": "Absolute amount"
+                "code": "DF",
+                "description": "Differential"
             },
             {
-                "code": "PB",
-                "description": "Percentage of the base of reimbursement"
+                "code": "LM",
+                "description": "Limit"
             },
             {
                 "code": "PC",
-                "description": "Non specified percentage"
+                "description": "Percentage"
             },
             {
-                "code": "PF",
-                "description": "Real costs percentage"
+                "code": "RT",
+                "description": "Rate"
             },
             {
-                "code": "PT",
-                "description": "Exemption from copayment percentage"
+                "code": "UL",
+                "description": "Unlimited"
             }
         ]
     },
@@ -8751,63 +8706,63 @@
             },
             {
                 "code": "B",
-                "description": "Firm/Business"
+                "description": "Adresse de l'employeur"
             },
             {
                 "code": "BA",
-                "description": "Bad address"
+                "description": "Mauvaise adresse"
             },
             {
                 "code": "BDL",
-                "description": "Birth delivery location (address where birth occurred)"
+                "description": "Lieu de l'accouchement"
             },
             {
                 "code": "BI",
-                "description": "Billing Address"
+                "description": "Adresse de facturation"
             },
             {
                 "code": "BR",
-                "description": "Residence at birth (home address at time of birth)"
+                "description": "Adresse de naissance"
             },
             {
                 "code": "C",
-                "description": "Current Or Temporary"
+                "description": "Adresse temporaire"
             },
             {
                 "code": "DST",
-                "description": "facility (to)"
+                "description": "Etablissement de destination"
             },
             {
                 "code": "F",
-                "description": "Country Of Origin"
+                "description": "Pays d'origine"
             },
             {
                 "code": "H",
-                "description": "Home"
+                "description": "Adresse personnelle"
             },
             {
                 "code": "M",
-                "description": "Mailing"
+                "description": "Adresse courrier"
             },
             {
                 "code": "O",
-                "description": "Office"
+                "description": "Adresse professionnelle"
             },
             {
                 "code": "ORI",
-                "description": "facility (from)"
+                "description": "Etablissement de provenance"
             },
             {
                 "code": "RH",
-                "description": "Registry home. Refers to the information system, typically managed by a public health agency, that stores patient information such as immunization histories or cancer data, regardless of where the patient obtains services."
+                "description": "Utilisable pour communiquer l'Adresse Qualité Santé du Dossier Médical Personnel du patient"
             },
             {
                 "code": "SA",
-                "description": "second home addresse"
+                "description": "Adresse de résidence secondaire"
             },
             {
                 "code": "VA",
-                "description": "vacations address"
+                "description": "Adresse de vacances"
             }
         ]
     },
@@ -8888,19 +8843,19 @@
         "codes": [
             {
                 "code": "D",
-                "description": "Display Name"
+                "description": "Nom d'usage"
             },
             {
                 "code": "L",
-                "description": "Legal Name"
+                "description": "Nom de naissance"
             },
             {
                 "code": "S",
-                "description": "Coded Pseudo-Name to ensure anonymity"
+                "description": "Pseudonyme"
             },
             {
                 "code": "U",
-                "description": "Unspecified"
+                "description": "Non spécifié"
             }
         ]
     },
@@ -8911,35 +8866,35 @@
         "codes": [
             {
                 "code": "ASN",
-                "description": "Answering Service Number"
+                "description": "Serveur vocal"
             },
             {
                 "code": "BPN",
-                "description": "Beeper Number"
+                "description": "Numéro de Beeper"
             },
             {
                 "code": "EMR",
-                "description": "Emergency Number"
+                "description": "Numéro en cas d'urgence"
             },
             {
                 "code": "NET",
-                "description": "Network (email) Address"
+                "description": "Adresse electronique"
             },
             {
                 "code": "ORN",
-                "description": "Other Residence Number"
+                "description": "Numéro personnel 2"
             },
             {
                 "code": "PRN",
-                "description": "Primary Residence Number"
+                "description": "Numéro personnel"
             },
             {
                 "code": "VHN",
-                "description": "Vacation Home Number"
+                "description": "Numéro temporaire"
             },
             {
                 "code": "WPN",
-                "description": "Work Number"
+                "description": "Numéro professionnel"
             }
         ]
     },
@@ -8950,11 +8905,11 @@
         "codes": [
             {
                 "code": "BP",
-                "description": "Beeper"
+                "description": "Numéro de Beeper"
             },
             {
                 "code": "CP",
-                "description": "Cellular Phone"
+                "description": "Téléphone portable"
             },
             {
                 "code": "FX",
@@ -8962,7 +8917,7 @@
             },
             {
                 "code": "Internet",
-                "description": "Internet Address: Use Only If Telecommunication Use Code Is NET"
+                "description": "Adresse electronique"
             },
             {
                 "code": "MD",
@@ -8970,11 +8925,11 @@
             },
             {
                 "code": "PH",
-                "description": "Telephone"
+                "description": "Téléphone fixe"
             },
             {
                 "code": "TDD",
-                "description": "Telecommunications Device for the Deaf"
+                "description": "Appareil de communication pour les malentendants"
             }
         ]
     },
@@ -9385,11 +9340,11 @@
         "codes": [
             {
                 "code": "F",
-                "description": "Billable"
+                "description": "Facturable"
             },
             {
                 "code": "N",
-                "description": "Not billable"
+                "description": "Non facturable"
             }
         ]
     },
@@ -9406,7 +9361,7 @@
         "codes": [
             {
                 "code": "A",
-                "description": "Alone"
+                "description": "Seul"
             },
             {
                 "code": "F",
@@ -9414,7 +9369,7 @@
             },
             {
                 "code": "H",
-                "description": "Homeless"
+                "description": "Sans domicile fixe"
             },
             {
                 "code": "I",
@@ -12641,27 +12596,27 @@
         "codes": [
             {
                 "code": "DNS",
-                "description": "domain name"
+                "description": "Nom de domaine Internet exprimé en ASCII ou par des entiers"
             },
             {
                 "code": "ISO",
-                "description": "iso"
+                "description": "Type d'identifiant universel et unique d'un objet"
             },
             {
                 "code": "L",
-                "description": "local"
+                "description": "Identifiant local d'une autorité d'affectation au sein d'un établissement"
             },
             {
                 "code": "M",
-                "description": "legal entity"
+                "description": "Identifiant FINESS-EJ d'entité juridique"
             },
             {
                 "code": "N",
-                "description": "geographical entity"
+                "description": "Identifiant FINESS-EG d'entité géographique"
             },
             {
                 "code": "UUID",
-                "description": "UUID"
+                "description": "Identifiant unique et universel de type DCE"
             }
         ]
     },
@@ -16182,23 +16137,23 @@
             },
             {
                 "code": "ALA",
-                "description": "Åland Islands"
+                "description": "Aland, Iles"
             },
             {
                 "code": "ALB",
-                "description": "Albania"
+                "description": "Albanie"
             },
             {
                 "code": "DZA",
-                "description": "Algeria"
+                "description": "Algerie"
             },
             {
                 "code": "ASM",
-                "description": "American Samoa"
+                "description": "Samoa américaines"
             },
             {
                 "code": "AND",
-                "description": "Andorra"
+                "description": "Andorre"
             },
             {
                 "code": "AGO",
@@ -16210,19 +16165,19 @@
             },
             {
                 "code": "ATA",
-                "description": "Antarctica"
+                "description": "Antartique"
             },
             {
                 "code": "ATG",
-                "description": "Antigua and Barbuda"
+                "description": "Antigua-Et-Barbuda"
             },
             {
                 "code": "ARG",
-                "description": "Argentina"
+                "description": "Argentine"
             },
             {
                 "code": "ARM",
-                "description": "Armenia"
+                "description": "Armenie"
             },
             {
                 "code": "ABW",
@@ -16230,11 +16185,11 @@
             },
             {
                 "code": "AUS",
-                "description": "Australia"
+                "description": "Australie"
             },
             {
                 "code": "AZE",
-                "description": "Azerbaijan"
+                "description": "Azerbaidjan"
             },
             {
                 "code": "BHS",
@@ -16242,7 +16197,7 @@
             },
             {
                 "code": "BHR",
-                "description": "Bahrain"
+                "description": "Bahrein"
             },
             {
                 "code": "BGD",
@@ -16250,11 +16205,11 @@
             },
             {
                 "code": "BRB",
-                "description": "Barbados"
+                "description": "Barbade"
             },
             {
                 "code": "BLR",
-                "description": "Belarus"
+                "description": "Bielorussie"
             },
             {
                 "code": "BLZ",
@@ -16266,19 +16221,19 @@
             },
             {
                 "code": "BMU",
-                "description": "Bermuda"
+                "description": "Bermudes"
             },
             {
                 "code": "BTN",
-                "description": "Bhutan"
+                "description": "Bhoutan"
             },
             {
                 "code": "BOL",
-                "description": "Bolivia"
+                "description": "Bolivie"
             },
             {
                 "code": "BIH",
-                "description": "Bosnia and Herzegovina"
+                "description": "Bosnie-Herzegovine"
             },
             {
                 "code": "BWA",
@@ -16286,23 +16241,23 @@
             },
             {
                 "code": "BVT",
-                "description": "Bouvet Island"
+                "description": "Bouvet (Ile)"
             },
             {
                 "code": "BRA",
-                "description": "Brazil"
+                "description": "Bresil"
             },
             {
                 "code": "IOT",
-                "description": "British Indian Ocean Territory"
+                "description": "Océan Indien (Territoire Britannique de l')"
             },
             {
                 "code": "BRN",
-                "description": "Brunei Darussalam"
+                "description": "Brunei"
             },
             {
                 "code": "BFA",
-                "description": "Burkina Faso"
+                "description": "Burkina"
             },
             {
                 "code": "BDI",
@@ -16310,11 +16265,11 @@
             },
             {
                 "code": "KHM",
-                "description": "Cambodia"
+                "description": "Cambodge"
             },
             {
                 "code": "CMR",
-                "description": "Cameroon"
+                "description": "Cameroun"
             },
             {
                 "code": "CAN",
@@ -16322,43 +16277,43 @@
             },
             {
                 "code": "CPV",
-                "description": "Cape Verde"
+                "description": "Cap-Vert"
             },
             {
                 "code": "CYM",
-                "description": "Cayman Islands"
+                "description": "Caimanes (Iles)"
             },
             {
                 "code": "CAF",
-                "description": "Central African Republic"
+                "description": "Centrafricaine (Republique)"
             },
             {
                 "code": "TCD",
-                "description": "Chad"
+                "description": "Tchad"
             },
             {
                 "code": "CHL",
-                "description": "Chile"
+                "description": "Chili"
             },
             {
                 "code": "CHN",
-                "description": "China"
+                "description": "Chine"
             },
             {
                 "code": "CXR",
-                "description": "Christmas Island"
+                "description": "Christmas (Ile)"
             },
             {
                 "code": "CCK",
-                "description": "Cocos (Keeling) Islands"
+                "description": "Cocos ou Keeling(Iles)"
             },
             {
                 "code": "COL",
-                "description": "Colombia"
+                "description": "Colombie"
             },
             {
                 "code": "COM",
-                "description": "Comoros"
+                "description": "Comores"
             },
             {
                 "code": "COG",
@@ -16366,11 +16321,11 @@
             },
             {
                 "code": "COD",
-                "description": "Congo, the Democratic Republic of the"
+                "description": "Congo (République Démocratique)"
             },
             {
                 "code": "COK",
-                "description": "Cook Islands"
+                "description": "Cook (Iles)"
             },
             {
                 "code": "CRI",
@@ -16382,7 +16337,7 @@
             },
             {
                 "code": "HRV",
-                "description": "Croatia"
+                "description": "Croatie"
             },
             {
                 "code": "CUB",
@@ -16394,19 +16349,19 @@
             },
             {
                 "code": "DMA",
-                "description": "Dominica"
+                "description": "Dominique"
             },
             {
                 "code": "DOM",
-                "description": "Dominican Republic"
+                "description": "Dominicaine (République)"
             },
             {
                 "code": "ECU",
-                "description": "Ecuador"
+                "description": "Equateur"
             },
             {
                 "code": "EGY",
-                "description": "Egypt"
+                "description": "Egypte"
             },
             {
                 "code": "SLV",
@@ -16414,39 +16369,39 @@
             },
             {
                 "code": "GNQ",
-                "description": "Equatorial Guinea"
+                "description": "Guinee Equatoriale"
             },
             {
                 "code": "ERI",
-                "description": "Eritrea"
+                "description": "Erythree"
             },
             {
                 "code": "ETH",
-                "description": "Ethiopia"
+                "description": "Ethiopie"
             },
             {
                 "code": "FLK",
-                "description": "Falkland Islands (Malvinas)"
+                "description": "Malouines, ou Falkland (Iles)"
             },
             {
                 "code": "FRO",
-                "description": "Faroe Islands"
+                "description": "Feroe (Iles)"
             },
             {
                 "code": "FJI",
-                "description": "Fiji"
+                "description": "Fidji"
             },
             {
                 "code": "GUF",
-                "description": "French Guiana"
+                "description": "Guyane Francaise"
             },
             {
                 "code": "PYF",
-                "description": "French Polynesia"
+                "description": "Polynésie Française"
             },
             {
                 "code": "ATF",
-                "description": "French Southern Territories"
+                "description": "Terres Australes Francaises"
             },
             {
                 "code": "GAB",
@@ -16454,11 +16409,11 @@
             },
             {
                 "code": "GMB",
-                "description": "Gambia"
+                "description": "Gambie"
             },
             {
                 "code": "GEO",
-                "description": "Georgia"
+                "description": "Georgie"
             },
             {
                 "code": "GHA",
@@ -16470,15 +16425,15 @@
             },
             {
                 "code": "GRC",
-                "description": "Greece"
+                "description": "Grece"
             },
             {
                 "code": "GRL",
-                "description": "Greenland"
+                "description": "Groenland"
             },
             {
                 "code": "GRD",
-                "description": "Grenada"
+                "description": "Grenade"
             },
             {
                 "code": "GLP",
@@ -16494,15 +16449,15 @@
             },
             {
                 "code": "GGY",
-                "description": "Guernsey"
+                "description": "Guernesey"
             },
             {
                 "code": "GIN",
-                "description": "Guinea"
+                "description": "Guinee"
             },
             {
                 "code": "GNB",
-                "description": "Guinea-Bissau"
+                "description": "Guinee-Bissau"
             },
             {
                 "code": "GUY",
@@ -16514,11 +16469,11 @@
             },
             {
                 "code": "HMD",
-                "description": "Heard Island and McDonald Islands"
+                "description": "Heard et MacDonald (Iles)"
             },
             {
                 "code": "VAT",
-                "description": "Holy See (Vatican City State)"
+                "description": "Vatican; Ou Saint-Siege"
             },
             {
                 "code": "HND",
@@ -16526,23 +16481,23 @@
             },
             {
                 "code": "HKG",
-                "description": "Hong Kong"
+                "description": "Hong-Kong"
             },
             {
                 "code": "ISL",
-                "description": "Iceland"
+                "description": "Islande"
             },
             {
                 "code": "IND",
-                "description": "India"
+                "description": "Inde"
             },
             {
                 "code": "IDN",
-                "description": "Indonesia"
+                "description": "Indonesie"
             },
             {
                 "code": "IRN",
-                "description": "Iran, Islamic Republic of"
+                "description": "Iran"
             },
             {
                 "code": "IRQ",
@@ -16550,7 +16505,7 @@
             },
             {
                 "code": "IMN",
-                "description": "Isle of Man"
+                "description": "Man (Ile)"
             },
             {
                 "code": "ISR",
@@ -16558,11 +16513,11 @@
             },
             {
                 "code": "JAM",
-                "description": "Jamaica"
+                "description": "Jamaique"
             },
             {
                 "code": "JPN",
-                "description": "Japan"
+                "description": "Japon"
             },
             {
                 "code": "JEY",
@@ -16570,7 +16525,7 @@
             },
             {
                 "code": "JOR",
-                "description": "Jordan"
+                "description": "Jordanie"
             },
             {
                 "code": "KAZ",
@@ -16586,27 +16541,27 @@
             },
             {
                 "code": "PRK",
-                "description": "Korea, Democratic People's Republic of"
+                "description": "Coree (Republique Populaire De)"
             },
             {
                 "code": "KOR",
-                "description": "Korea, Republic of"
+                "description": "Coree (Republique De)"
             },
             {
                 "code": "KWT",
-                "description": "Kuwait"
+                "description": "Koweit"
             },
             {
                 "code": "KGZ",
-                "description": "Kyrgyzstan"
+                "description": "Kirghizistan"
             },
             {
                 "code": "LAO",
-                "description": "Lao People's Democratic Republic"
+                "description": "Laos"
             },
             {
                 "code": "LBN",
-                "description": "Lebanon"
+                "description": "Liban"
             },
             {
                 "code": "LSO",
@@ -16618,7 +16573,7 @@
             },
             {
                 "code": "LBY",
-                "description": "Libyan Arab Jamahiriya"
+                "description": "Libye"
             },
             {
                 "code": "LIE",
@@ -16630,7 +16585,7 @@
             },
             {
                 "code": "MKD",
-                "description": "Macedonia, the Former Yugoslav Republic of"
+                "description": "Macedoine,Ex-Republique Yougoslave"
             },
             {
                 "code": "MDG",
@@ -16642,7 +16597,7 @@
             },
             {
                 "code": "MYS",
-                "description": "Malaysia"
+                "description": "Malaisie"
             },
             {
                 "code": "MDV",
@@ -16654,7 +16609,7 @@
             },
             {
                 "code": "MHL",
-                "description": "Marshall Islands"
+                "description": "Marshall (Iles)"
             },
             {
                 "code": "MTQ",
@@ -16662,11 +16617,11 @@
             },
             {
                 "code": "MRT",
-                "description": "Mauritania"
+                "description": "Mauritanie"
             },
             {
                 "code": "MUS",
-                "description": "Mauritius"
+                "description": "Maurice"
             },
             {
                 "code": "MYT",
@@ -16674,15 +16629,15 @@
             },
             {
                 "code": "MEX",
-                "description": "Mexico"
+                "description": "Mexique"
             },
             {
                 "code": "FSM",
-                "description": "Micronesia, Federated States of"
+                "description": "Micronesie (Etats Federes De)"
             },
             {
                 "code": "MDA",
-                "description": "Moldova, Republic of"
+                "description": "Moldavie"
             },
             {
                 "code": "MCO",
@@ -16690,19 +16645,19 @@
             },
             {
                 "code": "MNG",
-                "description": "Mongolia"
+                "description": "Mongolie"
             },
             {
                 "code": "MNE",
-                "description": "Montenegro"
+                "description": "Monténégro"
             },
             {
                 "code": "MSR",
-                "description": "Montserrat"
+                "description": "Montsérrat"
             },
             {
                 "code": "MAR",
-                "description": "Morocco"
+                "description": "Maroc"
             },
             {
                 "code": "MOZ",
@@ -16710,11 +16665,11 @@
             },
             {
                 "code": "MMR",
-                "description": "Myanmar"
+                "description": "Birmanie (Myanmar)"
             },
             {
                 "code": "NAM",
-                "description": "Namibia"
+                "description": "Namibie"
             },
             {
                 "code": "NRU",
@@ -16726,15 +16681,15 @@
             },
             {
                 "code": "ANT",
-                "description": "Netherlands Antilles"
+                "description": "Antilles Néerlandaises"
             },
             {
                 "code": "NCL",
-                "description": "New Caledonia"
+                "description": "Nouvelle-Calédonie"
             },
             {
                 "code": "NZL",
-                "description": "New Zealand"
+                "description": "Nouvelle-Zelande"
             },
             {
                 "code": "NIC",
@@ -16754,15 +16709,15 @@
             },
             {
                 "code": "NFK",
-                "description": "Norfolk Island"
+                "description": "Norfolk (Ile)"
             },
             {
                 "code": "MNP",
-                "description": "Northern Mariana Islands"
+                "description": "Mariannes du Nord (Iles)"
             },
             {
                 "code": "NOR",
-                "description": "Norway"
+                "description": "Norvege"
             },
             {
                 "code": "OMN",
@@ -16774,11 +16729,11 @@
             },
             {
                 "code": "PLW",
-                "description": "Palau"
+                "description": "Palaos (Iles)"
             },
             {
                 "code": "PSE",
-                "description": "Palestine, State of"
+                "description": "Palestine"
             },
             {
                 "code": "PAN",
@@ -16786,7 +16741,7 @@
             },
             {
                 "code": "PNG",
-                "description": "Papua New Guinea"
+                "description": "Papouasie-Nouvelle-Guinee"
             },
             {
                 "code": "PRY",
@@ -16794,7 +16749,7 @@
             },
             {
                 "code": "PER",
-                "description": "Peru"
+                "description": "Perou"
             },
             {
                 "code": "PHL",
@@ -16802,11 +16757,11 @@
             },
             {
                 "code": "PCN",
-                "description": "Pitcairn"
+                "description": "Pitcairn (Ile)"
             },
             {
                 "code": "PRI",
-                "description": "Puerto Rico"
+                "description": "Porto Rico"
             },
             {
                 "code": "QAT",
@@ -16814,11 +16769,11 @@
             },
             {
                 "code": "REU",
-                "description": "Reunion"
+                "description": "Réunion"
             },
             {
                 "code": "RUS",
-                "description": "Russian Federation"
+                "description": "Russie"
             },
             {
                 "code": "RWA",
@@ -16826,39 +16781,39 @@
             },
             {
                 "code": "SHN",
-                "description": "Saint Helena"
+                "description": "Sainte-Hélène"
             },
             {
                 "code": "KNA",
-                "description": "Saint Kitts and Nevis"
+                "description": "Saint-Christophe-Et-Nieves"
             },
             {
                 "code": "LCA",
-                "description": "Saint Lucia"
+                "description": "Sainte-Lucie"
             },
             {
                 "code": "SPM",
-                "description": "Saint Pierre and Miquelon"
+                "description": "Saint-Pierre-et-Miquelon"
             },
             {
                 "code": "VCT",
-                "description": "Saint Vincent and the Grenadines"
+                "description": "Saint-Vincent-Et-Les Grenadine"
             },
             {
                 "code": "WSM",
-                "description": "Samoa"
+                "description": "Samoa Occidentales"
             },
             {
                 "code": "SMR",
-                "description": "San Marino"
+                "description": "Saint-Marin"
             },
             {
                 "code": "STP",
-                "description": "Sao Tome and Principe"
+                "description": "Sao Tome-Et-Principe"
             },
             {
                 "code": "SAU",
-                "description": "Saudi Arabia"
+                "description": "Arabie Saoudite"
             },
             {
                 "code": "SEN",
@@ -16866,7 +16821,7 @@
             },
             {
                 "code": "SRB",
-                "description": "Serbia"
+                "description": "Serbie"
             },
             {
                 "code": "SYC",
@@ -16878,23 +16833,23 @@
             },
             {
                 "code": "SGP",
-                "description": "Singapore"
+                "description": "Singapour"
             },
             {
                 "code": "SLB",
-                "description": "Solomon Islands"
+                "description": "Salomon (Iles)"
             },
             {
                 "code": "SOM",
-                "description": "Somalia"
+                "description": "Somalie"
             },
             {
                 "code": "ZAF",
-                "description": "South Africa"
+                "description": "Afrique Du Sud"
             },
             {
                 "code": "SGS",
-                "description": "South Georgia and the South Sandwich Islands"
+                "description": "Georgie du Sud et les Iles sandwich du Sud"
             },
             {
                 "code": "LKA",
@@ -16902,7 +16857,7 @@
             },
             {
                 "code": "SDN",
-                "description": "Sudan"
+                "description": "Soudan"
             },
             {
                 "code": "SUR",
@@ -16910,7 +16865,7 @@
             },
             {
                 "code": "SJM",
-                "description": "Svalbard and Jan Mayen"
+                "description": "Svalbard et Ile Jan Mayen"
             },
             {
                 "code": "SWZ",
@@ -16918,31 +16873,31 @@
             },
             {
                 "code": "CHE",
-                "description": "Switzerland"
+                "description": "Suisse"
             },
             {
                 "code": "SYR",
-                "description": "Syrian Arab Republic"
+                "description": "Syrie"
             },
             {
                 "code": "TWN",
-                "description": "Taiwan, Province of China"
+                "description": "Taiwan"
             },
             {
                 "code": "TJK",
-                "description": "Tajikistan"
+                "description": "Tadjikistan"
             },
             {
                 "code": "TZA",
-                "description": "Tanzania, United Republic of"
+                "description": "Tanzanie"
             },
             {
                 "code": "THA",
-                "description": "Thailand"
+                "description": "Thailande"
             },
             {
                 "code": "TLS",
-                "description": "Timor-Leste"
+                "description": "Timor Oriental"
             },
             {
                 "code": "TGO",
@@ -16958,15 +16913,15 @@
             },
             {
                 "code": "TTO",
-                "description": "Trinidad and Tobago"
+                "description": "Trinite-Et-Tobago"
             },
             {
                 "code": "TUN",
-                "description": "Tunisia"
+                "description": "Tunisie"
             },
             {
                 "code": "TUR",
-                "description": "Turkey"
+                "description": "Turquie"
             },
             {
                 "code": "TKM",
@@ -16974,7 +16929,7 @@
             },
             {
                 "code": "TCA",
-                "description": "Turks and Caicos Islands"
+                "description": "Turks et Caiques(Iles)"
             },
             {
                 "code": "TUV",
@@ -16982,7 +16937,7 @@
             },
             {
                 "code": "UGA",
-                "description": "Uganda"
+                "description": "Ouganda"
             },
             {
                 "code": "UKR",
@@ -16990,15 +16945,15 @@
             },
             {
                 "code": "ARE",
-                "description": "United Arab Emirates"
+                "description": "Emirats Arabes Unis"
             },
             {
                 "code": "USA",
-                "description": "United States"
+                "description": "Etats-Unis"
             },
             {
                 "code": "UMI",
-                "description": "United States Minor Outlying Islands"
+                "description": "Iles mineures éloignées des Etats-Unis"
             },
             {
                 "code": "URY",
@@ -17006,7 +16961,7 @@
             },
             {
                 "code": "UZB",
-                "description": "Uzbekistan"
+                "description": "Ouzbekistan"
             },
             {
                 "code": "VUT",
@@ -17022,19 +16977,19 @@
             },
             {
                 "code": "VGB",
-                "description": "Virgin Islands, British"
+                "description": "Vierges Britanniques (Iles)"
             },
             {
                 "code": "VIR",
-                "description": "Virgin Islands, U.s."
+                "description": "Vierges des Etats-Unis (Iles)"
             },
             {
                 "code": "WLF",
-                "description": "Wallis and Futuna"
+                "description": "Wallis-et-Futuna"
             },
             {
                 "code": "ESH",
-                "description": "Western Sahara"
+                "description": "Sahara Occidental"
             },
             {
                 "code": "YEM",
@@ -17042,7 +16997,7 @@
             },
             {
                 "code": "ZMB",
-                "description": "Zambia"
+                "description": "Zambie"
             },
             {
                 "code": "ZWE",
@@ -17050,31 +17005,31 @@
             },
             {
                 "code": "AUT",
-                "description": "Austria"
+                "description": "Autriche"
             },
             {
                 "code": "BEL",
-                "description": "Belgium"
+                "description": "Belgique"
             },
             {
                 "code": "CYP",
-                "description": "Cyprus"
+                "description": "Chypre"
             },
             {
                 "code": "CZE",
-                "description": "Czech Republic"
+                "description": "Tcheque (Republique)"
             },
             {
                 "code": "DNK",
-                "description": "Denmark"
+                "description": "Danemark"
             },
             {
                 "code": "EST",
-                "description": "Estonia"
+                "description": "Estonie"
             },
             {
                 "code": "FIN",
-                "description": "Finland"
+                "description": "Finlande"
             },
             {
                 "code": "FRA",
@@ -17082,27 +17037,27 @@
             },
             {
                 "code": "DEU",
-                "description": "Germany"
+                "description": "Allemagne"
             },
             {
                 "code": "HUN",
-                "description": "Hungary"
+                "description": "Hongrie"
             },
             {
                 "code": "IRL",
-                "description": "Ireland"
+                "description": "Irlande; Ou Eire"
             },
             {
                 "code": "ITA",
-                "description": "Italy"
+                "description": "Italie"
             },
             {
                 "code": "LVA",
-                "description": "Latvia"
+                "description": "Lettonie"
             },
             {
                 "code": "LTU",
-                "description": "Lithuania"
+                "description": "Lituanie"
             },
             {
                 "code": "LUX",
@@ -17110,15 +17065,15 @@
             },
             {
                 "code": "MLT",
-                "description": "Malta"
+                "description": "Malte"
             },
             {
                 "code": "NLD",
-                "description": "Netherlands"
+                "description": "Pays-Bas"
             },
             {
                 "code": "POL",
-                "description": "Poland"
+                "description": "Pologne"
             },
             {
                 "code": "PRT",
@@ -17126,31 +17081,31 @@
             },
             {
                 "code": "SVK",
-                "description": "Slovakia"
+                "description": "Slovaquie"
             },
             {
                 "code": "SVN",
-                "description": "Slovenia"
+                "description": "Slovenie"
             },
             {
                 "code": "ESP",
-                "description": "Spain"
+                "description": "Espagne"
             },
             {
                 "code": "SWE",
-                "description": "Sweden"
+                "description": "Suede"
             },
             {
                 "code": "GBR",
-                "description": "United Kingdom"
+                "description": "Royaume-Uni"
             },
             {
                 "code": "ROU",
-                "description": "Romania"
+                "description": "Roumanie"
             },
             {
                 "code": "BGR",
-                "description": "Bulgaria"
+                "description": "Bulgarie"
             }
         ]
     },
@@ -17746,15 +17701,15 @@
             },
             {
                 "code": "1",
-                "description": "Emergency medical assistance service, land-based"
+                "description": "SAMU, SMUR terrestre"
             },
             {
                 "code": "2",
-                "description": "Public Ambulance service"
+                "description": "Ambulance publique"
             },
             {
                 "code": "3",
-                "description": "Private Ambulance service"
+                "description": "Ambulance privée"
             },
             {
                 "code": "4",
@@ -17762,23 +17717,23 @@
             },
             {
                 "code": "5",
-                "description": "Personal means"
+                "description": "Moyens personnels"
             },
             {
                 "code": "6",
-                "description": "Emergency medical assistance service by helicopter"
+                "description": "SAMU, SMUR Hélicoptère"
             },
             {
                 "code": "7",
-                "description": "Firefighters"
+                "description": "Pompier"
             },
             {
                 "code": "8",
-                "description": "Lightweight health vehicle"
+                "description": "VSL"
             },
             {
                 "code": "9",
-                "description": "Others"
+                "description": "Autre"
             },
             {
                 "code": "10",
@@ -18520,31 +18475,31 @@
         "codes": [
             {
                 "code": "ANOM",
-                "description": "Anonym"
+                "description": "Anonyme"
             },
             {
                 "code": "CACH",
-                "description": "Hidden identity"
+                "description": "Cachée"
             },
             {
                 "code": "COLP",
-                "description": "Potential collision"
+                "description": "Collision potentielle"
             },
             {
                 "code": "COLV",
-                "description": "Validated collision"
+                "description": "Collision validée"
             },
             {
                 "code": "DESA",
-                "description": "Disabled identity"
+                "description": "Désactivé"
             },
             {
                 "code": "DOUA",
-                "description": "Real duplicated identity"
+                "description": "Doublon avéré"
             },
             {
                 "code": "DOUB",
-                "description": "Duplicated identity"
+                "description": "Doublon ou esclave"
             },
             {
                 "code": "DOUT",
@@ -18552,7 +18507,7 @@
             },
             {
                 "code": "DPOT",
-                "description": "Potential duplicated identity"
+                "description": "Doublon potentiel"
             },
             {
                 "code": "FICT",
@@ -18564,43 +18519,43 @@
             },
             {
                 "code": "HOMA",
-                "description": "Real homonym"
+                "description": "Homonyme avéré"
             },
             {
                 "code": "HOMD",
-                "description": "Detected homonym"
+                "description": "Homonyme détecté"
             },
             {
                 "code": "IDRA",
-                "description": "Identity cross-referenced in another domain"
+                "description": "Identité rapprochée dans un autre domaine"
             },
             {
                 "code": "IDVER",
-                "description": "Identity checked by the patient"
+                "description": "Identité vérifiée par le patient"
             },
             {
                 "code": "INVA",
-                "description": "Identity invalidation"
+                "description": "Invalidation de l'identité"
             },
             {
                 "code": "PROV",
-                "description": "Provisional identity"
+                "description": "Provisoire"
             },
             {
                 "code": "RECD",
-                "description": "Identity received from another identification domain"
+                "description": "Reçue d'un autre domaine"
             },
             {
                 "code": "USUR",
-                "description": "Identity theft"
+                "description": "Usurpation"
             },
             {
                 "code": "VALI",
-                "description": "Validated Identity"
+                "description": "Validé"
             },
             {
                 "code": "VIDE",
-                "description": "Identity not qualified"
+                "description": "Identité non encore qualifiée"
             }
         ]
     },
@@ -24288,47 +24243,47 @@
         "codes": [
             {
                 "code": "C",
-                "description": "Updating or change of patient's administrative status without generating any movement"
+                "description": "Correction ou changement du statut administratif du patient sans génération de mouvement"
             },
             {
                 "code": "D",
-                "description": "Change of medico-administrative management leaving responsibilities and location for the patient unchanged."
+                "description": "Changement de prise en charge médico-administrative laissant les responsabilités et la localisation du patient inchangées"
             },
             {
                 "code": "H",
-                "description": "Change of housing responsibility only"
+                "description": "Changement de responsabilité d'hébergement uniquement"
             },
             {
                 "code": "HMS",
-                "description": "Simultaneous change of the three responsibilities"
+                "description": "Changement conjoint des trois responsabilités."
             },
             {
                 "code": "L",
-                "description": "Change of bed only"
+                "description": "Changement de lit uniquement"
             },
             {
                 "code": "LD",
-                "description": "Change of bed and medico-administrative management, leaving responsibilities unchanged"
+                "description": "Changement de prise en charge médico-administrative et de lit, laissant les responsabilités inchangées"
             },
             {
                 "code": "M",
-                "description": "Change of medical responsibility only"
+                "description": "Changement de responsabilité médicale uniquement"
             },
             {
                 "code": "MH",
-                "description": "Change both of housing and medical responsibilities"
+                "description": "Changement de responsabilité hébergement + médicale"
             },
             {
                 "code": "S",
-                "description": "Change of nursing care responsibility only"
+                "description": "Changement de responsabilité de soins uniquement"
             },
             {
                 "code": "SH",
-                "description": "Change both of nursing and housing responsibilities"
+                "description": "Changement de responsabilité soins + hébergement"
             },
             {
                 "code": "SM",
-                "description": "Change both of nursing and medical responsibilities"
+                "description": "Changement de responsabilité soins + médicale"
             }
         ]
     },
@@ -24339,15 +24294,15 @@
         "codes": [
             {
                 "code": "ACTIF",
-                "description": "The patient's PHR exists and is not closed"
+                "description": "Le DMP du patient existe et n'est pas fermé"
             },
             {
                 "code": "FERME",
-                "description": "The patient's PHR exists and is closed"
+                "description": "Le DMP du patient existe et est fermé"
             },
             {
                 "code": "INEXISTANT",
-                "description": "The patient's PHR doesn't exist"
+                "description": "Le DMP du patient n'existe pas."
             }
         ]
     },
@@ -24486,19 +24441,19 @@
         "codes": [
             {
                 "code": "0",
-                "description": "Transfert for medical act"
+                "description": "Transfert pour acte"
             },
             {
                 "code": "6",
-                "description": "Move (Same facility)"
+                "description": "Mutation (même hôpital)"
             },
             {
                 "code": "7",
-                "description": "Arrival from another facility"
+                "description": "Arrivée depuis un autre hôpital"
             },
             {
                 "code": "8",
-                "description": "Any other cases of arrivals"
+                "description": "Autres cas d'arrivée"
             },
             {
                 "code": "N",
@@ -24517,31 +24472,31 @@
         "codes": [
             {
                 "code": "0",
-                "description": "Transfert for medical act"
+                "description": "Transfert pour acte"
             },
             {
                 "code": "4",
-                "description": "Fugue or discharge against medical opinion"
+                "description": "Fugue ou sortie contre avis médical"
             },
             {
                 "code": "5",
-                "description": "Discharge test"
+                "description": "Sortie à l'essai"
             },
             {
                 "code": "6",
-                "description": "Transfer (same facility)"
+                "description": "Mutation (même hôpital)"
             },
             {
                 "code": "7",
-                "description": "Transfer"
+                "description": "Transfert"
             },
             {
                 "code": "8",
-                "description": "Leaving to home or similar"
+                "description": "Départ vers le domicile ou assimilé"
             },
             {
                 "code": "9",
-                "description": "Death"
+                "description": "Décès"
             }
         ]
     },
@@ -24552,31 +24507,31 @@
         "codes": [
             {
                 "code": "1",
-                "description": "Acute care nursing ward (MCO) except resuscitation ward"
+                "description": "unité de soins de courte durée (MCO) sauf unité de réanimation"
             },
             {
                 "code": "2",
-                "description": "Long-term care or rehabilitation care ward"
+                "description": "unité de soins de suite ou de réadaptation"
             },
             {
                 "code": "3",
-                "description": "Long-term care ward"
+                "description": "unité de soins de longue durée"
             },
             {
                 "code": "4",
-                "description": "Psychiatric care ward"
+                "description": "Unité de soins psychiatrique"
             },
             {
                 "code": "5",
-                "description": "Reception to the facility's emergency department"
+                "description": "passage dans la structure d'accueil des urgences de l'établissement"
             },
             {
                 "code": "6",
-                "description": "Home-based hospitalisation"
+                "description": "Hospitalisation à domicile"
             },
             {
                 "code": "7",
-                "description": "Medico-social housing structure"
+                "description": "Structure d'hébergement médico-sociale"
             },
             {
                 "code": "8",
@@ -24588,7 +24543,7 @@
             },
             {
                 "code": "R",
-                "description": "From a resuscitation care ward"
+                "description": "En provenance d'une unité de réanimation"
             },
             {
                 "code": "U",
@@ -24622,35 +24577,35 @@
         "codes": [
             {
                 "code": "1",
-                "description": "Individual farmers"
+                "description": "Agriculteurs exploitants"
             },
             {
                 "code": "2",
-                "description": "Craftmen, merchants and heads of business"
+                "description": "Artisans, commerçants et chefs d'entreprise"
             },
             {
                 "code": "3",
-                "description": "Managerial and highly qualified occupations"
+                "description": "Cadres et professions intellectuelles supérieures"
             },
             {
                 "code": "4",
-                "description": "Technicians and associate professionals"
+                "description": "Professions Intermédiaires"
             },
             {
                 "code": "5",
-                "description": "Employees"
+                "description": "Employés"
             },
             {
                 "code": "6",
-                "description": "Workers"
+                "description": "Ouvriers"
             },
             {
                 "code": "7",
-                "description": "Retired"
+                "description": "Retraités"
             },
             {
                 "code": "8",
-                "description": "No professional occupation"
+                "description": "Autres personnes sans activité professionnelle"
             }
         ]
     },
@@ -24661,171 +24616,171 @@
         "codes": [
             {
                 "code": "11",
-                "description": "Small farm operation farmer"
+                "description": "Agriculteurs sur petite exploitation"
             },
             {
                 "code": "12",
-                "description": "Medium-size farm operation farmer"
+                "description": "Agriculteurs sur moyenne exploitation"
             },
             {
                 "code": "13",
-                "description": "Large farm operation farmer"
+                "description": "Agriculteurs sur grande exploitation"
             },
             {
                 "code": "21",
-                "description": "Craftsmen"
+                "description": "Artisans"
             },
             {
                 "code": "22",
-                "description": "Merchants"
+                "description": "Commerçants et assimilés"
             },
             {
                 "code": "23",
-                "description": "Heads of 10-or-more-employee business"
+                "description": "Chefs d'entreprise de 10 salariés ou plus"
             },
             {
                 "code": "31",
-                "description": "Self-employment and liberal professions"
+                "description": "Professions libérales"
             },
             {
                 "code": "33",
-                "description": "Public service executive"
+                "description": "Cadres de la fonction publique"
             },
             {
                 "code": "34",
-                "description": "Teachers, scientific professions"
+                "description": "Professeurs, professions scientifiques"
             },
             {
                 "code": "35",
-                "description": "Information, art, entertainment-related professions"
+                "description": "Professions de l'information, des arts et des spectacles"
             },
             {
                 "code": "37",
-                "description": "Corporate administrative and commercial executives"
+                "description": "Cadres administratifs et commerciaux d'entreprise"
             },
             {
                 "code": "38",
-                "description": "Engineers and technical corporate executives"
+                "description": "Ingénieurs et cadres techniques d'entreprise"
             },
             {
                 "code": "42",
-                "description": "School teachers"
+                "description": "Professeurs des écoles, instituteurs et assimilés"
             },
             {
                 "code": "43",
-                "description": "Health care and social work intermediary occupations"
+                "description": "Professions intermédiaires de la santé et du travail social"
             },
             {
                 "code": "44",
-                "description": "Clergy"
+                "description": "Clergé, religieux"
             },
             {
                 "code": "45",
-                "description": "Public service administrative intermediary occupations"
+                "description": "Professions intermédiaires administratives de la fonction publique"
             },
             {
                 "code": "46",
-                "description": "Middle management (Business and firms)"
+                "description": "Professions intermédiaires administratives et commerciales des entreprises"
             },
             {
                 "code": "47",
-                "description": "Technicians"
+                "description": "Techniciens"
             },
             {
                 "code": "48",
-                "description": "Supervisors, first line managers"
+                "description": "Contremaîtres, agents de maîtrise"
             },
             {
                 "code": "52",
-                "description": "Civilian employees and public service representative"
+                "description": "Employés civils et agents de service de la fonction publique"
             },
             {
                 "code": "53",
-                "description": "Police and military forces"
+                "description": "Policiers et militaires"
             },
             {
                 "code": "54",
-                "description": "Administrative employees"
+                "description": "Employés administratifs d'entreprise"
             },
             {
                 "code": "55",
-                "description": "Commercial clerk"
+                "description": "Employés de commerce"
             },
             {
                 "code": "56",
-                "description": "Service and support to individuals staff"
+                "description": "Personnels des services directs aux particuliers"
             },
             {
                 "code": "62",
-                "description": "Industrial skilled workers"
+                "description": "Ouvriers qualifiés de type industriel"
             },
             {
                 "code": "63",
-                "description": "Craft skilled workers"
+                "description": "Ouvriers qualifiés de type artisanal"
             },
             {
                 "code": "64",
-                "description": "Drivers"
+                "description": "Chauffeurs"
             },
             {
                 "code": "65",
-                "description": "Handling, storage skilled workers"
+                "description": "Ouvriers qualifiés de la manutention, du magasinage et du transport"
             },
             {
                 "code": "67",
-                "description": "Industrial non skilled workers"
+                "description": "Ouvriers non qualifiés de type industriel"
             },
             {
                 "code": "68",
-                "description": "Craft non skilled workers"
+                "description": "Ouvriers non qualifiés de type artisanal"
             },
             {
                 "code": "69",
-                "description": "Farm workers"
+                "description": "Ouvriers agricoles"
             },
             {
                 "code": "71",
-                "description": "Former farm owners"
+                "description": "Anciens agriculteurs exploitants"
             },
             {
                 "code": "72",
-                "description": "Former Craftsmen, merchants and heads of business"
+                "description": "Anciens artisans, commerçants, chefs d'entreprise"
             },
             {
                 "code": "74",
-                "description": "Former executives"
+                "description": "Anciens cadres"
             },
             {
                 "code": "75",
-                "description": "Former Technicians and associate professionals"
+                "description": "Anciennes professions intermédiaires"
             },
             {
                 "code": "77",
-                "description": "Former clerk"
+                "description": "Anciens employés"
             },
             {
                 "code": "78",
-                "description": "Former workers"
+                "description": "Anciens ouvriers"
             },
             {
                 "code": "81",
-                "description": "Unemployed who has never worked"
+                "description": "Chômeurs n'ayant jamais travaillé"
             },
             {
                 "code": "83",
-                "description": "Military, serviceman"
+                "description": "Militaires du contingent"
             },
             {
                 "code": "84",
-                "description": "Students"
+                "description": "Elèves, étudiants"
             },
             {
                 "code": "85",
-                "description": "Less-than-60 unemployed people (except retired)"
+                "description": "Personnes diverses sans activité professionnelle de moins de 60 ans (sauf retraités)"
             },
             {
                 "code": "86",
-                "description": "60-and-more unemployed people (except retired)"
+                "description": "Personnes diverses sans activité professionnelle de 60 ans et plus (sauf retraités)"
             }
         ]
     },
@@ -24836,15 +24791,15 @@
         "codes": [
             {
                 "code": "INSERT",
-                "description": "Insertion d’un nouveau mode légal de soin"
+                "description": "Insertion d'un nouveau mode légal de soin"
             },
             {
                 "code": "CANCEL",
-                "description": "Suppression du mode légal de soin, identifié par l’identifiant du ZFS-2"
+                "description": "Suppression du mode légal de soin, identifié par l'identifiant du ZFS-2"
             },
             {
                 "code": "UPDATE",
-                "description": "Correction du mode légal de soin identifié par l’identifiant du ZFS-2"
+                "description": "Correction du mode légal de soin identifié par l'identifiant du ZFS-2"
             }
         ]
     },
@@ -24859,7 +24814,7 @@
             },
             {
                 "code": "SPP",
-                "description": "Soins Psychiatiques Pour Péril Imminent"
+                "description": "Soins Psychiatriques Pour Péril Imminent"
             },
             {
                 "code": "SPL",
@@ -24871,15 +24826,15 @@
             },
             {
                 "code": "SDREP",
-                "description": "Soins Psychiatriques à la demande du Représentant de l’Etat sur arrêté Préfectoral (Art.L3213-1)"
+                "description": "Soins Psychiatriques à la demande du Représentant de l'Etat sur arrêté Préfectoral (Art.L3213-1)"
             },
             {
                 "code": "SDREM",
-                "description": "Soins Psychiatriques à la demande du Représentant de l’Etat sur arrêté Municipal (Art.L.3213-2)"
+                "description": "Soins Psychiatriques à la demande du Représentant de l'Etat sur arrêté Municipal (Art.L.3213-2)"
             },
             {
                 "code": "SDREIP",
-                "description": "Soins Psychiatriques à la demande du Représentant de l’Etat après Irresponsabilité Pénal (Art.L.3213-7)"
+                "description": "Soins Psychiatriques à la demande du Représentant de l'Etat après Irresponsabilité Pénale (Art.L.3213-7)"
             },
             {
                 "code": "SPD",
@@ -24887,11 +24842,11 @@
             },
             {
                 "code": "SDT",
-                "description": "Soins Psychiatriques à la Demande d’un Tiers (2 certificats) (Art.L.3212-1-II-1)"
+                "description": "Soins Psychiatriques à la Demande d'un Tiers (2 certificats) (Art.L.3212-1-II-1)"
             },
             {
                 "code": "SDTU",
-                "description": "Soins Psychiatriques à la Demande d’un Tiers en urgence (1 certificat)(Art.L3213-3)"
+                "description": "Soins Psychiatriques à la Demande d'un Tiers en urgence (1 certificat)(Art.L3213-3)"
             },
             {
                 "code": "SPI",
@@ -24910,11 +24865,11 @@
             },
             {
                 "code": "3",
-                "description": "Soins Psychiatriques sur décision du Représentant de l’Etat"
+                "description": "Soins Psychiatriques sur décision du Représentant de l'Etat"
             },
             {
                 "code": "4",
-                "description": "Article 706-135 du code de procédure pénal et article L. 3213-7 du code de la santé publique pour les personnes jugées pénalement irresponsables"
+                "description": "Article 706-135 du code de procédure pénale et article L. 3213-7 du code de la santé publique pour les personnes jugées pénalement irresponsables"
             },
             {
                 "code": "5",
@@ -24926,7 +24881,7 @@
             },
             {
                 "code": "7",
-                "description": "Soins Psychiatriques à la Demande d’un Tiers (2 certificats) ou Soins Psychiatriques à la Demande d’un Tiers en urgence (1 certificat)"
+                "description": "Soins Psychiatriques à la Demande d'un Tiers (2 certificats) ou Soins Psychiatriques à la Demande d'un Tiers en urgence (1 certificat)"
             },
             {
                 "code": "8",
@@ -24945,11 +24900,11 @@
             },
             {
                 "code": "3",
-                "description": "Soins Psychiatriques sur décision du Représentant de l’Etat"
+                "description": "Soins Psychiatriques sur décision du Représentant de l'Etat"
             },
             {
                 "code": "4",
-                "description": "Article 706-135 du code de procédure pénal et article L. 3213-7 du code de la santé publique pour les personnes jugées pénalement irresponsables"
+                "description": "Article 706-135 du code de procédure pénale et article L. 3213-7 du code de la santé publique pour les personnes jugées pénalement irresponsables"
             },
             {
                 "code": "5",
@@ -24961,7 +24916,7 @@
             },
             {
                 "code": "7",
-                "description": "Soins Psychiatriques à la Demande d’un Tiers (2 certificats) ou Soins Psychiatriques à la Demande d’un Tiers en urgence (1 certificat)"
+                "description": "Soins Psychiatriques à la Demande d'un Tiers (2 certificats) ou Soins Psychiatriques à la Demande d'un Tiers en urgence (1 certificat)"
             },
             {
                 "code": "8",
@@ -24995,11 +24950,11 @@
         "codes": [
             {
                 "code": "DST",
-                "description": "Destination"
+                "description": "Etablissement de destination"
             },
             {
                 "code": "ORI",
-                "description": "Origin"
+                "description": "Etablissement de provenance"
             }
         ]
     }

@@ -151,11 +151,6 @@
         "HD.3": {
             "comment": "Table 0301 (Universal ID Type), as in the text of DTFR N.3, HL7 2.5 and IHE ITI TF-2 Appendix N.3. The table of DTFR N.3 gives 203, a leftover of CP-ITI-FR-2008-007b."
         },
-        "MOP.1": {
-            "Table": "HL70146",
-            "source": "PAMFR 6.20.5",
-            "comment": "Table 0146 replaces table 0148 for IN3-5.1 (CP-ITI-FR-2015-113). The constraint is on the datatype, so it also applies to RMC.4.1 (IN2-28). PAMFR 6.20.1 still refers to table 0148."
-        },
         "TS": {
             "components": {
                 "TS.2": {
@@ -1216,8 +1211,7 @@
                     "usage": "X",
                     "minOccurs": "0",
                     "maxOccurs": "0",
-                    "source": "PAMFR 6.11",
-                    "comment": "PAMFR 6.11 table gives X [0..1]; X implies a maximum of 0."
+                    "source": "PAMFR 6.11"
                 },
                 "PV2.18": {
                     "usage": "RE",
@@ -1248,11 +1242,6 @@
         "ACC.4": {
             "Table": "",
             "source": "PAMFR 6.12"
-        },
-        "IN1.2": {
-            "Table": "HL70068",
-            "source": "PAMFR 6.20.4",
-            "comment": "Table 0068 (Guarantor Type) replaces table 0072 (CP-ITI-FR-2015-113)."
         },
         "PV1.9": {
             "Table": "",
@@ -1589,7 +1578,7 @@
                     "minOccurs": "0",
                     "maxOccurs": "unbounded",
                     "source": "PAMFR 6.11.3",
-                    "comment": "The coordinated care indicator is required by the regulation in A04 and A07, i.e. for outpatients (PAMFR 6.11.3); RE in the PAMFR 6.20.1 table. In Z99, it depends on ZBE-6 (checked at validation time)."
+                    "comment": "The coordinated care indicator is required by the regulation in A04 and A07, i.e. for outpatients (PAMFR 6.11.3); RE in the PAMFR 6.20.1 table. Cardinality [0..*] from the PV2 segment table (PAMFR 6.11); the PAMFR 6.20.1 table gives [0..1]. In Z99, it depends on ZBE-6 (checked at validation time)."
                 }
             }
         },
