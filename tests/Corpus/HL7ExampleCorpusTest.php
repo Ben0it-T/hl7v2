@@ -14,8 +14,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The suite is skipped when the `hl7-examples/` directory is absent or empty.
  *
  * An example whose expected validity has not been reviewed yet (expected.valid = null)
- * only checks that the validator runs. The findings are not compared: only the
- * validity of the examples has been reviewed.
+ * only checks that the validator runs. The expected findings (Errors and
+ * Warnings) of a reviewed example are compared as for the forged messages.
  */
 final class HL7ExampleCorpusTest extends CorpusTestCase
 {
@@ -48,6 +48,20 @@ final class HL7ExampleCorpusTest extends CorpusTestCase
             return;
         }
         $this->assertExpectedValidity($case, $result);
+    }
+
+    #[DataProvider('cases')]
+    public function testFindings(?CorpusCase $case): void
+    {
+        $result = $this->validateExample($case)->getValidationResult();
+        $this->assertNotNull($result);
+
+        if ($case?->expectedValid === null) {
+            $this->assertInstanceOf(ValidationResult::class, $result);
+
+            return;
+        }
+        $this->assertExpectedFindings($case, $result);
     }
 
     #[DataProvider('cases')]
