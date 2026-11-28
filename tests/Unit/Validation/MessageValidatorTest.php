@@ -61,7 +61,7 @@ final class MessageValidatorTest extends TestCase
         $this->assertCount(1, $entries);
         $this->assertSame('MSH-18', $entries[0]['Location']);
         $this->assertFalse($entries[0]['Result']);
-        $this->assertSame('Error', $entries[0]['Severity']);
+        $this->assertSame('Error', $entries[0]['Severity'] ?? null);
     }
 
     public function testParseIssueWithoutLocation(): void

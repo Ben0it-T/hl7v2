@@ -35,8 +35,8 @@ final class MessageValidator
      */
     public function validate(Message $message, MessageProfile $profile): ValidationOutcome
     {
-        $result = new ValidationResult();
-        $recorder = new CheckRecorder($profile->directory->rules, $result, $profile->structure);
+        $result = new ValidationResult($profile->structure);
+        $recorder = new CheckRecorder($profile->directory->rules, $result);
 
         $tree = (new StructureMatcher())->match($profile->root, $message);
         $profiled = (new StructureChecker())->check($tree, $recorder);

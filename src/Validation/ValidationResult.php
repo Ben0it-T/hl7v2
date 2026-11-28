@@ -3,40 +3,26 @@ declare(strict_types=1);
 
 namespace HL7v2\Validation;
 
+use HL7v2\Validation\Check;
+use HL7v2\Validation\Finding;
+use HL7v2\Validation\RecordedCheck;
+
 class ValidationResult
 {
     /**
-     * @var string[]
+     * @param string $structure Message structure (ADT_A01): TestReport location
+     *                          of a check that has no other position.
      */
-    private array $messages = [];
-
-    /**
-     * Add new message.
-     *
-     * @param string $message
-     */
-    public function addMessage(string $message): void
-    {
-        $this->messages[] = $message;
+    public function __construct(
+        private readonly string $structure
+    ) {
+        //
     }
 
     /**
-     * Get messages.
-     *
-     * @return string[]
+     * @var list<RecordedCheck>
      */
-    public function getMessages(): array
-    {
-        return $this->messages;
-    }
-
-
-
-
-    /**
-     * @var array<int, array<string, mixed>>
-     */
-    private array $testReport = [];
+    private array $checks = [];
 
     /**
      * @var array<int, array<string, mixed>>
@@ -49,22 +35,28 @@ class ValidationResult
     private array $findings = [];
 
     /**
-     * Add test report entry.
+     * Add a check, with the finding it gave (also added to the findings).
      *
-     * @param array<string, mixed> $entry
-     *
-     * Expected structure (Severity: only on an entry that gives a finding):
-     * array{
-     *     Location: string,
-     *     Description: string,
-     *     Type: string,
-     *     Result: bool,
-     *     Severity?: string
-     * }
+     * @param Check $check
+     * @param Finding|null $finding Finding given by the check, with its severity.
      */
-    public function addTestReport(array $entry): void
+    public function addCheck(Check $check, ?Finding $finding = null): void
     {
-        $this->testReport[] = $entry;
+        $this->checks[] = new RecordedCheck($check, $finding);
+        if ($finding !== null) {
+            $this->addFinding($finding);
+        }
+    }
+
+    /**
+     * Get every check done, passed or failed, in validation order, each
+     * with the finding it gave.
+     *
+     * @return list<RecordedCheck>
+     */
+    public function getChecks(): array
+    {
+        return $this->checks;
     }
 
     /**
@@ -72,7 +64,7 @@ class ValidationResult
      *
      * @param Finding $finding
      */
-    public function addFinding(Finding $finding): void
+    private function addFinding(Finding $finding): void
     {
         $this->findings[] = $finding;
     }
@@ -125,13 +117,38 @@ class ValidationResult
     }
 
     /**
-     * Get test report.
+     * Get test report: every check done, as an array.
      *
-     * @return array<int, array<string, mixed>>
+     * Location: HL7 location of the check (short form), otherwise its path
+     * in the profile, otherwise the message structure.
+     * Severity: only on an entry that gives a finding.
+     *
+     * @return list<array{
+     *     Location: string,
+     *     Description: string,
+     *     Type: string,
+     *     Result: bool,
+     *     Severity?: string
+     * }>
      */
     public function getTestReport(): array
     {
-        return $this->testReport;
+        $testReport = [];
+        foreach ($this->checks as $recorded) {
+            $check = $recorded->check;
+            $entry = [
+                'Location'    => $check->location?->toShortString() ?? $check->profilePath ?? $this->structure,
+                'Description' => $check->description,
+                'Type'        => $check->type,
+                'Result'      => $check->result,
+            ];
+            if ($recorded->finding !== null) {
+                $entry['Severity'] = $recorded->finding->severity->value;
+            }
+            $testReport[] = $entry;
+        }
+
+        return $testReport;
     }
 
     /**

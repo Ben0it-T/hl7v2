@@ -940,9 +940,9 @@ final class ContentCheckerTest extends TestCase
         ]);
 
         $message = $this->parse("MSH|^~\\&|APP|FAC|APP|FAC|20260101120000||ADT^A01^ADT_A01|1|P|2.5\r" . $segments);
-        $result = new ValidationResult();
+        $result = new ValidationResult('ADT_A01');
         $profileDirectory = ProfileDirectory::open(str_starts_with($directory, '/') ? $directory : self::PROFILES . '/' . $directory);
-        $recorder = new CheckRecorder($profileDirectory->rules, $result, 'ADT_A01');
+        $recorder = new CheckRecorder($profileDirectory->rules, $result);
         $profiled = new ProfiledMessage((new StructureMatcher())->match($structure, $message));
 
         (new ContentChecker($profileDirectory))->check($profiled, $message, $recorder);
@@ -992,9 +992,9 @@ final class ContentCheckerTest extends TestCase
      */
     private static function entries(ValidationResult $result): array
     {
-        return array_values(array_map(
+        return array_map(
             static fn (array $entry): string => "{$entry['Type']} {$entry['Location']} " . ($entry['Result'] ? 'ok' : 'ko') . " {$entry['Description']}",
             $result->getTestReport()
-        ));
+        );
     }
 }

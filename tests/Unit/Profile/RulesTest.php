@@ -180,10 +180,7 @@ final class RulesTest extends TestCase
         $hl7->parse(self::ADT_A01);
         $result = $hl7->validate($path);
 
-        return array_values(array_map(
-            static fn (array $entry): string => (string) $entry['Description'],
-            $result->getTestReport()
-        ));
+        return array_column($result->getTestReport(), 'Description');
     }
 
     /**
