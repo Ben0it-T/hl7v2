@@ -15,6 +15,7 @@ use HL7v2\Profile\Definition\Usage;
 use HL7v2\Profile\ProfileDirectory;
 use HL7v2\Validation\CheckRecorder;
 use HL7v2\Validation\Content\ContentChecker;
+use HL7v2\Validation\Element\SegmentElementBuilder;
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\ProfiledMessage;
 use HL7v2\Validation\Structure\SegmentOccurrence;
@@ -944,6 +945,7 @@ final class ContentCheckerTest extends TestCase
         $profileDirectory = ProfileDirectory::open(str_starts_with($directory, '/') ? $directory : self::PROFILES . '/' . $directory);
         $recorder = new CheckRecorder($profileDirectory->rules, $result);
         $profiled = new ProfiledMessage((new StructureMatcher())->match($structure, $message));
+        (new SegmentElementBuilder($profileDirectory, $message))->build($profiled);
 
         (new ContentChecker($profileDirectory))->check($profiled, $message, $recorder);
 

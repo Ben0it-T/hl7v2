@@ -6,6 +6,8 @@ namespace HL7v2\Validation;
 use HL7v2\Model\Location;
 use HL7v2\Profile\Definition\DataTypeDefinition;
 use HL7v2\Validation\Check;
+use HL7v2\Validation\Element\Element;
+use HL7v2\Validation\Element\FieldElement;
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\Severity;
 use HL7v2\Validation\Structure\GroupOccurrence;
@@ -27,6 +29,9 @@ use HL7v2\Validation\Structure\UnplacedSegment;
  * a check on a field, a component or a sub-component is attached to its
  * segment element, its Location gives the element. The data type that a
  * varies field (OBX-5) takes is kept on its segment element.
+ *
+ * Each segment element holds its fields (FieldElement), down to the
+ * sub-components, each with the checks made on it.
  */
 final class ProfiledMessage
 {
@@ -54,6 +59,13 @@ final class ProfiledMessage
     private \WeakMap $variesTypes;
 
     /**
+     * Fields of each segment element.
+     *
+     * @var \WeakMap<SegmentOccurrence|UnplacedSegment, list<FieldElement>>
+     */
+    private \WeakMap $fields;
+
+    /**
      * Segment elements by position in the message (1-based).
      *
      * @var array<int, SegmentOccurrence|UnplacedSegment>
@@ -76,6 +88,7 @@ final class ProfiledMessage
         $this->findings = new \WeakMap();
         $this->checks = new \WeakMap();
         $this->variesTypes = new \WeakMap();
+        $this->fields = new \WeakMap();
 
         $counts = [];
         foreach ($root->segments() as $item) {
@@ -229,5 +242,65 @@ final class ProfiledMessage
     public function variesTypeOf(SegmentOccurrence|UnplacedSegment $element, int $field): ?DataTypeDefinition
     {
         return ($this->variesTypes[$element] ?? [])[$field] ?? null;
+    }
+
+    /**
+     * Keep the fields of a segment element.
+     *
+     * @internal Used by the passes of the validation.
+     *
+     * @param SegmentOccurrence|UnplacedSegment $element
+     * @param list<FieldElement> $fields By position, from field 1.
+     *
+     * @return void
+     */
+    public function attachFields(SegmentOccurrence|UnplacedSegment $element, array $fields): void
+    {
+        $this->fields[$element] = $fields;
+    }
+
+    /**
+     * Get the fields of a segment element: those of its definition, present
+     * or not, then those of the message beyond them.
+     *
+     * @param SegmentOccurrence|UnplacedSegment $element
+     *
+     * @return list<FieldElement> By position, from field 1.
+     */
+    public function fieldsOf(SegmentOccurrence|UnplacedSegment $element): array
+    {
+        return $this->fields[$element] ?? [];
+    }
+
+    /**
+     * Get the element a location gives: a field (no repetition), a
+     * repetition, a component or a sub-component of a segment element.
+     *
+     * @param Location $location
+     *
+     * @return Element|null Null when the location is on a segment, or when
+     *                      the tree has no such element.
+     */
+    public function elementAt(Location $location): ?Element
+    {
+        $segment = $this->segmentOf($location);
+        if ($segment === null || $location->field === null) {
+            return null;
+        }
+
+        $field = $this->fieldsOf($segment)[$location->field - 1] ?? null;
+        if ($field === null || $location->repetition === null) {
+            return $field;
+        }
+        $repetition = $field->repetitions[$location->repetition - 1] ?? null;
+        if ($repetition === null || $location->component === null) {
+            return $repetition;
+        }
+        $component = $repetition->components[$location->component - 1] ?? null;
+        if ($component === null || $location->subComponent === null) {
+            return $component;
+        }
+
+        return $component->subComponents[$location->subComponent - 1] ?? null;
     }
 }

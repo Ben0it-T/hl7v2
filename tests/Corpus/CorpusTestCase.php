@@ -4,8 +4,14 @@ declare(strict_types=1);
 namespace HL7v2\Tests\Corpus;
 
 use HL7v2\HL7Message;
+use HL7v2\Model\Location;
+use HL7v2\Parser\HL7Parser;
 use HL7v2\Profile\ProfileDirectory;
+use HL7v2\Validation\Element\Element;
+use HL7v2\Validation\Element\FieldElement;
 use HL7v2\Validation\Finding;
+use HL7v2\Validation\MessageValidator;
+use HL7v2\Validation\RecordedCheck;
 use HL7v2\Validation\Severity;
 use HL7v2\Validation\ValidationResult;
 use PHPUnit\Framework\TestCase;
@@ -154,6 +160,82 @@ abstract class CorpusTestCase extends TestCase
         }
 
         return true;
+    }
+
+    /**
+     * Compare, for each segment element, the checks attached to each of its
+     * elements (fields down to sub-components) with the checks attached to
+     * the segment element whose Location gives that element: the same
+     * checks, in the same order, and no check on a field, a component or a
+     * sub-component without its element.
+     */
+    protected function assertElementChecks(CorpusCase $case): void
+    {
+        $message = (new HL7Parser())->parse($case->message);
+        $profile = $this->directory($case)->messageProfile(
+            $message->getMessageCode(),
+            $message->getTriggerEvent(),
+            $message->getStructure()
+        );
+        $profiled = (new MessageValidator())->validate($message, $profile)->profiledMessage;
+
+        foreach ($profiled->root->segments() as $item) {
+            $byLocation = [];
+            foreach ($profiled->checksOf($item) as $entry) {
+                $location = $entry['check']->location;
+                if ($location?->field !== null) {
+                    $byLocation[self::elementKey($location)][] = $entry['check'];
+                }
+            }
+
+            foreach (self::elements($profiled->fieldsOf($item)) as $element) {
+                $key = self::elementKey($element->location);
+                $this->assertSame(
+                    $byLocation[$key] ?? [],
+                    array_map(static fn (RecordedCheck $recorded) => $recorded->check, $element->checks()),
+                    "{$case->title}: checks of $key"
+                );
+                unset($byLocation[$key]);
+            }
+            $this->assertSame([], array_keys($byLocation), "{$case->title}: checks without element");
+        }
+    }
+
+    /**
+     * Key of an element: its positions, a field apart from its first repetition.
+     */
+    private static function elementKey(Location $location): string
+    {
+        return implode('/', [
+            $location->segment, $location->segmentRank, $location->field ?? '', $location->repetition ?? '',
+            $location->component ?? '', $location->subComponent ?? '',
+        ]);
+    }
+
+    /**
+     * Flatten fields, repetitions, components and sub-components.
+     *
+     * @param list<FieldElement> $fields
+     *
+     * @return list<Element>
+     */
+    private static function elements(array $fields): array
+    {
+        $elements = [];
+        foreach ($fields as $field) {
+            $elements[] = $field;
+            foreach ($field->repetitions as $repetition) {
+                $elements[] = $repetition;
+                foreach ($repetition->components as $component) {
+                    $elements[] = $component;
+                    foreach ($component->subComponents as $subComponent) {
+                        $elements[] = $subComponent;
+                    }
+                }
+            }
+        }
+
+        return $elements;
     }
 
     /**

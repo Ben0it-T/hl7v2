@@ -63,6 +63,16 @@ final class HL7ExampleCorpusTest extends CorpusTestCase
         $this->assertExpectedFindings($case, $result);
     }
 
+    #[DataProvider('cases')]
+    public function testElementChecks(?CorpusCase $case): void
+    {
+        if ($case === null) {
+            $this->markTestSkipped('No local HL7 examples.');
+        }
+        $this->validateExample($case); // Skips an example without profile.
+        $this->assertElementChecks($case);
+    }
+
     /**
      * Validate an example, or skip the test when there is no example or no
      * profile for its message.

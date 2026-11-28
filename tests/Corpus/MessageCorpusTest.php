@@ -35,4 +35,10 @@ final class MessageCorpusTest extends CorpusTestCase
     {
         $this->assertExpectedFindings($case, $this->validate($case));
     }
+
+    #[DataProvider('cases')]
+    public function testElementChecks(CorpusCase $case): void
+    {
+        $this->assertElementChecks($case);
+    }
 }

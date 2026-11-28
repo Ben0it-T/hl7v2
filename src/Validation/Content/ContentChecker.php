@@ -6,7 +6,6 @@ namespace HL7v2\Validation\Content;
 use HL7v2\Model\Component;
 use HL7v2\Model\Field;
 use HL7v2\Model\FieldRepeat;
-use HL7v2\Model\Location;
 use HL7v2\Model\Message;
 use HL7v2\Model\SubComponent;
 use HL7v2\Profile\Definition\ComponentDefinition;
@@ -20,10 +19,16 @@ use HL7v2\Serializer\HL7StringSerializer;
 use HL7v2\Validation\Check;
 use HL7v2\Validation\CheckRecorder;
 use HL7v2\Validation\Content\LeafTable;
+use HL7v2\Validation\Element\ComponentElement;
+use HL7v2\Validation\Element\Element;
+use HL7v2\Validation\Element\FieldElement;
+use HL7v2\Validation\Element\RepetitionElement;
+use HL7v2\Validation\Element\SubComponentElement;
+use HL7v2\Validation\Element\VariesType;
 use HL7v2\Validation\FindingType;
 use HL7v2\Validation\ProfiledMessage;
+use HL7v2\Validation\RecordedCheck;
 use HL7v2\Validation\Structure\SegmentOccurrence;
-use HL7v2\Validation\Structure\UnplacedSegment;
 use HL7v2\Validation\Value\DisplayableText;
 use HL7v2\Validation\Value\EscapePolicy;
 use HL7v2\Validation\Value\Presence;
@@ -120,8 +125,10 @@ use HL7v2\Validation\Value\TableMembership;
  * tableUnavailable. An empty component 1 of a CWE (text only) is not
  * checked: the leaf has no value.
  *
- * A finding is attached to the segment element; its Location gives the
- * element (PID[1]-3, PID[1]-3[2], PID[1]-5.10, PID[1]-5.10.1).
+ * Each check is attached to the element it is made on (FieldElement,
+ * RepetitionElement, ComponentElement, SubComponentElement), and, with its
+ * finding, to the segment element; its Location gives the element
+ * (PID[1]-3, PID[1]-3[2], PID[1]-5.10, PID[1]-5.10.1).
  */
 final class ContentChecker
 {
@@ -157,14 +164,6 @@ final class ContentChecker
     private const CODED_TYPES = ['CE', 'CNE', 'CWE'];
 
     /**
-     * Varies fields, by segment and position: the position of the field that
-     * names their data type.
-     *
-     * @var array<string, array<int, int>>
-     */
-    private const VARIES_TYPE_FIELDS = ['OBX' => [5 => 2]];
-
-    /**
      * @param ProfileDirectory $directory Profile directory of the message
      *        profile: definitions of the data types, tables and rules.
      */
@@ -180,9 +179,12 @@ final class ContentChecker
 
     /**
      * Check the content of each segment of a Profiled message, and attach
-     * each finding to its segment element.
+     * each check to the element it is made on, each finding to its segment
+     * element.
      *
-     * @param ProfiledMessage $profiled Profiled message given by StructureChecker::check().
+     * @param ProfiledMessage $profiled Profiled message given by
+     *        StructureChecker::check(), with the elements of each segment
+     *        (SegmentElementBuilder::build()).
      * @param Message $message The message the tree was built from.
      * @param CheckRecorder $recorder Records each check (TestReport entry, Finding).
      *
@@ -199,51 +201,52 @@ final class ContentChecker
             if ($node === null) {
                 continue; // Not defined segment: no definition to judge it against.
             }
-            $this->checkSegment($item, $node->definition);
+            $this->checkSegment($node->definition, $profiled->fieldsOf($item));
         }
     }
 
     /**
-     * Record a check, and attach it, with its finding, to the segment element.
+     * Record a check, and attach it, with its finding, to the element it is
+     * made on and to its segment element.
      *
-     * @param SegmentOccurrence|UnplacedSegment $element
+     * @param Element $element
      * @param Check $check
      *
      * @return void
      */
-    private function record(SegmentOccurrence|UnplacedSegment $element, Check $check): void
+    private function record(Element $element, Check $check): void
     {
         $finding = $this->recorder->record($check);
-        $this->profiled->attachCheck($element, $check, $finding);
+        $element->attachCheck(new RecordedCheck($check, $finding));
+        $this->profiled->attachCheck($element->segment, $check, $finding);
         if ($finding !== null) {
-            $this->profiled->attach($element, $finding);
+            $this->profiled->attach($element->segment, $finding);
         }
     }
 
     /**
      * Check the fields of a segment against a segment definition.
      *
-     * @param SegmentOccurrence|UnplacedSegment $item
      * @param SegmentDefinition $definition Definition of its node, or nearest definition.
+     * @param list<FieldElement> $fields Fields of the segment element.
      *
      * @return void
      */
-    private function checkSegment(SegmentOccurrence|UnplacedSegment $item, SegmentDefinition $definition): void
+    private function checkSegment(SegmentDefinition $definition, array $fields): void
     {
-        foreach ($definition->fields as $field) {
-            $this->checkField($item, $field, $item->segment->getField($field->position));
+        foreach ($fields as $field) {
+            if ($field->field !== null) {
+                $this->checkField($field, $field->field);
+            }
         }
 
         $defined = count($definition->fields);
-        foreach ($item->segment->getFields() as $index => $field) {
-            $position = $index + 1;
-            if ($position > $defined && Presence::ofField($field) !== Presence::NotPresent) {
-                $this->recordExcess(
-                    $item,
-                    'Field',
-                    $this->location($item, $position),
-                    "segment {$definition->name} has $defined field(s)"
-                );
+        foreach ($fields as $field) {
+            if ($field->position > $defined
+                && $field->value !== null
+                && Presence::ofField($field->value) !== Presence::NotPresent
+            ) {
+                $this->recordExcess($field, 'Field', "segment {$definition->name} has $defined field(s)");
             }
         }
     }
@@ -252,51 +255,46 @@ final class ContentChecker
      * Check one field: usage, count of repetitions, then the length and the
      * content of each repetition with a value.
      *
-     * @param SegmentOccurrence|UnplacedSegment $item Segment element that holds the field.
+     * @param FieldElement $element
      * @param SegmentField $field Field at its position in the segment definition.
-     * @param Field|null $value Field of the message; null when the segment stops before it.
      *
      * @return void
      */
-    private function checkField(SegmentOccurrence|UnplacedSegment $item, SegmentField $field, ?Field $value): void
+    private function checkField(FieldElement $element, SegmentField $field): void
     {
         $definition = $field->definition;
         $label = "Field '{$definition->longName}' ({$definition->id})";
-        $location = $this->location($item, $field->position);
+        $value = $element->value;
 
         $presence = $value === null ? Presence::NotPresent : Presence::ofField($value);
-        if (!$this->checkUsage($item, $field->usage, $presence, $label, $location) || $value === null) {
+        if (!$this->checkUsage($element, $field->usage, $presence, $label) || $value === null) {
             return;
         }
 
-        $this->checkRepetitionCount($item, $field, self::countRepetitions($value), $label, $location);
+        $this->checkRepetitionCount($element, $field, self::countRepetitions($value), $label);
 
-        $type = $this->dataType($definition->dataType);
-        if ($type->name === 'varies') {
-            $type = $this->variesType($item, $field, $value, $label, $location);
-            if ($type !== null) {
-                $this->profiled->attachVariesType($item, $field->position, $type);
-            }
+        if ($element->varies !== null) {
+            $this->checkVariesType($element, $element->varies, $label);
         }
+        $type = $element->dataType;
         // MSH-1 (field separator) and MSH-2 (encoding characters) hold the
         // separators and the escape character themselves: their Raw value is
         // not an escaped value (MSH-2 "^~\&" would read as a malformed "\&").
-        $escapes = !($item->segment->getName() === 'MSH' && $field->position <= 2);
+        $escapes = !($element->segment->segment->getName() === 'MSH' && $field->position <= 2);
 
-        foreach ($value->getRepeats() as $index => $repeat) {
+        foreach ($element->repetitions as $index => $repetition) {
+            $repeat = $repetition->value;
             if (Presence::ofRepeat($repeat) !== Presence::Valued) {
                 continue;
             }
             $repLabel = $label . ($value->countRepeats() > 1 ? ' (Rep. ' . ($index + 1) . ')' : '');
-            $repLocation = $this->location($item, $field->position, $index + 1);
 
             if ($definition->maxLength !== null) {
                 $this->checkLength(
-                    $item,
+                    $repetition,
                     $this->definedRepeatRaw($repeat, $type),
                     $definition->maxLength,
-                    $repLabel,
-                    $repLocation
+                    $repLabel
                 );
             }
 
@@ -306,100 +304,74 @@ final class ContentChecker
             if ($type->isPrimitive()) {
                 if ($escapes) {
                     $this->checkLeaf(
-                        $item,
+                        $repetition,
                         $type->name,
                         $repeat->getComponent(1)?->getSubComponent(1),
                         new LeafTable($definition->table),
-                        $repLabel,
-                        $repLocation
+                        $repLabel
                     );
-                    $this->checkExcessComponents($item, $repeat->getComponents(), 1, $type->name, $repLocation);
+                    $this->checkExcessComponents($repetition, 1, $type->name);
                 }
                 continue;
             }
-            $this->checkComponents($item, $type, $definition->table, $repeat, $repLocation);
+            $this->checkComponents($repetition, $type, $definition->table);
         }
     }
 
     /**
-     * Data type of a varies field, given by another field of its segment
-     * (OBX-5 by OBX-2), recorded in the TestReport.
+     * Record the data type of a varies field with a value, given by another
+     * field of its segment (OBX-5 by OBX-2), and keep it on its segment element.
      *
-     * @param SegmentOccurrence|UnplacedSegment $item
-     * @param SegmentField $field The varies field.
-     * @param Field $value Its value.
+     * @param FieldElement $element The varies field.
+     * @param VariesType $varies How it takes its data type.
      * @param string $label
-     * @param Location $location Location of the field.
      *
-     * @return DataTypeDefinition|null Null when the field has no value, or when its
-     *                                 data type is undetermined (variesUndetermined).
+     * @return void
      */
-    private function variesType(
-        SegmentOccurrence|UnplacedSegment $item,
-        SegmentField $field,
-        Field $value,
-        string $label,
-        Location $location
-    ): ?DataTypeDefinition {
+    private function checkVariesType(FieldElement $element, VariesType $varies, string $label): void
+    {
         $valued = array_filter(
-            $value->getRepeats(),
+            $element->value?->getRepeats() ?? [],
             static fn (FieldRepeat $repeat): bool => Presence::ofRepeat($repeat) === Presence::Valued
         );
         if ($valued === []) {
-            return null;
+            return;
         }
 
-        $segment = $item->segment->getName();
-        $typePosition = self::VARIES_TYPE_FIELDS[$segment][$field->position] ?? null;
-        if ($typePosition === null) {
-            $this->record($item, $this->newCheck($item, 'Datatype', false,
+        $segment = $element->segment->segment->getName();
+        $typePosition = $varies->typeField;
+        $name = $varies->name;
+        $this->record($element, match (true) {
+            $typePosition === null => $this->newCheck($element, 'Datatype', false,
                 "$label data type is undetermined: no field gives the data type of a varies field in $segment.",
-                FindingType::VariesUndetermined, $location));
-
-            return null;
-        }
-
-        $typeRepeat = $item->segment->getField($typePosition)?->getRepeat(0);
-        $name = $typeRepeat !== null && Presence::ofRepeat($typeRepeat) === Presence::Valued
-            ? $typeRepeat->getComponent(1)?->getSubComponent(1)?->getDecodedValue() ?? ''
-            : '';
-        if ($name === '') {
-            $this->record($item, $this->newCheck($item, 'Datatype', false,
+                FindingType::VariesUndetermined),
+            $name === '' => $this->newCheck($element, 'Datatype', false,
                 "$label data type is undetermined: $segment-$typePosition is empty.",
-                FindingType::VariesUndetermined, $location));
-
-            return null;
-        }
-
-        $type = $name === 'varies' ? null : $this->directory->dataType($name);
-        $this->record($item, $type === null
-            ? $this->newCheck($item, 'Datatype', false,
+                FindingType::VariesUndetermined),
+            $varies->type === null => $this->newCheck($element, 'Datatype', false,
                 "$label data type is undetermined: $segment-$typePosition value ($name) is not a data type of the profile.",
-                FindingType::VariesUndetermined, $location)
-            : $this->newCheck($item, 'Datatype', true,
-                "$label data type is $name, given by $segment-$typePosition.", null, $location));
+                FindingType::VariesUndetermined),
+            default => $this->newCheck($element, 'Datatype', true,
+                "$label data type is $name, given by $segment-$typePosition.", null),
+        });
 
-        return $type;
+        if ($varies->type !== null) {
+            $this->profiled->attachVariesType($element->segment, $element->position, $varies->type);
+        }
     }
 
     /**
      * Check the components of a field repetition of a composite type.
      *
-     * @param SegmentOccurrence|UnplacedSegment $item
+     * @param RepetitionElement $repetition Repetition with a value.
      * @param DataTypeDefinition $type Composite type of the field.
      * @param string|null $table Table of the field.
-     * @param FieldRepeat $repeat Repetition with a value.
-     * @param Location $location Location of the repetition.
      *
      * @return void
      */
-    private function checkComponents(
-        SegmentOccurrence|UnplacedSegment $item,
-        DataTypeDefinition $type,
-        ?string $table,
-        FieldRepeat $repeat,
-        Location $location
-    ): void {
+    private function checkComponents(RepetitionElement $repetition, DataTypeDefinition $type, ?string $table): void
+    {
+        $repeat = $repetition->value;
         $valueAt = static function (int $position) use ($repeat): string {
             $component = $repeat->getComponent($position);
 
@@ -408,41 +380,35 @@ final class ContentChecker
                 : '';
         };
 
-        foreach ($type->components as $definition) {
-            $this->checkComponent(
-                $item,
-                $definition,
-                $repeat->getComponent($definition->position),
-                $this->codedTable($type, $table, $definition->position, $valueAt),
-                self::locate($location, $definition->position)
-            );
+        foreach ($repetition->components as $component) {
+            if ($component->definition !== null) {
+                $this->checkComponent(
+                    $component,
+                    $component->definition,
+                    $this->codedTable($type, $table, $component->position, $valueAt)
+                );
+            }
         }
 
-        $this->checkExcessComponents($item, $repeat->getComponents(), count($type->components), $type->name, $location);
+        $this->checkExcessComponents($repetition, count($type->components), $type->name);
     }
 
     /**
      * Check one component: usage, then, with a value, its length and its
      * content (sub-components of a composite, or the leaf of a primitive).
      *
-     * @param SegmentOccurrence|UnplacedSegment $item
+     * @param ComponentElement $element
      * @param ComponentDefinition $definition
-     * @param Component|null $component Null when the repetition stops before it.
      * @param LeafTable $table Table passed down by the field (a CE).
-     * @param Location $location Location of the component.
      *
      * @return void
      */
-    private function checkComponent(
-        SegmentOccurrence|UnplacedSegment $item,
-        ComponentDefinition $definition,
-        ?Component $component,
-        LeafTable $table,
-        Location $location
-    ): void {
+    private function checkComponent(ComponentElement $element, ComponentDefinition $definition, LeafTable $table): void
+    {
+        $component = $element->value;
         $label = "Component '{$definition->longName}' ({$definition->id})";
         $presence = $component === null ? Presence::NotPresent : Presence::ofComponent($component);
-        if (!$this->checkUsage($item, $definition->usage, $presence, $label, $location)
+        if (!$this->checkUsage($element, $definition->usage, $presence, $label)
             || $component === null
             || $presence !== Presence::Valued
         ) {
@@ -451,19 +417,18 @@ final class ContentChecker
 
         $type = $this->dataType($definition->dataType);
         if ($definition->maxLength !== null) {
-            $this->checkLength($item, $this->definedComponentRaw($component, $type), $definition->maxLength, $label, $location);
+            $this->checkLength($element, $this->definedComponentRaw($component, $type), $definition->maxLength, $label);
         }
 
         if ($type->isPrimitive()) {
             $this->checkLeaf(
-                $item,
+                $element,
                 $type->name,
                 $component->getSubComponent(1),
                 $definition->table !== null ? new LeafTable($definition->table) : $table,
-                $label,
-                $location
+                $label
             );
-            $this->checkExcessSubComponents($item, $component->getSubComponents(), 1, $type->name, $location);
+            $this->checkExcessSubComponents($element, 1, $type->name);
 
             return;
         }
@@ -476,17 +441,17 @@ final class ContentChecker
                 : '';
         };
 
-        foreach ($type->components as $subDefinition) {
-            $this->checkSubComponent(
-                $item,
-                $subDefinition,
-                $component->getSubComponent($subDefinition->position),
-                $this->codedTable($type, $definition->table, $subDefinition->position, $valueAt),
-                self::locate($location, null, $subDefinition->position)
-            );
+        foreach ($element->subComponents as $subComponent) {
+            if ($subComponent->definition !== null) {
+                $this->checkSubComponent(
+                    $subComponent,
+                    $subComponent->definition,
+                    $this->codedTable($type, $definition->table, $subComponent->position, $valueAt)
+                );
+            }
         }
 
-        $this->checkExcessSubComponents($item, $component->getSubComponents(), count($type->components), $type->name, $location);
+        $this->checkExcessSubComponents($element, count($type->components), $type->name);
     }
 
     /**
@@ -495,24 +460,18 @@ final class ContentChecker
      * value is the first component of the type, judged by the rules of that
      * component; the other components cannot be sent and are not judged.
      *
-     * @param SegmentOccurrence|UnplacedSegment $item
+     * @param SubComponentElement $element
      * @param ComponentDefinition $definition
-     * @param SubComponent|null $subComponent Null when the component stops before it.
      * @param LeafTable $table Table passed down by the component (a CE).
-     * @param Location $location Location of the sub-component.
      *
      * @return void
      */
-    private function checkSubComponent(
-        SegmentOccurrence|UnplacedSegment $item,
-        ComponentDefinition $definition,
-        ?SubComponent $subComponent,
-        LeafTable $table,
-        Location $location
-    ): void {
+    private function checkSubComponent(SubComponentElement $element, ComponentDefinition $definition, LeafTable $table): void
+    {
+        $subComponent = $element->value;
         $label = "SubComponent '{$definition->longName}' ({$definition->id})";
         $presence = $subComponent === null ? Presence::NotPresent : Presence::ofSubComponent($subComponent);
-        if (!$this->checkUsage($item, $definition->usage, $presence, $label, $location)
+        if (!$this->checkUsage($element, $definition->usage, $presence, $label)
             || $subComponent === null
             || $presence !== Presence::Valued
         ) {
@@ -521,7 +480,7 @@ final class ContentChecker
 
         $raw = $subComponent->getRawValue();
         if ($definition->maxLength !== null) {
-            $this->checkLength($item, $raw, $definition->maxLength, $label, $location);
+            $this->checkLength($element, $raw, $definition->maxLength, $label);
         }
 
         if ($definition->table !== null) {
@@ -532,11 +491,11 @@ final class ContentChecker
             $first = $type->component(1)
                 ?? throw new \LogicException("Data type {$type->name} has no component.");
             $label = "Component '{$first->longName}' ({$first->id}) of $label";
-            if (!$this->checkUsage($item, $first->usage, Presence::Valued, $label, $location)) {
+            if (!$this->checkUsage($element, $first->usage, Presence::Valued, $label)) {
                 return;
             }
             if ($first->maxLength !== null) {
-                $this->checkLength($item, $raw, $first->maxLength, $label, $location);
+                $this->checkLength($element, $raw, $first->maxLength, $label);
             }
             if ($first->table !== null) {
                 $table = new LeafTable($first->table, null, self::codedType($first->dataType));
@@ -544,7 +503,7 @@ final class ContentChecker
             $type = $this->dataType($first->dataType);
         }
 
-        $this->checkLeaf($item, $type->name, $subComponent, $table, $label, $location);
+        $this->checkLeaf($element, $type->name, $subComponent, $table, $label);
     }
 
     /**
@@ -599,25 +558,20 @@ final class ContentChecker
     /**
      * Record each component of a repetition beyond those of its data type.
      *
-     * @param SegmentOccurrence|UnplacedSegment $item
-     * @param array<int, Component> $components Components of the repetition, from index 0.
+     * @param RepetitionElement $repetition
      * @param int $defined Number of components of the data type (1 for a primitive).
      * @param string $dataType Data type of the repetition.
-     * @param Location $location Location of the repetition.
      *
      * @return void
      */
-    private function checkExcessComponents(
-        SegmentOccurrence|UnplacedSegment $item,
-        array $components,
-        int $defined,
-        string $dataType,
-        Location $location
-    ): void {
-        foreach ($components as $index => $component) {
-            $position = $index + 1;
-            if ($position > $defined && Presence::ofComponent($component) !== Presence::NotPresent) {
-                $this->recordExcess($item, 'Component', self::locate($location, $position), "data type $dataType has $defined component(s)");
+    private function checkExcessComponents(RepetitionElement $repetition, int $defined, string $dataType): void
+    {
+        foreach ($repetition->components as $component) {
+            if ($component->position > $defined
+                && $component->value !== null
+                && Presence::ofComponent($component->value) !== Presence::NotPresent
+            ) {
+                $this->recordExcess($component, 'Component', "data type $dataType has $defined component(s)");
             }
         }
     }
@@ -625,25 +579,20 @@ final class ContentChecker
     /**
      * Record each sub-component of a component beyond those of its data type.
      *
-     * @param SegmentOccurrence|UnplacedSegment $item
-     * @param array<int, SubComponent> $subComponents Sub-components of the component, from index 0.
+     * @param ComponentElement $component
      * @param int $defined Number of components of the data type (1 for a primitive).
      * @param string $dataType Data type of the component.
-     * @param Location $location Location of the component.
      *
      * @return void
      */
-    private function checkExcessSubComponents(
-        SegmentOccurrence|UnplacedSegment $item,
-        array $subComponents,
-        int $defined,
-        string $dataType,
-        Location $location
-    ): void {
-        foreach ($subComponents as $index => $subComponent) {
-            $position = $index + 1;
-            if ($position > $defined && Presence::ofSubComponent($subComponent) !== Presence::NotPresent) {
-                $this->recordExcess($item, 'SubComponent', self::locate($location, null, $position), "data type $dataType has $defined component(s)");
+    private function checkExcessSubComponents(ComponentElement $component, int $defined, string $dataType): void
+    {
+        foreach ($component->subComponents as $subComponent) {
+            if ($subComponent->position > $defined
+                && $subComponent->value !== null
+                && Presence::ofSubComponent($subComponent->value) !== Presence::NotPresent
+            ) {
+                $this->recordExcess($subComponent, 'SubComponent', "data type $dataType has $defined component(s)");
             }
         }
     }
@@ -651,49 +600,46 @@ final class ContentChecker
     /**
      * Record an element in excess.
      *
-     * @param SegmentOccurrence|UnplacedSegment $item
+     * @param Element $element The element in excess.
      * @param string $kind Field, Component or SubComponent.
-     * @param Location $location Location of the element in excess.
      * @param string $reason What the definition has.
      *
      * @return void
      */
-    private function recordExcess(SegmentOccurrence|UnplacedSegment $item, string $kind, Location $location, string $reason): void
+    private function recordExcess(Element $element, string $kind, string $reason): void
     {
-        $this->record($item, $this->newCheck($item, 'Element in excess', false,
-            "$kind {$location->toShortString()} is in excess: $reason.",
-            FindingType::ElementInExcess, $location));
+        $this->record($element, $this->newCheck($element, 'Element in excess', false,
+            "$kind {$element->location->toShortString()} is in excess: $reason.",
+            FindingType::ElementInExcess));
     }
 
     /**
      * Check the usage of an element against its presence.
      *
-     * @param SegmentOccurrence|UnplacedSegment $item
+     * @param Element $element The element checked.
      * @param Usage $usage
      * @param Presence $presence
      * @param string $label
-     * @param Location $location
      *
      * @return bool True when the element is present and allowed: its content
      *              is to be judged.
      */
     private function checkUsage(
-        SegmentOccurrence|UnplacedSegment $item,
+        Element $element,
         Usage $usage,
         Presence $presence,
-        string $label,
-        Location $location
+        string $label
     ): bool {
         if ($presence === Presence::NotPresent) {
-            $this->record($item, $usage === Usage::Required
-                ? $this->newCheck($item, 'Required element', false, "$label is required.", FindingType::RequiredAbsent, $location)
-                : $this->newCheck($item, 'Usage', true, "$label usage is {$usage->value}; absent.", null, $location));
+            $this->record($element, $usage === Usage::Required
+                ? $this->newCheck($element, 'Required element', false, "$label is required.", FindingType::RequiredAbsent)
+                : $this->newCheck($element, 'Usage', true, "$label usage is {$usage->value}; absent.", null));
 
             return false;
         }
 
         if ($usage === Usage::NotSupported) {
-            $this->record($item, $this->newCheck($item, 'Element not allowed', false, "$label is not allowed.", FindingType::NotAllowedPresent, $location));
+            $this->record($element, $this->newCheck($element, 'Element not allowed', false, "$label is not allowed.", FindingType::NotAllowedPresent));
 
             return false;
         }
@@ -705,7 +651,7 @@ final class ContentChecker
                 "$label usage is {$usage->value}: the condition is not evaluated."],
             default => ['Usage', null, "$label usage is {$usage->value}."],
         };
-        $this->record($item, $this->newCheck($item, $type, $finding !== FindingType::WithdrawnPresent, $description, $finding, $location));
+        $this->record($element, $this->newCheck($element, $type, $finding !== FindingType::WithdrawnPresent, $description, $finding));
 
         return true;
     }
@@ -736,20 +682,18 @@ final class ContentChecker
      * The minimum is judged for an R field only: for C and CE it depends on
      * a condition that is not evaluated, and O, RE, B, W have a minimum of 0.
      *
-     * @param SegmentOccurrence|UnplacedSegment $item
+     * @param Element $element The element checked.
      * @param SegmentField $field
      * @param int $count Repetitions received (at least 1).
      * @param string $label
-     * @param Location $location Location of the field.
      *
      * @return void
      */
     private function checkRepetitionCount(
-        SegmentOccurrence|UnplacedSegment $item,
+        Element $element,
         SegmentField $field,
         int $count,
-        string $label,
-        Location $location
+        string $label
     ): void {
         $cardinality = $field->cardinality;
         $written = $cardinality->toString();
@@ -762,41 +706,38 @@ final class ContentChecker
             default => null,
         };
 
-        $this->record($item, $description === null
-            ? $this->newCheck($item, 'Cardinality', true, "$label cardinality is $written. Found $count time(s).", null, $location)
-            : $this->newCheck($item, 'Cardinality', false, $description, FindingType::Cardinality, $location));
+        $this->record($element, $description === null
+            ? $this->newCheck($element, 'Cardinality', true, "$label cardinality is $written. Found $count time(s).", null)
+            : $this->newCheck($element, 'Cardinality', false, $description, FindingType::Cardinality));
     }
 
     /**
      * Check the HL7 length of a Raw value against a maximum length.
      *
-     * @param SegmentOccurrence|UnplacedSegment $item
+     * @param Element $element The element checked.
      * @param string $raw Raw value of the element.
      * @param int $maxLength
      * @param string $label
-     * @param Location $location
      *
      * @return void
      */
     private function checkLength(
-        SegmentOccurrence|UnplacedSegment $item,
+        Element $element,
         string $raw,
         int $maxLength,
-        string $label,
-        Location $location
+        string $label
     ): void {
         $length = $this->message->getEscapeSequences()->length($raw);
         $result = $length <= $maxLength;
 
-        $this->record($item, $this->newCheck(
-            $item,
+        $this->record($element, $this->newCheck(
+            $element,
             'Length',
             $result,
             $result
                 ? "$label length ($length) does not exceed the length defined in the message profile ($maxLength)."
                 : "$label length ($length) exceeds the length defined in the message profile ($maxLength).",
-            $result ? null : FindingType::Length,
-            $location
+            $result ? null : FindingType::Length
         ));
     }
 
@@ -804,22 +745,20 @@ final class ContentChecker
      * Check a leaf (a primitive value): its escape sequences, then its data
      * type and its table.
      *
-     * @param SegmentOccurrence|UnplacedSegment $item
+     * @param Element $element The element checked.
      * @param string $dataType Primitive data type of the leaf.
      * @param SubComponent|null $leaf
      * @param LeafTable $table Table to check the leaf against.
      * @param string $label
-     * @param Location $location Location of the element the leaf belongs to.
      *
      * @return void
      */
     private function checkLeaf(
-        SegmentOccurrence|UnplacedSegment $item,
+        Element $element,
         string $dataType,
         ?SubComponent $leaf,
         LeafTable $table,
-        string $label,
-        Location $location
+        string $label
     ): void {
         // The data type of a varies value (OBX-5) is given by another field:
         // it cannot be judged against "varies".
@@ -828,14 +767,14 @@ final class ContentChecker
         }
 
         $raw = $leaf->getRawValue();
-        $this->checkEscapes($item, $dataType, $raw, $label, $location);
+        $this->checkEscapes($element, $dataType, $raw, $label);
         if ($raw === '') {
             return;
         }
 
         $value = $leaf->getDecodedValue();
-        $this->checkDataType($item, $dataType, $raw, $value, $label, $location);
-        $this->checkTable($item, $table, $value, $label, $location);
+        $this->checkDataType($element, $dataType, $raw, $value, $label);
+        $this->checkTable($element, $table, $value, $label);
     }
 
     /**
@@ -843,20 +782,18 @@ final class ContentChecker
      * data type. Recorded only when the Raw value holds the escape character:
      * a value without it has no sequence to judge.
      *
-     * @param SegmentOccurrence|UnplacedSegment $item
+     * @param Element $element The element checked.
      * @param string $dataType Primitive data type of the leaf.
      * @param string $raw Raw value of the leaf.
      * @param string $label
-     * @param Location $location
      *
      * @return void
      */
     private function checkEscapes(
-        SegmentOccurrence|UnplacedSegment $item,
+        Element $element,
         string $dataType,
         string $raw,
-        string $label,
-        Location $location
+        string $label
     ): void {
         $escapeChar = $this->message->getEscapeChar();
         if ($escapeChar === '' || !str_contains($raw, $escapeChar)) {
@@ -866,18 +803,18 @@ final class ContentChecker
         $scan = $this->message->getEscapeSequences()->scan($raw);
 
         $malformed = $scan->malformed;
-        $this->record($item, $malformed === []
-            ? $this->newCheck($item, 'Escape', true, "$label escape sequences are well formed.", null, $location)
-            : $this->newCheck($item, 'Escape', false,
+        $this->record($element, $malformed === []
+            ? $this->newCheck($element, 'Escape', true, "$label escape sequences are well formed.", null)
+            : $this->newCheck($element, 'Escape', false,
                 "$label has malformed escape sequence(s): " . implode(', ', $malformed) . '.',
-                FindingType::EscapeMalformed, $location));
+                FindingType::EscapeMalformed));
 
         $notAllowed = $this->escapePolicy->notAllowed($scan, $dataType);
-        $this->record($item, $notAllowed === []
-            ? $this->newCheck($item, 'Escape', true, "$label escape sequences are allowed in data type $dataType.", null, $location)
-            : $this->newCheck($item, 'Escape', false,
+        $this->record($element, $notAllowed === []
+            ? $this->newCheck($element, 'Escape', true, "$label escape sequences are allowed in data type $dataType.", null)
+            : $this->newCheck($element, 'Escape', false,
                 "$label has escape sequence(s) not allowed in data type $dataType: " . implode(', ', $notAllowed) . '.',
-                FindingType::EscapeNotAllowed, $location));
+                FindingType::EscapeNotAllowed));
     }
 
     /**
@@ -885,79 +822,75 @@ final class ContentChecker
      * characters (an ID or an IS is also checked against its table), any
      * other type by the validator of the type on its Decoded value.
      *
-     * @param SegmentOccurrence|UnplacedSegment $item
+     * @param Element $element The element checked.
      * @param string $dataType Primitive data type of the leaf.
      * @param string $raw Raw value, not empty.
      * @param string $value Decoded value.
      * @param string $label
-     * @param Location $location
      *
      * @return void
      */
     private function checkDataType(
-        SegmentOccurrence|UnplacedSegment $item,
+        Element $element,
         string $dataType,
         string $raw,
         string $value,
-        string $label,
-        Location $location
+        string $label
     ): void {
         if (in_array($dataType, DisplayableText::DATA_TYPES, true)) {
             $controls = $this->displayable->controlCharacters($this->message->getEscapeSequences()->text($raw));
-            $this->record($item, $controls === []
-                ? $this->newCheck($item, 'Datatype', true, "$label value has displayable characters only ($dataType).", null, $location)
-                : $this->newCheck($item, 'Datatype', false,
+            $this->record($element, $controls === []
+                ? $this->newCheck($element, 'Datatype', true, "$label value has displayable characters only ($dataType).", null)
+                : $this->newCheck($element, 'Datatype', false,
                     "$label value has control character(s) " . implode(', ', $controls) . ", not allowed in data type $dataType.",
-                    FindingType::Datatype, $location));
+                    FindingType::Datatype));
 
             return;
         }
 
         $validator = $this->validators->get($dataType);
         if ($validator === null) {
-            $this->record($item, $this->newCheck($item, 'Datatype', true,
+            $this->record($element, $this->newCheck($element, 'Datatype', true,
                 "$label data type is $dataType: no validator, value not checked.",
-                FindingType::NoDatatypeValidator, $location));
+                FindingType::NoDatatypeValidator));
 
             return;
         }
 
         $reason = $validator->check($value);
-        $this->record($item, $reason === null
-            ? $this->newCheck($item, 'Datatype', true, "$label value is a valid $dataType.", null, $location)
-            : $this->newCheck($item, 'Datatype', false, "$label value is not a valid $dataType: $reason",
-                FindingType::Datatype, $location));
+        $this->record($element, $reason === null
+            ? $this->newCheck($element, 'Datatype', true, "$label value is a valid $dataType.", null)
+            : $this->newCheck($element, 'Datatype', false, "$label value is not a valid $dataType: $reason",
+                FindingType::Datatype));
     }
 
     /**
      * Check the Decoded value of a leaf against its table.
      *
-     * @param SegmentOccurrence|UnplacedSegment $item
+     * @param Element $element The element checked.
      * @param LeafTable $table
      * @param string $value Decoded value, not empty.
      * @param string $label
-     * @param Location $location
      *
      * @return void
      */
     private function checkTable(
-        SegmentOccurrence|UnplacedSegment $item,
+        Element $element,
         LeafTable $table,
         string $value,
-        string $label,
-        Location $location
+        string $label
     ): void {
         if ($table->id === null) {
             if ($table->codingSystem === null) {
                 return;
             }
-            $this->record($item, $table->codedType === 'CNE' && $this->tables->isLocalCodingSystem($table->codingSystem)
-                ? $this->newCheck($item, 'Table', false,
+            $this->record($element, $table->codedType === 'CNE' && $this->tables->isLocalCodingSystem($table->codingSystem)
+                ? $this->newCheck($element, 'Table', false,
                     "$label value ($value) has the local coding system '{$table->codingSystem}': a CNE allows no local value.",
-                    FindingType::TableClosed, $location)
-                : $this->newCheck($item, 'Table', true,
+                    FindingType::TableClosed)
+                : $this->newCheck($element, 'Table', true,
                     "$label value ($value) not checked: coding system '{$table->codingSystem}' is not a table of the profile.",
-                    null, $location));
+                    null));
 
             return;
         }
@@ -966,10 +899,10 @@ final class ContentChecker
         $source = $table->codingSystem === null ? '' : " (coding system '{$table->codingSystem}')";
         $definition = $this->directory->table($id);
         if ($definition === null || $definition->codes === []) {
-            $this->record($item, $this->newCheck($item, 'Table', true,
+            $this->record($element, $this->newCheck($element, 'Table', true,
                 "$label value ($value) not checked: table $id$source "
                     . ($definition === null ? 'is not in the profile.' : 'has no codes in the profile.'),
-                FindingType::TableUnavailable, $location));
+                FindingType::TableUnavailable));
 
             return;
         }
@@ -978,8 +911,8 @@ final class ContentChecker
         $rules = $this->directory->rules;
 
         if ($this->tables->contains($definition, $value)) {
-            $this->record($item, $this->newCheck($item, 'Table', true,
-                "$label value ($value) exists in table $id$source ($kind).", null, $location));
+            $this->record($element, $this->newCheck($element, 'Table', true,
+                "$label value ($value) exists in table $id$source ($kind).", null));
 
             return;
         }
@@ -988,14 +921,14 @@ final class ContentChecker
         $cwe = $table->codedType === 'CWE';
 
         if (!$cne && $rules->acceptsLocalCodes($id) && preg_match('/^Z[A-Z0-9_]*$/', $value) === 1) {
-            $this->record($item, $this->newCheck($item, 'Table', true,
-                "$label value ($value) accepted as a local code of table $id$source ($kind).", null, $location));
+            $this->record($element, $this->newCheck($element, 'Table', true,
+                "$label value ($value) accepted as a local code of table $id$source ($kind).", null));
 
             return;
         }
 
         $closed = $rules->isClosedTable($id);
-        $this->record($item, $this->newCheck($item, 'Table', false,
+        $this->record($element, $this->newCheck($element, 'Table', false,
             "$label value ($value) not in table $id$source ($kind" . match (true) {
                 $cne    => ', closed by the CNE data type',
                 $closed => ', closed by the profile',
@@ -1007,8 +940,7 @@ final class ContentChecker
                 $cwe                                  => FindingType::TableUser,
                 $definition->type === TableType::HL7  => FindingType::TableHL7,
                 default                               => FindingType::TableUser,
-            },
-            $location));
+            }));
     }
 
     /**
@@ -1092,69 +1024,29 @@ final class ContentChecker
     }
 
     /**
-     * Build a check on an element of a segment, with the positions of the segment.
+     * Build a check on an element of a segment, with the positions of the
+     * element and of its segment.
      *
-     * @param SegmentOccurrence|UnplacedSegment $item
+     * @param Element $element
      * @param string $type TestReport type.
      * @param bool $result
      * @param string $description
      * @param FindingType|null $finding
-     * @param Location $location
      *
      * @return Check
      */
     private function newCheck(
-        SegmentOccurrence|UnplacedSegment $item,
+        Element $element,
         string $type,
         bool $result,
         string $description,
-        ?FindingType $finding,
-        Location $location
+        ?FindingType $finding
     ): Check {
+        $item = $element->segment;
+
         return new Check(
-            $type, $result, $description, $finding, $location,
+            $type, $result, $description, $finding, $element->location,
             $item->path === '' ? null : $item->path, $item->position
-        );
-    }
-
-    /**
-     * Location of a field, or of one of its repetitions, in a segment element.
-     *
-     * @param SegmentOccurrence|UnplacedSegment $item
-     * @param int $field Field position (1-based).
-     * @param int|null $repetition Repetition (1-based); null for the whole field.
-     *
-     * @return Location
-     */
-    private function location(SegmentOccurrence|UnplacedSegment $item, int $field, ?int $repetition = null): Location
-    {
-        return new Location(
-            $item->segment->getName(),
-            $this->profiled->rankOf($item->position),
-            $field,
-            $repetition
-        );
-    }
-
-    /**
-     * Location of a component of a repetition, or of a sub-component of a
-     * component.
-     *
-     * @param Location $location Location of the repetition, or of the component.
-     * @param int|null $component Component position (1-based); null to keep that of $location.
-     * @param int|null $subComponent Sub-component position (1-based).
-     *
-     * @return Location
-     */
-    private static function locate(Location $location, ?int $component, ?int $subComponent = null): Location
-    {
-        return new Location(
-            $location->segment,
-            $location->segmentRank,
-            $location->field,
-            $location->repetition,
-            $component ?? $location->component,
-            $subComponent
         );
     }
 }
