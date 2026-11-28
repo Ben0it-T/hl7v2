@@ -12,10 +12,7 @@ use PHPUnit\Framework\TestCase;
 
 final class FindingTest extends TestCase
 {
-    private const PROFILES = [
-        __DIR__ . '/../../../profiles',
-        __DIR__ . '/../../../profiles-next',
-    ];
+    private const PROFILES = __DIR__ . '/../../../profiles';
 
     public function testFindingOnAnElement(): void
     {
@@ -71,10 +68,8 @@ final class FindingTest extends TestCase
      */
     public static function rulesFiles(): iterable
     {
-        foreach (self::PROFILES as $profiles) {
-            foreach (glob($profiles . '/json-*/rules.json') ?: [] as $file) {
-                yield basename($profiles) . '/' . basename(dirname($file)) => [$file];
-            }
+        foreach (glob(self::PROFILES . '/json-*/rules.json') ?: [] as $file) {
+            yield basename(dirname($file)) => [$file];
         }
     }
 

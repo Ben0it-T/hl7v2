@@ -1,0 +1,170 @@
+{
+    "ADT_A03": {
+        "elements": [
+            {
+                "segment": "MSH",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "SFT",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "EVN",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "PID",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "PD1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "ROL",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "NK1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "PV1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "PV2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "ROL",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "DB1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "AL1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "DG1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "DRG",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "group": "PROCEDURE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "OBX",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "GT1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "group": "INSURANCE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "ACC",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "PDA",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "PROCEDURE": {
+        "elements": [
+            {
+                "segment": "PR1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "ROL",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "INSURANCE": {
+        "elements": [
+            {
+                "segment": "IN1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "IN2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "IN3",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "ROL",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    }
+}

@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class CheckRecorderTest extends TestCase
 {
-    private const PROFILES = __DIR__ . '/../../../profiles-next';
+    private const PROFILES = __DIR__ . '/../../../profiles';
 
     public function testPassedCheckGivesOnlyATestReportEntry(): void
     {

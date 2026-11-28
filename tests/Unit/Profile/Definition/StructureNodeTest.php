@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class StructureNodeTest extends TestCase
 {
-    private const PROFILES = __DIR__ . '/../../../../profiles-next';
+    private const PROFILES = __DIR__ . '/../../../../profiles';
 
     public function testSegment(): void
     {

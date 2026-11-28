@@ -86,7 +86,7 @@ final class HL7ExampleCorpusTest extends CorpusTestCase
             return $this->validateMessage($case);
         } catch (HL7Exception $e) {
             if (preg_match('/^(Profile not found|Message structure not found)/', $e->getMessage()) === 1) {
-                $this->markTestSkipped($e->getMessage() . ' (no profile in profiles-next/json-' . $case->profileId . ').');
+                $this->markTestSkipped($e->getMessage() . ' (no profile in profiles/json-' . $case->profileId . ').');
             }
             throw $e;
         }

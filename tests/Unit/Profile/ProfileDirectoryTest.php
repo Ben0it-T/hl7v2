@@ -15,11 +15,11 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Loader of the normalized profile format: the real
- * directories of profiles-next/, and forged directories for format errors.
+ * directories of profiles/, and forged directories for format errors.
  */
 final class ProfileDirectoryTest extends TestCase
 {
-    private const PROFILES = __DIR__ . '/../../../profiles-next';
+    private const PROFILES = __DIR__ . '/../../../profiles';
 
     private ?string $forged = null;
 

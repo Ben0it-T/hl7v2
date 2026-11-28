@@ -10,7 +10,7 @@ A profile directory describes the messages that can be validated for one HL7 ver
 
 A profile directory is self-contained: it never refers to another profile directory.
 
-> **Transition.** The format described here is generated in `profiles-next/json-<v>/` (not versioned). The current `profiles/json-<v>/` directories keep the previous format until the new validator replaces the current one.
+The JSON profiles (`json-<v>/`) are versioned. The XML profiles (`xml-<v>/`, produced by `scripts/07-create-xml-profile.php` for Gazelle and HAPI) are not: run the script to produce them.
 
 ## Files
 

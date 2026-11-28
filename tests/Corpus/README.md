@@ -97,12 +97,12 @@ The test compares every expected difference with the actual one, in order: locat
 
 ## Snapshots
 
-Each suite also compares the outputs of the validator, through the facade (`HL7Message::validateWithProfile()`, on the profiles of `profiles-next/`), with snapshots, so that any change of behaviour during the redesign is seen and reviewed.
+Each suite also compares the outputs of the validator, through the facade (`HL7Message::validateWithProfile()`, on the profiles of `profiles/`), with snapshots, so that any change of behaviour during the redesign is seen and reviewed.
 Snapshots record what the code does; `expected` and `knownBug` record what the specification requires.
 
 | Cases | Directory | Outputs |
 |---|---|---|
-| Messages | `snapshots/messages/<id>/` | `test-report.json`, `findings-next.json` (every finding, Infos included), `validation-report.json`, `profiled-message.json`, `message.hl7`, `structural.xml`, `datatype.xml`; `findings.json` holds the findings of the former validator, kept as a frozen reference |
+| Messages | `snapshots/messages/<id>/` | `test-report.json`, `findings.json` (every finding, Infos included), `validation-report.json`, `profiled-message.json`, `message.hl7`, `structural.xml`, `datatype.xml` |
 | Fragments | `snapshots/fragments/json-<profile>/<datatype>/<n>/` | `test-report.json`, restricted to the entries of the injected field |
 | Comparisons | `snapshots/comparisons/<id>/` | `differences.json` (compared paths and differences) |
 | HL7 examples | `hl7-examples/snapshots/<id>/` (local) | same as messages |

@@ -1,0 +1,4472 @@
+{
+    "AD": {
+        "components": [
+            {
+                "component": "AD.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "street address (ST)"
+            },
+            {
+                "component": "AD.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "other designation"
+            },
+            {
+                "component": "AD.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "city"
+            },
+            {
+                "component": "AD.4",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "state or province"
+            },
+            {
+                "component": "AD.5",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "zip or postal code"
+            },
+            {
+                "component": "AD.6",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0399",
+                "longName": "country"
+            },
+            {
+                "component": "AD.7",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0190",
+                "longName": "address type"
+            },
+            {
+                "component": "AD.8",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "other geographic designation"
+            }
+        ]
+    },
+    "AUI": {
+        "components": [
+            {
+                "component": "AUI.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "authorization number"
+            },
+            {
+                "component": "AUI.2",
+                "dataType": "DT",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "date"
+            },
+            {
+                "component": "AUI.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "source"
+            }
+        ]
+    },
+    "CCD": {
+        "components": [
+            {
+                "component": "CCD.1",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0100",
+                "longName": "when to charge code"
+            },
+            {
+                "component": "CCD.2",
+                "dataType": "TS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "date/time"
+            }
+        ]
+    },
+    "CCP": {
+        "components": [
+            {
+                "component": "CCP.1",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "channel calibration sensitivity correction factor"
+            },
+            {
+                "component": "CCP.2",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "channel calibration baseline"
+            },
+            {
+                "component": "CCP.3",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "channel calibration time skew"
+            }
+        ]
+    },
+    "CD": {
+        "components": [
+            {
+                "component": "CD.1",
+                "dataType": "WVI",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "channel identifier"
+            },
+            {
+                "component": "CD.2",
+                "dataType": "WVS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "waveform source"
+            },
+            {
+                "component": "CD.3",
+                "dataType": "CSU",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "channel sensitivity/units"
+            },
+            {
+                "component": "CD.4",
+                "dataType": "CCP",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "channel calibration parameters"
+            },
+            {
+                "component": "CD.5",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "sampling frequency"
+            },
+            {
+                "component": "CD.6",
+                "dataType": "NR",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "minimum/maximum data values"
+            }
+        ]
+    },
+    "CE": {
+        "components": [
+            {
+                "component": "CE.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "identifier (ST)"
+            },
+            {
+                "component": "CE.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "text"
+            },
+            {
+                "component": "CE.3",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0396",
+                "longName": "name of coding system"
+            },
+            {
+                "component": "CE.4",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "alternate identifier (ST)"
+            },
+            {
+                "component": "CE.5",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "alternate text"
+            },
+            {
+                "component": "CE.6",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0396",
+                "longName": "name of alternate coding system"
+            }
+        ]
+    },
+    "CF": {
+        "components": [
+            {
+                "component": "CF.1",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "identifier (ID)"
+            },
+            {
+                "component": "CF.2",
+                "dataType": "FT",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "formatted text"
+            },
+            {
+                "component": "CF.3",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0396",
+                "longName": "name of coding system"
+            },
+            {
+                "component": "CF.4",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "alternate identifier (ID)"
+            },
+            {
+                "component": "CF.5",
+                "dataType": "FT",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "alternate formatted text"
+            },
+            {
+                "component": "CF.6",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0396",
+                "longName": "name of alternate coding system"
+            }
+        ]
+    },
+    "CK": {
+        "components": [
+            {
+                "component": "CK.1",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "ID number (NM)"
+            },
+            {
+                "component": "CK.2",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "check digit (NM)"
+            },
+            {
+                "component": "CK.3",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0061",
+                "longName": "code identifying the check digit scheme employed"
+            },
+            {
+                "component": "CK.4",
+                "dataType": "HD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0363",
+                "longName": "assigning authority"
+            }
+        ]
+    },
+    "CN": {
+        "components": [
+            {
+                "component": "CN.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "ID number (ST)"
+            },
+            {
+                "component": "CN.2",
+                "dataType": "FN",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "family name"
+            },
+            {
+                "component": "CN.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "given name"
+            },
+            {
+                "component": "CN.4",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "second and further given names or initials thereof"
+            },
+            {
+                "component": "CN.5",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "suffix (e.g., JR or III)"
+            },
+            {
+                "component": "CN.6",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "prefix (e.g., DR)"
+            },
+            {
+                "component": "CN.7",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0360",
+                "longName": "degree (e.g., MD)"
+            },
+            {
+                "component": "CN.8",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0297",
+                "longName": "source table"
+            },
+            {
+                "component": "CN.9",
+                "dataType": "HD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "assigning authority"
+            }
+        ]
+    },
+    "CNE": {
+        "components": [
+            {
+                "component": "CNE.1",
+                "dataType": "ST",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "identifier (ST)"
+            },
+            {
+                "component": "CNE.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "text"
+            },
+            {
+                "component": "CNE.3",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0396",
+                "longName": "name of coding system"
+            },
+            {
+                "component": "CNE.4",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "alternate identifier (ST)"
+            },
+            {
+                "component": "CNE.5",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "alternate text"
+            },
+            {
+                "component": "CNE.6",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0396",
+                "longName": "name of alternate coding system"
+            },
+            {
+                "component": "CNE.7",
+                "dataType": "ST",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "coding system version ID"
+            },
+            {
+                "component": "CNE.8",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "alternate coding system version ID"
+            },
+            {
+                "component": "CNE.9",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "original text"
+            }
+        ]
+    },
+    "CNN": {
+        "components": [
+            {
+                "component": "CNN.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "ID number (ST)"
+            },
+            {
+                "component": "CNN.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "family name"
+            },
+            {
+                "component": "CNN.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "given name"
+            },
+            {
+                "component": "CNN.4",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "second and further given names or initials thereof"
+            },
+            {
+                "component": "CNN.5",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "suffix (e.g., JR or III)"
+            },
+            {
+                "component": "CNN.6",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "prefix (e.g., DR)"
+            },
+            {
+                "component": "CNN.7",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0360",
+                "longName": "degree (e.g., MD)"
+            },
+            {
+                "component": "CNN.8",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0297",
+                "longName": "source table"
+            },
+            {
+                "component": "CNN.9",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0363",
+                "longName": "assigning authority namespace ID"
+            },
+            {
+                "component": "CNN.10",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "assigning authority universal ID"
+            },
+            {
+                "component": "CNN.11",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0301",
+                "longName": "assigning authority universal ID type"
+            }
+        ]
+    },
+    "CP": {
+        "components": [
+            {
+                "component": "CP.1",
+                "dataType": "MO",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "price"
+            },
+            {
+                "component": "CP.2",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0205",
+                "longName": "price type"
+            },
+            {
+                "component": "CP.3",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "from value"
+            },
+            {
+                "component": "CP.4",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "to value"
+            },
+            {
+                "component": "CP.5",
+                "dataType": "CE",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "range units"
+            },
+            {
+                "component": "CP.6",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0298",
+                "longName": "range type"
+            }
+        ]
+    },
+    "CQ": {
+        "components": [
+            {
+                "component": "CQ.1",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "quantity"
+            },
+            {
+                "component": "CQ.2",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "units"
+            }
+        ]
+    },
+    "CSU": {
+        "components": [
+            {
+                "component": "CSU.1",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "channel sensitivity"
+            },
+            {
+                "component": "CSU.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "unit of measure identifier"
+            },
+            {
+                "component": "CSU.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "unit of measure description"
+            },
+            {
+                "component": "CSU.4",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "unit of measure coding system"
+            },
+            {
+                "component": "CSU.5",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "alternate unit of measure identifier"
+            },
+            {
+                "component": "CSU.6",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "alternate unit of measure description"
+            },
+            {
+                "component": "CSU.7",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "alternate unit of measure coding system"
+            }
+        ]
+    },
+    "CWE": {
+        "components": [
+            {
+                "component": "CWE.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "identifier (ST)"
+            },
+            {
+                "component": "CWE.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "text"
+            },
+            {
+                "component": "CWE.3",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0396",
+                "longName": "name of coding system"
+            },
+            {
+                "component": "CWE.4",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "alternate identifier (ST)"
+            },
+            {
+                "component": "CWE.5",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "alternate text"
+            },
+            {
+                "component": "CWE.6",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0396",
+                "longName": "name of alternate coding system"
+            },
+            {
+                "component": "CWE.7",
+                "dataType": "ST",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "coding system version ID"
+            },
+            {
+                "component": "CWE.8",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "alternate coding system version ID"
+            },
+            {
+                "component": "CWE.9",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "original text"
+            }
+        ]
+    },
+    "CX": {
+        "components": [
+            {
+                "component": "CX.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "ID"
+            },
+            {
+                "component": "CX.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "check digit (ST)"
+            },
+            {
+                "component": "CX.3",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0061",
+                "longName": "code identifying the check digit scheme employed"
+            },
+            {
+                "component": "CX.4",
+                "dataType": "HD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "assigning authority"
+            },
+            {
+                "component": "CX.5",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0203",
+                "longName": "identifier type code (ID)"
+            },
+            {
+                "component": "CX.6",
+                "dataType": "HD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "assigning facility"
+            },
+            {
+                "component": "CX.7",
+                "dataType": "DT",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "effective date (DT)"
+            },
+            {
+                "component": "CX.8",
+                "dataType": "DT",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "expiration date"
+            }
+        ]
+    },
+    "DDI": {
+        "components": [
+            {
+                "component": "DDI.1",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "delay days"
+            },
+            {
+                "component": "DDI.2",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "amount"
+            },
+            {
+                "component": "DDI.3",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "number of days"
+            }
+        ]
+    },
+    "DIN": {
+        "components": [
+            {
+                "component": "DIN.1",
+                "dataType": "TS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "date"
+            },
+            {
+                "component": "DIN.2",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "institution name"
+            }
+        ]
+    },
+    "DLD": {
+        "components": [
+            {
+                "component": "DLD.1",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "discharge location"
+            },
+            {
+                "component": "DLD.2",
+                "dataType": "TS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "effective date"
+            }
+        ]
+    },
+    "DLN": {
+        "components": [
+            {
+                "component": "DLN.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "license number"
+            },
+            {
+                "component": "DLN.2",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0333",
+                "longName": "Issuing State, province, country"
+            },
+            {
+                "component": "DLN.3",
+                "dataType": "DT",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "expiration date"
+            }
+        ]
+    },
+    "DLT": {
+        "components": [
+            {
+                "component": "DLT.1",
+                "dataType": "NR",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "Range"
+            },
+            {
+                "component": "DLT.2",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "numeric threshold"
+            },
+            {
+                "component": "DLT.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "change computation"
+            },
+            {
+                "component": "DLT.4",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "length of time-days"
+            }
+        ]
+    },
+    "DR": {
+        "components": [
+            {
+                "component": "DR.1",
+                "dataType": "TS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "range start date/time"
+            },
+            {
+                "component": "DR.2",
+                "dataType": "TS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "range end date/time"
+            }
+        ]
+    },
+    "DT": {
+        "primitive": true
+    },
+    "DTM": {
+        "primitive": true
+    },
+    "DTN": {
+        "components": [
+            {
+                "component": "DTN.1",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0149",
+                "longName": "day type"
+            },
+            {
+                "component": "DTN.2",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "number of days"
+            }
+        ]
+    },
+    "ED": {
+        "components": [
+            {
+                "component": "ED.1",
+                "dataType": "HD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "source application"
+            },
+            {
+                "component": "ED.2",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0191",
+                "longName": "type of data"
+            },
+            {
+                "component": "ED.3",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0291",
+                "longName": "data subtype"
+            },
+            {
+                "component": "ED.4",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0299",
+                "longName": "encoding"
+            },
+            {
+                "component": "ED.5",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "data"
+            }
+        ]
+    },
+    "EI": {
+        "components": [
+            {
+                "component": "EI.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "entity identifier"
+            },
+            {
+                "component": "EI.2",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0363",
+                "longName": "namespace ID"
+            },
+            {
+                "component": "EI.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "universal ID"
+            },
+            {
+                "component": "EI.4",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0301",
+                "longName": "universal ID type"
+            }
+        ]
+    },
+    "EIP": {
+        "components": [
+            {
+                "component": "EIP.1",
+                "dataType": "EI",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "parent's placer order number"
+            },
+            {
+                "component": "EIP.2",
+                "dataType": "EI",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "parent's filler order number"
+            }
+        ]
+    },
+    "ELD": {
+        "components": [
+            {
+                "component": "ELD.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "segment ID"
+            },
+            {
+                "component": "ELD.2",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "sequence"
+            },
+            {
+                "component": "ELD.3",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "field position"
+            },
+            {
+                "component": "ELD.4",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "code identifying error"
+            }
+        ]
+    },
+    "FC": {
+        "components": [
+            {
+                "component": "FC.1",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0064",
+                "longName": "Financial Class"
+            },
+            {
+                "component": "FC.2",
+                "dataType": "TS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "Effective Date (TS)"
+            }
+        ]
+    },
+    "FN": {
+        "components": [
+            {
+                "component": "FN.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "surname"
+            },
+            {
+                "component": "FN.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "own surname prefix"
+            },
+            {
+                "component": "FN.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "own surname"
+            },
+            {
+                "component": "FN.4",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "surname prefix from partner/spouse"
+            },
+            {
+                "component": "FN.5",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "surname from partner/spouse"
+            }
+        ]
+    },
+    "FT": {
+        "primitive": true
+    },
+    "HD": {
+        "components": [
+            {
+                "component": "HD.1",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0300",
+                "longName": "namespace ID"
+            },
+            {
+                "component": "HD.2",
+                "dataType": "ST",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "universal ID"
+            },
+            {
+                "component": "HD.3",
+                "dataType": "ID",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0301",
+                "longName": "universal ID type"
+            }
+        ]
+    },
+    "ID": {
+        "primitive": true
+    },
+    "IS": {
+        "primitive": true
+    },
+    "JCC": {
+        "components": [
+            {
+                "component": "JCC.1",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0327",
+                "longName": "job code"
+            },
+            {
+                "component": "JCC.2",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0328",
+                "longName": "job class"
+            }
+        ]
+    },
+    "LA1": {
+        "components": [
+            {
+                "component": "LA1.1",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "point of care (IS)"
+            },
+            {
+                "component": "LA1.2",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0303",
+                "longName": "room"
+            },
+            {
+                "component": "LA1.3",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0304",
+                "longName": "bed"
+            },
+            {
+                "component": "LA1.4",
+                "dataType": "HD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "facility (HD)"
+            },
+            {
+                "component": "LA1.5",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0306",
+                "longName": "location status"
+            },
+            {
+                "component": "LA1.6",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0305",
+                "longName": "patient location type"
+            },
+            {
+                "component": "LA1.7",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0307",
+                "longName": "building"
+            },
+            {
+                "component": "LA1.8",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0308",
+                "longName": "floor"
+            },
+            {
+                "component": "LA1.9",
+                "dataType": "AD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "address"
+            }
+        ]
+    },
+    "LA2": {
+        "components": [
+            {
+                "component": "LA2.1",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "point of care (IS)"
+            },
+            {
+                "component": "LA2.2",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0303",
+                "longName": "room"
+            },
+            {
+                "component": "LA2.3",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0304",
+                "longName": "bed"
+            },
+            {
+                "component": "LA2.4",
+                "dataType": "HD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "facility (HD)"
+            },
+            {
+                "component": "LA2.5",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0306",
+                "longName": "location status"
+            },
+            {
+                "component": "LA2.6",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0305",
+                "longName": "patient location type"
+            },
+            {
+                "component": "LA2.7",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0307",
+                "longName": "building"
+            },
+            {
+                "component": "LA2.8",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0308",
+                "longName": "floor"
+            },
+            {
+                "component": "LA2.9",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "street address (ST)"
+            },
+            {
+                "component": "LA2.10",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "other designation"
+            },
+            {
+                "component": "LA2.11",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "city"
+            },
+            {
+                "component": "LA2.12",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "state or province"
+            },
+            {
+                "component": "LA2.13",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "zip or postal code"
+            },
+            {
+                "component": "LA2.14",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0399",
+                "longName": "country"
+            },
+            {
+                "component": "LA2.15",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0190",
+                "longName": "address type"
+            },
+            {
+                "component": "LA2.16",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "other geographic designation"
+            }
+        ]
+    },
+    "MA": {
+        "components": [
+            {
+                "component": "MA.1",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "sample 1 from channel 1"
+            },
+            {
+                "component": "MA.2",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "sample 1 from channel 2"
+            },
+            {
+                "component": "MA.3",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "sample 1 from channel 3"
+            },
+            {
+                "component": "MA.4",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "sample 1 from channel 4"
+            },
+            {
+                "component": "MA.5",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "sample 1 from channel 5"
+            },
+            {
+                "component": "MA.6",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "sample 1 from channel 6"
+            }
+        ]
+    },
+    "MO": {
+        "components": [
+            {
+                "component": "MO.1",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "quantity"
+            },
+            {
+                "component": "MO.2",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "denomination"
+            }
+        ]
+    },
+    "MOC": {
+        "components": [
+            {
+                "component": "MOC.1",
+                "dataType": "MO",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "dollar amount"
+            },
+            {
+                "component": "MOC.2",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "charge code"
+            }
+        ]
+    },
+    "MOP": {
+        "components": [
+            {
+                "component": "MOP.1",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0148",
+                "longName": "money or percentage indicator"
+            },
+            {
+                "component": "MOP.2",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "money or percentage quantity"
+            }
+        ]
+    },
+    "MSG": {
+        "components": [
+            {
+                "component": "MSG.1",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0076",
+                "longName": "message type"
+            },
+            {
+                "component": "MSG.2",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0003",
+                "longName": "trigger event"
+            },
+            {
+                "component": "MSG.3",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0354",
+                "longName": "message structure"
+            }
+        ]
+    },
+    "NA": {
+        "components": [
+            {
+                "component": "NA.1",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "value1"
+            },
+            {
+                "component": "NA.2",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "value2"
+            },
+            {
+                "component": "NA.3",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "value3"
+            },
+            {
+                "component": "NA.4",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "value4"
+            }
+        ]
+    },
+    "NDL": {
+        "components": [
+            {
+                "component": "NDL.1",
+                "dataType": "CN",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "name"
+            },
+            {
+                "component": "NDL.2",
+                "dataType": "TS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "start date/time"
+            },
+            {
+                "component": "NDL.3",
+                "dataType": "TS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "end date/time"
+            },
+            {
+                "component": "NDL.4",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "point of care (IS)"
+            },
+            {
+                "component": "NDL.5",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0303",
+                "longName": "room"
+            },
+            {
+                "component": "NDL.6",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0304",
+                "longName": "bed"
+            },
+            {
+                "component": "NDL.7",
+                "dataType": "HD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "facility (HD)"
+            },
+            {
+                "component": "NDL.8",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0306",
+                "longName": "location status"
+            },
+            {
+                "component": "NDL.9",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0305",
+                "longName": "patient location type"
+            },
+            {
+                "component": "NDL.10",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0307",
+                "longName": "building"
+            },
+            {
+                "component": "NDL.11",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0308",
+                "longName": "floor"
+            }
+        ]
+    },
+    "NM": {
+        "primitive": true
+    },
+    "NR": {
+        "components": [
+            {
+                "component": "NR.1",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "Low Value"
+            },
+            {
+                "component": "NR.2",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "High Value"
+            }
+        ]
+    },
+    "OCD": {
+        "components": [
+            {
+                "component": "OCD.1",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "occurrence code"
+            },
+            {
+                "component": "OCD.2",
+                "dataType": "DT",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "occurrence date"
+            }
+        ]
+    },
+    "OSD": {
+        "components": [
+            {
+                "component": "OSD.1",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "sequence/results flag"
+            },
+            {
+                "component": "OSD.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "placer order number: entity identifier"
+            },
+            {
+                "component": "OSD.3",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "placer order number: namespace ID"
+            },
+            {
+                "component": "OSD.4",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "filler order number: entity identifier"
+            },
+            {
+                "component": "OSD.5",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "filler order number: namespace ID"
+            },
+            {
+                "component": "OSD.6",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "sequence condition value"
+            },
+            {
+                "component": "OSD.7",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "maximum number of repeats"
+            },
+            {
+                "component": "OSD.8",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "placer order number: universal ID"
+            },
+            {
+                "component": "OSD.9",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "placer order number; universal ID type"
+            },
+            {
+                "component": "OSD.10",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "filler order number: universal ID"
+            },
+            {
+                "component": "OSD.11",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "filler order number: universal ID type"
+            }
+        ]
+    },
+    "OSP": {
+        "components": [
+            {
+                "component": "OSP.1",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "occurrence span code"
+            },
+            {
+                "component": "OSP.2",
+                "dataType": "DT",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "occurrence span start date"
+            },
+            {
+                "component": "OSP.3",
+                "dataType": "DT",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "occurrence span stop date"
+            }
+        ]
+    },
+    "PCF": {
+        "components": [
+            {
+                "component": "PCF.1",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0150",
+                "longName": "pre-certification patient type"
+            },
+            {
+                "component": "PCF.2",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0136",
+                "longName": "pre-certification required"
+            },
+            {
+                "component": "PCF.3",
+                "dataType": "TS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "precertification window"
+            }
+        ]
+    },
+    "PI": {
+        "components": [
+            {
+                "component": "PI.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "ID number (ST)"
+            },
+            {
+                "component": "PI.2",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "type of ID number (IS)"
+            },
+            {
+                "component": "PI.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "other qualifying info"
+            }
+        ]
+    },
+    "PIP": {
+        "components": [
+            {
+                "component": "PIP.1",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "privilege"
+            },
+            {
+                "component": "PIP.2",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "privilege class"
+            },
+            {
+                "component": "PIP.3",
+                "dataType": "DT",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "expiration date"
+            },
+            {
+                "component": "PIP.4",
+                "dataType": "DT",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "activation date"
+            },
+            {
+                "component": "PIP.5",
+                "dataType": "EI",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "facility (EI)"
+            }
+        ]
+    },
+    "PL": {
+        "components": [
+            {
+                "component": "PL.1",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0302",
+                "longName": "point of care"
+            },
+            {
+                "component": "PL.2",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0303",
+                "longName": "room"
+            },
+            {
+                "component": "PL.3",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0304",
+                "longName": "bed"
+            },
+            {
+                "component": "PL.4",
+                "dataType": "HD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0300",
+                "longName": "facility (HD)"
+            },
+            {
+                "component": "PL.5",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0306",
+                "longName": "location status"
+            },
+            {
+                "component": "PL.6",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0305",
+                "longName": "person location type"
+            },
+            {
+                "component": "PL.7",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0307",
+                "longName": "building"
+            },
+            {
+                "component": "PL.8",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0308",
+                "longName": "floor"
+            },
+            {
+                "component": "PL.9",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "Location description"
+            }
+        ]
+    },
+    "PLN": {
+        "components": [
+            {
+                "component": "PLN.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "ID number (ST)"
+            },
+            {
+                "component": "PLN.2",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "type of ID number (IS)"
+            },
+            {
+                "component": "PLN.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "state/other qualifying info"
+            },
+            {
+                "component": "PLN.4",
+                "dataType": "DT",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "expiration date"
+            }
+        ]
+    },
+    "PN": {
+        "components": [
+            {
+                "component": "PN.1",
+                "dataType": "FN",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "family name"
+            },
+            {
+                "component": "PN.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "given name"
+            },
+            {
+                "component": "PN.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "second and further given names or initials thereof"
+            },
+            {
+                "component": "PN.4",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "suffix (e.g., JR or III)"
+            },
+            {
+                "component": "PN.5",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "prefix (e.g., DR)"
+            },
+            {
+                "component": "PN.6",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0360",
+                "longName": "degree (e.g., MD)"
+            }
+        ]
+    },
+    "PPN": {
+        "components": [
+            {
+                "component": "PPN.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "ID number (ST)"
+            },
+            {
+                "component": "PPN.2",
+                "dataType": "FN",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "family name"
+            },
+            {
+                "component": "PPN.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "given name"
+            },
+            {
+                "component": "PPN.4",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "second and further given names or initials thereof"
+            },
+            {
+                "component": "PPN.5",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "suffix (e.g., JR or III)"
+            },
+            {
+                "component": "PPN.6",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "prefix (e.g., DR)"
+            },
+            {
+                "component": "PPN.7",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0360",
+                "longName": "degree (e.g., MD)"
+            },
+            {
+                "component": "PPN.8",
+                "dataType": "IS",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0297",
+                "longName": "source table"
+            },
+            {
+                "component": "PPN.9",
+                "dataType": "HD",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0363",
+                "longName": "assigning authority"
+            },
+            {
+                "component": "PPN.10",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0200",
+                "longName": "name type code"
+            },
+            {
+                "component": "PPN.11",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "identifier check digit"
+            },
+            {
+                "component": "PPN.12",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0061",
+                "longName": "code identifying the check digit scheme employed"
+            },
+            {
+                "component": "PPN.13",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0203",
+                "longName": "identifier type code (IS)"
+            },
+            {
+                "component": "PPN.14",
+                "dataType": "HD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "assigning facility"
+            },
+            {
+                "component": "PPN.15",
+                "dataType": "TS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "Date/Time Action Performed"
+            },
+            {
+                "component": "PPN.16",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0465",
+                "longName": "Name Representation code"
+            },
+            {
+                "component": "PPN.17",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0448",
+                "longName": "name context"
+            },
+            {
+                "component": "PPN.18",
+                "dataType": "DR",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "name validity range"
+            },
+            {
+                "component": "PPN.19",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0444",
+                "longName": "name assembly order"
+            }
+        ]
+    },
+    "PRL": {
+        "components": [
+            {
+                "component": "PRL.1",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "OBX-3-observation identifier of parent result"
+            },
+            {
+                "component": "PRL.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "OBX-4-sub-ID of parent result"
+            },
+            {
+                "component": "PRL.3",
+                "dataType": "TX",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "part of OBX-5 observation result from parent"
+            }
+        ]
+    },
+    "PT": {
+        "components": [
+            {
+                "component": "PT.1",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0103",
+                "longName": "processing ID"
+            },
+            {
+                "component": "PT.2",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0207",
+                "longName": "processing mode"
+            }
+        ]
+    },
+    "PTA": {
+        "components": [
+            {
+                "component": "PTA.1",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0147",
+                "longName": "policy type"
+            },
+            {
+                "component": "PTA.2",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0193",
+                "longName": "amount class"
+            },
+            {
+                "component": "PTA.3",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "amount"
+            }
+        ]
+    },
+    "QIP": {
+        "components": [
+            {
+                "component": "QIP.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "segment field name"
+            },
+            {
+                "component": "QIP.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "value1&value2&value3"
+            }
+        ]
+    },
+    "QSC": {
+        "components": [
+            {
+                "component": "QSC.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "segment field name"
+            },
+            {
+                "component": "QSC.2",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0209",
+                "longName": "relational operator"
+            },
+            {
+                "component": "QSC.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "Value"
+            },
+            {
+                "component": "QSC.4",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0210",
+                "longName": "relational conjunction"
+            }
+        ]
+    },
+    "RCD": {
+        "components": [
+            {
+                "component": "RCD.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "segment field name"
+            },
+            {
+                "component": "RCD.2",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0440",
+                "longName": "HL7 data type"
+            },
+            {
+                "component": "RCD.3",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "maximum column width"
+            }
+        ]
+    },
+    "RFR": {
+        "components": [
+            {
+                "component": "RFR.1",
+                "dataType": "NR",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "numeric range"
+            },
+            {
+                "component": "RFR.2",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "administrative sex"
+            },
+            {
+                "component": "RFR.3",
+                "dataType": "NR",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "age range"
+            },
+            {
+                "component": "RFR.4",
+                "dataType": "NR",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "gestational range"
+            },
+            {
+                "component": "RFR.5",
+                "dataType": "TX",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "species"
+            },
+            {
+                "component": "RFR.6",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "race/subspecies"
+            },
+            {
+                "component": "RFR.7",
+                "dataType": "TX",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "conditions"
+            }
+        ]
+    },
+    "RI": {
+        "components": [
+            {
+                "component": "RI.1",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0335",
+                "longName": "repeat pattern"
+            },
+            {
+                "component": "RI.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "explicit time interval"
+            }
+        ]
+    },
+    "RMC": {
+        "components": [
+            {
+                "component": "RMC.1",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0145",
+                "longName": "room type"
+            },
+            {
+                "component": "RMC.2",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0146",
+                "longName": "amount type"
+            },
+            {
+                "component": "RMC.3",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "coverage amount"
+            }
+        ]
+    },
+    "RP": {
+        "components": [
+            {
+                "component": "RP.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "pointer"
+            },
+            {
+                "component": "RP.2",
+                "dataType": "HD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "application ID"
+            },
+            {
+                "component": "RP.3",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0191",
+                "longName": "type of data"
+            },
+            {
+                "component": "RP.4",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0291",
+                "longName": "subtype"
+            }
+        ]
+    },
+    "SAD": {
+        "components": [
+            {
+                "component": "SAD.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "street or mailing address"
+            },
+            {
+                "component": "SAD.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "street name"
+            },
+            {
+                "component": "SAD.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "dwelling number"
+            }
+        ]
+    },
+    "SCV": {
+        "components": [
+            {
+                "component": "SCV.1",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0294",
+                "longName": "parameter class"
+            },
+            {
+                "component": "SCV.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "parameter value"
+            }
+        ]
+    },
+    "SI": {
+        "primitive": true
+    },
+    "SN": {
+        "components": [
+            {
+                "component": "SN.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "comparator"
+            },
+            {
+                "component": "SN.2",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "num1"
+            },
+            {
+                "component": "SN.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "separator/suffix"
+            },
+            {
+                "component": "SN.4",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "num2"
+            }
+        ]
+    },
+    "SPD": {
+        "components": [
+            {
+                "component": "SPD.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "specialty name"
+            },
+            {
+                "component": "SPD.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "governing board"
+            },
+            {
+                "component": "SPD.3",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "eligible or certified"
+            },
+            {
+                "component": "SPD.4",
+                "dataType": "DT",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "date of certification"
+            }
+        ]
+    },
+    "SPS": {
+        "components": [
+            {
+                "component": "SPS.1",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0070",
+                "longName": "specimen source name or code"
+            },
+            {
+                "component": "SPS.2",
+                "dataType": "TX",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "additives"
+            },
+            {
+                "component": "SPS.3",
+                "dataType": "TX",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "freetext"
+            },
+            {
+                "component": "SPS.4",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0163",
+                "longName": "body site"
+            },
+            {
+                "component": "SPS.5",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "site modifier"
+            },
+            {
+                "component": "SPS.6",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "collection method modifier code"
+            },
+            {
+                "component": "SPS.7",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0369",
+                "longName": "specimen role"
+            }
+        ]
+    },
+    "SRT": {
+        "components": [
+            {
+                "component": "SRT.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "sort-by field"
+            },
+            {
+                "component": "SRT.2",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0397",
+                "longName": "sequencing"
+            }
+        ]
+    },
+    "ST": {
+        "primitive": true
+    },
+    "TM": {
+        "primitive": true
+    },
+    "TN": {
+        "primitive": true
+    },
+    "TQ": {
+        "components": [
+            {
+                "component": "TQ.1",
+                "dataType": "CQ",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "quantity"
+            },
+            {
+                "component": "TQ.2",
+                "dataType": "RI",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "interval"
+            },
+            {
+                "component": "TQ.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "duration"
+            },
+            {
+                "component": "TQ.4",
+                "dataType": "TS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "start date/time"
+            },
+            {
+                "component": "TQ.5",
+                "dataType": "TS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "end date/time"
+            },
+            {
+                "component": "TQ.6",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "priority"
+            },
+            {
+                "component": "TQ.7",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "condition"
+            },
+            {
+                "component": "TQ.8",
+                "dataType": "TX",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "text (TX)"
+            },
+            {
+                "component": "TQ.9",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0472",
+                "longName": "conjunction component"
+            },
+            {
+                "component": "TQ.10",
+                "dataType": "OSD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "order sequencing"
+            },
+            {
+                "component": "TQ.11",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "occurrence duration"
+            },
+            {
+                "component": "TQ.12",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "total occurences"
+            }
+        ]
+    },
+    "TS": {
+        "components": [
+            {
+                "component": "TS.1",
+                "dataType": "DTM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "time of an event"
+            },
+            {
+                "component": "TS.2",
+                "dataType": "ST",
+                "usage": "B",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "degree of precision"
+            }
+        ]
+    },
+    "TX": {
+        "primitive": true
+    },
+    "TX_CHALLENGE": {
+        "components": [
+            {
+                "component": "TX_CHALLENGE.1",
+                "dataType": "TX",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0256",
+                "longName": "???????????"
+            },
+            {
+                "component": "TX_CHALLENGE.2",
+                "dataType": "TX",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0257",
+                "longName": "???????????"
+            }
+        ]
+    },
+    "UVC": {
+        "components": [
+            {
+                "component": "UVC.1",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0153",
+                "longName": "value code"
+            },
+            {
+                "component": "UVC.2",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "value amount"
+            }
+        ]
+    },
+    "VH": {
+        "components": [
+            {
+                "component": "VH.1",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0267",
+                "longName": "start day range"
+            },
+            {
+                "component": "VH.2",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0267",
+                "longName": "end day range"
+            },
+            {
+                "component": "VH.3",
+                "dataType": "TM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "start hour range"
+            },
+            {
+                "component": "VH.4",
+                "dataType": "TM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "end hour range"
+            }
+        ]
+    },
+    "VID": {
+        "components": [
+            {
+                "component": "VID.1",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0104",
+                "longName": "version ID"
+            },
+            {
+                "component": "VID.2",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0399",
+                "longName": "internationalization code"
+            },
+            {
+                "component": "VID.3",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "international version ID"
+            }
+        ]
+    },
+    "VR": {
+        "components": [
+            {
+                "component": "VR.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "first data code value"
+            },
+            {
+                "component": "VR.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "Last data code calue"
+            }
+        ]
+    },
+    "WVI": {
+        "components": [
+            {
+                "component": "WVI.1",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "Channel Number"
+            },
+            {
+                "component": "WVI.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "Channel Name"
+            }
+        ]
+    },
+    "WVS": {
+        "components": [
+            {
+                "component": "WVS.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "source name 1"
+            },
+            {
+                "component": "WVS.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "source name 2"
+            }
+        ]
+    },
+    "XAD": {
+        "components": [
+            {
+                "component": "XAD.1",
+                "dataType": "SAD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "street address (SAD)"
+            },
+            {
+                "component": "XAD.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "other designation"
+            },
+            {
+                "component": "XAD.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "city"
+            },
+            {
+                "component": "XAD.4",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "state or province"
+            },
+            {
+                "component": "XAD.5",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "zip or postal code"
+            },
+            {
+                "component": "XAD.6",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0399",
+                "longName": "country"
+            },
+            {
+                "component": "XAD.7",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0190",
+                "longName": "address type"
+            },
+            {
+                "component": "XAD.8",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "other geographic designation"
+            },
+            {
+                "component": "XAD.9",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0289",
+                "longName": "county/parish code"
+            },
+            {
+                "component": "XAD.10",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0288",
+                "longName": "census tract"
+            },
+            {
+                "component": "XAD.11",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0465",
+                "longName": "address representation code"
+            },
+            {
+                "component": "XAD.12",
+                "dataType": "DR",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "address validity range"
+            }
+        ]
+    },
+    "XCN": {
+        "components": [
+            {
+                "component": "XCN.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "ID number (ST)"
+            },
+            {
+                "component": "XCN.2",
+                "dataType": "FN",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "family name"
+            },
+            {
+                "component": "XCN.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "given name"
+            },
+            {
+                "component": "XCN.4",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "second and further given names or initials thereof"
+            },
+            {
+                "component": "XCN.5",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "suffix (e.g., JR or III)"
+            },
+            {
+                "component": "XCN.6",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "prefix (e.g., DR)"
+            },
+            {
+                "component": "XCN.7",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0360",
+                "longName": "degree (e.g., MD)"
+            },
+            {
+                "component": "XCN.8",
+                "dataType": "IS",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0297",
+                "longName": "source table"
+            },
+            {
+                "component": "XCN.9",
+                "dataType": "HD",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "assigning authority"
+            },
+            {
+                "component": "XCN.10",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0200",
+                "longName": "name type code"
+            },
+            {
+                "component": "XCN.11",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "identifier check digit"
+            },
+            {
+                "component": "XCN.12",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0061",
+                "longName": "code identifying the check digit scheme employed"
+            },
+            {
+                "component": "XCN.13",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0203",
+                "longName": "identifier type code (IS)"
+            },
+            {
+                "component": "XCN.14",
+                "dataType": "HD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "assigning facility"
+            },
+            {
+                "component": "XCN.15",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0465",
+                "longName": "Name Representation code"
+            },
+            {
+                "component": "XCN.16",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0448",
+                "longName": "name context"
+            },
+            {
+                "component": "XCN.17",
+                "dataType": "DR",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "name validity range"
+            },
+            {
+                "component": "XCN.18",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0444",
+                "longName": "name assembly order"
+            }
+        ]
+    },
+    "XON": {
+        "components": [
+            {
+                "component": "XON.1",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "organization name"
+            },
+            {
+                "component": "XON.2",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0204",
+                "longName": "organization name type code"
+            },
+            {
+                "component": "XON.3",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "ID number (NM)"
+            },
+            {
+                "component": "XON.4",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "check digit (NM)"
+            },
+            {
+                "component": "XON.5",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0061",
+                "longName": "code identifying the check digit scheme employed"
+            },
+            {
+                "component": "XON.6",
+                "dataType": "HD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "assigning authority"
+            },
+            {
+                "component": "XON.7",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0203",
+                "longName": "identifier type code (IS)"
+            },
+            {
+                "component": "XON.8",
+                "dataType": "HD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0300",
+                "longName": "assigning facility ID"
+            },
+            {
+                "component": "XON.9",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0465",
+                "longName": "Name Representation code"
+            }
+        ]
+    },
+    "XPN": {
+        "components": [
+            {
+                "component": "XPN.1",
+                "dataType": "FN",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "family name"
+            },
+            {
+                "component": "XPN.2",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "given name"
+            },
+            {
+                "component": "XPN.3",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "second and further given names or initials thereof"
+            },
+            {
+                "component": "XPN.4",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "suffix (e.g., JR or III)"
+            },
+            {
+                "component": "XPN.5",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "prefix (e.g., DR)"
+            },
+            {
+                "component": "XPN.6",
+                "dataType": "IS",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0360",
+                "longName": "degree (e.g., MD)"
+            },
+            {
+                "component": "XPN.7",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0200",
+                "longName": "name type code"
+            },
+            {
+                "component": "XPN.8",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0465",
+                "longName": "Name Representation code"
+            },
+            {
+                "component": "XPN.9",
+                "dataType": "CE",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0448",
+                "longName": "name context"
+            },
+            {
+                "component": "XPN.10",
+                "dataType": "DR",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "name validity range"
+            },
+            {
+                "component": "XPN.11",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0444",
+                "longName": "name assembly order"
+            }
+        ]
+    },
+    "XTN": {
+        "components": [
+            {
+                "component": "XTN.1",
+                "dataType": "TN",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "[(999)] 999-9999 [X99999][C any text]"
+            },
+            {
+                "component": "XTN.2",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0201",
+                "longName": "telecommunication use code"
+            },
+            {
+                "component": "XTN.3",
+                "dataType": "ID",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "0202",
+                "longName": "telecommunication equipment type (ID)"
+            },
+            {
+                "component": "XTN.4",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "Email address"
+            },
+            {
+                "component": "XTN.5",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "Country Code"
+            },
+            {
+                "component": "XTN.6",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "Area/city code"
+            },
+            {
+                "component": "XTN.7",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "Phone number"
+            },
+            {
+                "component": "XTN.8",
+                "dataType": "NM",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "Extension"
+            },
+            {
+                "component": "XTN.9",
+                "dataType": "ST",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "maxLength": "",
+                "table": "",
+                "longName": "any text"
+            }
+        ]
+    },
+    "varies": {
+        "primitive": true
+    }
+}

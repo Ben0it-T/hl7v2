@@ -24,8 +24,8 @@ declare(strict_types=1);
  *
  * Example:
  * php 07-create-xml-profile.php \
- *     --profile-dir=../profiles-next/json-2.5-IHEPAMFR \
- *     --xml-dir=../profiles-next/xml-2.5-IHEPAMFR \
+ *     --profile-dir=../profiles/json-2.5-IHEPAMFR \
+ *     --xml-dir=../profiles/xml-2.5-IHEPAMFR \
  *     --xsd=../schemas/hl7v2xsd/profile/HL7MessageProfileSchema.xsd
  */
 

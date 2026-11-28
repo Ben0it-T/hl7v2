@@ -13,14 +13,14 @@ use HL7v2\Profile\Rules;
 
 /**
  * A self-contained profile directory in the normalized format:
- * profiles-next/json-2.5-IHEPAMFR.
+ * profiles/json-2.5-IHEPAMFR.
  *
  * The common files are read once, when the directory is opened; a message
  * structure is read on request. No cache: a directory opens in a few
  * milliseconds, and a batch reuses the opened directory.
  *
  * Example:
- *     $directory = ProfileDirectory::open('profiles-next/json-2.5');
+ *     $directory = ProfileDirectory::open('profiles/json-2.5');
  *     $profile = $directory->messageProfile('ORU', 'R01', 'ORU_R01');
  */
 final readonly class ProfileDirectory

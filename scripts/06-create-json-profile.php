@@ -28,12 +28,12 @@ declare(strict_types=1);
  * Examples:
  * php 06-create-json-profile.php \
  *     --schema-dir=../schemas/json-2.5 \
- *     --profile-dir=../profiles-next/json-2.5 \
+ *     --profile-dir=../profiles/json-2.5 \
  *     --types=ACK,ADT,SIU
  *
  * php 06-create-json-profile.php \
  *     --schema-dir=../schemas/json-2.5-IHEPAMFR \
- *     --profile-dir=../profiles-next/json-2.5-IHEPAMFR
+ *     --profile-dir=../profiles/json-2.5-IHEPAMFR
  */
 
 $options = getopt('', [

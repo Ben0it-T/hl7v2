@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 
 final class HL7MessageTest extends TestCase
 {
-    private const PROFILES = __DIR__ . '/../../profiles-next';
+    private const PROFILES = __DIR__ . '/../../profiles';
 
     private const ADT_A01 = "MSH|^~\\&|APP|FAC|APP|FAC|20260101120000||ADT^A01^ADT_A01|1|P|2.5\r"
         . "EVN|A01|20260101120000\r"

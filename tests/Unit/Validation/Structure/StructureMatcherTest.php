@@ -25,7 +25,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class StructureMatcherTest extends TestCase
 {
-    private const PROFILES = __DIR__ . '/../../../../profiles-next';
+    private const PROFILES = __DIR__ . '/../../../../profiles';
 
     public function testC1OrderWithoutOrc(): void
     {

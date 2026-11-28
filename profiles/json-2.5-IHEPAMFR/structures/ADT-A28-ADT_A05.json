@@ -1,0 +1,529 @@
+{
+    "ADT_A05": {
+        "elements": [
+            {
+                "segment": "MSH",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "SFT",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "EVN",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "PID",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "fields": {
+                    "PID.11": {
+                        "usage": "RE",
+                        "min": "0",
+                        "max": "*",
+                        "source": "ITI 3.30.5.3"
+                    },
+                    "PID.31": {
+                        "usage": "RE",
+                        "min": "0",
+                        "max": "1",
+                        "source": "ITI 3.30.5.3"
+                    },
+                    "PID.33": {
+                        "usage": "RE",
+                        "min": "0",
+                        "max": "1",
+                        "source": "ITI 3.30.5.3"
+                    }
+                }
+            },
+            {
+                "segment": "PD1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "ROL",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "NK1",
+                "usage": "RE",
+                "min": "0",
+                "max": "*",
+                "source": "PAMFR 6.9"
+            },
+            {
+                "segment": "PV1",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "fields": {
+                    "PV1.1": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.3": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.4": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.5": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.6": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.7": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.8": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.9": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.10": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.11": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.12": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.13": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.14": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.15": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.16": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.17": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.18": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.19": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.20": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.21": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.22": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.23": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.24": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.25": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.26": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.27": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.28": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.29": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.30": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.31": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.32": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.33": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.34": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.35": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.36": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.37": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.38": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.39": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.40": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.41": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.42": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.43": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.44": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.45": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.46": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.47": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.48": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.49": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.50": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.51": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.52": {
+                        "usage": "X",
+                        "min": "0",
+                        "max": "0",
+                        "source": "ITI 3.30.5.4"
+                    }
+                }
+            },
+            {
+                "segment": "PV2",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "ITI 3.30.6.2.2"
+            },
+            {
+                "segment": "ZFA",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 4.3"
+            },
+            {
+                "segment": "ZFD",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 4.3"
+            },
+            {
+                "segment": "ZFS",
+                "usage": "O",
+                "min": "0",
+                "max": "*",
+                "source": "PAMFR 4.3"
+            },
+            {
+                "segment": "ROL",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "ITI 3.30.6.2.2"
+            },
+            {
+                "segment": "DB1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "OBX",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "AL1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "DG1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "DRG",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "group": "PROCEDURE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "GT1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "group": "INSURANCE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "ACC",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "UB1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "UB2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "PROCEDURE": {
+        "elements": [
+            {
+                "segment": "PR1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "ROL",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "INSURANCE": {
+        "elements": [
+            {
+                "segment": "IN1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "IN2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "IN3",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "source": "ITI 3.30.6.2.2"
+            },
+            {
+                "segment": "ROL",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    }
+}

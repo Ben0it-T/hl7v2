@@ -1,0 +1,73 @@
+{
+    "ADT_A30": {
+        "elements": [
+            {
+                "segment": "MSH",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "source": "ITI 3.30.6.5.2"
+            },
+            {
+                "segment": "SFT",
+                "usage": "O",
+                "min": "0",
+                "max": "*",
+                "source": "ITI 3.30.6.5.2"
+            },
+            {
+                "segment": "EVN",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "source": "ITI 3.30.6.5.2"
+            },
+            {
+                "group": "PATIENT",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "source": "ITI 3.30.6.5.2"
+            }
+        ]
+    },
+    "PATIENT": {
+        "elements": [
+            {
+                "segment": "PID",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "source": "ITI 3.30.6.5.2",
+                "fields": {
+                    "PID.11": {
+                        "usage": "O",
+                        "min": "0",
+                        "max": "*",
+                        "source": "ITI 3.30.5.3"
+                    },
+                    "PID.31": {
+                        "usage": "O",
+                        "min": "0",
+                        "max": "1",
+                        "source": "ITI 3.30.5.3"
+                    }
+                }
+            },
+            {
+                "segment": "PD1",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "source": "ITI 3.30.6.5.2"
+            },
+            {
+                "segment": "MRG",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "source": "ITI 3.30.6.5.2"
+            }
+        ]
+    }
+}

@@ -13,7 +13,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Validates corpus cases with the validator, by the facade, against the
- * profiles in profiles-next/, and compares its outputs with snapshots.
+ * profiles in profiles/, and compares its outputs with snapshots.
  *
  * Snapshots record what the current code does, not what the specification
  * requires (see expected and knownBug in the case files). Run the suite with
@@ -21,10 +21,10 @@ use PHPUnit\Framework\TestCase;
  */
 abstract class CorpusTestCase extends TestCase
 {
-    protected const PROFILES_NEXT = __DIR__ . '/../../profiles-next';
+    protected const PROFILES = __DIR__ . '/../../profiles';
 
     /**
-     * Profile directories of profiles-next/ already opened, by profile id.
+     * Profile directories of profiles/ already opened, by profile id.
      *
      * @var array<string, ProfileDirectory>
      */
@@ -40,7 +40,7 @@ abstract class CorpusTestCase extends TestCase
 
     /**
      * Parse and validate the message of a case through the facade, against
-     * profiles-next/json-<profile>.
+     * profiles/json-<profile>.
      */
     protected function validateMessage(CorpusCase $case): HL7Message
     {
@@ -57,7 +57,7 @@ abstract class CorpusTestCase extends TestCase
     private function directory(CorpusCase $case): ProfileDirectory
     {
         return self::$directories[$case->profileId]
-            ??= ProfileDirectory::open(self::PROFILES_NEXT . '/json-' . $case->profileId);
+            ??= ProfileDirectory::open(self::PROFILES . '/json-' . $case->profileId);
     }
 
     /**
@@ -84,10 +84,8 @@ abstract class CorpusTestCase extends TestCase
 
         $outputs = ['test-report.json' => fn (): string => $this->json($report)];
         if ($location === null) {
-            // findings.json (findings of the former validator) is kept as a
-            // frozen reference; findings-next.json holds those of the validator.
             $outputs += [
-                'findings-next.json'     => fn (): string => $this->json(array_map(
+                'findings.json'          => fn (): string => $this->json(array_map(
                     static fn (Finding $finding): array => $finding->toArray(),
                     $hl7->getFindings()
                 )),

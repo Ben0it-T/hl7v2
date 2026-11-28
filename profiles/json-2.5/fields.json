@@ -1,0 +1,7418 @@
+{
+    "ACC.1": {
+        "item": "00527",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Accident Date/Time",
+        "chapter": "6.5.9.1"
+    },
+    "ACC.2": {
+        "item": "00528",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0050",
+        "longName": "Accident Code",
+        "chapter": "6.5.9.2"
+    },
+    "ACC.3": {
+        "item": "00529",
+        "dataType": "ST",
+        "maxLength": "25",
+        "table": "",
+        "longName": "Accident Location",
+        "chapter": "6.5.9.3"
+    },
+    "ACC.4": {
+        "item": "00812",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0347",
+        "longName": "Auto Accident State",
+        "chapter": "6.5.9.4"
+    },
+    "ACC.5": {
+        "item": "00813",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Accident Job Related Indicator",
+        "chapter": "6.5.9.5"
+    },
+    "ACC.6": {
+        "item": "00814",
+        "dataType": "ID",
+        "maxLength": "12",
+        "table": "0136",
+        "longName": "Accident Death Indicator",
+        "chapter": "6.5.9.6"
+    },
+    "ACC.7": {
+        "item": "00224",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Entered By",
+        "chapter": "6.5.9.7"
+    },
+    "ACC.8": {
+        "item": "01503",
+        "dataType": "ST",
+        "maxLength": "25",
+        "table": "",
+        "longName": "Accident Description",
+        "chapter": "6.5.9.8"
+    },
+    "ACC.9": {
+        "item": "01504",
+        "dataType": "ST",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Brought In By",
+        "chapter": "6.5.9.9"
+    },
+    "ACC.10": {
+        "item": "01505",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Police Notified Indicator",
+        "chapter": "6.5.9.10"
+    },
+    "ACC.11": {
+        "item": "01853",
+        "dataType": "XAD",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Accident Address",
+        "chapter": "6.5.9.11"
+    },
+    "AIG.1": {
+        "item": "00896",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - AIG",
+        "chapter": "10.6.5.1"
+    },
+    "AIG.2": {
+        "item": "00763",
+        "dataType": "ID",
+        "maxLength": "3",
+        "table": "0206",
+        "longName": "Segment Action Code",
+        "chapter": "10.6.5.2"
+    },
+    "AIG.3": {
+        "item": "00897",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Resource ID",
+        "chapter": "10.6.5.3"
+    },
+    "AIG.4": {
+        "item": "00898",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Resource Type",
+        "chapter": "10.6.5.4"
+    },
+    "AIG.5": {
+        "item": "00899",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Resource Group",
+        "chapter": "10.6.5.5"
+    },
+    "AIG.6": {
+        "item": "00900",
+        "dataType": "NM",
+        "maxLength": "5",
+        "table": "",
+        "longName": "Resource Quantity",
+        "chapter": "10.6.5.6"
+    },
+    "AIG.7": {
+        "item": "00901",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Resource Quantity Units",
+        "chapter": "10.6.5.7"
+    },
+    "AIG.8": {
+        "item": "01202",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Start Date/Time",
+        "chapter": "10.6.5.8"
+    },
+    "AIG.9": {
+        "item": "00891",
+        "dataType": "NM",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Start Date/Time Offset",
+        "chapter": "10.6.5.9"
+    },
+    "AIG.10": {
+        "item": "00892",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Start Date/Time Offset Units",
+        "chapter": "10.6.5.10"
+    },
+    "AIG.11": {
+        "item": "00893",
+        "dataType": "NM",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Duration",
+        "chapter": "10.6.5.11"
+    },
+    "AIG.12": {
+        "item": "00894",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Duration Units",
+        "chapter": "10.6.5.12"
+    },
+    "AIG.13": {
+        "item": "00895",
+        "dataType": "IS",
+        "maxLength": "10",
+        "table": "0279",
+        "longName": "Allow Substitution Code",
+        "chapter": "10.6.5.13"
+    },
+    "AIG.14": {
+        "item": "00889",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0278",
+        "longName": "Filler Status Code",
+        "chapter": "10.6.5.14"
+    },
+    "AIL.1": {
+        "item": "00902",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - AIL",
+        "chapter": "10.6.6.1"
+    },
+    "AIL.2": {
+        "item": "00763",
+        "dataType": "ID",
+        "maxLength": "3",
+        "table": "0206",
+        "longName": "Segment Action Code",
+        "chapter": "10.6.6.2"
+    },
+    "AIL.3": {
+        "item": "00903",
+        "dataType": "PL",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Location Resource ID",
+        "chapter": "10.6.6.3"
+    },
+    "AIL.4": {
+        "item": "00904",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0305",
+        "longName": "Location Type-AIL",
+        "chapter": "10.6.6.4"
+    },
+    "AIL.5": {
+        "item": "00905",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Location Group",
+        "chapter": "10.6.6.5"
+    },
+    "AIL.6": {
+        "item": "01202",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Start Date/Time",
+        "chapter": "10.6.6.6"
+    },
+    "AIL.7": {
+        "item": "00891",
+        "dataType": "NM",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Start Date/Time Offset",
+        "chapter": "10.6.6.7"
+    },
+    "AIL.8": {
+        "item": "00892",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Start Date/Time Offset Units",
+        "chapter": "10.6.6.8"
+    },
+    "AIL.9": {
+        "item": "00893",
+        "dataType": "NM",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Duration",
+        "chapter": "10.6.6.9"
+    },
+    "AIL.10": {
+        "item": "00894",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Duration Units",
+        "chapter": "10.6.6.10"
+    },
+    "AIL.11": {
+        "item": "00895",
+        "dataType": "IS",
+        "maxLength": "10",
+        "table": "0279",
+        "longName": "Allow Substitution Code",
+        "chapter": "10.6.6.11"
+    },
+    "AIL.12": {
+        "item": "00889",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0278",
+        "longName": "Filler Status Code",
+        "chapter": "10.6.6.12"
+    },
+    "AIP.1": {
+        "item": "00906",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - AIP",
+        "chapter": "10.6.7.1"
+    },
+    "AIP.2": {
+        "item": "00763",
+        "dataType": "ID",
+        "maxLength": "3",
+        "table": "0206",
+        "longName": "Segment Action code",
+        "chapter": "10.6.7.2"
+    },
+    "AIP.3": {
+        "item": "00913",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Personnel Resource ID",
+        "chapter": "10.6.7.3"
+    },
+    "AIP.4": {
+        "item": "00907",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0182",
+        "longName": "Resource Type",
+        "chapter": "10.6.7.4"
+    },
+    "AIP.5": {
+        "item": "00899",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Resource Group",
+        "chapter": "10.6.7.5"
+    },
+    "AIP.6": {
+        "item": "01202",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Start Date/Time",
+        "chapter": "10.6.7.6"
+    },
+    "AIP.7": {
+        "item": "00891",
+        "dataType": "NM",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Start Date/Time Offset",
+        "chapter": "10.6.7.7"
+    },
+    "AIP.8": {
+        "item": "00892",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Start Date/Time Offset Units",
+        "chapter": "10.6.7.8"
+    },
+    "AIP.9": {
+        "item": "00893",
+        "dataType": "NM",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Duration",
+        "chapter": "10.6.7.9"
+    },
+    "AIP.10": {
+        "item": "00894",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Duration Units",
+        "chapter": "10.6.7.10"
+    },
+    "AIP.11": {
+        "item": "00895",
+        "dataType": "IS",
+        "maxLength": "10",
+        "table": "0279",
+        "longName": "Allow Substitution Code",
+        "chapter": "10.6.7.11"
+    },
+    "AIP.12": {
+        "item": "00889",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0278",
+        "longName": "Filler Status Code",
+        "chapter": "10.6.7.12"
+    },
+    "AIS.1": {
+        "item": "00890",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - AIS",
+        "chapter": "10.6.4.1"
+    },
+    "AIS.2": {
+        "item": "00763",
+        "dataType": "ID",
+        "maxLength": "3",
+        "table": "0206",
+        "longName": "Segment Action Code",
+        "chapter": "10.6.4.2"
+    },
+    "AIS.3": {
+        "item": "00238",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Universal Service Identifier",
+        "chapter": "10.6.4.3"
+    },
+    "AIS.4": {
+        "item": "01202",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Start Date/Time",
+        "chapter": "10.6.4.4"
+    },
+    "AIS.5": {
+        "item": "00891",
+        "dataType": "NM",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Start Date/Time Offset",
+        "chapter": "10.6.4.5"
+    },
+    "AIS.6": {
+        "item": "00892",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Start Date/Time Offset Units",
+        "chapter": "10.6.4.6"
+    },
+    "AIS.7": {
+        "item": "00893",
+        "dataType": "NM",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Duration",
+        "chapter": "10.6.4.7"
+    },
+    "AIS.8": {
+        "item": "00894",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Duration Units",
+        "chapter": "10.6.4.8"
+    },
+    "AIS.9": {
+        "item": "00895",
+        "dataType": "IS",
+        "maxLength": "10",
+        "table": "0279",
+        "longName": "Allow Substitution Code",
+        "chapter": "10.6.4.9"
+    },
+    "AIS.10": {
+        "item": "00889",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0278",
+        "longName": "Filler Status Code",
+        "chapter": "10.6.4.10"
+    },
+    "AIS.11": {
+        "item": "01474",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0411",
+        "longName": "Placer Supplemental Service Information",
+        "chapter": "10.6.4.11"
+    },
+    "AIS.12": {
+        "item": "01475",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0411",
+        "longName": "Filler Supplemental Service Information",
+        "chapter": "10.6.4.12"
+    },
+    "AL1.1": {
+        "item": "00203",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - AL1",
+        "chapter": "3.4.6.1"
+    },
+    "AL1.2": {
+        "item": "00204",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0127",
+        "longName": "Allergen Type Code",
+        "chapter": "3.4.6.2"
+    },
+    "AL1.3": {
+        "item": "00205",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Allergen Code/Mnemonic/Description",
+        "chapter": "3.4.6.3"
+    },
+    "AL1.4": {
+        "item": "00206",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0128",
+        "longName": "Allergy Severity Code",
+        "chapter": "3.4.6.4"
+    },
+    "AL1.5": {
+        "item": "00207",
+        "dataType": "ST",
+        "maxLength": "15",
+        "table": "",
+        "longName": "Allergy Reaction Code",
+        "chapter": "3.4.6.5"
+    },
+    "AL1.6": {
+        "item": "00208",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Identification Date",
+        "chapter": "3.4.6.6"
+    },
+    "CTD.1": {
+        "item": "00196",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0131",
+        "longName": "Contact Role",
+        "chapter": "11.6.4.1"
+    },
+    "CTD.2": {
+        "item": "01165",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Contact Name",
+        "chapter": "11.6.4.2"
+    },
+    "CTD.3": {
+        "item": "01166",
+        "dataType": "XAD",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Contact Address",
+        "chapter": "11.6.4.3"
+    },
+    "CTD.4": {
+        "item": "01167",
+        "dataType": "PL",
+        "maxLength": "60",
+        "table": "",
+        "longName": "Contact Location",
+        "chapter": "11.6.4.4"
+    },
+    "CTD.5": {
+        "item": "01168",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Contact Communication Information",
+        "chapter": "11.6.4.5"
+    },
+    "CTD.6": {
+        "item": "00684",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0185",
+        "longName": "Preferred Method of Contact",
+        "chapter": "11.6.4.6"
+    },
+    "CTD.7": {
+        "item": "01171",
+        "dataType": "PLN",
+        "maxLength": "100",
+        "table": "",
+        "longName": "Contact Identifiers",
+        "chapter": "11.6.4.7"
+    },
+    "CTI.1": {
+        "item": "01011",
+        "dataType": "EI",
+        "maxLength": "60",
+        "table": "",
+        "longName": "Sponsor Study ID",
+        "chapter": "7.8.4.1"
+    },
+    "CTI.2": {
+        "item": "01022",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Study Phase Identifier",
+        "chapter": "7.8.4.2"
+    },
+    "CTI.3": {
+        "item": "01055",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Study Scheduled Time Point",
+        "chapter": "7.8.4.3"
+    },
+    "DB1.1": {
+        "item": "01283",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - DB1",
+        "chapter": "3.4.11.1"
+    },
+    "DB1.2": {
+        "item": "01284",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0334",
+        "longName": "Disabled Person Code",
+        "chapter": "3.4.11.2"
+    },
+    "DB1.3": {
+        "item": "01285",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Disabled Person Identifier",
+        "chapter": "3.4.11.3"
+    },
+    "DB1.4": {
+        "item": "01286",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Disabled Indicator",
+        "chapter": "3.4.11.4"
+    },
+    "DB1.5": {
+        "item": "01287",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Disability Start Date",
+        "chapter": "3.4.11.5"
+    },
+    "DB1.6": {
+        "item": "01288",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Disability End Date",
+        "chapter": "3.4.11.6"
+    },
+    "DB1.7": {
+        "item": "01289",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Disability Return to Work Date",
+        "chapter": "3.4.11.7"
+    },
+    "DB1.8": {
+        "item": "01290",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Disability Unable to Work Date",
+        "chapter": "3.4.11.8"
+    },
+    "DG1.1": {
+        "item": "00375",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - DG1",
+        "chapter": "6.5.2.1"
+    },
+    "DG1.2": {
+        "item": "00376",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0053",
+        "longName": "Diagnosis Coding Method",
+        "chapter": "6.5.2.2"
+    },
+    "DG1.3": {
+        "item": "00377",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0051",
+        "longName": "Diagnosis Code - DG1",
+        "chapter": "6.5.2.3"
+    },
+    "DG1.4": {
+        "item": "00378",
+        "dataType": "ST",
+        "maxLength": "40",
+        "table": "",
+        "longName": "Diagnosis Description",
+        "chapter": "6.5.2.4"
+    },
+    "DG1.5": {
+        "item": "00379",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Diagnosis Date/Time",
+        "chapter": "6.5.2.5"
+    },
+    "DG1.6": {
+        "item": "00380",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0052",
+        "longName": "Diagnosis Type",
+        "chapter": "6.5.2.6"
+    },
+    "DG1.7": {
+        "item": "00381",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0118",
+        "longName": "Major Diagnostic Category",
+        "chapter": "6.5.2.7"
+    },
+    "DG1.8": {
+        "item": "00382",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0055",
+        "longName": "Diagnostic Related Group",
+        "chapter": "6.5.2.8"
+    },
+    "DG1.9": {
+        "item": "00383",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "DRG Approval Indicator",
+        "chapter": "6.5.2.9"
+    },
+    "DG1.10": {
+        "item": "00384",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0056",
+        "longName": "DRG Grouper Review Code",
+        "chapter": "6.5.2.10"
+    },
+    "DG1.11": {
+        "item": "00385",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0083",
+        "longName": "Outlier Type",
+        "chapter": "6.5.2.11"
+    },
+    "DG1.12": {
+        "item": "00386",
+        "dataType": "NM",
+        "maxLength": "3",
+        "table": "",
+        "longName": "Outlier Days",
+        "chapter": "6.5.2.12"
+    },
+    "DG1.13": {
+        "item": "00387",
+        "dataType": "CP",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Outlier Cost",
+        "chapter": "6.5.2.13"
+    },
+    "DG1.14": {
+        "item": "00388",
+        "dataType": "ST",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Grouper Version And Type",
+        "chapter": "6.5.2.14"
+    },
+    "DG1.15": {
+        "item": "00389",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0359",
+        "longName": "Diagnosis Priority",
+        "chapter": "6.5.2.15"
+    },
+    "DG1.16": {
+        "item": "00390",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Diagnosing Clinician",
+        "chapter": "6.5.2.16"
+    },
+    "DG1.17": {
+        "item": "00766",
+        "dataType": "IS",
+        "maxLength": "3",
+        "table": "0228",
+        "longName": "Diagnosis Classification",
+        "chapter": "6.5.2.17"
+    },
+    "DG1.18": {
+        "item": "00767",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Confidential Indicator",
+        "chapter": "6.5.2.18"
+    },
+    "DG1.19": {
+        "item": "00768",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Attestation Date/Time",
+        "chapter": "6.5.2.19"
+    },
+    "DG1.20": {
+        "item": "01850",
+        "dataType": "EI",
+        "maxLength": "427",
+        "table": "",
+        "longName": "Diagnosis Identifier",
+        "chapter": "6.5.2.20"
+    },
+    "DG1.21": {
+        "item": "01894",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0206",
+        "longName": "Diagnosis Action Code",
+        "chapter": "6.5.2.21"
+    },
+    "DRG.1": {
+        "item": "00382",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0055",
+        "longName": "Diagnostic Related Group",
+        "chapter": "6.5.3.1"
+    },
+    "DRG.2": {
+        "item": "00769",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "DRG Assigned Date/Time",
+        "chapter": "6.5.3.2"
+    },
+    "DRG.3": {
+        "item": "00383",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "DRG Approval Indicator",
+        "chapter": "6.5.3.3"
+    },
+    "DRG.4": {
+        "item": "00384",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0056",
+        "longName": "DRG Grouper Review Code",
+        "chapter": "6.5.3.4"
+    },
+    "DRG.5": {
+        "item": "00385",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0083",
+        "longName": "Outlier Type",
+        "chapter": "6.5.3.5"
+    },
+    "DRG.6": {
+        "item": "00386",
+        "dataType": "NM",
+        "maxLength": "3",
+        "table": "",
+        "longName": "Outlier Days",
+        "chapter": "6.5.3.6"
+    },
+    "DRG.7": {
+        "item": "00387",
+        "dataType": "CP",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Outlier Cost",
+        "chapter": "6.5.3.7"
+    },
+    "DRG.8": {
+        "item": "00770",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0229",
+        "longName": "DRG Payor",
+        "chapter": "6.5.3.8"
+    },
+    "DRG.9": {
+        "item": "00771",
+        "dataType": "CP",
+        "maxLength": "9",
+        "table": "",
+        "longName": "Outlier Reimbursement",
+        "chapter": "6.5.3.9"
+    },
+    "DRG.10": {
+        "item": "00767",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Confidential Indicator",
+        "chapter": "6.5.3.10"
+    },
+    "DRG.11": {
+        "item": "01500",
+        "dataType": "IS",
+        "maxLength": "21",
+        "table": "0415",
+        "longName": "DRG Transfer Type",
+        "chapter": "6.5.3.11"
+    },
+    "DSC.1": {
+        "item": "00014",
+        "dataType": "ST",
+        "maxLength": "180",
+        "table": "",
+        "longName": "Continuation Pointer",
+        "chapter": "2.15.4.1"
+    },
+    "DSC.2": {
+        "item": "01354",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0398",
+        "longName": "Continuation Style",
+        "chapter": "2.15.4.2"
+    },
+    "ERR.1": {
+        "item": "00024",
+        "dataType": "ELD",
+        "maxLength": "493",
+        "table": "",
+        "longName": "Error Code and Location",
+        "chapter": "2.15.5.1"
+    },
+    "ERR.2": {
+        "item": "01812",
+        "dataType": "ERL",
+        "maxLength": "18",
+        "table": "",
+        "longName": "Error Location",
+        "chapter": "2.15.5.2"
+    },
+    "ERR.3": {
+        "item": "01813",
+        "dataType": "CWE",
+        "maxLength": "705",
+        "table": "0357",
+        "longName": "HL7 Error Code",
+        "chapter": "2.15.5.3"
+    },
+    "ERR.4": {
+        "item": "01814",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0516",
+        "longName": "Severity",
+        "chapter": "2.15.5.4"
+    },
+    "ERR.5": {
+        "item": "01815",
+        "dataType": "CWE",
+        "maxLength": "705",
+        "table": "0533",
+        "longName": "Application Error Code",
+        "chapter": "2.15.5.5"
+    },
+    "ERR.6": {
+        "item": "01816",
+        "dataType": "ST",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Application Error Parameter",
+        "chapter": "2.15.5.6"
+    },
+    "ERR.7": {
+        "item": "01817",
+        "dataType": "TX",
+        "maxLength": "2048",
+        "table": "",
+        "longName": "Diagnostic Information",
+        "chapter": "2.15.5.7"
+    },
+    "ERR.8": {
+        "item": "01818",
+        "dataType": "TX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "User Message",
+        "chapter": "2.15.5.8"
+    },
+    "ERR.9": {
+        "item": "01819",
+        "dataType": "IS",
+        "maxLength": "20",
+        "table": "0517",
+        "longName": "Inform Person Indicator",
+        "chapter": "2.15.5.9"
+    },
+    "ERR.10": {
+        "item": "01820",
+        "dataType": "CWE",
+        "maxLength": "705",
+        "table": "0518",
+        "longName": "Override Type",
+        "chapter": "2.15.5.10"
+    },
+    "ERR.11": {
+        "item": "01821",
+        "dataType": "CWE",
+        "maxLength": "705",
+        "table": "0519",
+        "longName": "Override Reason Code",
+        "chapter": "2.15.5.11"
+    },
+    "ERR.12": {
+        "item": "01822",
+        "dataType": "XTN",
+        "maxLength": "652",
+        "table": "",
+        "longName": "Help Desk Contact Point",
+        "chapter": "2.15.5.12"
+    },
+    "EVN.1": {
+        "item": "00099",
+        "dataType": "ID",
+        "maxLength": "3",
+        "table": "0003",
+        "longName": "Event Type Code",
+        "chapter": "3.4.1.1"
+    },
+    "EVN.2": {
+        "item": "00100",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Recorded Date/Time",
+        "chapter": "3.4.1.2"
+    },
+    "EVN.3": {
+        "item": "00101",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Date/Time Planned Event",
+        "chapter": "3.4.1.3"
+    },
+    "EVN.4": {
+        "item": "00102",
+        "dataType": "IS",
+        "maxLength": "3",
+        "table": "0062",
+        "longName": "Event Reason Code",
+        "chapter": "3.4.1.4"
+    },
+    "EVN.5": {
+        "item": "00103",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "0188",
+        "longName": "Operator ID",
+        "chapter": "3.4.1.5"
+    },
+    "EVN.6": {
+        "item": "01278",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Event Occurred",
+        "chapter": "3.4.1.6"
+    },
+    "EVN.7": {
+        "item": "01534",
+        "dataType": "HD",
+        "maxLength": "241",
+        "table": "",
+        "longName": "Event Facility",
+        "chapter": "3.4.1.7"
+    },
+    "FT1.1": {
+        "item": "00355",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - FT1",
+        "chapter": "6.5.1.1"
+    },
+    "FT1.2": {
+        "item": "00356",
+        "dataType": "ST",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Transaction ID",
+        "chapter": "6.5.1.2"
+    },
+    "FT1.3": {
+        "item": "00357",
+        "dataType": "ST",
+        "maxLength": "10",
+        "table": "",
+        "longName": "Transaction Batch ID",
+        "chapter": "6.5.1.3"
+    },
+    "FT1.4": {
+        "item": "00358",
+        "dataType": "DR",
+        "maxLength": "53",
+        "table": "",
+        "longName": "Transaction Date",
+        "chapter": "6.5.1.4"
+    },
+    "FT1.5": {
+        "item": "00359",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Transaction Posting Date",
+        "chapter": "6.5.1.5"
+    },
+    "FT1.6": {
+        "item": "00360",
+        "dataType": "IS",
+        "maxLength": "8",
+        "table": "0017",
+        "longName": "Transaction Type",
+        "chapter": "6.5.1.6"
+    },
+    "FT1.7": {
+        "item": "00361",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0132",
+        "longName": "Transaction Code",
+        "chapter": "6.5.1.7"
+    },
+    "FT1.8": {
+        "item": "00362",
+        "dataType": "ST",
+        "maxLength": "40",
+        "table": "",
+        "longName": "Transaction Description",
+        "chapter": "6.5.1.8"
+    },
+    "FT1.9": {
+        "item": "00363",
+        "dataType": "ST",
+        "maxLength": "40",
+        "table": "",
+        "longName": "Transaction Description - Alt",
+        "chapter": "6.5.1.9"
+    },
+    "FT1.10": {
+        "item": "00364",
+        "dataType": "NM",
+        "maxLength": "6",
+        "table": "",
+        "longName": "Transaction Quantity",
+        "chapter": "6.5.1.10"
+    },
+    "FT1.11": {
+        "item": "00365",
+        "dataType": "CP",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Transaction Amount - Extended",
+        "chapter": "6.5.1.11"
+    },
+    "FT1.12": {
+        "item": "00366",
+        "dataType": "CP",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Transaction Amount - Unit",
+        "chapter": "6.5.1.12"
+    },
+    "FT1.13": {
+        "item": "00367",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0049",
+        "longName": "Department Code",
+        "chapter": "6.5.1.13"
+    },
+    "FT1.14": {
+        "item": "00368",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0072",
+        "longName": "Insurance Plan ID",
+        "chapter": "6.5.1.14"
+    },
+    "FT1.15": {
+        "item": "00369",
+        "dataType": "CP",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Insurance Amount",
+        "chapter": "6.5.1.15"
+    },
+    "FT1.16": {
+        "item": "00133",
+        "dataType": "PL",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Assigned Patient Location",
+        "chapter": "6.5.1.16"
+    },
+    "FT1.17": {
+        "item": "00370",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0024",
+        "longName": "Fee Schedule",
+        "chapter": "6.5.1.17"
+    },
+    "FT1.18": {
+        "item": "00148",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0018",
+        "longName": "Patient Type",
+        "chapter": "6.5.1.18"
+    },
+    "FT1.19": {
+        "item": "00371",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0051",
+        "longName": "Diagnosis Code - FT1",
+        "chapter": "6.5.1.19"
+    },
+    "FT1.20": {
+        "item": "00372",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "0084",
+        "longName": "Performed By Code",
+        "chapter": "6.5.1.20"
+    },
+    "FT1.21": {
+        "item": "00373",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Ordered By Code",
+        "chapter": "6.5.1.21"
+    },
+    "FT1.22": {
+        "item": "00374",
+        "dataType": "CP",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Unit Cost",
+        "chapter": "6.5.1.22"
+    },
+    "FT1.23": {
+        "item": "00217",
+        "dataType": "EI",
+        "maxLength": "427",
+        "table": "",
+        "longName": "Filler Order Number",
+        "chapter": "6.5.1.23"
+    },
+    "FT1.24": {
+        "item": "00765",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Entered By Code",
+        "chapter": "6.5.1.24"
+    },
+    "FT1.25": {
+        "item": "00393",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0088",
+        "longName": "Procedure Code",
+        "chapter": "6.5.1.25"
+    },
+    "FT1.26": {
+        "item": "01316",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0340",
+        "longName": "Procedure Code Modifier",
+        "chapter": "6.5.1.26"
+    },
+    "FT1.27": {
+        "item": "01310",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0339",
+        "longName": "Advanced Beneficiary Notice Code",
+        "chapter": "6.5.1.27"
+    },
+    "FT1.28": {
+        "item": "01646",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0476",
+        "longName": "Medically Necessary Duplicate Procedure Reason.",
+        "chapter": "6.5.1.28"
+    },
+    "FT1.29": {
+        "item": "01845",
+        "dataType": "CNE",
+        "maxLength": "250",
+        "table": "0549",
+        "longName": "NDC Code",
+        "chapter": "6.5.1.29"
+    },
+    "FT1.30": {
+        "item": "01846",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Payment Reference ID",
+        "chapter": "6.5.1.30"
+    },
+    "FT1.31": {
+        "item": "01847",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Transaction Reference Key",
+        "chapter": "6.5.1.31"
+    },
+    "GT1.1": {
+        "item": "00405",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - GT1",
+        "chapter": "6.5.5.1"
+    },
+    "GT1.2": {
+        "item": "00406",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Guarantor Number",
+        "chapter": "6.5.5.2"
+    },
+    "GT1.3": {
+        "item": "00407",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Guarantor Name",
+        "chapter": "6.5.5.3"
+    },
+    "GT1.4": {
+        "item": "00408",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Guarantor Spouse Name",
+        "chapter": "6.5.5.4"
+    },
+    "GT1.5": {
+        "item": "00409",
+        "dataType": "XAD",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Guarantor Address",
+        "chapter": "6.5.5.5"
+    },
+    "GT1.6": {
+        "item": "00410",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Guarantor Ph Num - Home",
+        "chapter": "6.5.5.6"
+    },
+    "GT1.7": {
+        "item": "00411",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Guarantor Ph Num - Business",
+        "chapter": "6.5.5.7"
+    },
+    "GT1.8": {
+        "item": "00412",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Guarantor Date/Time Of Birth",
+        "chapter": "6.5.5.8"
+    },
+    "GT1.9": {
+        "item": "00413",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0001",
+        "longName": "Guarantor Administrative Sex",
+        "chapter": "6.5.5.9"
+    },
+    "GT1.10": {
+        "item": "00414",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0068",
+        "longName": "Guarantor Type",
+        "chapter": "6.5.5.10"
+    },
+    "GT1.11": {
+        "item": "00415",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0063",
+        "longName": "Guarantor Relationship",
+        "chapter": "6.5.5.11"
+    },
+    "GT1.12": {
+        "item": "00416",
+        "dataType": "ST",
+        "maxLength": "11",
+        "table": "",
+        "longName": "Guarantor SSN",
+        "chapter": "6.5.5.12"
+    },
+    "GT1.13": {
+        "item": "00417",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Guarantor Date - Begin",
+        "chapter": "6.5.5.13"
+    },
+    "GT1.14": {
+        "item": "00418",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Guarantor Date - End",
+        "chapter": "6.5.5.14"
+    },
+    "GT1.15": {
+        "item": "00419",
+        "dataType": "NM",
+        "maxLength": "2",
+        "table": "",
+        "longName": "Guarantor Priority",
+        "chapter": "6.5.5.15"
+    },
+    "GT1.16": {
+        "item": "00420",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Guarantor Employer Name",
+        "chapter": "6.5.5.16"
+    },
+    "GT1.17": {
+        "item": "00421",
+        "dataType": "XAD",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Guarantor Employer Address",
+        "chapter": "6.5.5.17"
+    },
+    "GT1.18": {
+        "item": "00422",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Guarantor Employer Phone Number",
+        "chapter": "6.5.5.18"
+    },
+    "GT1.19": {
+        "item": "00423",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Guarantor Employee ID Number",
+        "chapter": "6.5.5.19"
+    },
+    "GT1.20": {
+        "item": "00424",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0066",
+        "longName": "Guarantor Employment Status",
+        "chapter": "6.5.5.20"
+    },
+    "GT1.21": {
+        "item": "00425",
+        "dataType": "XON",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Guarantor Organization Name",
+        "chapter": "6.5.5.21"
+    },
+    "GT1.22": {
+        "item": "00773",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Guarantor Billing Hold Flag",
+        "chapter": "6.5.5.22"
+    },
+    "GT1.23": {
+        "item": "00774",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0341",
+        "longName": "Guarantor Credit Rating Code",
+        "chapter": "6.5.5.23"
+    },
+    "GT1.24": {
+        "item": "00775",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Guarantor Death Date And Time",
+        "chapter": "6.5.5.24"
+    },
+    "GT1.25": {
+        "item": "00776",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Guarantor Death Flag",
+        "chapter": "6.5.5.25"
+    },
+    "GT1.26": {
+        "item": "00777",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0218",
+        "longName": "Guarantor Charge Adjustment Code",
+        "chapter": "6.5.5.26"
+    },
+    "GT1.27": {
+        "item": "00778",
+        "dataType": "CP",
+        "maxLength": "10",
+        "table": "",
+        "longName": "Guarantor Household Annual Income",
+        "chapter": "6.5.5.27"
+    },
+    "GT1.28": {
+        "item": "00779",
+        "dataType": "NM",
+        "maxLength": "3",
+        "table": "",
+        "longName": "Guarantor Household Size",
+        "chapter": "6.5.5.28"
+    },
+    "GT1.29": {
+        "item": "00780",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Guarantor Employer ID Number",
+        "chapter": "6.5.5.29"
+    },
+    "GT1.30": {
+        "item": "00781",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0002",
+        "longName": "Guarantor Marital Status Code",
+        "chapter": "6.5.5.30"
+    },
+    "GT1.31": {
+        "item": "00782",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Guarantor Hire Effective Date",
+        "chapter": "6.5.5.31"
+    },
+    "GT1.32": {
+        "item": "00783",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Employment Stop Date",
+        "chapter": "6.5.5.32"
+    },
+    "GT1.33": {
+        "item": "00755",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0223",
+        "longName": "Living Dependency",
+        "chapter": "6.5.5.33"
+    },
+    "GT1.34": {
+        "item": "00145",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0009",
+        "longName": "Ambulatory Status",
+        "chapter": "6.5.5.34"
+    },
+    "GT1.35": {
+        "item": "00129",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0171",
+        "longName": "Citizenship",
+        "chapter": "6.5.5.35"
+    },
+    "GT1.36": {
+        "item": "00118",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0296",
+        "longName": "Primary Language",
+        "chapter": "6.5.5.36"
+    },
+    "GT1.37": {
+        "item": "00742",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0220",
+        "longName": "Living Arrangement",
+        "chapter": "6.5.5.37"
+    },
+    "GT1.38": {
+        "item": "00743",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0215",
+        "longName": "Publicity Code",
+        "chapter": "6.5.5.38"
+    },
+    "GT1.39": {
+        "item": "00744",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Protection Indicator",
+        "chapter": "6.5.5.39"
+    },
+    "GT1.40": {
+        "item": "00745",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0231",
+        "longName": "Student Indicator",
+        "chapter": "6.5.5.40"
+    },
+    "GT1.41": {
+        "item": "00120",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0006",
+        "longName": "Religion",
+        "chapter": "6.5.5.41"
+    },
+    "GT1.42": {
+        "item": "00109",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Mother's Maiden Name",
+        "chapter": "6.5.5.42"
+    },
+    "GT1.43": {
+        "item": "00739",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0212",
+        "longName": "Nationality",
+        "chapter": "6.5.5.43"
+    },
+    "GT1.44": {
+        "item": "00125",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0189",
+        "longName": "Ethnic Group",
+        "chapter": "6.5.5.44"
+    },
+    "GT1.45": {
+        "item": "00748",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Contact Person's Name",
+        "chapter": "6.5.5.45"
+    },
+    "GT1.46": {
+        "item": "00749",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Contact Person's Telephone Number",
+        "chapter": "6.5.5.46"
+    },
+    "GT1.47": {
+        "item": "00747",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0222",
+        "longName": "Contact Reason",
+        "chapter": "6.5.5.47"
+    },
+    "GT1.48": {
+        "item": "00784",
+        "dataType": "IS",
+        "maxLength": "3",
+        "table": "0063",
+        "longName": "Contact Relationship",
+        "chapter": "6.5.5.48"
+    },
+    "GT1.49": {
+        "item": "00785",
+        "dataType": "ST",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Job Title",
+        "chapter": "6.5.5.49"
+    },
+    "GT1.50": {
+        "item": "00786",
+        "dataType": "JCC",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Job Code/Class",
+        "chapter": "6.5.5.50"
+    },
+    "GT1.51": {
+        "item": "01299",
+        "dataType": "XON",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Guarantor Employer's Organization Name",
+        "chapter": "6.5.5.51"
+    },
+    "GT1.52": {
+        "item": "00753",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0295",
+        "longName": "Handicap",
+        "chapter": "6.5.5.52"
+    },
+    "GT1.53": {
+        "item": "00752",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0311",
+        "longName": "Job Status",
+        "chapter": "6.5.5.53"
+    },
+    "GT1.54": {
+        "item": "01231",
+        "dataType": "FC",
+        "maxLength": "50",
+        "table": "",
+        "longName": "Guarantor Financial Class",
+        "chapter": "6.5.5.54"
+    },
+    "GT1.55": {
+        "item": "01291",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0005",
+        "longName": "Guarantor Race",
+        "chapter": "6.5.5.55"
+    },
+    "GT1.56": {
+        "item": "01851",
+        "dataType": "ST",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Guarantor Birth Place",
+        "chapter": "6.5.5.56"
+    },
+    "GT1.57": {
+        "item": "00146",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0099",
+        "longName": "VIP Indicator",
+        "chapter": "6.5.5.57"
+    },
+    "IAM.1": {
+        "item": "01612",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - IAM",
+        "chapter": "3.4.7.1"
+    },
+    "IAM.2": {
+        "item": "00204",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0127",
+        "longName": "Allergen Type Code",
+        "chapter": "3.4.7.2"
+    },
+    "IAM.3": {
+        "item": "00205",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Allergen Code/Mnemonic/Description",
+        "chapter": "3.4.7.3"
+    },
+    "IAM.4": {
+        "item": "00206",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0128",
+        "longName": "Allergy Severity Code",
+        "chapter": "3.4.7.4"
+    },
+    "IAM.5": {
+        "item": "00207",
+        "dataType": "ST",
+        "maxLength": "15",
+        "table": "",
+        "longName": "Allergy Reaction Code",
+        "chapter": "3.4.7.5"
+    },
+    "IAM.6": {
+        "item": "01551",
+        "dataType": "CNE",
+        "maxLength": "250",
+        "table": "0323",
+        "longName": "Allergy Action Code",
+        "chapter": "3.4.7.6"
+    },
+    "IAM.7": {
+        "item": "01552",
+        "dataType": "EI",
+        "maxLength": "427",
+        "table": "",
+        "longName": "Allergy Unique Identifier",
+        "chapter": "3.4.7.7"
+    },
+    "IAM.8": {
+        "item": "01553",
+        "dataType": "ST",
+        "maxLength": "60",
+        "table": "",
+        "longName": "Action Reason",
+        "chapter": "3.4.7.8"
+    },
+    "IAM.9": {
+        "item": "01554",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0436",
+        "longName": "Sensitivity to Causative Agent Code",
+        "chapter": "3.4.7.9"
+    },
+    "IAM.10": {
+        "item": "01555",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Allergen Group Code/Mnemonic/Description",
+        "chapter": "3.4.7.10"
+    },
+    "IAM.11": {
+        "item": "01556",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Onset Date",
+        "chapter": "3.4.7.11"
+    },
+    "IAM.12": {
+        "item": "01557",
+        "dataType": "ST",
+        "maxLength": "60",
+        "table": "",
+        "longName": "Onset Date Text",
+        "chapter": "3.4.7.12"
+    },
+    "IAM.13": {
+        "item": "01558",
+        "dataType": "TS",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Reported Date/Time",
+        "chapter": "3.4.7.13"
+    },
+    "IAM.14": {
+        "item": "01559",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Reported By",
+        "chapter": "3.4.7.14"
+    },
+    "IAM.15": {
+        "item": "01560",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0063",
+        "longName": "Relationship to Patient Code",
+        "chapter": "3.4.7.15"
+    },
+    "IAM.16": {
+        "item": "01561",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0437",
+        "longName": "Alert Device Code",
+        "chapter": "3.4.7.16"
+    },
+    "IAM.17": {
+        "item": "01562",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0438",
+        "longName": "Allergy Clinical Status Code",
+        "chapter": "3.4.7.17"
+    },
+    "IAM.18": {
+        "item": "01563",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Statused by Person",
+        "chapter": "3.4.7.18"
+    },
+    "IAM.19": {
+        "item": "01564",
+        "dataType": "XON",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Statused by Organization",
+        "chapter": "3.4.7.19"
+    },
+    "IAM.20": {
+        "item": "01565",
+        "dataType": "TS",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Statused at Date/Time",
+        "chapter": "3.4.7.20"
+    },
+    "IN1.1": {
+        "item": "00426",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - IN1",
+        "chapter": "6.5.6.1"
+    },
+    "IN1.2": {
+        "item": "00368",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0072",
+        "longName": "Insurance Plan ID",
+        "chapter": "6.5.6.2"
+    },
+    "IN1.3": {
+        "item": "00428",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insurance Company ID",
+        "chapter": "6.5.6.3"
+    },
+    "IN1.4": {
+        "item": "00429",
+        "dataType": "XON",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insurance Company Name",
+        "chapter": "6.5.6.4"
+    },
+    "IN1.5": {
+        "item": "00430",
+        "dataType": "XAD",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insurance Company Address",
+        "chapter": "6.5.6.5"
+    },
+    "IN1.6": {
+        "item": "00431",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insurance Co Contact Person",
+        "chapter": "6.5.6.6"
+    },
+    "IN1.7": {
+        "item": "00432",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insurance Co Phone Number",
+        "chapter": "6.5.6.7"
+    },
+    "IN1.8": {
+        "item": "00433",
+        "dataType": "ST",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Group Number",
+        "chapter": "6.5.6.8"
+    },
+    "IN1.9": {
+        "item": "00434",
+        "dataType": "XON",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Group Name",
+        "chapter": "6.5.6.9"
+    },
+    "IN1.10": {
+        "item": "00435",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insured's Group Emp ID",
+        "chapter": "6.5.6.10"
+    },
+    "IN1.11": {
+        "item": "00436",
+        "dataType": "XON",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insured's Group Emp Name",
+        "chapter": "6.5.6.11"
+    },
+    "IN1.12": {
+        "item": "00437",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Plan Effective Date",
+        "chapter": "6.5.6.12"
+    },
+    "IN1.13": {
+        "item": "00438",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Plan Expiration Date",
+        "chapter": "6.5.6.13"
+    },
+    "IN1.14": {
+        "item": "00439",
+        "dataType": "AUI",
+        "maxLength": "239",
+        "table": "",
+        "longName": "Authorization Information",
+        "chapter": "6.5.6.14"
+    },
+    "IN1.15": {
+        "item": "00440",
+        "dataType": "IS",
+        "maxLength": "3",
+        "table": "0086",
+        "longName": "Plan Type",
+        "chapter": "6.5.6.15"
+    },
+    "IN1.16": {
+        "item": "00441",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Name Of Insured",
+        "chapter": "6.5.6.16"
+    },
+    "IN1.17": {
+        "item": "00442",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0063",
+        "longName": "Insured's Relationship To Patient",
+        "chapter": "6.5.6.17"
+    },
+    "IN1.18": {
+        "item": "00443",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Insured's Date Of Birth",
+        "chapter": "6.5.6.18"
+    },
+    "IN1.19": {
+        "item": "00444",
+        "dataType": "XAD",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insured's Address",
+        "chapter": "6.5.6.19"
+    },
+    "IN1.20": {
+        "item": "00445",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0135",
+        "longName": "Assignment Of Benefits",
+        "chapter": "6.5.6.20"
+    },
+    "IN1.21": {
+        "item": "00446",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0173",
+        "longName": "Coordination Of Benefits",
+        "chapter": "6.5.6.21"
+    },
+    "IN1.22": {
+        "item": "00447",
+        "dataType": "ST",
+        "maxLength": "2",
+        "table": "",
+        "longName": "Coord Of Ben. Priority",
+        "chapter": "6.5.6.22"
+    },
+    "IN1.23": {
+        "item": "00448",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Notice Of Admission Flag",
+        "chapter": "6.5.6.23"
+    },
+    "IN1.24": {
+        "item": "00449",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Notice Of Admission Date",
+        "chapter": "6.5.6.24"
+    },
+    "IN1.25": {
+        "item": "00450",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Report Of Eligibility Flag",
+        "chapter": "6.5.6.25"
+    },
+    "IN1.26": {
+        "item": "00451",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Report Of Eligibility Date",
+        "chapter": "6.5.6.26"
+    },
+    "IN1.27": {
+        "item": "00452",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0093",
+        "longName": "Release Information Code",
+        "chapter": "6.5.6.27"
+    },
+    "IN1.28": {
+        "item": "00453",
+        "dataType": "ST",
+        "maxLength": "15",
+        "table": "",
+        "longName": "Pre-Admit Cert (PAC)",
+        "chapter": "6.5.6.28"
+    },
+    "IN1.29": {
+        "item": "00454",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Verification Date/Time",
+        "chapter": "6.5.6.29"
+    },
+    "IN1.30": {
+        "item": "00455",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Verification By",
+        "chapter": "6.5.6.30"
+    },
+    "IN1.31": {
+        "item": "00456",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0098",
+        "longName": "Type Of Agreement Code",
+        "chapter": "6.5.6.31"
+    },
+    "IN1.32": {
+        "item": "00457",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0022",
+        "longName": "Billing Status",
+        "chapter": "6.5.6.32"
+    },
+    "IN1.33": {
+        "item": "00458",
+        "dataType": "NM",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Lifetime Reserve Days",
+        "chapter": "6.5.6.33"
+    },
+    "IN1.34": {
+        "item": "00459",
+        "dataType": "NM",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Delay Before L.R. Day",
+        "chapter": "6.5.6.34"
+    },
+    "IN1.35": {
+        "item": "00460",
+        "dataType": "IS",
+        "maxLength": "8",
+        "table": "0042",
+        "longName": "Company Plan Code",
+        "chapter": "6.5.6.35"
+    },
+    "IN1.36": {
+        "item": "00461",
+        "dataType": "ST",
+        "maxLength": "15",
+        "table": "",
+        "longName": "Policy Number",
+        "chapter": "6.5.6.36"
+    },
+    "IN1.37": {
+        "item": "00462",
+        "dataType": "CP",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Policy Deductible",
+        "chapter": "6.5.6.37"
+    },
+    "IN1.38": {
+        "item": "00463",
+        "dataType": "CP",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Policy Limit - Amount",
+        "chapter": "6.5.6.38"
+    },
+    "IN1.39": {
+        "item": "00464",
+        "dataType": "NM",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Policy Limit - Days",
+        "chapter": "6.5.6.39"
+    },
+    "IN1.40": {
+        "item": "00465",
+        "dataType": "CP",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Room Rate - Semi-Private",
+        "chapter": "6.5.6.40"
+    },
+    "IN1.41": {
+        "item": "00466",
+        "dataType": "CP",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Room Rate - Private",
+        "chapter": "6.5.6.41"
+    },
+    "IN1.42": {
+        "item": "00467",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0066",
+        "longName": "Insured's Employment Status",
+        "chapter": "6.5.6.42"
+    },
+    "IN1.43": {
+        "item": "00468",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0001",
+        "longName": "Insured's Administrative Sex",
+        "chapter": "6.5.6.43"
+    },
+    "IN1.44": {
+        "item": "00469",
+        "dataType": "XAD",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insured's Employer's Address",
+        "chapter": "6.5.6.44"
+    },
+    "IN1.45": {
+        "item": "00470",
+        "dataType": "ST",
+        "maxLength": "2",
+        "table": "",
+        "longName": "Verification Status",
+        "chapter": "6.5.6.45"
+    },
+    "IN1.46": {
+        "item": "00471",
+        "dataType": "IS",
+        "maxLength": "8",
+        "table": "0072",
+        "longName": "Prior Insurance Plan ID",
+        "chapter": "6.5.6.46"
+    },
+    "IN1.47": {
+        "item": "01227",
+        "dataType": "IS",
+        "maxLength": "3",
+        "table": "0309",
+        "longName": "Coverage Type",
+        "chapter": "6.5.6.47"
+    },
+    "IN1.48": {
+        "item": "00753",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0295",
+        "longName": "Handicap",
+        "chapter": "6.5.6.48"
+    },
+    "IN1.49": {
+        "item": "01230",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insured's ID Number",
+        "chapter": "6.5.6.49"
+    },
+    "IN1.50": {
+        "item": "01854",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0535",
+        "longName": "Signature Code",
+        "chapter": "6.5.6.50"
+    },
+    "IN1.51": {
+        "item": "01855",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Signature Code Date",
+        "chapter": "6.5.6.51"
+    },
+    "IN1.52": {
+        "item": "01899",
+        "dataType": "ST",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insured's Birth Place",
+        "chapter": "6.5.6.52"
+    },
+    "IN1.53": {
+        "item": "01852",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0099",
+        "longName": "VIP Indicator",
+        "chapter": "6.5.6.53"
+    },
+    "IN2.1": {
+        "item": "00472",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insured's Employee ID",
+        "chapter": "6.5.7.1"
+    },
+    "IN2.2": {
+        "item": "00473",
+        "dataType": "ST",
+        "maxLength": "11",
+        "table": "",
+        "longName": "Insured's Social Security Number",
+        "chapter": "6.5.7.2"
+    },
+    "IN2.3": {
+        "item": "00474",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insured's Employer's Name and ID",
+        "chapter": "6.5.7.3"
+    },
+    "IN2.4": {
+        "item": "00475",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0139",
+        "longName": "Employer Information Data",
+        "chapter": "6.5.7.4"
+    },
+    "IN2.5": {
+        "item": "00476",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0137",
+        "longName": "Mail Claim Party",
+        "chapter": "6.5.7.5"
+    },
+    "IN2.6": {
+        "item": "00477",
+        "dataType": "ST",
+        "maxLength": "15",
+        "table": "",
+        "longName": "Medicare Health Ins Card Number",
+        "chapter": "6.5.7.6"
+    },
+    "IN2.7": {
+        "item": "00478",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Medicaid Case Name",
+        "chapter": "6.5.7.7"
+    },
+    "IN2.8": {
+        "item": "00479",
+        "dataType": "ST",
+        "maxLength": "15",
+        "table": "",
+        "longName": "Medicaid Case Number",
+        "chapter": "6.5.7.8"
+    },
+    "IN2.9": {
+        "item": "00480",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Military Sponsor Name",
+        "chapter": "6.5.7.9"
+    },
+    "IN2.10": {
+        "item": "00481",
+        "dataType": "ST",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Military ID Number",
+        "chapter": "6.5.7.10"
+    },
+    "IN2.11": {
+        "item": "00482",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0342",
+        "longName": "Dependent Of Military Recipient",
+        "chapter": "6.5.7.11"
+    },
+    "IN2.12": {
+        "item": "00483",
+        "dataType": "ST",
+        "maxLength": "25",
+        "table": "",
+        "longName": "Military Organization",
+        "chapter": "6.5.7.12"
+    },
+    "IN2.13": {
+        "item": "00484",
+        "dataType": "ST",
+        "maxLength": "25",
+        "table": "",
+        "longName": "Military Station",
+        "chapter": "6.5.7.13"
+    },
+    "IN2.14": {
+        "item": "00485",
+        "dataType": "IS",
+        "maxLength": "14",
+        "table": "0140",
+        "longName": "Military Service",
+        "chapter": "6.5.7.14"
+    },
+    "IN2.15": {
+        "item": "00486",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0141",
+        "longName": "Military Rank/Grade",
+        "chapter": "6.5.7.15"
+    },
+    "IN2.16": {
+        "item": "00487",
+        "dataType": "IS",
+        "maxLength": "3",
+        "table": "0142",
+        "longName": "Military Status",
+        "chapter": "6.5.7.16"
+    },
+    "IN2.17": {
+        "item": "00488",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Military Retire Date",
+        "chapter": "6.5.7.17"
+    },
+    "IN2.18": {
+        "item": "00489",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Military Non-Avail Cert On File",
+        "chapter": "6.5.7.18"
+    },
+    "IN2.19": {
+        "item": "00490",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Baby Coverage",
+        "chapter": "6.5.7.19"
+    },
+    "IN2.20": {
+        "item": "00491",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Combine Baby Bill",
+        "chapter": "6.5.7.20"
+    },
+    "IN2.21": {
+        "item": "00492",
+        "dataType": "ST",
+        "maxLength": "1",
+        "table": "",
+        "longName": "Blood Deductible",
+        "chapter": "6.5.7.21"
+    },
+    "IN2.22": {
+        "item": "00493",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Special Coverage Approval Name",
+        "chapter": "6.5.7.22"
+    },
+    "IN2.23": {
+        "item": "00494",
+        "dataType": "ST",
+        "maxLength": "30",
+        "table": "",
+        "longName": "Special Coverage Approval Title",
+        "chapter": "6.5.7.23"
+    },
+    "IN2.24": {
+        "item": "00495",
+        "dataType": "IS",
+        "maxLength": "8",
+        "table": "0143",
+        "longName": "Non-Covered Insurance Code",
+        "chapter": "6.5.7.24"
+    },
+    "IN2.25": {
+        "item": "00496",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Payor ID",
+        "chapter": "6.5.7.25"
+    },
+    "IN2.26": {
+        "item": "00497",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Payor Subscriber ID",
+        "chapter": "6.5.7.26"
+    },
+    "IN2.27": {
+        "item": "00498",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0144",
+        "longName": "Eligibility Source",
+        "chapter": "6.5.7.27"
+    },
+    "IN2.28": {
+        "item": "00499",
+        "dataType": "RMC",
+        "maxLength": "82",
+        "table": "",
+        "longName": "Room Coverage Type/Amount",
+        "chapter": "6.5.7.28"
+    },
+    "IN2.29": {
+        "item": "00500",
+        "dataType": "PTA",
+        "maxLength": "56",
+        "table": "",
+        "longName": "Policy Type/Amount",
+        "chapter": "6.5.7.29"
+    },
+    "IN2.30": {
+        "item": "00501",
+        "dataType": "DDI",
+        "maxLength": "25",
+        "table": "",
+        "longName": "Daily Deductible",
+        "chapter": "6.5.7.30"
+    },
+    "IN2.31": {
+        "item": "00755",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0223",
+        "longName": "Living Dependency",
+        "chapter": "6.5.7.31"
+    },
+    "IN2.32": {
+        "item": "00145",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0009",
+        "longName": "Ambulatory Status",
+        "chapter": "6.5.7.32"
+    },
+    "IN2.33": {
+        "item": "00129",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0171",
+        "longName": "Citizenship",
+        "chapter": "6.5.7.33"
+    },
+    "IN2.34": {
+        "item": "00118",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0296",
+        "longName": "Primary Language",
+        "chapter": "6.5.7.34"
+    },
+    "IN2.35": {
+        "item": "00742",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0220",
+        "longName": "Living Arrangement",
+        "chapter": "6.5.7.35"
+    },
+    "IN2.36": {
+        "item": "00743",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0215",
+        "longName": "Publicity Code",
+        "chapter": "6.5.7.36"
+    },
+    "IN2.37": {
+        "item": "00744",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Protection Indicator",
+        "chapter": "6.5.7.37"
+    },
+    "IN2.38": {
+        "item": "00745",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0231",
+        "longName": "Student Indicator",
+        "chapter": "6.5.7.38"
+    },
+    "IN2.39": {
+        "item": "00120",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0006",
+        "longName": "Religion",
+        "chapter": "6.5.7.39"
+    },
+    "IN2.40": {
+        "item": "00109",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Mother's Maiden Name",
+        "chapter": "6.5.7.40"
+    },
+    "IN2.41": {
+        "item": "00739",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0212",
+        "longName": "Nationality",
+        "chapter": "6.5.7.41"
+    },
+    "IN2.42": {
+        "item": "00125",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0189",
+        "longName": "Ethnic Group",
+        "chapter": "6.5.7.42"
+    },
+    "IN2.43": {
+        "item": "00119",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0002",
+        "longName": "Marital Status",
+        "chapter": "6.5.7.43"
+    },
+    "IN2.44": {
+        "item": "00787",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Insured's Employment Start Date",
+        "chapter": "6.5.7.44"
+    },
+    "IN2.45": {
+        "item": "00783",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Employment Stop Date",
+        "chapter": "6.5.7.45"
+    },
+    "IN2.46": {
+        "item": "00785",
+        "dataType": "ST",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Job Title",
+        "chapter": "6.5.7.46"
+    },
+    "IN2.47": {
+        "item": "00786",
+        "dataType": "JCC",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Job Code/Class",
+        "chapter": "6.5.7.47"
+    },
+    "IN2.48": {
+        "item": "00752",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0311",
+        "longName": "Job Status",
+        "chapter": "6.5.7.48"
+    },
+    "IN2.49": {
+        "item": "00789",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Employer Contact Person Name",
+        "chapter": "6.5.7.49"
+    },
+    "IN2.50": {
+        "item": "00790",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Employer Contact Person Phone Number",
+        "chapter": "6.5.7.50"
+    },
+    "IN2.51": {
+        "item": "00791",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0222",
+        "longName": "Employer Contact Reason",
+        "chapter": "6.5.7.51"
+    },
+    "IN2.52": {
+        "item": "00792",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insured's Contact Person's Name",
+        "chapter": "6.5.7.52"
+    },
+    "IN2.53": {
+        "item": "00793",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insured's Contact Person Phone Number",
+        "chapter": "6.5.7.53"
+    },
+    "IN2.54": {
+        "item": "00794",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0222",
+        "longName": "Insured's Contact Person Reason",
+        "chapter": "6.5.7.54"
+    },
+    "IN2.55": {
+        "item": "00795",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Relationship to the Patient Start Date",
+        "chapter": "6.5.7.55"
+    },
+    "IN2.56": {
+        "item": "00796",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Relationship to the Patient Stop Date",
+        "chapter": "6.5.7.56"
+    },
+    "IN2.57": {
+        "item": "00797",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0232",
+        "longName": "Insurance Co. Contact Reason",
+        "chapter": "6.5.7.57"
+    },
+    "IN2.58": {
+        "item": "00798",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insurance Co Contact Phone Number",
+        "chapter": "6.5.7.58"
+    },
+    "IN2.59": {
+        "item": "00799",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0312",
+        "longName": "Policy Scope",
+        "chapter": "6.5.7.59"
+    },
+    "IN2.60": {
+        "item": "00800",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0313",
+        "longName": "Policy Source",
+        "chapter": "6.5.7.60"
+    },
+    "IN2.61": {
+        "item": "00801",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Patient Member Number",
+        "chapter": "6.5.7.61"
+    },
+    "IN2.62": {
+        "item": "00802",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0063",
+        "longName": "Guarantor's Relationship to Insured",
+        "chapter": "6.5.7.62"
+    },
+    "IN2.63": {
+        "item": "00803",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insured's Phone Number - Home",
+        "chapter": "6.5.7.63"
+    },
+    "IN2.64": {
+        "item": "00804",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insured's Employer Phone Number",
+        "chapter": "6.5.7.64"
+    },
+    "IN2.65": {
+        "item": "00805",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0343",
+        "longName": "Military Handicapped Program",
+        "chapter": "6.5.7.65"
+    },
+    "IN2.66": {
+        "item": "00806",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Suspend Flag",
+        "chapter": "6.5.7.66"
+    },
+    "IN2.67": {
+        "item": "00807",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Copay Limit Flag",
+        "chapter": "6.5.7.67"
+    },
+    "IN2.68": {
+        "item": "00808",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Stoploss Limit Flag",
+        "chapter": "6.5.7.68"
+    },
+    "IN2.69": {
+        "item": "00809",
+        "dataType": "XON",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insured Organization Name and ID",
+        "chapter": "6.5.7.69"
+    },
+    "IN2.70": {
+        "item": "00810",
+        "dataType": "XON",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Insured Employer Organization Name and ID",
+        "chapter": "6.5.7.70"
+    },
+    "IN2.71": {
+        "item": "00113",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0005",
+        "longName": "Race",
+        "chapter": "6.5.7.71"
+    },
+    "IN2.72": {
+        "item": "00811",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0344",
+        "longName": "CMS Patient's Relationship to Insured",
+        "chapter": "6.5.7.72"
+    },
+    "IN3.1": {
+        "item": "00502",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - IN3",
+        "chapter": "6.5.8.1"
+    },
+    "IN3.2": {
+        "item": "00503",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Certification Number",
+        "chapter": "6.5.8.2"
+    },
+    "IN3.3": {
+        "item": "00504",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Certified By",
+        "chapter": "6.5.8.3"
+    },
+    "IN3.4": {
+        "item": "00505",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Certification Required",
+        "chapter": "6.5.8.4"
+    },
+    "IN3.5": {
+        "item": "00506",
+        "dataType": "MOP",
+        "maxLength": "23",
+        "table": "",
+        "longName": "Penalty",
+        "chapter": "6.5.8.5"
+    },
+    "IN3.6": {
+        "item": "00507",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Certification Date/Time",
+        "chapter": "6.5.8.6"
+    },
+    "IN3.7": {
+        "item": "00508",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Certification Modify Date/Time",
+        "chapter": "6.5.8.7"
+    },
+    "IN3.8": {
+        "item": "00509",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Operator",
+        "chapter": "6.5.8.8"
+    },
+    "IN3.9": {
+        "item": "00510",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Certification Begin Date",
+        "chapter": "6.5.8.9"
+    },
+    "IN3.10": {
+        "item": "00511",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Certification End Date",
+        "chapter": "6.5.8.10"
+    },
+    "IN3.11": {
+        "item": "00512",
+        "dataType": "DTN",
+        "maxLength": "6",
+        "table": "",
+        "longName": "Days",
+        "chapter": "6.5.8.11"
+    },
+    "IN3.12": {
+        "item": "00513",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0233",
+        "longName": "Non-Concur Code/Description",
+        "chapter": "6.5.8.12"
+    },
+    "IN3.13": {
+        "item": "00514",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Non-Concur Effective Date/Time",
+        "chapter": "6.5.8.13"
+    },
+    "IN3.14": {
+        "item": "00515",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "0010",
+        "longName": "Physician Reviewer",
+        "chapter": "6.5.8.14"
+    },
+    "IN3.15": {
+        "item": "00516",
+        "dataType": "ST",
+        "maxLength": "48",
+        "table": "",
+        "longName": "Certification Contact",
+        "chapter": "6.5.8.15"
+    },
+    "IN3.16": {
+        "item": "00517",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Certification Contact Phone Number",
+        "chapter": "6.5.8.16"
+    },
+    "IN3.17": {
+        "item": "00518",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0345",
+        "longName": "Appeal Reason",
+        "chapter": "6.5.8.17"
+    },
+    "IN3.18": {
+        "item": "00519",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0346",
+        "longName": "Certification Agency",
+        "chapter": "6.5.8.18"
+    },
+    "IN3.19": {
+        "item": "00520",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Certification Agency Phone Number",
+        "chapter": "6.5.8.19"
+    },
+    "IN3.20": {
+        "item": "00521",
+        "dataType": "ICD",
+        "maxLength": "40",
+        "table": "",
+        "longName": "Pre-Certification Requirement",
+        "chapter": "6.5.8.20"
+    },
+    "IN3.21": {
+        "item": "00522",
+        "dataType": "ST",
+        "maxLength": "48",
+        "table": "",
+        "longName": "Case Manager",
+        "chapter": "6.5.8.21"
+    },
+    "IN3.22": {
+        "item": "00523",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Second Opinion Date",
+        "chapter": "6.5.8.22"
+    },
+    "IN3.23": {
+        "item": "00524",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0151",
+        "longName": "Second Opinion Status",
+        "chapter": "6.5.8.23"
+    },
+    "IN3.24": {
+        "item": "00525",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0152",
+        "longName": "Second Opinion Documentation Received",
+        "chapter": "6.5.8.24"
+    },
+    "IN3.25": {
+        "item": "00526",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "0010",
+        "longName": "Second Opinion Physician",
+        "chapter": "6.5.8.25"
+    },
+    "MRG.1": {
+        "item": "00211",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Prior Patient Identifier List",
+        "chapter": "3.4.9.1"
+    },
+    "MRG.2": {
+        "item": "00212",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Prior Alternate Patient ID",
+        "chapter": "3.4.9.2"
+    },
+    "MRG.3": {
+        "item": "00213",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Prior Patient Account Number",
+        "chapter": "3.4.9.3"
+    },
+    "MRG.4": {
+        "item": "00214",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Prior Patient ID",
+        "chapter": "3.4.9.4"
+    },
+    "MRG.5": {
+        "item": "01279",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Prior Visit Number",
+        "chapter": "3.4.9.5"
+    },
+    "MRG.6": {
+        "item": "01280",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Prior Alternate Visit ID",
+        "chapter": "3.4.9.6"
+    },
+    "MRG.7": {
+        "item": "01281",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Prior Patient Name",
+        "chapter": "3.4.9.7"
+    },
+    "MSA.1": {
+        "item": "00018",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0008",
+        "longName": "Acknowledgment Code",
+        "chapter": "2.15.8.1"
+    },
+    "MSA.2": {
+        "item": "00010",
+        "dataType": "ST",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Message Control ID",
+        "chapter": "2.15.8.2"
+    },
+    "MSA.3": {
+        "item": "00020",
+        "dataType": "ST",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Text Message",
+        "chapter": "2.15.8.3"
+    },
+    "MSA.4": {
+        "item": "00021",
+        "dataType": "NM",
+        "maxLength": "15",
+        "table": "",
+        "longName": "Expected Sequence Number",
+        "chapter": "2.15.8.4"
+    },
+    "MSA.5": {
+        "item": "00022",
+        "dataType": "ID",
+        "maxLength": "",
+        "table": "",
+        "longName": "Delayed Acknowledgment Type",
+        "chapter": "2.15.8.5"
+    },
+    "MSA.6": {
+        "item": "00023",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0357",
+        "longName": "Error Condition",
+        "chapter": "2.15.8.6"
+    },
+    "MSH.1": {
+        "item": "00001",
+        "dataType": "ST",
+        "maxLength": "1",
+        "table": "",
+        "longName": "Field Separator",
+        "chapter": "2.15.9.1"
+    },
+    "MSH.2": {
+        "item": "00002",
+        "dataType": "ST",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Encoding Characters",
+        "chapter": "2.15.9.2"
+    },
+    "MSH.3": {
+        "item": "00003",
+        "dataType": "HD",
+        "maxLength": "227",
+        "table": "0361",
+        "longName": "Sending Application",
+        "chapter": "2.15.9.3"
+    },
+    "MSH.4": {
+        "item": "00004",
+        "dataType": "HD",
+        "maxLength": "227",
+        "table": "0362",
+        "longName": "Sending Facility",
+        "chapter": "2.15.9.4"
+    },
+    "MSH.5": {
+        "item": "00005",
+        "dataType": "HD",
+        "maxLength": "227",
+        "table": "0361",
+        "longName": "Receiving Application",
+        "chapter": "2.15.9.5"
+    },
+    "MSH.6": {
+        "item": "00006",
+        "dataType": "HD",
+        "maxLength": "227",
+        "table": "0362",
+        "longName": "Receiving Facility",
+        "chapter": "2.15.9.6"
+    },
+    "MSH.7": {
+        "item": "00007",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Date/Time Of Message",
+        "chapter": "2.15.9.7"
+    },
+    "MSH.8": {
+        "item": "00008",
+        "dataType": "ST",
+        "maxLength": "40",
+        "table": "",
+        "longName": "Security",
+        "chapter": "2.15.9.8"
+    },
+    "MSH.9": {
+        "item": "00009",
+        "dataType": "MSG",
+        "maxLength": "15",
+        "table": "",
+        "longName": "Message Type",
+        "chapter": "2.15.9.9"
+    },
+    "MSH.10": {
+        "item": "00010",
+        "dataType": "ST",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Message Control ID",
+        "chapter": "2.15.9.10"
+    },
+    "MSH.11": {
+        "item": "00011",
+        "dataType": "PT",
+        "maxLength": "3",
+        "table": "",
+        "longName": "Processing ID",
+        "chapter": "2.15.9.11"
+    },
+    "MSH.12": {
+        "item": "00012",
+        "dataType": "VID",
+        "maxLength": "60",
+        "table": "",
+        "longName": "Version ID",
+        "chapter": "2.15.9.12"
+    },
+    "MSH.13": {
+        "item": "00013",
+        "dataType": "NM",
+        "maxLength": "15",
+        "table": "",
+        "longName": "Sequence Number",
+        "chapter": "2.15.9.13"
+    },
+    "MSH.14": {
+        "item": "00014",
+        "dataType": "ST",
+        "maxLength": "180",
+        "table": "",
+        "longName": "Continuation Pointer",
+        "chapter": "2.15.9.14"
+    },
+    "MSH.15": {
+        "item": "00015",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0155",
+        "longName": "Accept Acknowledgment Type",
+        "chapter": "2.15.9.15"
+    },
+    "MSH.16": {
+        "item": "00016",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0155",
+        "longName": "Application Acknowledgment Type",
+        "chapter": "2.15.9.16"
+    },
+    "MSH.17": {
+        "item": "00017",
+        "dataType": "ID",
+        "maxLength": "3",
+        "table": "0399",
+        "longName": "Country Code",
+        "chapter": "2.15.9.17"
+    },
+    "MSH.18": {
+        "item": "00692",
+        "dataType": "ID",
+        "maxLength": "16",
+        "table": "0211",
+        "longName": "Character Set",
+        "chapter": "2.15.9.18"
+    },
+    "MSH.19": {
+        "item": "00693",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Principal Language Of Message",
+        "chapter": "2.15.9.19"
+    },
+    "MSH.20": {
+        "item": "01317",
+        "dataType": "ID",
+        "maxLength": "20",
+        "table": "0356",
+        "longName": "Alternate Character Set Handling Scheme",
+        "chapter": "2.15.9.20"
+    },
+    "MSH.21": {
+        "item": "01598",
+        "dataType": "EI",
+        "maxLength": "427",
+        "table": "",
+        "longName": "Message Profile Identifier",
+        "chapter": "2.15.9.21"
+    },
+    "NK1.1": {
+        "item": "00190",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - NK1",
+        "chapter": "3.4.5.1"
+    },
+    "NK1.2": {
+        "item": "00191",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Name",
+        "chapter": "3.4.5.2"
+    },
+    "NK1.3": {
+        "item": "00192",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0063",
+        "longName": "Relationship",
+        "chapter": "3.4.5.3"
+    },
+    "NK1.4": {
+        "item": "00193",
+        "dataType": "XAD",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Address",
+        "chapter": "3.4.5.4"
+    },
+    "NK1.5": {
+        "item": "00194",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Phone Number",
+        "chapter": "3.4.5.5"
+    },
+    "NK1.6": {
+        "item": "00195",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Business Phone Number",
+        "chapter": "3.4.5.6"
+    },
+    "NK1.7": {
+        "item": "00196",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0131",
+        "longName": "Contact Role",
+        "chapter": "3.4.5.7"
+    },
+    "NK1.8": {
+        "item": "00197",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Start Date",
+        "chapter": "3.4.5.8"
+    },
+    "NK1.9": {
+        "item": "00198",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "End Date",
+        "chapter": "3.4.5.9"
+    },
+    "NK1.10": {
+        "item": "00199",
+        "dataType": "ST",
+        "maxLength": "60",
+        "table": "",
+        "longName": "Next of Kin / Associated Parties Job Title",
+        "chapter": "3.4.5.10"
+    },
+    "NK1.11": {
+        "item": "00200",
+        "dataType": "JCC",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Next of Kin / Associated Parties Job Code/Class",
+        "chapter": "3.4.5.11"
+    },
+    "NK1.12": {
+        "item": "00201",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Next of Kin / Associated Parties Employee Number",
+        "chapter": "3.4.5.12"
+    },
+    "NK1.13": {
+        "item": "00202",
+        "dataType": "XON",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Organization Name - NK1",
+        "chapter": "3.4.5.13"
+    },
+    "NK1.14": {
+        "item": "00119",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0002",
+        "longName": "Marital Status",
+        "chapter": "3.4.5.14"
+    },
+    "NK1.15": {
+        "item": "00111",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0001",
+        "longName": "Administrative Sex",
+        "chapter": "3.4.5.15"
+    },
+    "NK1.16": {
+        "item": "00110",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Date/Time of Birth",
+        "chapter": "3.4.5.16"
+    },
+    "NK1.17": {
+        "item": "00755",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0223",
+        "longName": "Living Dependency",
+        "chapter": "3.4.5.17"
+    },
+    "NK1.18": {
+        "item": "00145",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0009",
+        "longName": "Ambulatory Status",
+        "chapter": "3.4.5.18"
+    },
+    "NK1.19": {
+        "item": "00129",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0171",
+        "longName": "Citizenship",
+        "chapter": "3.4.5.19"
+    },
+    "NK1.20": {
+        "item": "00118",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0296",
+        "longName": "Primary Language",
+        "chapter": "3.4.5.20"
+    },
+    "NK1.21": {
+        "item": "00742",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0220",
+        "longName": "Living Arrangement",
+        "chapter": "3.4.5.21"
+    },
+    "NK1.22": {
+        "item": "00743",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0215",
+        "longName": "Publicity Code",
+        "chapter": "3.4.5.22"
+    },
+    "NK1.23": {
+        "item": "00744",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Protection Indicator",
+        "chapter": "3.4.5.23"
+    },
+    "NK1.24": {
+        "item": "00745",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0231",
+        "longName": "Student Indicator",
+        "chapter": "3.4.5.24"
+    },
+    "NK1.25": {
+        "item": "00120",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0006",
+        "longName": "Religion",
+        "chapter": "3.4.5.25"
+    },
+    "NK1.26": {
+        "item": "00109",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Mother's Maiden Name",
+        "chapter": "3.4.5.26"
+    },
+    "NK1.27": {
+        "item": "00739",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0212",
+        "longName": "Nationality",
+        "chapter": "3.4.5.27"
+    },
+    "NK1.28": {
+        "item": "00125",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0189",
+        "longName": "Ethnic Group",
+        "chapter": "3.4.5.28"
+    },
+    "NK1.29": {
+        "item": "00747",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0222",
+        "longName": "Contact Reason",
+        "chapter": "3.4.5.29"
+    },
+    "NK1.30": {
+        "item": "00748",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Contact Person's Name",
+        "chapter": "3.4.5.30"
+    },
+    "NK1.31": {
+        "item": "00749",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Contact Person's Telephone Number",
+        "chapter": "3.4.5.31"
+    },
+    "NK1.32": {
+        "item": "00750",
+        "dataType": "XAD",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Contact Person's Address",
+        "chapter": "3.4.5.32"
+    },
+    "NK1.33": {
+        "item": "00751",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Next of Kin/Associated Party's Identifiers",
+        "chapter": "3.4.5.33"
+    },
+    "NK1.34": {
+        "item": "00752",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0311",
+        "longName": "Job Status",
+        "chapter": "3.4.5.34"
+    },
+    "NK1.35": {
+        "item": "00113",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0005",
+        "longName": "Race",
+        "chapter": "3.4.5.35"
+    },
+    "NK1.36": {
+        "item": "00753",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0295",
+        "longName": "Handicap",
+        "chapter": "3.4.5.36"
+    },
+    "NK1.37": {
+        "item": "00754",
+        "dataType": "ST",
+        "maxLength": "16",
+        "table": "",
+        "longName": "Contact Person Social Security Number",
+        "chapter": "3.4.5.37"
+    },
+    "NK1.38": {
+        "item": "01905",
+        "dataType": "ST",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Next of Kin Birth Place",
+        "chapter": "3.4.5.38"
+    },
+    "NK1.39": {
+        "item": "00146",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0099",
+        "longName": "VIP Indicator",
+        "chapter": "3.4.5.39"
+    },
+    "NPU.1": {
+        "item": "00209",
+        "dataType": "PL",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Bed Location",
+        "chapter": "3.4.8.1"
+    },
+    "NPU.2": {
+        "item": "00170",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0116",
+        "longName": "Bed Status",
+        "chapter": "3.4.8.2"
+    },
+    "NTE.1": {
+        "item": "00096",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - NTE",
+        "chapter": "2.15.10.1"
+    },
+    "NTE.2": {
+        "item": "00097",
+        "dataType": "ID",
+        "maxLength": "8",
+        "table": "0105",
+        "longName": "Source of Comment",
+        "chapter": "2.15.10.2"
+    },
+    "NTE.3": {
+        "item": "00098",
+        "dataType": "FT",
+        "maxLength": "65536",
+        "table": "",
+        "longName": "Comment",
+        "chapter": "2.15.10.3"
+    },
+    "NTE.4": {
+        "item": "01318",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0364",
+        "longName": "Comment Type",
+        "chapter": "2.15.10.4"
+    },
+    "OBR.1": {
+        "item": "00237",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - OBR",
+        "chapter": "4.5.3.1"
+    },
+    "OBR.2": {
+        "item": "00216",
+        "dataType": "EI",
+        "maxLength": "22",
+        "table": "",
+        "longName": "Placer Order Number",
+        "chapter": "4.5.3.2"
+    },
+    "OBR.3": {
+        "item": "00217",
+        "dataType": "EI",
+        "maxLength": "22",
+        "table": "",
+        "longName": "Filler Order Number",
+        "chapter": "4.5.3.3"
+    },
+    "OBR.4": {
+        "item": "00238",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Universal Service Identifier",
+        "chapter": "4.5.3.4"
+    },
+    "OBR.5": {
+        "item": "00239",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "",
+        "longName": "Priority - OBR",
+        "chapter": "4.5.3.5"
+    },
+    "OBR.6": {
+        "item": "00240",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Requested Date/Time",
+        "chapter": "4.5.3.6"
+    },
+    "OBR.7": {
+        "item": "00241",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Observation Date/Time",
+        "chapter": "4.5.3.7"
+    },
+    "OBR.8": {
+        "item": "00242",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Observation End Date/Time",
+        "chapter": "4.5.3.8"
+    },
+    "OBR.9": {
+        "item": "00243",
+        "dataType": "CQ",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Collection Volume",
+        "chapter": "4.5.3.9"
+    },
+    "OBR.10": {
+        "item": "00244",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Collector Identifier",
+        "chapter": "4.5.3.10"
+    },
+    "OBR.11": {
+        "item": "00245",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0065",
+        "longName": "Specimen Action Code",
+        "chapter": "4.5.3.11"
+    },
+    "OBR.12": {
+        "item": "00246",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Danger Code",
+        "chapter": "4.5.3.12"
+    },
+    "OBR.13": {
+        "item": "00247",
+        "dataType": "ST",
+        "maxLength": "300",
+        "table": "",
+        "longName": "Relevant Clinical Information",
+        "chapter": "4.5.3.13"
+    },
+    "OBR.14": {
+        "item": "00248",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Specimen Received Date/Time",
+        "chapter": "4.5.3.14"
+    },
+    "OBR.15": {
+        "item": "00249",
+        "dataType": "SPS",
+        "maxLength": "300",
+        "table": "",
+        "longName": "Specimen Source",
+        "chapter": "4.5.3.15"
+    },
+    "OBR.16": {
+        "item": "00226",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Ordering Provider",
+        "chapter": "4.5.3.16"
+    },
+    "OBR.17": {
+        "item": "00250",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Order Callback Phone Number",
+        "chapter": "4.5.3.17"
+    },
+    "OBR.18": {
+        "item": "00251",
+        "dataType": "ST",
+        "maxLength": "60",
+        "table": "",
+        "longName": "Placer Field 1",
+        "chapter": "4.5.3.18"
+    },
+    "OBR.19": {
+        "item": "00252",
+        "dataType": "ST",
+        "maxLength": "60",
+        "table": "",
+        "longName": "Placer Field 2",
+        "chapter": "4.5.3.19"
+    },
+    "OBR.20": {
+        "item": "00253",
+        "dataType": "ST",
+        "maxLength": "60",
+        "table": "",
+        "longName": "Filler Field 1",
+        "chapter": "4.5.3.20"
+    },
+    "OBR.21": {
+        "item": "00254",
+        "dataType": "ST",
+        "maxLength": "60",
+        "table": "",
+        "longName": "Filler Field 2",
+        "chapter": "4.5.3.21"
+    },
+    "OBR.22": {
+        "item": "00255",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Results Rpt/Status Chng - Date/Time",
+        "chapter": "4.5.3.22"
+    },
+    "OBR.23": {
+        "item": "00256",
+        "dataType": "MOC",
+        "maxLength": "40",
+        "table": "",
+        "longName": "Charge to Practice",
+        "chapter": "4.5.3.23"
+    },
+    "OBR.24": {
+        "item": "00257",
+        "dataType": "ID",
+        "maxLength": "10",
+        "table": "0074",
+        "longName": "Diagnostic Serv Sect ID",
+        "chapter": "4.5.3.24"
+    },
+    "OBR.25": {
+        "item": "00258",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0123",
+        "longName": "Result Status",
+        "chapter": "4.5.3.25"
+    },
+    "OBR.26": {
+        "item": "00259",
+        "dataType": "PRL",
+        "maxLength": "400",
+        "table": "",
+        "longName": "Parent Result",
+        "chapter": "4.5.3.26"
+    },
+    "OBR.27": {
+        "item": "00221",
+        "dataType": "TQ",
+        "maxLength": "200",
+        "table": "",
+        "longName": "Quantity/Timing",
+        "chapter": "4.5.3.27"
+    },
+    "OBR.28": {
+        "item": "00260",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Result Copies To",
+        "chapter": "4.5.3.28"
+    },
+    "OBR.29": {
+        "item": "00261",
+        "dataType": "EIP",
+        "maxLength": "200",
+        "table": "",
+        "longName": "Parent",
+        "chapter": "4.5.3.29"
+    },
+    "OBR.30": {
+        "item": "00262",
+        "dataType": "ID",
+        "maxLength": "20",
+        "table": "0124",
+        "longName": "Transportation Mode",
+        "chapter": "4.5.3.30"
+    },
+    "OBR.31": {
+        "item": "00263",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Reason for Study",
+        "chapter": "4.5.3.31"
+    },
+    "OBR.32": {
+        "item": "00264",
+        "dataType": "NDL",
+        "maxLength": "200",
+        "table": "",
+        "longName": "Principal Result Interpreter",
+        "chapter": "4.5.3.32"
+    },
+    "OBR.33": {
+        "item": "00265",
+        "dataType": "NDL",
+        "maxLength": "200",
+        "table": "",
+        "longName": "Assistant Result Interpreter",
+        "chapter": "4.5.3.33"
+    },
+    "OBR.34": {
+        "item": "00266",
+        "dataType": "NDL",
+        "maxLength": "200",
+        "table": "",
+        "longName": "Technician",
+        "chapter": "4.5.3.34"
+    },
+    "OBR.35": {
+        "item": "00267",
+        "dataType": "NDL",
+        "maxLength": "200",
+        "table": "",
+        "longName": "Transcriptionist",
+        "chapter": "4.5.3.35"
+    },
+    "OBR.36": {
+        "item": "00268",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Scheduled Date/Time",
+        "chapter": "4.5.3.36"
+    },
+    "OBR.37": {
+        "item": "01028",
+        "dataType": "NM",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Number of Sample Containers",
+        "chapter": "4.5.3.37"
+    },
+    "OBR.38": {
+        "item": "01029",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Transport Logistics of Collected Sample",
+        "chapter": "4.5.3.38"
+    },
+    "OBR.39": {
+        "item": "01030",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Collector's Comment",
+        "chapter": "4.5.3.39"
+    },
+    "OBR.40": {
+        "item": "01031",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Transport Arrangement Responsibility",
+        "chapter": "4.5.3.40"
+    },
+    "OBR.41": {
+        "item": "01032",
+        "dataType": "ID",
+        "maxLength": "30",
+        "table": "0224",
+        "longName": "Transport Arranged",
+        "chapter": "4.5.3.41"
+    },
+    "OBR.42": {
+        "item": "01033",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0225",
+        "longName": "Escort Required",
+        "chapter": "4.5.3.42"
+    },
+    "OBR.43": {
+        "item": "01034",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Planned Patient Transport Comment",
+        "chapter": "4.5.3.43"
+    },
+    "OBR.44": {
+        "item": "00393",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0088",
+        "longName": "Procedure Code",
+        "chapter": "4.5.3.44"
+    },
+    "OBR.45": {
+        "item": "01316",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0340",
+        "longName": "Procedure Code Modifier",
+        "chapter": "4.5.3.45"
+    },
+    "OBR.46": {
+        "item": "01474",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0411",
+        "longName": "Placer Supplemental Service Information",
+        "chapter": "4.5.3.46"
+    },
+    "OBR.47": {
+        "item": "01475",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0411",
+        "longName": "Filler Supplemental Service Information",
+        "chapter": "4.5.3.47"
+    },
+    "OBR.48": {
+        "item": "01646",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0476",
+        "longName": "Medically Necessary Duplicate Procedure Reason.",
+        "chapter": "4.5.3.48"
+    },
+    "OBR.49": {
+        "item": "01647",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0507",
+        "longName": "Result Handling",
+        "chapter": "4.5.3.49"
+    },
+    "OBX.1": {
+        "item": "00569",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - OBX",
+        "chapter": "7.4.2.1"
+    },
+    "OBX.2": {
+        "item": "00570",
+        "dataType": "ID",
+        "maxLength": "3",
+        "table": "0125",
+        "longName": "Value Type",
+        "chapter": "7.4.2.2"
+    },
+    "OBX.3": {
+        "item": "00571",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Observation Identifier",
+        "chapter": "7.4.2.3"
+    },
+    "OBX.4": {
+        "item": "00572",
+        "dataType": "ST",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Observation Sub-ID",
+        "chapter": "7.4.2.4"
+    },
+    "OBX.5": {
+        "item": "00573",
+        "dataType": "varies",
+        "maxLength": "99999",
+        "table": "",
+        "longName": "Observation Value",
+        "chapter": "7.4.2.5"
+    },
+    "OBX.6": {
+        "item": "00574",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Units",
+        "chapter": "7.4.2.6"
+    },
+    "OBX.7": {
+        "item": "00575",
+        "dataType": "ST",
+        "maxLength": "60",
+        "table": "",
+        "longName": "References Range",
+        "chapter": "7.4.2.7"
+    },
+    "OBX.8": {
+        "item": "00576",
+        "dataType": "IS",
+        "maxLength": "5",
+        "table": "0078",
+        "longName": "Abnormal Flags",
+        "chapter": "7.4.2.8"
+    },
+    "OBX.9": {
+        "item": "00577",
+        "dataType": "NM",
+        "maxLength": "5",
+        "table": "",
+        "longName": "Probability",
+        "chapter": "7.4.2.9"
+    },
+    "OBX.10": {
+        "item": "00578",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0080",
+        "longName": "Nature of Abnormal Test",
+        "chapter": "7.4.2.10"
+    },
+    "OBX.11": {
+        "item": "00579",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0085",
+        "longName": "Observation Result Status",
+        "chapter": "7.4.2.11"
+    },
+    "OBX.12": {
+        "item": "00580",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Effective Date of Reference Range",
+        "chapter": "7.4.2.12"
+    },
+    "OBX.13": {
+        "item": "00581",
+        "dataType": "ST",
+        "maxLength": "20",
+        "table": "",
+        "longName": "User Defined Access Checks",
+        "chapter": "7.4.2.13"
+    },
+    "OBX.14": {
+        "item": "00582",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Date/Time of the Observation",
+        "chapter": "7.4.2.14"
+    },
+    "OBX.15": {
+        "item": "00583",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Producer's ID",
+        "chapter": "7.4.2.15"
+    },
+    "OBX.16": {
+        "item": "00584",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Responsible Observer",
+        "chapter": "7.4.2.16"
+    },
+    "OBX.17": {
+        "item": "00936",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Observation Method",
+        "chapter": "7.4.2.17"
+    },
+    "OBX.18": {
+        "item": "01479",
+        "dataType": "EI",
+        "maxLength": "22",
+        "table": "",
+        "longName": "Equipment Instance Identifier",
+        "chapter": "7.4.2.18"
+    },
+    "OBX.19": {
+        "item": "01480",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Date/Time of the Analysis",
+        "chapter": "7.4.2.19"
+    },
+    "ORC.1": {
+        "item": "00215",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0119",
+        "longName": "Order Control",
+        "chapter": "4.5.1.1"
+    },
+    "ORC.2": {
+        "item": "00216",
+        "dataType": "EI",
+        "maxLength": "22",
+        "table": "",
+        "longName": "Placer Order Number",
+        "chapter": "4.5.1.2"
+    },
+    "ORC.3": {
+        "item": "00217",
+        "dataType": "EI",
+        "maxLength": "22",
+        "table": "",
+        "longName": "Filler Order Number",
+        "chapter": "4.5.1.3"
+    },
+    "ORC.4": {
+        "item": "00218",
+        "dataType": "EI",
+        "maxLength": "22",
+        "table": "",
+        "longName": "Placer Group Number",
+        "chapter": "4.5.1.4"
+    },
+    "ORC.5": {
+        "item": "00219",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0038",
+        "longName": "Order Status",
+        "chapter": "4.5.1.5"
+    },
+    "ORC.6": {
+        "item": "00220",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0121",
+        "longName": "Response Flag",
+        "chapter": "4.5.1.6"
+    },
+    "ORC.7": {
+        "item": "00221",
+        "dataType": "TQ",
+        "maxLength": "200",
+        "table": "",
+        "longName": "Quantity/Timing",
+        "chapter": "4.5.1.7"
+    },
+    "ORC.8": {
+        "item": "00222",
+        "dataType": "EIP",
+        "maxLength": "200",
+        "table": "",
+        "longName": "Parent",
+        "chapter": "4.5.1.8"
+    },
+    "ORC.9": {
+        "item": "00223",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Date/Time of Transaction",
+        "chapter": "4.5.1.9"
+    },
+    "ORC.10": {
+        "item": "00224",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Entered By",
+        "chapter": "4.5.1.10"
+    },
+    "ORC.11": {
+        "item": "00225",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Verified By",
+        "chapter": "4.5.1.11"
+    },
+    "ORC.12": {
+        "item": "00226",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Ordering Provider",
+        "chapter": "4.5.1.12"
+    },
+    "ORC.13": {
+        "item": "00227",
+        "dataType": "PL",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Enterer's Location",
+        "chapter": "4.5.1.13"
+    },
+    "ORC.14": {
+        "item": "00228",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Call Back Phone Number",
+        "chapter": "4.5.1.14"
+    },
+    "ORC.15": {
+        "item": "00229",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Order Effective Date/Time",
+        "chapter": "4.5.1.15"
+    },
+    "ORC.16": {
+        "item": "00230",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Order Control Code Reason",
+        "chapter": "4.5.1.16"
+    },
+    "ORC.17": {
+        "item": "00231",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Entering Organization",
+        "chapter": "4.5.1.17"
+    },
+    "ORC.18": {
+        "item": "00232",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Entering Device",
+        "chapter": "4.5.1.18"
+    },
+    "ORC.19": {
+        "item": "00233",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Action By",
+        "chapter": "4.5.1.19"
+    },
+    "ORC.20": {
+        "item": "01310",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0339",
+        "longName": "Advanced Beneficiary Notice Code",
+        "chapter": "4.5.1.20"
+    },
+    "ORC.21": {
+        "item": "01311",
+        "dataType": "XON",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Ordering Facility Name",
+        "chapter": "4.5.1.21"
+    },
+    "ORC.22": {
+        "item": "01312",
+        "dataType": "XAD",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Ordering Facility Address",
+        "chapter": "4.5.1.22"
+    },
+    "ORC.23": {
+        "item": "01313",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Ordering Facility Phone Number",
+        "chapter": "4.5.1.23"
+    },
+    "ORC.24": {
+        "item": "01314",
+        "dataType": "XAD",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Ordering Provider Address",
+        "chapter": "4.5.1.24"
+    },
+    "ORC.25": {
+        "item": "01473",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Order Status Modifier",
+        "chapter": "4.5.1.25"
+    },
+    "ORC.26": {
+        "item": "01641",
+        "dataType": "CWE",
+        "maxLength": "60",
+        "table": "0552",
+        "longName": "Advanced Beneficiary Notice Override Reason",
+        "chapter": "4.5.1.26"
+    },
+    "ORC.27": {
+        "item": "01642",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Filler's Expected Availability Date/Time",
+        "chapter": "4.5.1.27"
+    },
+    "ORC.28": {
+        "item": "00615",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0177",
+        "longName": "Confidentiality Code",
+        "chapter": "4.5.1.28"
+    },
+    "ORC.29": {
+        "item": "01643",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0482",
+        "longName": "Order Type",
+        "chapter": "4.5.1.29"
+    },
+    "ORC.30": {
+        "item": "01644",
+        "dataType": "CNE",
+        "maxLength": "250",
+        "table": "0483",
+        "longName": "Enterer Authorization Mode",
+        "chapter": "4.5.1.30"
+    },
+    "PD1.1": {
+        "item": "00755",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0223",
+        "longName": "Living Dependency",
+        "chapter": "3.4.10.1"
+    },
+    "PD1.2": {
+        "item": "00742",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0220",
+        "longName": "Living Arrangement",
+        "chapter": "3.4.10.2"
+    },
+    "PD1.3": {
+        "item": "00756",
+        "dataType": "XON",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Patient Primary Facility",
+        "chapter": "3.4.10.3"
+    },
+    "PD1.4": {
+        "item": "00757",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Patient Primary Care Provider Name & ID No.",
+        "chapter": "3.4.10.4"
+    },
+    "PD1.5": {
+        "item": "00745",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0231",
+        "longName": "Student Indicator",
+        "chapter": "3.4.10.5"
+    },
+    "PD1.6": {
+        "item": "00753",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0295",
+        "longName": "Handicap",
+        "chapter": "3.4.10.6"
+    },
+    "PD1.7": {
+        "item": "00759",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0315",
+        "longName": "Living Will Code",
+        "chapter": "3.4.10.7"
+    },
+    "PD1.8": {
+        "item": "00760",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0316",
+        "longName": "Organ Donor Code",
+        "chapter": "3.4.10.8"
+    },
+    "PD1.9": {
+        "item": "00761",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Separate Bill",
+        "chapter": "3.4.10.9"
+    },
+    "PD1.10": {
+        "item": "00762",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Duplicate Patient",
+        "chapter": "3.4.10.10"
+    },
+    "PD1.11": {
+        "item": "00743",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0215",
+        "longName": "Publicity Code",
+        "chapter": "3.4.10.11"
+    },
+    "PD1.12": {
+        "item": "00744",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Protection Indicator",
+        "chapter": "3.4.10.12"
+    },
+    "PD1.13": {
+        "item": "01566",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Protection Indicator Effective Date",
+        "chapter": "3.4.10.13"
+    },
+    "PD1.14": {
+        "item": "01567",
+        "dataType": "XON",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Place of Worship",
+        "chapter": "3.4.10.14"
+    },
+    "PD1.15": {
+        "item": "01568",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0435",
+        "longName": "Advance Directive Code",
+        "chapter": "3.4.10.15"
+    },
+    "PD1.16": {
+        "item": "01569",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0441",
+        "longName": "Immunization Registry Status",
+        "chapter": "3.4.10.16"
+    },
+    "PD1.17": {
+        "item": "01570",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Immunization Registry Status Effective Date",
+        "chapter": "3.4.10.17"
+    },
+    "PD1.18": {
+        "item": "01571",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Publicity Code Effective Date",
+        "chapter": "3.4.10.18"
+    },
+    "PD1.19": {
+        "item": "01572",
+        "dataType": "IS",
+        "maxLength": "5",
+        "table": "0140",
+        "longName": "Military Branch",
+        "chapter": "3.4.10.19"
+    },
+    "PD1.20": {
+        "item": "00486",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0141",
+        "longName": "Military Rank/Grade",
+        "chapter": "3.4.10.20"
+    },
+    "PD1.21": {
+        "item": "01573",
+        "dataType": "IS",
+        "maxLength": "3",
+        "table": "0142",
+        "longName": "Military Status",
+        "chapter": "3.4.10.21"
+    },
+    "PDA.1": {
+        "item": "01574",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Death Cause Code",
+        "chapter": "3.4.12.1"
+    },
+    "PDA.2": {
+        "item": "01575",
+        "dataType": "PL",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Death Location",
+        "chapter": "3.4.12.2"
+    },
+    "PDA.3": {
+        "item": "01576",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Death Certified Indicator",
+        "chapter": "3.4.12.3"
+    },
+    "PDA.4": {
+        "item": "01577",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Death Certificate Signed Date/Time",
+        "chapter": "3.4.12.4"
+    },
+    "PDA.5": {
+        "item": "01578",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Death Certified By",
+        "chapter": "3.4.12.5"
+    },
+    "PDA.6": {
+        "item": "01579",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Autopsy Indicator",
+        "chapter": "3.4.12.6"
+    },
+    "PDA.7": {
+        "item": "01580",
+        "dataType": "DR",
+        "maxLength": "53",
+        "table": "",
+        "longName": "Autopsy Start and End Date/Time",
+        "chapter": "3.4.12.7"
+    },
+    "PDA.8": {
+        "item": "01581",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Autopsy Performed By",
+        "chapter": "3.4.12.8"
+    },
+    "PDA.9": {
+        "item": "01582",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Coroner Indicator",
+        "chapter": "3.4.12.9"
+    },
+    "PID.1": {
+        "item": "00104",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - PID",
+        "chapter": "3.4.2.1"
+    },
+    "PID.2": {
+        "item": "00105",
+        "dataType": "CX",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Patient ID",
+        "chapter": "3.4.2.2"
+    },
+    "PID.3": {
+        "item": "00106",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Patient Identifier List",
+        "chapter": "3.4.2.3"
+    },
+    "PID.4": {
+        "item": "00107",
+        "dataType": "CX",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Alternate Patient ID - PID",
+        "chapter": "3.4.2.4"
+    },
+    "PID.5": {
+        "item": "00108",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Patient Name",
+        "chapter": "3.4.2.5"
+    },
+    "PID.6": {
+        "item": "00109",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Mother's Maiden Name",
+        "chapter": "3.4.2.6"
+    },
+    "PID.7": {
+        "item": "00110",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Date/Time of Birth",
+        "chapter": "3.4.2.7"
+    },
+    "PID.8": {
+        "item": "00111",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0001",
+        "longName": "Administrative Sex",
+        "chapter": "3.4.2.8"
+    },
+    "PID.9": {
+        "item": "00112",
+        "dataType": "XPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Patient Alias",
+        "chapter": "3.4.2.9"
+    },
+    "PID.10": {
+        "item": "00113",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0005",
+        "longName": "Race",
+        "chapter": "3.4.2.10"
+    },
+    "PID.11": {
+        "item": "00114",
+        "dataType": "XAD",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Patient Address",
+        "chapter": "3.4.2.11"
+    },
+    "PID.12": {
+        "item": "00115",
+        "dataType": "IS",
+        "maxLength": "4",
+        "table": "0289",
+        "longName": "County Code",
+        "chapter": "3.4.2.12"
+    },
+    "PID.13": {
+        "item": "00116",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Phone Number - Home",
+        "chapter": "3.4.2.13"
+    },
+    "PID.14": {
+        "item": "00117",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Phone Number - Business",
+        "chapter": "3.4.2.14"
+    },
+    "PID.15": {
+        "item": "00118",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0296",
+        "longName": "Primary Language",
+        "chapter": "3.4.2.15"
+    },
+    "PID.16": {
+        "item": "00119",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0002",
+        "longName": "Marital Status",
+        "chapter": "3.4.2.16"
+    },
+    "PID.17": {
+        "item": "00120",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0006",
+        "longName": "Religion",
+        "chapter": "3.4.2.17"
+    },
+    "PID.18": {
+        "item": "00121",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Patient Account Number",
+        "chapter": "3.4.2.18"
+    },
+    "PID.19": {
+        "item": "00122",
+        "dataType": "ST",
+        "maxLength": "16",
+        "table": "",
+        "longName": "SSN Number - Patient",
+        "chapter": "3.4.2.19"
+    },
+    "PID.20": {
+        "item": "00123",
+        "dataType": "DLN",
+        "maxLength": "25",
+        "table": "",
+        "longName": "Driver's License Number - Patient",
+        "chapter": "3.4.2.20"
+    },
+    "PID.21": {
+        "item": "00124",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Mother's Identifier",
+        "chapter": "3.4.2.21"
+    },
+    "PID.22": {
+        "item": "00125",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0189",
+        "longName": "Ethnic Group",
+        "chapter": "3.4.2.22"
+    },
+    "PID.23": {
+        "item": "00126",
+        "dataType": "ST",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Birth Place",
+        "chapter": "3.4.2.23"
+    },
+    "PID.24": {
+        "item": "00127",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Multiple Birth Indicator",
+        "chapter": "3.4.2.24"
+    },
+    "PID.25": {
+        "item": "00128",
+        "dataType": "NM",
+        "maxLength": "2",
+        "table": "",
+        "longName": "Birth Order",
+        "chapter": "3.4.2.25"
+    },
+    "PID.26": {
+        "item": "00129",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0171",
+        "longName": "Citizenship",
+        "chapter": "3.4.2.26"
+    },
+    "PID.27": {
+        "item": "00130",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0172",
+        "longName": "Veterans Military Status",
+        "chapter": "3.4.2.27"
+    },
+    "PID.28": {
+        "item": "00739",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0212",
+        "longName": "Nationality",
+        "chapter": "3.4.2.28"
+    },
+    "PID.29": {
+        "item": "00740",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Patient Death Date and Time",
+        "chapter": "3.4.2.29"
+    },
+    "PID.30": {
+        "item": "00741",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Patient Death Indicator",
+        "chapter": "3.4.2.30"
+    },
+    "PID.31": {
+        "item": "01535",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Identity Unknown Indicator",
+        "chapter": "3.4.2.31"
+    },
+    "PID.32": {
+        "item": "01536",
+        "dataType": "IS",
+        "maxLength": "20",
+        "table": "0445",
+        "longName": "Identity Reliability Code",
+        "chapter": "3.4.2.32"
+    },
+    "PID.33": {
+        "item": "01537",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Last Update Date/Time",
+        "chapter": "3.4.2.33"
+    },
+    "PID.34": {
+        "item": "01538",
+        "dataType": "HD",
+        "maxLength": "241",
+        "table": "",
+        "longName": "Last Update Facility",
+        "chapter": "3.4.2.34"
+    },
+    "PID.35": {
+        "item": "01539",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0446",
+        "longName": "Species Code",
+        "chapter": "3.4.2.35"
+    },
+    "PID.36": {
+        "item": "01540",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0447",
+        "longName": "Breed Code",
+        "chapter": "3.4.2.36"
+    },
+    "PID.37": {
+        "item": "01541",
+        "dataType": "ST",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Strain",
+        "chapter": "3.4.2.37"
+    },
+    "PID.38": {
+        "item": "01542",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0429",
+        "longName": "Production Class Code",
+        "chapter": "3.4.2.38"
+    },
+    "PID.39": {
+        "item": "01840",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0171",
+        "longName": "Tribal Citizenship",
+        "chapter": "3.4.2.39"
+    },
+    "PR1.1": {
+        "item": "00391",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - PR1",
+        "chapter": "6.5.4.1"
+    },
+    "PR1.2": {
+        "item": "00392",
+        "dataType": "IS",
+        "maxLength": "3",
+        "table": "0089",
+        "longName": "Procedure Coding Method",
+        "chapter": "6.5.4.2"
+    },
+    "PR1.3": {
+        "item": "00393",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0088",
+        "longName": "Procedure Code",
+        "chapter": "6.5.4.3"
+    },
+    "PR1.4": {
+        "item": "00394",
+        "dataType": "ST",
+        "maxLength": "40",
+        "table": "",
+        "longName": "Procedure Description",
+        "chapter": "6.5.4.4"
+    },
+    "PR1.5": {
+        "item": "00395",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Procedure Date/Time",
+        "chapter": "6.5.4.5"
+    },
+    "PR1.6": {
+        "item": "00396",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0230",
+        "longName": "Procedure Functional Type",
+        "chapter": "6.5.4.6"
+    },
+    "PR1.7": {
+        "item": "00397",
+        "dataType": "NM",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Procedure Minutes",
+        "chapter": "6.5.4.7"
+    },
+    "PR1.8": {
+        "item": "00398",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "0010",
+        "longName": "Anesthesiologist",
+        "chapter": "6.5.4.8"
+    },
+    "PR1.9": {
+        "item": "00399",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0019",
+        "longName": "Anesthesia Code",
+        "chapter": "6.5.4.9"
+    },
+    "PR1.10": {
+        "item": "00400",
+        "dataType": "NM",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Anesthesia Minutes",
+        "chapter": "6.5.4.10"
+    },
+    "PR1.11": {
+        "item": "00401",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "0010",
+        "longName": "Surgeon",
+        "chapter": "6.5.4.11"
+    },
+    "PR1.12": {
+        "item": "00402",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "0010",
+        "longName": "Procedure Practitioner",
+        "chapter": "6.5.4.12"
+    },
+    "PR1.13": {
+        "item": "00403",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0059",
+        "longName": "Consent Code",
+        "chapter": "6.5.4.13"
+    },
+    "PR1.14": {
+        "item": "00404",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0418",
+        "longName": "Procedure Priority",
+        "chapter": "6.5.4.14"
+    },
+    "PR1.15": {
+        "item": "00772",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0051",
+        "longName": "Associated Diagnosis Code",
+        "chapter": "6.5.4.15"
+    },
+    "PR1.16": {
+        "item": "01316",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0340",
+        "longName": "Procedure Code Modifier",
+        "chapter": "6.5.4.16"
+    },
+    "PR1.17": {
+        "item": "01501",
+        "dataType": "IS",
+        "maxLength": "20",
+        "table": "0416",
+        "longName": "Procedure DRG Type",
+        "chapter": "6.5.4.17"
+    },
+    "PR1.18": {
+        "item": "01502",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0417",
+        "longName": "Tissue Type Code",
+        "chapter": "6.5.4.18"
+    },
+    "PR1.19": {
+        "item": "01848",
+        "dataType": "EI",
+        "maxLength": "427",
+        "table": "",
+        "longName": "Procedure Identifier",
+        "chapter": "6.5.4.19"
+    },
+    "PR1.20": {
+        "item": "01849",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0206",
+        "longName": "Procedure Action Code",
+        "chapter": "6.5.4.20"
+    },
+    "PV1.1": {
+        "item": "00131",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - PV1",
+        "chapter": "3.4.3.1"
+    },
+    "PV1.2": {
+        "item": "00132",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0004",
+        "longName": "Patient Class",
+        "chapter": "3.4.3.2"
+    },
+    "PV1.3": {
+        "item": "00133",
+        "dataType": "PL",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Assigned Patient Location",
+        "chapter": "3.4.3.3"
+    },
+    "PV1.4": {
+        "item": "00134",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0007",
+        "longName": "Admission Type",
+        "chapter": "3.4.3.4"
+    },
+    "PV1.5": {
+        "item": "00135",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Preadmit Number",
+        "chapter": "3.4.3.5"
+    },
+    "PV1.6": {
+        "item": "00136",
+        "dataType": "PL",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Prior Patient Location",
+        "chapter": "3.4.3.6"
+    },
+    "PV1.7": {
+        "item": "00137",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "0010",
+        "longName": "Attending Doctor",
+        "chapter": "3.4.3.7"
+    },
+    "PV1.8": {
+        "item": "00138",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "0010",
+        "longName": "Referring Doctor",
+        "chapter": "3.4.3.8"
+    },
+    "PV1.9": {
+        "item": "00139",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "0010",
+        "longName": "Consulting Doctor",
+        "chapter": "3.4.3.9"
+    },
+    "PV1.10": {
+        "item": "00140",
+        "dataType": "IS",
+        "maxLength": "3",
+        "table": "0069",
+        "longName": "Hospital Service",
+        "chapter": "3.4.3.10"
+    },
+    "PV1.11": {
+        "item": "00141",
+        "dataType": "PL",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Temporary Location",
+        "chapter": "3.4.3.11"
+    },
+    "PV1.12": {
+        "item": "00142",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0087",
+        "longName": "Preadmit Test Indicator",
+        "chapter": "3.4.3.12"
+    },
+    "PV1.13": {
+        "item": "00143",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0092",
+        "longName": "Re-admission Indicator",
+        "chapter": "3.4.3.13"
+    },
+    "PV1.14": {
+        "item": "00144",
+        "dataType": "IS",
+        "maxLength": "6",
+        "table": "0023",
+        "longName": "Admit Source",
+        "chapter": "3.4.3.14"
+    },
+    "PV1.15": {
+        "item": "00145",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0009",
+        "longName": "Ambulatory Status",
+        "chapter": "3.4.3.15"
+    },
+    "PV1.16": {
+        "item": "00146",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0099",
+        "longName": "VIP Indicator",
+        "chapter": "3.4.3.16"
+    },
+    "PV1.17": {
+        "item": "00147",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "0010",
+        "longName": "Admitting Doctor",
+        "chapter": "3.4.3.17"
+    },
+    "PV1.18": {
+        "item": "00148",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0018",
+        "longName": "Patient Type",
+        "chapter": "3.4.3.18"
+    },
+    "PV1.19": {
+        "item": "00149",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Visit Number",
+        "chapter": "3.4.3.19"
+    },
+    "PV1.20": {
+        "item": "00150",
+        "dataType": "FC",
+        "maxLength": "50",
+        "table": "0064",
+        "longName": "Financial Class",
+        "chapter": "3.4.3.20"
+    },
+    "PV1.21": {
+        "item": "00151",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0032",
+        "longName": "Charge Price Indicator",
+        "chapter": "3.4.3.21"
+    },
+    "PV1.22": {
+        "item": "00152",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0045",
+        "longName": "Courtesy Code",
+        "chapter": "3.4.3.22"
+    },
+    "PV1.23": {
+        "item": "00153",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0046",
+        "longName": "Credit Rating",
+        "chapter": "3.4.3.23"
+    },
+    "PV1.24": {
+        "item": "00154",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0044",
+        "longName": "Contract Code",
+        "chapter": "3.4.3.24"
+    },
+    "PV1.25": {
+        "item": "00155",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Contract Effective Date",
+        "chapter": "3.4.3.25"
+    },
+    "PV1.26": {
+        "item": "00156",
+        "dataType": "NM",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Contract Amount",
+        "chapter": "3.4.3.26"
+    },
+    "PV1.27": {
+        "item": "00157",
+        "dataType": "NM",
+        "maxLength": "3",
+        "table": "",
+        "longName": "Contract Period",
+        "chapter": "3.4.3.27"
+    },
+    "PV1.28": {
+        "item": "00158",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0073",
+        "longName": "Interest Code",
+        "chapter": "3.4.3.28"
+    },
+    "PV1.29": {
+        "item": "00159",
+        "dataType": "IS",
+        "maxLength": "4",
+        "table": "0110",
+        "longName": "Transfer to Bad Debt Code",
+        "chapter": "3.4.3.29"
+    },
+    "PV1.30": {
+        "item": "00160",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Transfer to Bad Debt Date",
+        "chapter": "3.4.3.30"
+    },
+    "PV1.31": {
+        "item": "00161",
+        "dataType": "IS",
+        "maxLength": "10",
+        "table": "0021",
+        "longName": "Bad Debt Agency Code",
+        "chapter": "3.4.3.31"
+    },
+    "PV1.32": {
+        "item": "00162",
+        "dataType": "NM",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Bad Debt Transfer Amount",
+        "chapter": "3.4.3.32"
+    },
+    "PV1.33": {
+        "item": "00163",
+        "dataType": "NM",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Bad Debt Recovery Amount",
+        "chapter": "3.4.3.33"
+    },
+    "PV1.34": {
+        "item": "00164",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0111",
+        "longName": "Delete Account Indicator",
+        "chapter": "3.4.3.34"
+    },
+    "PV1.35": {
+        "item": "00165",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Delete Account Date",
+        "chapter": "3.4.3.35"
+    },
+    "PV1.36": {
+        "item": "00166",
+        "dataType": "IS",
+        "maxLength": "3",
+        "table": "0112",
+        "longName": "Discharge Disposition",
+        "chapter": "3.4.3.36"
+    },
+    "PV1.37": {
+        "item": "00167",
+        "dataType": "DLD",
+        "maxLength": "47",
+        "table": "0113",
+        "longName": "Discharged to Location",
+        "chapter": "3.4.3.37"
+    },
+    "PV1.38": {
+        "item": "00168",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0114",
+        "longName": "Diet Type",
+        "chapter": "3.4.3.38"
+    },
+    "PV1.39": {
+        "item": "00169",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0115",
+        "longName": "Servicing Facility",
+        "chapter": "3.4.3.39"
+    },
+    "PV1.40": {
+        "item": "00170",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0116",
+        "longName": "Bed Status",
+        "chapter": "3.4.3.40"
+    },
+    "PV1.41": {
+        "item": "00171",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0117",
+        "longName": "Account Status",
+        "chapter": "3.4.3.41"
+    },
+    "PV1.42": {
+        "item": "00172",
+        "dataType": "PL",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Pending Location",
+        "chapter": "3.4.3.42"
+    },
+    "PV1.43": {
+        "item": "00173",
+        "dataType": "PL",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Prior Temporary Location",
+        "chapter": "3.4.3.43"
+    },
+    "PV1.44": {
+        "item": "00174",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Admit Date/Time",
+        "chapter": "3.4.3.44"
+    },
+    "PV1.45": {
+        "item": "00175",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Discharge Date/Time",
+        "chapter": "3.4.3.45"
+    },
+    "PV1.46": {
+        "item": "00176",
+        "dataType": "NM",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Current Patient Balance",
+        "chapter": "3.4.3.46"
+    },
+    "PV1.47": {
+        "item": "00177",
+        "dataType": "NM",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Total Charges",
+        "chapter": "3.4.3.47"
+    },
+    "PV1.48": {
+        "item": "00178",
+        "dataType": "NM",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Total Adjustments",
+        "chapter": "3.4.3.48"
+    },
+    "PV1.49": {
+        "item": "00179",
+        "dataType": "NM",
+        "maxLength": "12",
+        "table": "",
+        "longName": "Total Payments",
+        "chapter": "3.4.3.49"
+    },
+    "PV1.50": {
+        "item": "00180",
+        "dataType": "CX",
+        "maxLength": "250",
+        "table": "0203",
+        "longName": "Alternate Visit ID",
+        "chapter": "3.4.3.50"
+    },
+    "PV1.51": {
+        "item": "01226",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0326",
+        "longName": "Visit Indicator",
+        "chapter": "3.4.3.51"
+    },
+    "PV1.52": {
+        "item": "01274",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "0010",
+        "longName": "Other Healthcare Provider",
+        "chapter": "3.4.3.52"
+    },
+    "PV2.1": {
+        "item": "00181",
+        "dataType": "PL",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Prior Pending Location",
+        "chapter": "3.4.4.1"
+    },
+    "PV2.2": {
+        "item": "00182",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0129",
+        "longName": "Accommodation Code",
+        "chapter": "3.4.4.2"
+    },
+    "PV2.3": {
+        "item": "00183",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Admit Reason",
+        "chapter": "3.4.4.3"
+    },
+    "PV2.4": {
+        "item": "00184",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Transfer Reason",
+        "chapter": "3.4.4.4"
+    },
+    "PV2.5": {
+        "item": "00185",
+        "dataType": "ST",
+        "maxLength": "25",
+        "table": "",
+        "longName": "Patient Valuables",
+        "chapter": "3.4.4.5"
+    },
+    "PV2.6": {
+        "item": "00186",
+        "dataType": "ST",
+        "maxLength": "25",
+        "table": "",
+        "longName": "Patient Valuables Location",
+        "chapter": "3.4.4.6"
+    },
+    "PV2.7": {
+        "item": "00187",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0130",
+        "longName": "Visit User Code",
+        "chapter": "3.4.4.7"
+    },
+    "PV2.8": {
+        "item": "00188",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Expected Admit Date/Time",
+        "chapter": "3.4.4.8"
+    },
+    "PV2.9": {
+        "item": "00189",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Expected Discharge Date/Time",
+        "chapter": "3.4.4.9"
+    },
+    "PV2.10": {
+        "item": "00711",
+        "dataType": "NM",
+        "maxLength": "3",
+        "table": "",
+        "longName": "Estimated Length of Inpatient Stay",
+        "chapter": "3.4.4.10"
+    },
+    "PV2.11": {
+        "item": "00712",
+        "dataType": "NM",
+        "maxLength": "3",
+        "table": "",
+        "longName": "Actual Length of Inpatient Stay",
+        "chapter": "3.4.4.11"
+    },
+    "PV2.12": {
+        "item": "00713",
+        "dataType": "ST",
+        "maxLength": "50",
+        "table": "",
+        "longName": "Visit Description",
+        "chapter": "3.4.4.12"
+    },
+    "PV2.13": {
+        "item": "00714",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Referral Source Code",
+        "chapter": "3.4.4.13"
+    },
+    "PV2.14": {
+        "item": "00715",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Previous Service Date",
+        "chapter": "3.4.4.14"
+    },
+    "PV2.15": {
+        "item": "00716",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Employment Illness Related Indicator",
+        "chapter": "3.4.4.15"
+    },
+    "PV2.16": {
+        "item": "00717",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0213",
+        "longName": "Purge Status Code",
+        "chapter": "3.4.4.16"
+    },
+    "PV2.17": {
+        "item": "00718",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Purge Status Date",
+        "chapter": "3.4.4.17"
+    },
+    "PV2.18": {
+        "item": "00719",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0214",
+        "longName": "Special Program Code",
+        "chapter": "3.4.4.18"
+    },
+    "PV2.19": {
+        "item": "00720",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Retention Indicator",
+        "chapter": "3.4.4.19"
+    },
+    "PV2.20": {
+        "item": "00721",
+        "dataType": "NM",
+        "maxLength": "1",
+        "table": "",
+        "longName": "Expected Number of Insurance Plans",
+        "chapter": "3.4.4.20"
+    },
+    "PV2.21": {
+        "item": "00722",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0215",
+        "longName": "Visit Publicity Code",
+        "chapter": "3.4.4.21"
+    },
+    "PV2.22": {
+        "item": "00723",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Visit Protection Indicator",
+        "chapter": "3.4.4.22"
+    },
+    "PV2.23": {
+        "item": "00724",
+        "dataType": "XON",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Clinic Organization Name",
+        "chapter": "3.4.4.23"
+    },
+    "PV2.24": {
+        "item": "00725",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0216",
+        "longName": "Patient Status Code",
+        "chapter": "3.4.4.24"
+    },
+    "PV2.25": {
+        "item": "00726",
+        "dataType": "IS",
+        "maxLength": "1",
+        "table": "0217",
+        "longName": "Visit Priority Code",
+        "chapter": "3.4.4.25"
+    },
+    "PV2.26": {
+        "item": "00727",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Previous Treatment Date",
+        "chapter": "3.4.4.26"
+    },
+    "PV2.27": {
+        "item": "00728",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0112",
+        "longName": "Expected Discharge Disposition",
+        "chapter": "3.4.4.27"
+    },
+    "PV2.28": {
+        "item": "00729",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Signature on File Date",
+        "chapter": "3.4.4.28"
+    },
+    "PV2.29": {
+        "item": "00730",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "First Similar Illness Date",
+        "chapter": "3.4.4.29"
+    },
+    "PV2.30": {
+        "item": "00731",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0218",
+        "longName": "Patient Charge Adjustment Code",
+        "chapter": "3.4.4.30"
+    },
+    "PV2.31": {
+        "item": "00732",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0219",
+        "longName": "Recurring Service Code",
+        "chapter": "3.4.4.31"
+    },
+    "PV2.32": {
+        "item": "00733",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Billing Media Code",
+        "chapter": "3.4.4.32"
+    },
+    "PV2.33": {
+        "item": "00734",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Expected Surgery Date and Time",
+        "chapter": "3.4.4.33"
+    },
+    "PV2.34": {
+        "item": "00735",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Military Partnership Code",
+        "chapter": "3.4.4.34"
+    },
+    "PV2.35": {
+        "item": "00736",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Military Non-Availability Code",
+        "chapter": "3.4.4.35"
+    },
+    "PV2.36": {
+        "item": "00737",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Newborn Baby Indicator",
+        "chapter": "3.4.4.36"
+    },
+    "PV2.37": {
+        "item": "00738",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Baby Detained Indicator",
+        "chapter": "3.4.4.37"
+    },
+    "PV2.38": {
+        "item": "01543",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0430",
+        "longName": "Mode of Arrival Code",
+        "chapter": "3.4.4.38"
+    },
+    "PV2.39": {
+        "item": "01544",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0431",
+        "longName": "Recreational Drug Use Code",
+        "chapter": "3.4.4.39"
+    },
+    "PV2.40": {
+        "item": "01545",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0432",
+        "longName": "Admission Level of Care Code",
+        "chapter": "3.4.4.40"
+    },
+    "PV2.41": {
+        "item": "01546",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0433",
+        "longName": "Precaution Code",
+        "chapter": "3.4.4.41"
+    },
+    "PV2.42": {
+        "item": "01547",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0434",
+        "longName": "Patient Condition Code",
+        "chapter": "3.4.4.42"
+    },
+    "PV2.43": {
+        "item": "00759",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0315",
+        "longName": "Living Will Code",
+        "chapter": "3.4.4.43"
+    },
+    "PV2.44": {
+        "item": "00760",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0316",
+        "longName": "Organ Donor Code",
+        "chapter": "3.4.4.44"
+    },
+    "PV2.45": {
+        "item": "01548",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0435",
+        "longName": "Advance Directive Code",
+        "chapter": "3.4.4.45"
+    },
+    "PV2.46": {
+        "item": "01549",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Patient Status Effective Date",
+        "chapter": "3.4.4.46"
+    },
+    "PV2.47": {
+        "item": "01550",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Expected LOA Return Date/Time",
+        "chapter": "3.4.4.47"
+    },
+    "PV2.48": {
+        "item": "01841",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Expected Pre-admission Testing Date/Time",
+        "chapter": "3.4.4.48"
+    },
+    "PV2.49": {
+        "item": "01842",
+        "dataType": "IS",
+        "maxLength": "20",
+        "table": "0534",
+        "longName": "Notify Clergy Code",
+        "chapter": "3.4.4.49"
+    },
+    "RGS.1": {
+        "item": "01203",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - RGS",
+        "chapter": "10.6.3.1"
+    },
+    "RGS.2": {
+        "item": "00763",
+        "dataType": "ID",
+        "maxLength": "3",
+        "table": "0206",
+        "longName": "Segment Action Code",
+        "chapter": "10.6.3.2"
+    },
+    "RGS.3": {
+        "item": "01204",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Resource Group ID",
+        "chapter": "10.6.3.3"
+    },
+    "ROL.1": {
+        "item": "01206",
+        "dataType": "EI",
+        "maxLength": "60",
+        "table": "",
+        "longName": "Role Instance ID",
+        "chapter": "15.4.7.1"
+    },
+    "ROL.2": {
+        "item": "00816",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0287",
+        "longName": "Action Code",
+        "chapter": "15.4.7.2"
+    },
+    "ROL.3": {
+        "item": "01197",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0443",
+        "longName": "Role-ROL",
+        "chapter": "15.4.7.3"
+    },
+    "ROL.4": {
+        "item": "01198",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Role Person",
+        "chapter": "15.4.7.4"
+    },
+    "ROL.5": {
+        "item": "01199",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Role Begin Date/Time",
+        "chapter": "15.4.7.5"
+    },
+    "ROL.6": {
+        "item": "01200",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Role End Date/Time",
+        "chapter": "15.4.7.6"
+    },
+    "ROL.7": {
+        "item": "01201",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Role Duration",
+        "chapter": "15.4.7.7"
+    },
+    "ROL.8": {
+        "item": "01205",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Role Action Reason",
+        "chapter": "15.4.7.8"
+    },
+    "ROL.9": {
+        "item": "01510",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Provider Type",
+        "chapter": "15.4.7.9"
+    },
+    "ROL.10": {
+        "item": "01461",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0406",
+        "longName": "Organization Unit Type",
+        "chapter": "15.4.7.10"
+    },
+    "ROL.11": {
+        "item": "00679",
+        "dataType": "XAD",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Office/Home Address/Birthplace",
+        "chapter": "15.4.7.11"
+    },
+    "ROL.12": {
+        "item": "00678",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Phone",
+        "chapter": "15.4.7.12"
+    },
+    "SCH.1": {
+        "item": "00860",
+        "dataType": "EI",
+        "maxLength": "75",
+        "table": "",
+        "longName": "Placer Appointment ID",
+        "chapter": "10.6.2.1"
+    },
+    "SCH.2": {
+        "item": "00861",
+        "dataType": "EI",
+        "maxLength": "75",
+        "table": "",
+        "longName": "Filler Appointment ID",
+        "chapter": "10.6.2.2"
+    },
+    "SCH.3": {
+        "item": "00862",
+        "dataType": "NM",
+        "maxLength": "5",
+        "table": "",
+        "longName": "Occurrence Number",
+        "chapter": "10.6.2.3"
+    },
+    "SCH.4": {
+        "item": "00218",
+        "dataType": "EI",
+        "maxLength": "22",
+        "table": "",
+        "longName": "Placer Group Number",
+        "chapter": "10.6.2.4"
+    },
+    "SCH.5": {
+        "item": "00864",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Schedule ID",
+        "chapter": "10.6.2.5"
+    },
+    "SCH.6": {
+        "item": "00883",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Event Reason",
+        "chapter": "10.6.2.6"
+    },
+    "SCH.7": {
+        "item": "00866",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0276",
+        "longName": "Appointment Reason",
+        "chapter": "10.6.2.7"
+    },
+    "SCH.8": {
+        "item": "00867",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0277",
+        "longName": "Appointment Type",
+        "chapter": "10.6.2.8"
+    },
+    "SCH.9": {
+        "item": "00868",
+        "dataType": "NM",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Appointment Duration",
+        "chapter": "10.6.2.9"
+    },
+    "SCH.10": {
+        "item": "00869",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Appointment Duration Units",
+        "chapter": "10.6.2.10"
+    },
+    "SCH.11": {
+        "item": "00884",
+        "dataType": "TQ",
+        "maxLength": "200",
+        "table": "",
+        "longName": "Appointment Timing Quantity",
+        "chapter": "10.6.2.11"
+    },
+    "SCH.12": {
+        "item": "00874",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Placer Contact Person",
+        "chapter": "10.6.2.12"
+    },
+    "SCH.13": {
+        "item": "00875",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Placer Contact Phone Number",
+        "chapter": "10.6.2.13"
+    },
+    "SCH.14": {
+        "item": "00876",
+        "dataType": "XAD",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Placer Contact Address",
+        "chapter": "10.6.2.14"
+    },
+    "SCH.15": {
+        "item": "00877",
+        "dataType": "PL",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Placer Contact Location",
+        "chapter": "10.6.2.15"
+    },
+    "SCH.16": {
+        "item": "00885",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Filler Contact Person",
+        "chapter": "10.6.2.16"
+    },
+    "SCH.17": {
+        "item": "00886",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Filler Contact Phone Number",
+        "chapter": "10.6.2.17"
+    },
+    "SCH.18": {
+        "item": "00887",
+        "dataType": "XAD",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Filler Contact Address",
+        "chapter": "10.6.2.18"
+    },
+    "SCH.19": {
+        "item": "00888",
+        "dataType": "PL",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Filler Contact Location",
+        "chapter": "10.6.2.19"
+    },
+    "SCH.20": {
+        "item": "00878",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Entered by Person",
+        "chapter": "10.6.2.20"
+    },
+    "SCH.21": {
+        "item": "00879",
+        "dataType": "XTN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Entered by Phone Number",
+        "chapter": "10.6.2.21"
+    },
+    "SCH.22": {
+        "item": "00880",
+        "dataType": "PL",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Entered by Location",
+        "chapter": "10.6.2.22"
+    },
+    "SCH.23": {
+        "item": "00881",
+        "dataType": "EI",
+        "maxLength": "75",
+        "table": "",
+        "longName": "Parent Placer Appointment ID",
+        "chapter": "10.6.2.23"
+    },
+    "SCH.24": {
+        "item": "00882",
+        "dataType": "EI",
+        "maxLength": "75",
+        "table": "",
+        "longName": "Parent Filler Appointment ID",
+        "chapter": "10.6.2.24"
+    },
+    "SCH.25": {
+        "item": "00889",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0278",
+        "longName": "Filler Status Code",
+        "chapter": "10.6.2.25"
+    },
+    "SCH.26": {
+        "item": "00216",
+        "dataType": "EI",
+        "maxLength": "22",
+        "table": "",
+        "longName": "Placer Order Number",
+        "chapter": "10.6.2.26"
+    },
+    "SCH.27": {
+        "item": "00217",
+        "dataType": "EI",
+        "maxLength": "22",
+        "table": "",
+        "longName": "Filler Order Number",
+        "chapter": "10.6.2.27"
+    },
+    "SFT.1": {
+        "item": "01834",
+        "dataType": "XON",
+        "maxLength": "567",
+        "table": "",
+        "longName": "Software Vendor Organization",
+        "chapter": "2.15.12.1"
+    },
+    "SFT.2": {
+        "item": "01835",
+        "dataType": "ST",
+        "maxLength": "15",
+        "table": "",
+        "longName": "Software Certified Version or Release Number",
+        "chapter": "2.15.12.2"
+    },
+    "SFT.3": {
+        "item": "01836",
+        "dataType": "ST",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Software Product Name",
+        "chapter": "2.15.12.3"
+    },
+    "SFT.4": {
+        "item": "01837",
+        "dataType": "ST",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Software Binary ID",
+        "chapter": "2.15.12.4"
+    },
+    "SFT.5": {
+        "item": "01838",
+        "dataType": "TX",
+        "maxLength": "1024",
+        "table": "",
+        "longName": "Software Product Information",
+        "chapter": "2.15.12.5"
+    },
+    "SFT.6": {
+        "item": "01839",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Software Install Date",
+        "chapter": "2.15.12.6"
+    },
+    "SPM.1": {
+        "item": "01754",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - SPM",
+        "chapter": "7.4.3.1"
+    },
+    "SPM.2": {
+        "item": "01755",
+        "dataType": "EIP",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Specimen ID",
+        "chapter": "7.4.3.2"
+    },
+    "SPM.3": {
+        "item": "01756",
+        "dataType": "EIP",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Specimen Parent IDs",
+        "chapter": "7.4.3.3"
+    },
+    "SPM.4": {
+        "item": "01900",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0487",
+        "longName": "Specimen Type",
+        "chapter": "7.4.3.4"
+    },
+    "SPM.5": {
+        "item": "01757",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0541",
+        "longName": "Specimen Type Modifier",
+        "chapter": "7.4.3.5"
+    },
+    "SPM.6": {
+        "item": "01758",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0371",
+        "longName": "Specimen Additives",
+        "chapter": "7.4.3.6"
+    },
+    "SPM.7": {
+        "item": "01759",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0488",
+        "longName": "Specimen Collection Method",
+        "chapter": "7.4.3.7"
+    },
+    "SPM.8": {
+        "item": "01901",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Specimen Source Site",
+        "chapter": "7.4.3.8"
+    },
+    "SPM.9": {
+        "item": "01760",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0542",
+        "longName": "Specimen Source Site Modifier",
+        "chapter": "7.4.3.9"
+    },
+    "SPM.10": {
+        "item": "01761",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0543",
+        "longName": "Specimen Collection Site",
+        "chapter": "7.4.3.10"
+    },
+    "SPM.11": {
+        "item": "01762",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0369",
+        "longName": "Specimen Role",
+        "chapter": "7.4.3.11"
+    },
+    "SPM.12": {
+        "item": "01902",
+        "dataType": "CQ",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Specimen Collection Amount",
+        "chapter": "7.4.3.12"
+    },
+    "SPM.13": {
+        "item": "01763",
+        "dataType": "NM",
+        "maxLength": "6",
+        "table": "",
+        "longName": "Grouped Specimen Count",
+        "chapter": "7.4.3.13"
+    },
+    "SPM.14": {
+        "item": "01764",
+        "dataType": "ST",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Specimen Description",
+        "chapter": "7.4.3.14"
+    },
+    "SPM.15": {
+        "item": "01908",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0376",
+        "longName": "Specimen Handling Code",
+        "chapter": "7.4.3.15"
+    },
+    "SPM.16": {
+        "item": "01903",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0489",
+        "longName": "Specimen Risk Code",
+        "chapter": "7.4.3.16"
+    },
+    "SPM.17": {
+        "item": "01765",
+        "dataType": "DR",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Specimen Collection Date/Time",
+        "chapter": "7.4.3.17"
+    },
+    "SPM.18": {
+        "item": "00248",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Specimen Received Date/Time",
+        "chapter": "7.4.3.18"
+    },
+    "SPM.19": {
+        "item": "01904",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Specimen Expiration Date/Time",
+        "chapter": "7.4.3.19"
+    },
+    "SPM.20": {
+        "item": "01766",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Specimen Availability",
+        "chapter": "7.4.3.20"
+    },
+    "SPM.21": {
+        "item": "01767",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0490",
+        "longName": "Specimen Reject Reason",
+        "chapter": "7.4.3.21"
+    },
+    "SPM.22": {
+        "item": "01768",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0491",
+        "longName": "Specimen Quality",
+        "chapter": "7.4.3.22"
+    },
+    "SPM.23": {
+        "item": "01769",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0492",
+        "longName": "Specimen Appropriateness",
+        "chapter": "7.4.3.23"
+    },
+    "SPM.24": {
+        "item": "01770",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0493",
+        "longName": "Specimen Condition",
+        "chapter": "7.4.3.24"
+    },
+    "SPM.25": {
+        "item": "01771",
+        "dataType": "CQ",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Specimen Current Quantity",
+        "chapter": "7.4.3.25"
+    },
+    "SPM.26": {
+        "item": "01772",
+        "dataType": "NM",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Number of Specimen Containers",
+        "chapter": "7.4.3.26"
+    },
+    "SPM.27": {
+        "item": "01773",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Container Type",
+        "chapter": "7.4.3.27"
+    },
+    "SPM.28": {
+        "item": "01774",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0544",
+        "longName": "Container Condition",
+        "chapter": "7.4.3.28"
+    },
+    "SPM.29": {
+        "item": "01775",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0494",
+        "longName": "Specimen Child Role",
+        "chapter": "7.4.3.29"
+    },
+    "TQ1.1": {
+        "item": "01627",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - TQ1",
+        "chapter": "4.5.4.1"
+    },
+    "TQ1.2": {
+        "item": "01628",
+        "dataType": "CQ",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Quantity",
+        "chapter": "4.5.4.2"
+    },
+    "TQ1.3": {
+        "item": "01629",
+        "dataType": "RPT",
+        "maxLength": "540",
+        "table": "0335",
+        "longName": "Repeat Pattern",
+        "chapter": "4.5.4.3"
+    },
+    "TQ1.4": {
+        "item": "01630",
+        "dataType": "TM",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Explicit Time",
+        "chapter": "4.5.4.4"
+    },
+    "TQ1.5": {
+        "item": "01631",
+        "dataType": "CQ",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Relative Time and Units",
+        "chapter": "4.5.4.5"
+    },
+    "TQ1.6": {
+        "item": "01632",
+        "dataType": "CQ",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Service Duration",
+        "chapter": "4.5.4.6"
+    },
+    "TQ1.7": {
+        "item": "01633",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Start date/time",
+        "chapter": "4.5.4.7"
+    },
+    "TQ1.8": {
+        "item": "01634",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "End date/time",
+        "chapter": "4.5.4.8"
+    },
+    "TQ1.9": {
+        "item": "01635",
+        "dataType": "CWE",
+        "maxLength": "250",
+        "table": "0485",
+        "longName": "Priority",
+        "chapter": "4.5.4.9"
+    },
+    "TQ1.10": {
+        "item": "01636",
+        "dataType": "TX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Condition text",
+        "chapter": "4.5.4.10"
+    },
+    "TQ1.11": {
+        "item": "01637",
+        "dataType": "TX",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Text instruction",
+        "chapter": "4.5.4.11"
+    },
+    "TQ1.12": {
+        "item": "01638",
+        "dataType": "ID",
+        "maxLength": "10",
+        "table": "0427",
+        "longName": "Conjunction",
+        "chapter": "4.5.4.12"
+    },
+    "TQ1.13": {
+        "item": "01639",
+        "dataType": "CQ",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Occurrence duration",
+        "chapter": "4.5.4.13"
+    },
+    "TQ1.14": {
+        "item": "01640",
+        "dataType": "NM",
+        "maxLength": "10",
+        "table": "",
+        "longName": "Total Occurrences",
+        "chapter": "4.5.4.14"
+    },
+    "TQ2.1": {
+        "item": "01648",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - TQ2",
+        "chapter": "4.5.5.1"
+    },
+    "TQ2.2": {
+        "item": "01649",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0503",
+        "longName": "Sequence/Results Flag",
+        "chapter": "4.5.5.2"
+    },
+    "TQ2.3": {
+        "item": "01650",
+        "dataType": "EI",
+        "maxLength": "22",
+        "table": "",
+        "longName": "Related Placer Number",
+        "chapter": "4.5.5.3"
+    },
+    "TQ2.4": {
+        "item": "01651",
+        "dataType": "EI",
+        "maxLength": "22",
+        "table": "",
+        "longName": "Related Filler Number",
+        "chapter": "4.5.5.4"
+    },
+    "TQ2.5": {
+        "item": "01652",
+        "dataType": "EI",
+        "maxLength": "22",
+        "table": "",
+        "longName": "Related Placer Group Number",
+        "chapter": "4.5.5.5"
+    },
+    "TQ2.6": {
+        "item": "01653",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0504",
+        "longName": "Sequence Condition Code",
+        "chapter": "4.5.5.6"
+    },
+    "TQ2.7": {
+        "item": "01654",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0505",
+        "longName": "Cyclic Entry/Exit Indicator",
+        "chapter": "4.5.5.7"
+    },
+    "TQ2.8": {
+        "item": "01655",
+        "dataType": "CQ",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Sequence Condition Time Interval",
+        "chapter": "4.5.5.8"
+    },
+    "TQ2.9": {
+        "item": "01656",
+        "dataType": "NM",
+        "maxLength": "10",
+        "table": "",
+        "longName": "Cyclic Group Maximum Number of Repeats",
+        "chapter": "4.5.5.9"
+    },
+    "TQ2.10": {
+        "item": "01657",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0506",
+        "longName": "Special Service Request Relationship",
+        "chapter": "4.5.5.10"
+    },
+    "TXA.1": {
+        "item": "00914",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - TXA",
+        "chapter": "9.6.1.1"
+    },
+    "TXA.2": {
+        "item": "00915",
+        "dataType": "IS",
+        "maxLength": "30",
+        "table": "0270",
+        "longName": "Document Type",
+        "chapter": "9.6.1.2"
+    },
+    "TXA.3": {
+        "item": "00916",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0191",
+        "longName": "Document Content Presentation",
+        "chapter": "9.6.1.3"
+    },
+    "TXA.4": {
+        "item": "00917",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Activity Date/Time",
+        "chapter": "9.6.1.4"
+    },
+    "TXA.5": {
+        "item": "00918",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Primary Activity Provider Code/Name",
+        "chapter": "9.6.1.5"
+    },
+    "TXA.6": {
+        "item": "00919",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Origination Date/Time",
+        "chapter": "9.6.1.6"
+    },
+    "TXA.7": {
+        "item": "00920",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Transcription Date/Time",
+        "chapter": "9.6.1.7"
+    },
+    "TXA.8": {
+        "item": "00921",
+        "dataType": "TS",
+        "maxLength": "26",
+        "table": "",
+        "longName": "Edit Date/Time",
+        "chapter": "9.6.1.8"
+    },
+    "TXA.9": {
+        "item": "00922",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Originator Code/Name",
+        "chapter": "9.6.1.9"
+    },
+    "TXA.10": {
+        "item": "00923",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Assigned Document Authenticator",
+        "chapter": "9.6.1.10"
+    },
+    "TXA.11": {
+        "item": "00924",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Transcriptionist Code/Name",
+        "chapter": "9.6.1.11"
+    },
+    "TXA.12": {
+        "item": "00925",
+        "dataType": "EI",
+        "maxLength": "30",
+        "table": "",
+        "longName": "Unique Document Number",
+        "chapter": "9.6.1.12"
+    },
+    "TXA.13": {
+        "item": "00926",
+        "dataType": "EI",
+        "maxLength": "30",
+        "table": "",
+        "longName": "Parent Document Number",
+        "chapter": "9.6.1.13"
+    },
+    "TXA.14": {
+        "item": "00216",
+        "dataType": "EI",
+        "maxLength": "22",
+        "table": "",
+        "longName": "Placer Order Number",
+        "chapter": "9.6.1.14"
+    },
+    "TXA.15": {
+        "item": "00217",
+        "dataType": "EI",
+        "maxLength": "22",
+        "table": "",
+        "longName": "Filler Order Number",
+        "chapter": "9.6.1.15"
+    },
+    "TXA.16": {
+        "item": "00927",
+        "dataType": "ST",
+        "maxLength": "30",
+        "table": "",
+        "longName": "Unique Document File Name",
+        "chapter": "9.6.1.16"
+    },
+    "TXA.17": {
+        "item": "00928",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0271",
+        "longName": "Document Completion Status",
+        "chapter": "9.6.1.17"
+    },
+    "TXA.18": {
+        "item": "00929",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0272",
+        "longName": "Document Confidentiality Status",
+        "chapter": "9.6.1.18"
+    },
+    "TXA.19": {
+        "item": "00930",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0273",
+        "longName": "Document Availability Status",
+        "chapter": "9.6.1.19"
+    },
+    "TXA.20": {
+        "item": "00932",
+        "dataType": "ID",
+        "maxLength": "2",
+        "table": "0275",
+        "longName": "Document Storage Status",
+        "chapter": "9.6.1.20"
+    },
+    "TXA.21": {
+        "item": "00933",
+        "dataType": "ST",
+        "maxLength": "30",
+        "table": "",
+        "longName": "Document Change Reason",
+        "chapter": "9.6.1.21"
+    },
+    "TXA.22": {
+        "item": "00934",
+        "dataType": "PPN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Authentication Person, Time Stamp",
+        "chapter": "9.6.1.22"
+    },
+    "TXA.23": {
+        "item": "00935",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Distributed Copies (Code and Name of Recipients)",
+        "chapter": "9.6.1.23"
+    },
+    "UB1.1": {
+        "item": "00530",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - UB1",
+        "chapter": "6.5.10.1"
+    },
+    "UB1.2": {
+        "item": "00531",
+        "dataType": "NM",
+        "maxLength": "1",
+        "table": "",
+        "longName": "Blood Deductible (43)",
+        "chapter": "6.5.10.2"
+    },
+    "UB1.3": {
+        "item": "00532",
+        "dataType": "NM",
+        "maxLength": "2",
+        "table": "",
+        "longName": "Blood Furnished-Pints Of (40)",
+        "chapter": "6.5.10.3"
+    },
+    "UB1.4": {
+        "item": "00533",
+        "dataType": "NM",
+        "maxLength": "2",
+        "table": "",
+        "longName": "Blood Replaced-Pints (41)",
+        "chapter": "6.5.10.4"
+    },
+    "UB1.5": {
+        "item": "00534",
+        "dataType": "NM",
+        "maxLength": "2",
+        "table": "",
+        "longName": "Blood Not Replaced-Pints(42)",
+        "chapter": "6.5.10.5"
+    },
+    "UB1.6": {
+        "item": "00535",
+        "dataType": "NM",
+        "maxLength": "2",
+        "table": "",
+        "longName": "Co-Insurance Days (25)",
+        "chapter": "6.5.10.6"
+    },
+    "UB1.7": {
+        "item": "00536",
+        "dataType": "IS",
+        "maxLength": "14",
+        "table": "0043",
+        "longName": "Condition Code (35-39)",
+        "chapter": "6.5.10.7"
+    },
+    "UB1.8": {
+        "item": "00537",
+        "dataType": "NM",
+        "maxLength": "3",
+        "table": "",
+        "longName": "Covered Days - (23)",
+        "chapter": "6.5.10.8"
+    },
+    "UB1.9": {
+        "item": "00538",
+        "dataType": "NM",
+        "maxLength": "3",
+        "table": "",
+        "longName": "Non Covered Days - (24)",
+        "chapter": "6.5.10.9"
+    },
+    "UB1.10": {
+        "item": "00539",
+        "dataType": "UVC",
+        "maxLength": "41",
+        "table": "",
+        "longName": "Value Amount & Code (46-49)",
+        "chapter": "6.5.10.10"
+    },
+    "UB1.11": {
+        "item": "00540",
+        "dataType": "NM",
+        "maxLength": "2",
+        "table": "",
+        "longName": "Number Of Grace Days (90)",
+        "chapter": "6.5.10.11"
+    },
+    "UB1.12": {
+        "item": "00541",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0348",
+        "longName": "Special Program Indicator (44)",
+        "chapter": "6.5.10.12"
+    },
+    "UB1.13": {
+        "item": "00542",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0349",
+        "longName": "PSRO/UR Approval Indicator (87)",
+        "chapter": "6.5.10.13"
+    },
+    "UB1.14": {
+        "item": "00543",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "PSRO/UR Approved Stay-Fm (88)",
+        "chapter": "6.5.10.14"
+    },
+    "UB1.15": {
+        "item": "00544",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "PSRO/UR Approved Stay-To (89)",
+        "chapter": "6.5.10.15"
+    },
+    "UB1.16": {
+        "item": "00545",
+        "dataType": "OCD",
+        "maxLength": "259",
+        "table": "",
+        "longName": "Occurrence (28-32)",
+        "chapter": "6.5.10.16"
+    },
+    "UB1.17": {
+        "item": "00546",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0351",
+        "longName": "Occurrence Span (33)",
+        "chapter": "6.5.10.17"
+    },
+    "UB1.18": {
+        "item": "00547",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Occur Span Start Date(33)",
+        "chapter": "6.5.10.18"
+    },
+    "UB1.19": {
+        "item": "00548",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Occur Span End Date (33)",
+        "chapter": "6.5.10.19"
+    },
+    "UB1.20": {
+        "item": "00549",
+        "dataType": "ST",
+        "maxLength": "30",
+        "table": "",
+        "longName": "UB-82 Locator 2",
+        "chapter": "6.5.10.20"
+    },
+    "UB1.21": {
+        "item": "00550",
+        "dataType": "ST",
+        "maxLength": "7",
+        "table": "",
+        "longName": "UB-82 Locator 9",
+        "chapter": "6.5.10.21"
+    },
+    "UB1.22": {
+        "item": "00551",
+        "dataType": "ST",
+        "maxLength": "8",
+        "table": "",
+        "longName": "UB-82 Locator 27",
+        "chapter": "6.5.10.22"
+    },
+    "UB1.23": {
+        "item": "00552",
+        "dataType": "ST",
+        "maxLength": "17",
+        "table": "",
+        "longName": "UB-82 Locator 45",
+        "chapter": "6.5.10.23"
+    },
+    "UB2.1": {
+        "item": "00553",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Set ID - UB2",
+        "chapter": "6.5.11.1"
+    },
+    "UB2.2": {
+        "item": "00554",
+        "dataType": "ST",
+        "maxLength": "3",
+        "table": "",
+        "longName": "Co-Insurance Days (9)",
+        "chapter": "6.5.11.2"
+    },
+    "UB2.3": {
+        "item": "00555",
+        "dataType": "IS",
+        "maxLength": "2",
+        "table": "0043",
+        "longName": "Condition Code (24-30)",
+        "chapter": "6.5.11.3"
+    },
+    "UB2.4": {
+        "item": "00556",
+        "dataType": "ST",
+        "maxLength": "3",
+        "table": "",
+        "longName": "Covered Days (7)",
+        "chapter": "6.5.11.4"
+    },
+    "UB2.5": {
+        "item": "00557",
+        "dataType": "ST",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Non-Covered Days (8)",
+        "chapter": "6.5.11.5"
+    },
+    "UB2.6": {
+        "item": "00558",
+        "dataType": "UVC",
+        "maxLength": "41",
+        "table": "",
+        "longName": "Value Amount & Code",
+        "chapter": "6.5.11.6"
+    },
+    "UB2.7": {
+        "item": "00559",
+        "dataType": "OCD",
+        "maxLength": "259",
+        "table": "",
+        "longName": "Occurrence Code & Date (32-35)",
+        "chapter": "6.5.11.7"
+    },
+    "UB2.8": {
+        "item": "00560",
+        "dataType": "OSP",
+        "maxLength": "268",
+        "table": "",
+        "longName": "Occurrence Span Code/Dates (36)",
+        "chapter": "6.5.11.8"
+    },
+    "UB2.9": {
+        "item": "00561",
+        "dataType": "ST",
+        "maxLength": "29",
+        "table": "",
+        "longName": "UB92 Locator 2 (State)",
+        "chapter": "6.5.11.9"
+    },
+    "UB2.10": {
+        "item": "00562",
+        "dataType": "ST",
+        "maxLength": "12",
+        "table": "",
+        "longName": "UB92 Locator 11 (State)",
+        "chapter": "6.5.11.10"
+    },
+    "UB2.11": {
+        "item": "00563",
+        "dataType": "ST",
+        "maxLength": "5",
+        "table": "",
+        "longName": "UB92 Locator 31 (National)",
+        "chapter": "6.5.11.11"
+    },
+    "UB2.12": {
+        "item": "00564",
+        "dataType": "ST",
+        "maxLength": "23",
+        "table": "",
+        "longName": "Document Control Number",
+        "chapter": "6.5.11.12"
+    },
+    "UB2.13": {
+        "item": "00565",
+        "dataType": "ST",
+        "maxLength": "4",
+        "table": "",
+        "longName": "UB92 Locator 49 (National)",
+        "chapter": "6.5.11.13"
+    },
+    "UB2.14": {
+        "item": "00566",
+        "dataType": "ST",
+        "maxLength": "14",
+        "table": "",
+        "longName": "UB92 Locator 56 (State)",
+        "chapter": "6.5.11.14"
+    },
+    "UB2.15": {
+        "item": "00567",
+        "dataType": "ST",
+        "maxLength": "27",
+        "table": "",
+        "longName": "UB92 Locator 57 (National)",
+        "chapter": "6.5.11.15"
+    },
+    "UB2.16": {
+        "item": "00568",
+        "dataType": "ST",
+        "maxLength": "2",
+        "table": "",
+        "longName": "UB92 Locator 78 (State)",
+        "chapter": "6.5.11.16"
+    },
+    "UB2.17": {
+        "item": "00815",
+        "dataType": "NM",
+        "maxLength": "3",
+        "table": "",
+        "longName": "Special Visit Count",
+        "chapter": "6.5.11.17"
+    }
+}

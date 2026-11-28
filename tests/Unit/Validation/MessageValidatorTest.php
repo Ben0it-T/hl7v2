@@ -12,12 +12,12 @@ use HL7v2\Validation\ValidationOutcome;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The new validator on the normalized profile format: the structure pass,
+ * The validator on the profile format of profiles/: the structure pass,
  * the problems met while parsing, then the content pass.
  */
 final class MessageValidatorTest extends TestCase
 {
-    private const PROFILES = __DIR__ . '/../../../profiles-next';
+    private const PROFILES = __DIR__ . '/../../../profiles';
 
     public function testValidMessage(): void
     {

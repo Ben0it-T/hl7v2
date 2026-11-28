@@ -4,15 +4,15 @@ Generate HL7 v2.x JSON schemas and message profiles from HL7 v2.x XSD schemas.
 
 ```
 schemas/hl7v2xsd/<v> ─┐
-schemas/hl7v2org/<v> ─┼─ 01 ─ 02 ─ 03 ─ 04 ─► schemas/json-<v> ─ 06 ─► profiles-next/json-<v> ─ 07 ─► profiles-next/xml-<v>
+schemas/hl7v2org/<v> ─┼─ 01 ─ 02 ─ 03 ─ 04 ─► schemas/json-<v> ─ 06 ─► profiles/json-<v> ─ 07 ─► profiles/xml-<v>
 schemas/hl7v2std/<v> ─┘
 
-schemas/json-2.5 ─ 05 ─► schemas/json-2.5-IHEPAMFR ─ 06 ─► profiles-next/json-2.5-IHEPAMFR ─ 07 ─► profiles-next/xml-2.5-IHEPAMFR
+schemas/json-2.5 ─ 05 ─► schemas/json-2.5-IHEPAMFR ─ 06 ─► profiles/json-2.5-IHEPAMFR ─ 07 ─► profiles/xml-2.5-IHEPAMFR
 ```
 
 Run the scripts from the `scripts/` directory. **Always run the complete chain from 02**: 04 replaces a value only when the standard extract gives one, it cannot erase a value kept from a previous run.
 
-> **Transition.** The profiles are generated in `profiles-next/` (not versioned). The `profiles/json-<v>/` directories keep the previous format until the new validator replaces the current one; they are no longer generated.
+The JSON profiles (`profiles/json-<v>/`) are versioned; the XML profiles (`profiles/xml-<v>/`) are not.
 
 ## Sources
 
@@ -147,11 +147,11 @@ Examples:
 ```bash
 php 06-create-json-profile.php \
     --schema-dir=../schemas/json-2.5 \
-    --profile-dir=../profiles-next/json-2.5
+    --profile-dir=../profiles/json-2.5
 
 php 06-create-json-profile.php \
     --schema-dir=../schemas/json-2.5-IHEPAMFR \
-    --profile-dir=../profiles-next/json-2.5-IHEPAMFR
+    --profile-dir=../profiles/json-2.5-IHEPAMFR
 ```
 
 ### 07 - Create XML profiles
@@ -173,8 +173,8 @@ Example:
 
 ```bash
 php 07-create-xml-profile.php \
-    --profile-dir=../profiles-next/json-2.5-IHEPAMFR \
-    --xml-dir=../profiles-next/xml-2.5-IHEPAMFR \
+    --profile-dir=../profiles/json-2.5-IHEPAMFR \
+    --xml-dir=../profiles/xml-2.5-IHEPAMFR \
     --xsd=../schemas/hl7v2xsd/profile/HL7MessageProfileSchema.xsd
 ```
 
@@ -189,14 +189,14 @@ php 02-xsd-schemas-to-json-schemas.php --input-dir=../schemas/hl7v2org/<v> --out
 php 02-xsd-schemas-to-json-schemas.php --input-dir=../schemas/hl7v2xsd/<v> --output-dir=../schemas/json-<v>-sun
 php 03-json-schemas-update-from-hl7-org-to-sun.php --source-dir=../schemas/json-<v>-org --target-dir=../schemas/json-<v>-sun
 php 04-json-schemas-update-from-standard.php --standard-dir=../schemas/hl7v2std/<v> --json-dir=../schemas/json-<v>-sun --publish-dir=../schemas/json-<v>
-php 06-create-json-profile.php --schema-dir=../schemas/json-<v> --profile-dir=../profiles-next/json-<v>
-php 07-create-xml-profile.php --profile-dir=../profiles-next/json-<v> --xml-dir=../profiles-next/xml-<v> --xsd=../schemas/hl7v2xsd/profile/HL7MessageProfileSchema.xsd
+php 06-create-json-profile.php --schema-dir=../schemas/json-<v> --profile-dir=../profiles/json-<v>
+php 07-create-xml-profile.php --profile-dir=../profiles/json-<v> --xml-dir=../profiles/xml-<v> --xsd=../schemas/hl7v2xsd/profile/HL7MessageProfileSchema.xsd
 ```
 
 Then, after 2.5, the derived schema IHE PAM FR:
 
 ```bash
 php 05-derive-schemas.php --base-dir=../schemas/json-2.5 --profile-dir=../schemas/json-2.5-IHEPAMFR
-php 06-create-json-profile.php --schema-dir=../schemas/json-2.5-IHEPAMFR --profile-dir=../profiles-next/json-2.5-IHEPAMFR
-php 07-create-xml-profile.php --profile-dir=../profiles-next/json-2.5-IHEPAMFR --xml-dir=../profiles-next/xml-2.5-IHEPAMFR --xsd=../schemas/hl7v2xsd/profile/HL7MessageProfileSchema.xsd
+php 06-create-json-profile.php --schema-dir=../schemas/json-2.5-IHEPAMFR --profile-dir=../profiles/json-2.5-IHEPAMFR
+php 07-create-xml-profile.php --profile-dir=../profiles/json-2.5-IHEPAMFR --xml-dir=../profiles/xml-2.5-IHEPAMFR --xsd=../schemas/hl7v2xsd/profile/HL7MessageProfileSchema.xsd
 ```

@@ -31,7 +31,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class ContentCheckerTest extends TestCase
 {
-    private const PROFILES = __DIR__ . '/../../../../profiles-next';
+    private const PROFILES = __DIR__ . '/../../../../profiles';
 
     /**
      * Profile directory forged by forgeDirectory(), removed after the test.
@@ -918,7 +918,7 @@ final class ContentCheckerTest extends TestCase
      * MSH-1 and MSH-2 are defined as ST of length 1 and 4, MSH-3 to MSH-12 as
      * optional fields of length 50 (MSH-9 a MSG, the others ST).
      *
-     * @param string $directory Profile directory in profiles-next, or an absolute path (forged directory).
+     * @param string $directory Profile directory in profiles, or an absolute path (forged directory).
      *
      * @return array{0: ValidationResult, 1: ProfiledMessage}
      */

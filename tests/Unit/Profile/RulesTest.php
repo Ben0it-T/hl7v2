@@ -4,20 +4,24 @@ declare(strict_types=1);
 namespace HL7v2\Tests\Unit\Profile;
 
 use HL7v2\Exception\HL7Exception;
-use HL7v2\Parser\HL7Parser;
-use HL7v2\Profile\HL7TableLoader;
-use HL7v2\Profile\Profile;
-use HL7v2\Profile\ProfileLoader;
+use HL7v2\HL7Message;
+use HL7v2\Profile\ProfileDirectory;
 use HL7v2\Profile\Rules;
 use HL7v2\Validation\FindingType;
 use HL7v2\Validation\Severity;
-use HL7v2\Validation\Validator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class RulesTest extends TestCase
 {
     private const PROFILES = __DIR__ . '/../../../profiles';
+
+    /**
+     * Copies of profile directories made by the current test.
+     *
+     * @var list<string>
+     */
+    private array $copies = [];
 
     private const ADT_A01 = "MSH|^~\\&|APP|FAC|APP|FAC|20260101120000||ADT^A01^ADT_A01|1|P|2.5\r"
         . "EVN|Z01|20260101120000\r"
@@ -60,10 +64,10 @@ final class RulesTest extends TestCase
 
     public function testLocalCodeAcceptedByTheRules(): void
     {
-        $report = $this->validate($this->rules('2.5'));
+        $report = $this->validate($this->rulesData('2.5'));
 
         $this->assertContains(
-            "Field 'Event Type Code' (EVN.1) value (Z01) accepted as local extension of table 0003 (HL7 standard tables).",
+            "Field 'Event Type Code' (EVN.1) value (Z01) accepted as a local code of table 0003 (HL7 table).",
             $report
         );
     }
@@ -73,45 +77,23 @@ final class RulesTest extends TestCase
         $data = $this->rulesData('2.5');
         $data['localCodeTables'] = [];
 
-        $report = $this->validate(Rules::fromArray($data, 'rules.json'));
+        $report = $this->validate($data);
 
         $this->assertContains(
-            "Field 'Event Type Code' (EVN.1) value (Z01) not in table 0003 (HL7 standard tables).",
+            "Field 'Event Type Code' (EVN.1) value (Z01) not in table 0003 (HL7 table).",
             $report
-        );
-    }
-
-    public function testProfileWithoutRulesIsRefused(): void
-    {
-        $message = (new HL7Parser())->parse(self::ADT_A01);
-        $loaded = (new ProfileLoader(self::PROFILES))->load('2.5', 'ADT', 'A01', 'ADT_A01');
-
-        $this->expectException(HL7Exception::class);
-        $this->expectExceptionMessage('No validation rules');
-
-        (new Validator())->validate(
-            $message,
-            new Profile($loaded->getDefinition(), 'ADT_A01'),
-            (new HL7TableLoader(self::PROFILES))->load('2.5')
         );
     }
 
     public function testMissingRulesFileIsRefused(): void
     {
-        $dir = sys_get_temp_dir() . '/hl7v2-rules-' . uniqid();
-        mkdir($dir . '/json-2.5', 0777, true);
-        copy(self::PROFILES . '/json-2.5/ADT-A01-ADT_A01.json', $dir . '/json-2.5/ADT-A01-ADT_A01.json');
+        $path = $this->copyProfile('2.5');
+        unlink("$path/rules.json");
 
-        try {
-            $this->expectException(HL7Exception::class);
-            $this->expectExceptionMessage('Validation rules not found');
+        $this->expectException(HL7Exception::class);
+        $this->expectExceptionMessage("File not found: $path/rules.json");
 
-            (new ProfileLoader($dir))->load('2.5', 'ADT', 'A01', 'ADT_A01');
-        } finally {
-            unlink($dir . '/json-2.5/ADT-A01-ADT_A01.json');
-            rmdir($dir . '/json-2.5');
-            rmdir($dir);
-        }
+        ProfileDirectory::open($path);
     }
 
     /**
@@ -167,10 +149,7 @@ final class RulesTest extends TestCase
 
     private function rules(string $profileId): Rules
     {
-        $rules = (new ProfileLoader(self::PROFILES))->load($profileId, 'ADT', 'A01', 'ADT_A01')->getRules();
-        $this->assertNotNull($rules);
-
-        return $rules;
+        return ProfileDirectory::open(self::PROFILES . "/json-$profileId")->rules;
     }
 
     /**
@@ -185,23 +164,55 @@ final class RulesTest extends TestCase
     }
 
     /**
-     * Validate the ADT^A01 (EVN-1 = Z01) with the given rules.
+     * Validate the ADT^A01 (EVN-1 = Z01) against a copy of the 2.5 profile
+     * with the given rules.
+     *
+     * @param array<string, mixed> $rules Content of rules.json.
      *
      * @return list<string> Descriptions of the TestReport.
      */
-    private function validate(Rules $rules): array
+    private function validate(array $rules): array
     {
-        $message = (new HL7Parser())->parse(self::ADT_A01);
-        $loaded = (new ProfileLoader(self::PROFILES))->load('2.5', 'ADT', 'A01', 'ADT_A01');
-        $result = (new Validator())->validate(
-            $message,
-            new Profile($loaded->getDefinition(), 'ADT_A01', $rules),
-            (new HL7TableLoader(self::PROFILES))->load('2.5')
-        );
+        $path = $this->copyProfile('2.5');
+        file_put_contents("$path/rules.json", json_encode($rules, JSON_THROW_ON_ERROR));
+
+        $hl7 = new HL7Message();
+        $hl7->parse(self::ADT_A01);
+        $result = $hl7->validate($path);
 
         return array_values(array_map(
             static fn (array $entry): string => (string) $entry['Description'],
             $result->getTestReport()
         ));
+    }
+
+    /**
+     * Copy a profile directory to a temporary directory, removed after the test.
+     */
+    private function copyProfile(string $profileId): string
+    {
+        $path = sys_get_temp_dir() . '/hl7v2-rules-' . bin2hex(random_bytes(6));
+        $this->copies[] = $path;
+        $source = self::PROFILES . "/json-$profileId";
+        mkdir("$path/structures", 0777, true);
+        foreach (glob("$source/*.json") ?: [] as $file) {
+            copy($file, "$path/" . basename($file));
+        }
+        foreach (glob("$source/structures/*.json") ?: [] as $file) {
+            copy($file, "$path/structures/" . basename($file));
+        }
+
+        return $path;
+    }
+
+    protected function tearDown(): void
+    {
+        foreach ($this->copies as $path) {
+            array_map('unlink', glob("$path/structures/*") ?: []);
+            rmdir("$path/structures");
+            array_map('unlink', glob("$path/*") ?: []);
+            rmdir($path);
+        }
+        $this->copies = [];
     }
 }
