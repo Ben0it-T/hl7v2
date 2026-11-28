@@ -43,12 +43,16 @@ final class MessageValidator
 
         foreach ($message->getParseIssues() as $issue) {
             $segment = $issue->location === null ? null : $profiled->segmentOf($issue->location);
-            $finding = $recorder->record(new Check(
+            $check = new Check(
                 'Parse', false, $issue->message, FindingType::ParseIssue,
                 $issue->location, null, $segment?->position
-            ));
-            if ($finding !== null && $segment !== null) {
-                $profiled->attach($segment, $finding);
+            );
+            $finding = $recorder->record($check);
+            if ($segment !== null) {
+                $profiled->attachCheck($segment, $check, $finding);
+                if ($finding !== null) {
+                    $profiled->attach($segment, $finding);
+                }
             }
         }
 

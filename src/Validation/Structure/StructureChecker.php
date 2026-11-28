@@ -61,7 +61,7 @@ final class StructureChecker
     }
 
     /**
-     * Record a check, and attach its finding to the element it is about.
+     * Record a check, and attach it, with its finding, to the element it is about.
      *
      * @param GroupOccurrence|SegmentOccurrence|UnplacedSegment $element The element
      *        the check is about; for an absent child, or a child under its
@@ -73,6 +73,7 @@ final class StructureChecker
     private function record(GroupOccurrence|SegmentOccurrence|UnplacedSegment $element, Check $check): void
     {
         $finding = $this->recorder->record($check);
+        $this->profiled->attachCheck($element, $check, $finding);
         if ($finding !== null) {
             $this->profiled->attach($element, $finding);
         }

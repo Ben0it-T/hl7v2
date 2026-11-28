@@ -13,16 +13,9 @@
     },
     {
         "Location": "PID-7",
-        "Description": "Field 'Date/Time of Birth' (PID.7) length does not exceed the length defined in the message profile (26).",
+        "Description": "Field 'Date/Time of Birth' (PID.7) length (10) does not exceed the length defined in the message profile (26).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "PID-7",
-        "Description": "Field 'Date/Time of Birth' (PID.7) datatype is 'TS'. No validator registered for datatype 'TS'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "PID-7.1",
@@ -32,20 +25,20 @@
     },
     {
         "Location": "PID-7.1",
-        "Description": "Component 'Time' (TS.1) length does not exceed the length defined in the message profile (24).",
+        "Description": "Component 'Time' (TS.1) length (10) does not exceed the length defined in the message profile (24).",
         "Type": "Length",
         "Result": true
     },
     {
         "Location": "PID-7.1",
-        "Description": "Component 'Time' (TS.1) datatype 'DTM' is not valid: invalid DTM format.",
+        "Description": "Component 'Time' (TS.1) value is not a valid DTM: '1980-02-14' is not a date/time in the format YYYY[MM[DD[HH[MM[SS[.S[S[S[S]]]]]]]]][+/-ZZZZ].",
         "Type": "Datatype",
         "Result": false,
         "Severity": "Error"
     },
     {
         "Location": "PID-7.2",
-        "Description": "Component 'Degree of Precision' (TS.2) usage is B.",
+        "Description": "Component 'Degree of Precision' (TS.2) usage is B; absent.",
         "Type": "Usage",
         "Result": true
     }

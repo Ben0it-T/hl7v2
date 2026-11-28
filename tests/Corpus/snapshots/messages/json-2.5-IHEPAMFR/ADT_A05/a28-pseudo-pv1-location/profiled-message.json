@@ -8,7 +8,7 @@
             "Name": "MSH",
             "LongName": "Message Header",
             "hasError": false,
-            "comments": "Segment 'MSH' cardinality is [1..1]. Found 1 time(s).",
+            "comments": "Segment 'MSH' usage is R. Segment 'MSH' cardinality is [1..1]. Found 1 time(s).",
             "fields": {
                 "1": [
                     {
@@ -18,7 +18,7 @@
                         "LongName": "Field Separator",
                         "Datatype": "ST",
                         "hasError": false,
-                        "comments": "Field 'Field Separator' (MSH.1) cardinality is [1..1]. Found 1 time(s).",
+                        "comments": "Field 'Field Separator' (MSH.1) usage is R. Field 'Field Separator' (MSH.1) cardinality is [1..1]. Found 1 time(s). Field 'Field Separator' (MSH.1) length (1) does not exceed the length defined in the message profile (1).",
                         "value": "|"
                     }
                 ],
@@ -30,7 +30,7 @@
                         "LongName": "Encoding Characters",
                         "Datatype": "ST",
                         "hasError": false,
-                        "comments": "Field 'Encoding Characters' (MSH.2) cardinality is [1..1]. Found 1 time(s).",
+                        "comments": "Field 'Encoding Characters' (MSH.2) usage is R. Field 'Encoding Characters' (MSH.2) cardinality is [1..1]. Found 1 time(s). Field 'Encoding Characters' (MSH.2) length (4) does not exceed the length defined in the message profile (4).",
                         "value": "^~\\&"
                     }
                 ],
@@ -42,7 +42,7 @@
                         "LongName": "Sending Application",
                         "Datatype": "HD",
                         "hasError": false,
-                        "comments": "Field 'Sending Application' (MSH.3) cardinality is [1..1]. Found 1 time(s).",
+                        "comments": "Field 'Sending Application' (MSH.3) usage is R. Field 'Sending Application' (MSH.3) cardinality is [1..1]. Found 1 time(s). Field 'Sending Application' (MSH.3) length (7) does not exceed the length defined in the message profile (227).",
                         "value": "SENDAPP",
                         "components": {
                             "1": {
@@ -52,7 +52,7 @@
                                 "LongName": "Namespace ID",
                                 "Datatype": "IS",
                                 "hasError": false,
-                                "comments": "Component 'Namespace ID' (HD.1) value (SENDAPP) not checked: table 0300 not found in the profile.",
+                                "comments": "Component 'Namespace ID' (HD.1) usage is R. Component 'Namespace ID' (HD.1) length (7) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (HD.1) value has displayable characters only (IS). Component 'Namespace ID' (HD.1) value (SENDAPP) not checked: table 0300 has no codes in the profile.",
                                 "value": "SENDAPP"
                             }
                         }
@@ -66,7 +66,7 @@
                         "LongName": "Sending Facility",
                         "Datatype": "HD",
                         "hasError": false,
-                        "comments": "Field 'Sending Facility' (MSH.4) cardinality is [1..1]. Found 1 time(s).",
+                        "comments": "Field 'Sending Facility' (MSH.4) usage is R. Field 'Sending Facility' (MSH.4) cardinality is [1..1]. Found 1 time(s). Field 'Sending Facility' (MSH.4) length (7) does not exceed the length defined in the message profile (227).",
                         "value": "SENDFAC",
                         "components": {
                             "1": {
@@ -76,7 +76,7 @@
                                 "LongName": "Namespace ID",
                                 "Datatype": "IS",
                                 "hasError": false,
-                                "comments": "Component 'Namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 not found in the profile.",
+                                "comments": "Component 'Namespace ID' (HD.1) usage is R. Component 'Namespace ID' (HD.1) length (7) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (HD.1) value has displayable characters only (IS). Component 'Namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 has no codes in the profile.",
                                 "value": "SENDFAC"
                             }
                         }
@@ -90,7 +90,7 @@
                         "LongName": "Receiving Application",
                         "Datatype": "HD",
                         "hasError": false,
-                        "comments": "Field 'Receiving Application' (MSH.5) cardinality is [1..1]. Found 1 time(s).",
+                        "comments": "Field 'Receiving Application' (MSH.5) usage is R. Field 'Receiving Application' (MSH.5) cardinality is [1..1]. Found 1 time(s). Field 'Receiving Application' (MSH.5) length (7) does not exceed the length defined in the message profile (227).",
                         "value": "RECVAPP",
                         "components": {
                             "1": {
@@ -100,7 +100,7 @@
                                 "LongName": "Namespace ID",
                                 "Datatype": "IS",
                                 "hasError": false,
-                                "comments": "Component 'Namespace ID' (HD.1) value (RECVAPP) not checked: table 0300 not found in the profile.",
+                                "comments": "Component 'Namespace ID' (HD.1) usage is R. Component 'Namespace ID' (HD.1) length (7) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (HD.1) value has displayable characters only (IS). Component 'Namespace ID' (HD.1) value (RECVAPP) not checked: table 0300 has no codes in the profile.",
                                 "value": "RECVAPP"
                             }
                         }
@@ -114,7 +114,7 @@
                         "LongName": "Receiving Facility",
                         "Datatype": "HD",
                         "hasError": false,
-                        "comments": "Field 'Receiving Facility' (MSH.6) cardinality is [1..1]. Found 1 time(s).",
+                        "comments": "Field 'Receiving Facility' (MSH.6) usage is R. Field 'Receiving Facility' (MSH.6) cardinality is [1..1]. Found 1 time(s). Field 'Receiving Facility' (MSH.6) length (7) does not exceed the length defined in the message profile (227).",
                         "value": "RECVFAC",
                         "components": {
                             "1": {
@@ -124,7 +124,7 @@
                                 "LongName": "Namespace ID",
                                 "Datatype": "IS",
                                 "hasError": false,
-                                "comments": "Component 'Namespace ID' (HD.1) value (RECVFAC) not checked: table 0300 not found in the profile.",
+                                "comments": "Component 'Namespace ID' (HD.1) usage is R. Component 'Namespace ID' (HD.1) length (7) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (HD.1) value has displayable characters only (IS). Component 'Namespace ID' (HD.1) value (RECVFAC) not checked: table 0300 has no codes in the profile.",
                                 "value": "RECVFAC"
                             }
                         }
@@ -138,7 +138,7 @@
                         "LongName": "Date/Time Of Message",
                         "Datatype": "TS",
                         "hasError": false,
-                        "comments": "Field 'Date/Time Of Message' (MSH.7) cardinality is [1..1]. Found 1 time(s).",
+                        "comments": "Field 'Date/Time Of Message' (MSH.7) usage is R. Field 'Date/Time Of Message' (MSH.7) cardinality is [1..1]. Found 1 time(s). Field 'Date/Time Of Message' (MSH.7) length (14) does not exceed the length defined in the message profile (26).",
                         "value": "20260115083000",
                         "components": {
                             "1": {
@@ -148,7 +148,7 @@
                                 "LongName": "Time",
                                 "Datatype": "DTM",
                                 "hasError": false,
-                                "comments": "",
+                                "comments": "Component 'Time' (TS.1) usage is R. Component 'Time' (TS.1) length (14) does not exceed the length defined in the message profile (24). Component 'Time' (TS.1) value is a valid DTM.",
                                 "value": "20260115083000"
                             }
                         }
@@ -162,7 +162,7 @@
                         "LongName": "Security",
                         "Datatype": "ST",
                         "hasError": false,
-                        "comments": "Field 'Security' (MSH.8) cardinality is [0..0]. Found 0 time(s).",
+                        "comments": "Field 'Security' (MSH.8) usage is X; absent.",
                         "value": ""
                     }
                 ],
@@ -174,7 +174,7 @@
                         "LongName": "Message Type",
                         "Datatype": "MSG",
                         "hasError": false,
-                        "comments": "Field 'Message Type' (MSH.9) cardinality is [1..1]. Found 1 time(s).",
+                        "comments": "Field 'Message Type' (MSH.9) usage is R. Field 'Message Type' (MSH.9) cardinality is [1..1]. Found 1 time(s). Field 'Message Type' (MSH.9) length (15) does not exceed the length defined in the message profile (15).",
                         "value": "ADT^A28^ADT_A05",
                         "components": {
                             "1": {
@@ -184,7 +184,7 @@
                                 "LongName": "Message Code",
                                 "Datatype": "ID",
                                 "hasError": false,
-                                "comments": "Component 'Message Code' (MSG.1) value (ADT) exists in table 0076 (HL7 standard tables).",
+                                "comments": "Component 'Message Code' (MSG.1) usage is R. Component 'Message Code' (MSG.1) length (3) does not exceed the length defined in the message profile (3). Component 'Message Code' (MSG.1) value has displayable characters only (ID). Component 'Message Code' (MSG.1) value (ADT) exists in table 0076 (HL7 table).",
                                 "value": "ADT"
                             },
                             "2": {
@@ -194,7 +194,7 @@
                                 "LongName": "Trigger Event",
                                 "Datatype": "ID",
                                 "hasError": false,
-                                "comments": "Component 'Trigger Event' (MSG.2) value (A28) exists in table 0003 (HL7 standard tables).",
+                                "comments": "Component 'Trigger Event' (MSG.2) usage is R. Component 'Trigger Event' (MSG.2) length (3) does not exceed the length defined in the message profile (3). Component 'Trigger Event' (MSG.2) value has displayable characters only (ID). Component 'Trigger Event' (MSG.2) value (A28) exists in table 0003 (HL7 table).",
                                 "value": "A28"
                             },
                             "3": {
@@ -204,7 +204,7 @@
                                 "LongName": "Message Structure",
                                 "Datatype": "ID",
                                 "hasError": false,
-                                "comments": "Component 'Message Structure' (MSG.3) value (ADT_A05) exists in table 0354 (HL7 standard tables).",
+                                "comments": "Component 'Message Structure' (MSG.3) usage is R. Component 'Message Structure' (MSG.3) length (7) does not exceed the length defined in the message profile (7). Component 'Message Structure' (MSG.3) value has displayable characters only (ID). Component 'Message Structure' (MSG.3) value (ADT_A05) exists in table 0354 (HL7 table).",
                                 "value": "ADT_A05"
                             }
                         }
@@ -218,7 +218,7 @@
                         "LongName": "Message Control ID",
                         "Datatype": "ST",
                         "hasError": false,
-                        "comments": "Field 'Message Control ID' (MSH.10) cardinality is [1..1]. Found 1 time(s).",
+                        "comments": "Field 'Message Control ID' (MSH.10) usage is R. Field 'Message Control ID' (MSH.10) cardinality is [1..1]. Found 1 time(s). Field 'Message Control ID' (MSH.10) length (7) does not exceed the length defined in the message profile (20). Field 'Message Control ID' (MSH.10) value has displayable characters only (ST).",
                         "value": "MSG0001"
                     }
                 ],
@@ -230,7 +230,7 @@
                         "LongName": "Processing ID",
                         "Datatype": "PT",
                         "hasError": false,
-                        "comments": "Field 'Processing ID' (MSH.11) cardinality is [1..1]. Found 1 time(s).",
+                        "comments": "Field 'Processing ID' (MSH.11) usage is R. Field 'Processing ID' (MSH.11) cardinality is [1..1]. Found 1 time(s). Field 'Processing ID' (MSH.11) length (1) does not exceed the length defined in the message profile (3).",
                         "value": "P",
                         "components": {
                             "1": {
@@ -240,7 +240,7 @@
                                 "LongName": "Processing ID",
                                 "Datatype": "ID",
                                 "hasError": false,
-                                "comments": "Component 'Processing ID' (PT.1) value (P) exists in table 0103 (HL7 standard tables).",
+                                "comments": "Component 'Processing ID' (PT.1) usage is O. Component 'Processing ID' (PT.1) length (1) does not exceed the length defined in the message profile (1). Component 'Processing ID' (PT.1) value has displayable characters only (ID). Component 'Processing ID' (PT.1) value (P) exists in table 0103 (HL7 table).",
                                 "value": "P"
                             }
                         }
@@ -254,7 +254,7 @@
                         "LongName": "Version ID",
                         "Datatype": "VID",
                         "hasError": false,
-                        "comments": "Field 'Version ID' (MSH.12) cardinality is [1..1]. Found 1 time(s).",
+                        "comments": "Field 'Version ID' (MSH.12) usage is R. Field 'Version ID' (MSH.12) cardinality is [1..1]. Found 1 time(s). Field 'Version ID' (MSH.12) length (12) does not exceed the length defined in the message profile (60).",
                         "value": "2.5^FRA^2.11",
                         "components": {
                             "1": {
@@ -264,7 +264,7 @@
                                 "LongName": "Version ID",
                                 "Datatype": "ID",
                                 "hasError": false,
-                                "comments": "Component 'Version ID' (VID.1) value (2.5) exists in table 0104 (HL7 standard tables).",
+                                "comments": "Component 'Version ID' (VID.1) usage is R. Component 'Version ID' (VID.1) length (3) does not exceed the length defined in the message profile (5). Component 'Version ID' (VID.1) value has displayable characters only (ID). Component 'Version ID' (VID.1) value (2.5) exists in table 0104 (HL7 table).",
                                 "value": "2.5"
                             },
                             "2": {
@@ -274,7 +274,7 @@
                                 "LongName": "Internationalization Code",
                                 "Datatype": "CE",
                                 "hasError": false,
-                                "comments": "",
+                                "comments": "Component 'Internationalization Code' (VID.2) usage is R. Component 'Internationalization Code' (VID.2) length (3) does not exceed the length defined in the message profile (483).",
                                 "value": "FRA",
                                 "subcomponents": {
                                     "1": {
@@ -284,7 +284,7 @@
                                         "LongName": "Identifier",
                                         "Datatype": "ST",
                                         "hasError": false,
-                                        "comments": "",
+                                        "comments": "SubComponent 'Identifier' (CE.1) usage is O. SubComponent 'Identifier' (CE.1) length (3) does not exceed the length defined in the message profile (20). SubComponent 'Identifier' (CE.1) value has displayable characters only (ST). SubComponent 'Identifier' (CE.1) value (FRA) exists in table 0399 (HL7 table).",
                                         "value": "FRA"
                                     }
                                 }
@@ -296,7 +296,7 @@
                                 "LongName": "International Version ID",
                                 "Datatype": "CE",
                                 "hasError": false,
-                                "comments": "",
+                                "comments": "Component 'International Version ID' (VID.3) usage is R. Component 'International Version ID' (VID.3) length (4) does not exceed the length defined in the message profile (483).",
                                 "value": "2.11",
                                 "subcomponents": {
                                     "1": {
@@ -306,7 +306,7 @@
                                         "LongName": "Identifier",
                                         "Datatype": "ST",
                                         "hasError": false,
-                                        "comments": "",
+                                        "comments": "SubComponent 'Identifier' (CE.1) usage is O. SubComponent 'Identifier' (CE.1) length (4) does not exceed the length defined in the message profile (20). SubComponent 'Identifier' (CE.1) value has displayable characters only (ST).",
                                         "value": "2.11"
                                     }
                                 }
@@ -322,7 +322,7 @@
                         "LongName": "Sequence Number",
                         "Datatype": "NM",
                         "hasError": false,
-                        "comments": "Field 'Sequence Number' (MSH.13) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Sequence Number' (MSH.13) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -334,7 +334,7 @@
                         "LongName": "Continuation Pointer",
                         "Datatype": "ST",
                         "hasError": false,
-                        "comments": "Field 'Continuation Pointer' (MSH.14) cardinality is [0..0]. Found 0 time(s).",
+                        "comments": "Field 'Continuation Pointer' (MSH.14) usage is X; absent.",
                         "value": ""
                     }
                 ],
@@ -346,7 +346,7 @@
                         "LongName": "Accept Acknowledgment Type",
                         "Datatype": "ID",
                         "hasError": false,
-                        "comments": "Field 'Accept Acknowledgment Type' (MSH.15) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Accept Acknowledgment Type' (MSH.15) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -358,7 +358,7 @@
                         "LongName": "Application Acknowledgment Type",
                         "Datatype": "ID",
                         "hasError": false,
-                        "comments": "Field 'Application Acknowledgment Type' (MSH.16) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Application Acknowledgment Type' (MSH.16) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -370,7 +370,7 @@
                         "LongName": "Country Code",
                         "Datatype": "ID",
                         "hasError": false,
-                        "comments": "Field 'Country Code' (MSH.17) cardinality is [0..1]. Found 1 time(s). Field 'Country Code' (MSH.17) value (FRA) exists in table 0399 (HL7 standard tables).",
+                        "comments": "Field 'Country Code' (MSH.17) usage is RE. Field 'Country Code' (MSH.17) cardinality is [0..1]. Found 1 time(s). Field 'Country Code' (MSH.17) length (3) does not exceed the length defined in the message profile (3). Field 'Country Code' (MSH.17) value has displayable characters only (ID). Field 'Country Code' (MSH.17) value (FRA) exists in table 0399 (HL7 table).",
                         "value": "FRA"
                     }
                 ],
@@ -382,7 +382,7 @@
                         "LongName": "Character Set",
                         "Datatype": "ID",
                         "hasError": false,
-                        "comments": "Field 'Character Set' (MSH.18) cardinality is [0..1]. Found 1 time(s). Field 'Character Set' (MSH.18) value (UNICODE UTF-8) exists in table 0211 (HL7 standard tables).",
+                        "comments": "Field 'Character Set' (MSH.18) usage is C: the condition is not evaluated. Field 'Character Set' (MSH.18) cardinality is [0..1]. Found 1 time(s). Field 'Character Set' (MSH.18) length (13) does not exceed the length defined in the message profile (16). Field 'Character Set' (MSH.18) value has displayable characters only (ID). Field 'Character Set' (MSH.18) value (UNICODE UTF-8) exists in table 0211 (HL7 table).",
                         "value": "UNICODE UTF-8"
                     }
                 ],
@@ -394,7 +394,7 @@
                         "LongName": "Principal Language Of Message",
                         "Datatype": "CE",
                         "hasError": false,
-                        "comments": "Field 'Principal Language Of Message' (MSH.19) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Principal Language Of Message' (MSH.19) usage is RE; absent.",
                         "value": ""
                     }
                 ],
@@ -406,7 +406,7 @@
                         "LongName": "Alternate Character Set Handling Scheme",
                         "Datatype": "ID",
                         "hasError": false,
-                        "comments": "Field 'Alternate Character Set Handling Scheme' (MSH.20) cardinality is [0..0]. Found 0 time(s).",
+                        "comments": "Field 'Alternate Character Set Handling Scheme' (MSH.20) usage is X; absent.",
                         "value": ""
                     }
                 ],
@@ -418,7 +418,7 @@
                         "LongName": "Message Profile Identifier",
                         "Datatype": "EI",
                         "hasError": false,
-                        "comments": "Field 'Message Profile Identifier' (MSH.21) cardinality is [0..1]. Found 1 time(s).",
+                        "comments": "Field 'Message Profile Identifier' (MSH.21) usage is R. Field 'Message Profile Identifier' (MSH.21) cardinality is [1..*]. Found 1 time(s). Field 'Message Profile Identifier' (MSH.21) length (24) does not exceed the length defined in the message profile (427).",
                         "value": "2.11^IHE_FRANCE-2.11-PAM",
                         "components": {
                             "1": {
@@ -428,7 +428,7 @@
                                 "LongName": "Entity Identifier",
                                 "Datatype": "ST",
                                 "hasError": false,
-                                "comments": "",
+                                "comments": "Component 'Entity Identifier' (EI.1) usage is R. Component 'Entity Identifier' (EI.1) length (4) does not exceed the length defined in the message profile (128). Component 'Entity Identifier' (EI.1) value has displayable characters only (ST).",
                                 "value": "2.11"
                             },
                             "2": {
@@ -438,7 +438,7 @@
                                 "LongName": "Namespace ID",
                                 "Datatype": "IS",
                                 "hasError": false,
-                                "comments": "Component 'Namespace ID' (EI.2) value (IHE_FRANCE-2.11-PAM) not checked: table 0363 not found in the profile.",
+                                "comments": "Component 'Namespace ID' (EI.2) usage is C: the condition is not evaluated. Component 'Namespace ID' (EI.2) length (19) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (EI.2) value has displayable characters only (IS). Component 'Namespace ID' (EI.2) value (IHE_FRANCE-2.11-PAM) not checked: table 0363 has no codes in the profile.",
                                 "value": "IHE_FRANCE-2.11-PAM"
                             }
                         }
@@ -451,7 +451,7 @@
             "Name": "EVN",
             "LongName": "Event Type",
             "hasError": false,
-            "comments": "Segment 'EVN' cardinality is [1..1]. Found 1 time(s).",
+            "comments": "Segment 'EVN' usage is R. Segment 'EVN' cardinality is [1..1]. Found 1 time(s).",
             "fields": {
                 "1": [
                     {
@@ -461,7 +461,7 @@
                         "LongName": "Event Type Code",
                         "Datatype": "ID",
                         "hasError": false,
-                        "comments": "Field 'Event Type Code' (EVN.1) cardinality is [0..0]. Found 0 time(s).",
+                        "comments": "Field 'Event Type Code' (EVN.1) usage is X; absent.",
                         "value": ""
                     }
                 ],
@@ -473,7 +473,7 @@
                         "LongName": "Recorded Date/Time",
                         "Datatype": "TS",
                         "hasError": false,
-                        "comments": "Field 'Recorded Date/Time' (EVN.2) cardinality is [1..1]. Found 1 time(s).",
+                        "comments": "Field 'Recorded Date/Time' (EVN.2) usage is R. Field 'Recorded Date/Time' (EVN.2) cardinality is [1..1]. Found 1 time(s). Field 'Recorded Date/Time' (EVN.2) length (14) does not exceed the length defined in the message profile (26).",
                         "value": "20260115082500",
                         "components": {
                             "1": {
@@ -483,7 +483,7 @@
                                 "LongName": "Time",
                                 "Datatype": "DTM",
                                 "hasError": false,
-                                "comments": "",
+                                "comments": "Component 'Time' (TS.1) usage is R. Component 'Time' (TS.1) length (14) does not exceed the length defined in the message profile (24). Component 'Time' (TS.1) value is a valid DTM.",
                                 "value": "20260115082500"
                             }
                         }
@@ -497,7 +497,7 @@
                         "LongName": "Date/Time Planned Event",
                         "Datatype": "TS",
                         "hasError": false,
-                        "comments": "Field 'Date/Time Planned Event' (EVN.3) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Date/Time Planned Event' (EVN.3) usage is C; absent.",
                         "value": ""
                     }
                 ],
@@ -509,7 +509,7 @@
                         "LongName": "Event Reason Code",
                         "Datatype": "IS",
                         "hasError": false,
-                        "comments": "Field 'Event Reason Code' (EVN.4) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Event Reason Code' (EVN.4) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -521,7 +521,7 @@
                         "LongName": "Operator ID",
                         "Datatype": "XCN",
                         "hasError": false,
-                        "comments": "Field 'Operator ID' (EVN.5) cardinality is [0..*]. Found 0 time(s).",
+                        "comments": "Field 'Operator ID' (EVN.5) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -533,7 +533,7 @@
                         "LongName": "Event Occurred",
                         "Datatype": "TS",
                         "hasError": false,
-                        "comments": "Field 'Event Occurred' (EVN.6) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Event Occurred' (EVN.6) usage is C; absent.",
                         "value": ""
                     }
                 ],
@@ -545,7 +545,7 @@
                         "LongName": "Event Facility",
                         "Datatype": "HD",
                         "hasError": false,
-                        "comments": "Field 'Event Facility' (EVN.7) cardinality is [0..1]. Found 1 time(s).",
+                        "comments": "Field 'Event Facility' (EVN.7) usage is RE. Field 'Event Facility' (EVN.7) cardinality is [0..1]. Found 1 time(s). Field 'Event Facility' (EVN.7) length (7) does not exceed the length defined in the message profile (241).",
                         "value": "SENDFAC",
                         "components": {
                             "1": {
@@ -555,7 +555,7 @@
                                 "LongName": "Namespace ID",
                                 "Datatype": "IS",
                                 "hasError": false,
-                                "comments": "Component 'Namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 not found in the profile.",
+                                "comments": "Component 'Namespace ID' (HD.1) usage is R. Component 'Namespace ID' (HD.1) length (7) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (HD.1) value has displayable characters only (IS). Component 'Namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 has no codes in the profile.",
                                 "value": "SENDFAC"
                             }
                         }
@@ -568,7 +568,7 @@
             "Name": "PID",
             "LongName": "Patient Identification",
             "hasError": false,
-            "comments": "Segment 'PID' cardinality is [1..1]. Found 1 time(s).",
+            "comments": "Segment 'PID' usage is R. Segment 'PID' cardinality is [1..1]. Found 1 time(s).",
             "fields": {
                 "1": [
                     {
@@ -578,7 +578,7 @@
                         "LongName": "Set ID - PID",
                         "Datatype": "SI",
                         "hasError": false,
-                        "comments": "Field 'Set ID - PID' (PID.1) cardinality is [0..1]. Found 1 time(s).",
+                        "comments": "Field 'Set ID - PID' (PID.1) usage is O. Field 'Set ID - PID' (PID.1) cardinality is [0..1]. Found 1 time(s). Field 'Set ID - PID' (PID.1) length (1) does not exceed the length defined in the message profile (4). Field 'Set ID - PID' (PID.1) value is a valid SI.",
                         "value": "1"
                     }
                 ],
@@ -590,7 +590,7 @@
                         "LongName": "Patient ID",
                         "Datatype": "CX",
                         "hasError": false,
-                        "comments": "Field 'Patient ID' (PID.2) cardinality is [0..0]. Found 0 time(s).",
+                        "comments": "Field 'Patient ID' (PID.2) usage is X; absent.",
                         "value": ""
                     }
                 ],
@@ -602,7 +602,7 @@
                         "LongName": "Patient Identifier List",
                         "Datatype": "CX",
                         "hasError": false,
-                        "comments": "Field 'Patient Identifier List' (PID.3) cardinality is [1..*]. Found 1 time(s).",
+                        "comments": "Field 'Patient Identifier List' (PID.3) usage is R. Field 'Patient Identifier List' (PID.3) cardinality is [1..*]. Found 1 time(s). Field 'Patient Identifier List' (PID.3) length (38) does not exceed the length defined in the message profile (250).",
                         "value": "100001^^^HOSP&1.2.250.1.999.1.1&ISO^PI",
                         "components": {
                             "1": {
@@ -612,7 +612,7 @@
                                 "LongName": "ID Number",
                                 "Datatype": "ST",
                                 "hasError": false,
-                                "comments": "",
+                                "comments": "Component 'ID Number' (CX.1) usage is R. Component 'ID Number' (CX.1) length (6) does not exceed the length defined in the message profile (128). Component 'ID Number' (CX.1) value has displayable characters only (ST).",
                                 "value": "100001"
                             },
                             "2": {
@@ -622,7 +622,7 @@
                                 "LongName": "Check Digit",
                                 "Datatype": "ST",
                                 "hasError": false,
-                                "comments": "",
+                                "comments": "Component 'Check Digit' (CX.2) usage is O; absent.",
                                 "value": ""
                             },
                             "3": {
@@ -632,7 +632,7 @@
                                 "LongName": "Check Digit Scheme",
                                 "Datatype": "ID",
                                 "hasError": false,
-                                "comments": "",
+                                "comments": "Component 'Check Digit Scheme' (CX.3) usage is O; absent.",
                                 "value": ""
                             },
                             "4": {
@@ -642,7 +642,7 @@
                                 "LongName": "Assigning Authority",
                                 "Datatype": "HD",
                                 "hasError": false,
-                                "comments": "",
+                                "comments": "Component 'Assigning Authority' (CX.4) usage is R. Component 'Assigning Authority' (CX.4) length (26) does not exceed the length defined in the message profile (227).",
                                 "value": "HOSP&1.2.250.1.999.1.1&ISO",
                                 "subcomponents": {
                                     "1": {
@@ -652,7 +652,7 @@
                                         "LongName": "Namespace ID",
                                         "Datatype": "IS",
                                         "hasError": false,
-                                        "comments": "SubComponent 'Namespace ID' (HD.1) value (HOSP) not checked: table 0300 not found in the profile.",
+                                        "comments": "SubComponent 'Namespace ID' (HD.1) usage is R. SubComponent 'Namespace ID' (HD.1) length (4) does not exceed the length defined in the message profile (20). SubComponent 'Namespace ID' (HD.1) value has displayable characters only (IS). SubComponent 'Namespace ID' (HD.1) value (HOSP) not checked: table 0300 has no codes in the profile.",
                                         "value": "HOSP"
                                     },
                                     "2": {
@@ -662,7 +662,7 @@
                                         "LongName": "Universal ID",
                                         "Datatype": "ST",
                                         "hasError": false,
-                                        "comments": "",
+                                        "comments": "SubComponent 'Universal ID' (HD.2) usage is C: the condition is not evaluated. SubComponent 'Universal ID' (HD.2) length (17) does not exceed the length defined in the message profile (199). SubComponent 'Universal ID' (HD.2) value has displayable characters only (ST).",
                                         "value": "1.2.250.1.999.1.1"
                                     },
                                     "3": {
@@ -672,7 +672,7 @@
                                         "LongName": "Universal ID Type",
                                         "Datatype": "ID",
                                         "hasError": false,
-                                        "comments": "SubComponent 'Universal ID Type' (HD.3) value (ISO) exists in table 0301 (User defined tables).",
+                                        "comments": "SubComponent 'Universal ID Type' (HD.3) usage is C: the condition is not evaluated. SubComponent 'Universal ID Type' (HD.3) length (3) does not exceed the length defined in the message profile (6). SubComponent 'Universal ID Type' (HD.3) value has displayable characters only (ID). SubComponent 'Universal ID Type' (HD.3) value (ISO) exists in table 0301 (HL7 table).",
                                         "value": "ISO"
                                     }
                                 }
@@ -684,7 +684,7 @@
                                 "LongName": "Identifier Type Code",
                                 "Datatype": "ID",
                                 "hasError": false,
-                                "comments": "Component 'Identifier Type Code' (CX.5) value (PI) exists in table 0203 (User defined tables).",
+                                "comments": "Component 'Identifier Type Code' (CX.5) usage is RE. Component 'Identifier Type Code' (CX.5) length (2) does not exceed the length defined in the message profile (5). Component 'Identifier Type Code' (CX.5) value has displayable characters only (ID). Component 'Identifier Type Code' (CX.5) value (PI) exists in table 0203 (HL7 table).",
                                 "value": "PI"
                             }
                         }
@@ -698,7 +698,7 @@
                         "LongName": "Alternate Patient ID - PID",
                         "Datatype": "CX",
                         "hasError": false,
-                        "comments": "Field 'Alternate Patient ID - PID' (PID.4) cardinality is [0..0]. Found 0 time(s).",
+                        "comments": "Field 'Alternate Patient ID - PID' (PID.4) usage is X; absent.",
                         "value": ""
                     }
                 ],
@@ -710,7 +710,7 @@
                         "LongName": "Patient Name",
                         "Datatype": "XPN",
                         "hasError": false,
-                        "comments": "Field 'Patient Name' (PID.5) cardinality is [1..*]. Found 1 time(s).",
+                        "comments": "Field 'Patient Name' (PID.5) usage is R. Field 'Patient Name' (PID.5) cardinality is [1..*]. Found 1 time(s). Field 'Patient Name' (PID.5) length (14) does not exceed the length defined in the message profile (250).",
                         "value": "DOE^JANE^^^^^L",
                         "components": {
                             "1": {
@@ -720,7 +720,7 @@
                                 "LongName": "Family Name",
                                 "Datatype": "FN",
                                 "hasError": false,
-                                "comments": "",
+                                "comments": "Component 'Family Name' (XPN.1) usage is RE. Component 'Family Name' (XPN.1) length (3) does not exceed the length defined in the message profile (194).",
                                 "value": "DOE",
                                 "subcomponents": {
                                     "1": {
@@ -730,7 +730,7 @@
                                         "LongName": "Surname",
                                         "Datatype": "ST",
                                         "hasError": false,
-                                        "comments": "",
+                                        "comments": "SubComponent 'Surname' (FN.1) usage is R. SubComponent 'Surname' (FN.1) length (3) does not exceed the length defined in the message profile (50). SubComponent 'Surname' (FN.1) value has displayable characters only (ST).",
                                         "value": "DOE"
                                     }
                                 }
@@ -742,7 +742,7 @@
                                 "LongName": "Given Name",
                                 "Datatype": "ST",
                                 "hasError": false,
-                                "comments": "",
+                                "comments": "Component 'Given Name' (XPN.2) usage is C: the condition is not evaluated. Component 'Given Name' (XPN.2) length (4) does not exceed the length defined in the message profile (194). Component 'Given Name' (XPN.2) value has displayable characters only (ST).",
                                 "value": "JANE"
                             },
                             "3": {
@@ -752,7 +752,7 @@
                                 "LongName": "Second and Further Given Names or Initials Thereof",
                                 "Datatype": "ST",
                                 "hasError": false,
-                                "comments": "",
+                                "comments": "Component 'Second and Further Given Names or Initials Thereof' (XPN.3) usage is C; absent.",
                                 "value": ""
                             },
                             "4": {
@@ -762,7 +762,7 @@
                                 "LongName": "Suffix (e.g., JR or III)",
                                 "Datatype": "ST",
                                 "hasError": false,
-                                "comments": "",
+                                "comments": "Component 'Suffix (e.g., JR or III)' (XPN.4) usage is X; absent.",
                                 "value": ""
                             },
                             "5": {
@@ -772,7 +772,7 @@
                                 "LongName": "Prefix (e.g., DR)",
                                 "Datatype": "ST",
                                 "hasError": false,
-                                "comments": "",
+                                "comments": "Component 'Prefix (e.g., DR)' (XPN.5) usage is O; absent.",
                                 "value": ""
                             },
                             "6": {
@@ -782,7 +782,7 @@
                                 "LongName": "Degree (e.g., MD)",
                                 "Datatype": "IS",
                                 "hasError": false,
-                                "comments": "",
+                                "comments": "Component 'Degree (e.g., MD)' (XPN.6) usage is X; absent.",
                                 "value": ""
                             },
                             "7": {
@@ -792,7 +792,7 @@
                                 "LongName": "Name Type Code",
                                 "Datatype": "ID",
                                 "hasError": false,
-                                "comments": "Component 'Name Type Code' (XPN.7) value (L) exists in table 0200 (User defined tables).",
+                                "comments": "Component 'Name Type Code' (XPN.7) usage is R. Component 'Name Type Code' (XPN.7) length (1) does not exceed the length defined in the message profile (1). Component 'Name Type Code' (XPN.7) value has displayable characters only (ID). Component 'Name Type Code' (XPN.7) value (L) exists in table 0200 (HL7 table).",
                                 "value": "L"
                             }
                         }
@@ -806,7 +806,7 @@
                         "LongName": "Mother's Maiden Name",
                         "Datatype": "XPN",
                         "hasError": false,
-                        "comments": "Field 'Mother's Maiden Name' (PID.6) cardinality is [0..*]. Found 0 time(s).",
+                        "comments": "Field 'Mother's Maiden Name' (PID.6) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -818,7 +818,7 @@
                         "LongName": "Date/Time of Birth",
                         "Datatype": "TS",
                         "hasError": false,
-                        "comments": "Field 'Date/Time of Birth' (PID.7) cardinality is [0..1]. Found 1 time(s).",
+                        "comments": "Field 'Date/Time of Birth' (PID.7) usage is C: the condition is not evaluated. Field 'Date/Time of Birth' (PID.7) cardinality is [0..1]. Found 1 time(s). Field 'Date/Time of Birth' (PID.7) length (8) does not exceed the length defined in the message profile (26).",
                         "value": "19800214",
                         "components": {
                             "1": {
@@ -828,7 +828,7 @@
                                 "LongName": "Time",
                                 "Datatype": "DTM",
                                 "hasError": false,
-                                "comments": "",
+                                "comments": "Component 'Time' (TS.1) usage is R. Component 'Time' (TS.1) length (8) does not exceed the length defined in the message profile (24). Component 'Time' (TS.1) value is a valid DTM.",
                                 "value": "19800214"
                             }
                         }
@@ -842,7 +842,7 @@
                         "LongName": "Administrative Sex",
                         "Datatype": "IS",
                         "hasError": false,
-                        "comments": "Field 'Administrative Sex' (PID.8) cardinality is [0..1]. Found 1 time(s). Field 'Administrative Sex' (PID.8) value (F) exists in table 0001 (User defined tables).",
+                        "comments": "Field 'Administrative Sex' (PID.8) usage is C: the condition is not evaluated. Field 'Administrative Sex' (PID.8) cardinality is [0..1]. Found 1 time(s). Field 'Administrative Sex' (PID.8) length (1) does not exceed the length defined in the message profile (1). Field 'Administrative Sex' (PID.8) value has displayable characters only (IS). Field 'Administrative Sex' (PID.8) value (F) exists in table 0001 (User table).",
                         "value": "F"
                     }
                 ],
@@ -854,7 +854,7 @@
                         "LongName": "Patient Alias",
                         "Datatype": "XPN",
                         "hasError": false,
-                        "comments": "Field 'Patient Alias' (PID.9) cardinality is [0..0]. Found 0 time(s).",
+                        "comments": "Field 'Patient Alias' (PID.9) usage is X; absent.",
                         "value": ""
                     }
                 ],
@@ -866,7 +866,7 @@
                         "LongName": "Race",
                         "Datatype": "CE",
                         "hasError": false,
-                        "comments": "Field 'Race' (PID.10) cardinality is [0..0]. Found 0 time(s).",
+                        "comments": "Field 'Race' (PID.10) usage is X; absent.",
                         "value": ""
                     }
                 ],
@@ -878,7 +878,7 @@
                         "LongName": "Patient Address",
                         "Datatype": "XAD",
                         "hasError": false,
-                        "comments": "Field 'Patient Address' (PID.11) cardinality is [0..*]. Found 0 time(s).",
+                        "comments": "Field 'Patient Address' (PID.11) usage is RE; absent.",
                         "value": ""
                     }
                 ],
@@ -890,7 +890,7 @@
                         "LongName": "County Code",
                         "Datatype": "IS",
                         "hasError": false,
-                        "comments": "Field 'County Code' (PID.12) cardinality is [0..0]. Found 0 time(s).",
+                        "comments": "Field 'County Code' (PID.12) usage is X; absent.",
                         "value": ""
                     }
                 ],
@@ -902,7 +902,7 @@
                         "LongName": "Phone Number - Home",
                         "Datatype": "XTN",
                         "hasError": false,
-                        "comments": "Field 'Phone Number - Home' (PID.13) cardinality is [0..*]. Found 0 time(s).",
+                        "comments": "Field 'Phone Number - Home' (PID.13) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -914,7 +914,7 @@
                         "LongName": "Phone Number - Business",
                         "Datatype": "XTN",
                         "hasError": false,
-                        "comments": "Field 'Phone Number - Business' (PID.14) cardinality is [0..*]. Found 0 time(s).",
+                        "comments": "Field 'Phone Number - Business' (PID.14) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -926,7 +926,7 @@
                         "LongName": "Primary Language",
                         "Datatype": "CE",
                         "hasError": false,
-                        "comments": "Field 'Primary Language' (PID.15) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Primary Language' (PID.15) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -938,7 +938,7 @@
                         "LongName": "Marital Status",
                         "Datatype": "CE",
                         "hasError": false,
-                        "comments": "Field 'Marital Status' (PID.16) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Marital Status' (PID.16) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -950,7 +950,7 @@
                         "LongName": "Religion",
                         "Datatype": "CE",
                         "hasError": false,
-                        "comments": "Field 'Religion' (PID.17) cardinality is [0..0]. Found 0 time(s).",
+                        "comments": "Field 'Religion' (PID.17) usage is X; absent.",
                         "value": ""
                     }
                 ],
@@ -962,7 +962,7 @@
                         "LongName": "Patient Account Number",
                         "Datatype": "CX",
                         "hasError": false,
-                        "comments": "Field 'Patient Account Number' (PID.18) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Patient Account Number' (PID.18) usage is C; absent.",
                         "value": ""
                     }
                 ],
@@ -974,7 +974,7 @@
                         "LongName": "SSN Number - Patient",
                         "Datatype": "ST",
                         "hasError": false,
-                        "comments": "Field 'SSN Number - Patient' (PID.19) cardinality is [0..0]. Found 0 time(s).",
+                        "comments": "Field 'SSN Number - Patient' (PID.19) usage is X; absent.",
                         "value": ""
                     }
                 ],
@@ -986,7 +986,7 @@
                         "LongName": "Driver's License Number - Patient",
                         "Datatype": "DLN",
                         "hasError": false,
-                        "comments": "Field 'Driver's License Number - Patient' (PID.20) cardinality is [0..0]. Found 0 time(s).",
+                        "comments": "Field 'Driver's License Number - Patient' (PID.20) usage is X; absent.",
                         "value": ""
                     }
                 ],
@@ -998,7 +998,7 @@
                         "LongName": "Mother's Identifier",
                         "Datatype": "CX",
                         "hasError": false,
-                        "comments": "Field 'Mother's Identifier' (PID.21) cardinality is [0..*]. Found 0 time(s).",
+                        "comments": "Field 'Mother's Identifier' (PID.21) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -1010,7 +1010,7 @@
                         "LongName": "Ethnic Group",
                         "Datatype": "CE",
                         "hasError": false,
-                        "comments": "Field 'Ethnic Group' (PID.22) cardinality is [0..0]. Found 0 time(s).",
+                        "comments": "Field 'Ethnic Group' (PID.22) usage is X; absent.",
                         "value": ""
                     }
                 ],
@@ -1022,7 +1022,7 @@
                         "LongName": "Birth Place",
                         "Datatype": "ST",
                         "hasError": false,
-                        "comments": "Field 'Birth Place' (PID.23) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Birth Place' (PID.23) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -1034,7 +1034,7 @@
                         "LongName": "Multiple Birth Indicator",
                         "Datatype": "ID",
                         "hasError": false,
-                        "comments": "Field 'Multiple Birth Indicator' (PID.24) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Multiple Birth Indicator' (PID.24) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -1046,7 +1046,7 @@
                         "LongName": "Birth Order",
                         "Datatype": "NM",
                         "hasError": false,
-                        "comments": "Field 'Birth Order' (PID.25) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Birth Order' (PID.25) usage is C; absent.",
                         "value": ""
                     }
                 ],
@@ -1058,7 +1058,7 @@
                         "LongName": "Citizenship",
                         "Datatype": "CE",
                         "hasError": false,
-                        "comments": "Field 'Citizenship' (PID.26) cardinality is [0..*]. Found 0 time(s).",
+                        "comments": "Field 'Citizenship' (PID.26) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -1070,7 +1070,7 @@
                         "LongName": "Veterans Military Status",
                         "Datatype": "CE",
                         "hasError": false,
-                        "comments": "Field 'Veterans Military Status' (PID.27) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Veterans Military Status' (PID.27) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -1082,7 +1082,7 @@
                         "LongName": "Nationality",
                         "Datatype": "CE",
                         "hasError": false,
-                        "comments": "Field 'Nationality' (PID.28) cardinality is [0..0]. Found 0 time(s).",
+                        "comments": "Field 'Nationality' (PID.28) usage is X; absent.",
                         "value": ""
                     }
                 ],
@@ -1094,7 +1094,7 @@
                         "LongName": "Patient Death Date and Time",
                         "Datatype": "TS",
                         "hasError": false,
-                        "comments": "Field 'Patient Death Date and Time' (PID.29) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Patient Death Date and Time' (PID.29) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -1106,7 +1106,7 @@
                         "LongName": "Patient Death Indicator",
                         "Datatype": "ID",
                         "hasError": false,
-                        "comments": "Field 'Patient Death Indicator' (PID.30) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Patient Death Indicator' (PID.30) usage is O; absent.",
                         "value": ""
                     }
                 ],
@@ -1118,7 +1118,7 @@
                         "LongName": "Identity Unknown Indicator",
                         "Datatype": "ID",
                         "hasError": false,
-                        "comments": "Field 'Identity Unknown Indicator' (PID.31) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Identity Unknown Indicator' (PID.31) usage is RE; absent.",
                         "value": ""
                     }
                 ],
@@ -1130,7 +1130,7 @@
                         "LongName": "Identity Reliability Code",
                         "Datatype": "IS",
                         "hasError": false,
-                        "comments": "Field 'Identity Reliability Code' (PID.32) cardinality is [1..*]. Found 1 time(s). Field 'Identity Reliability Code' (PID.32) value (PROV) exists in table 0445 (User defined tables).",
+                        "comments": "Field 'Identity Reliability Code' (PID.32) usage is R. Field 'Identity Reliability Code' (PID.32) cardinality is [1..*]. Found 1 time(s). Field 'Identity Reliability Code' (PID.32) length (4) does not exceed the length defined in the message profile (20). Field 'Identity Reliability Code' (PID.32) value has displayable characters only (IS). Field 'Identity Reliability Code' (PID.32) value (PROV) exists in table 0445 (User table).",
                         "value": "PROV"
                     }
                 ]
@@ -1141,7 +1141,7 @@
             "Name": "PV1",
             "LongName": "Patient Visit",
             "hasError": false,
-            "comments": "Segment 'PV1' cardinality is [1..1]. Found 1 time(s).",
+            "comments": "Segment 'PV1' usage is R. Segment 'PV1' cardinality is [1..1]. Found 1 time(s).",
             "fields": {
                 "1": [
                     {
@@ -1151,7 +1151,7 @@
                         "LongName": "Set ID - PV1",
                         "Datatype": "SI",
                         "hasError": false,
-                        "comments": "Field 'Set ID - PV1' (PV1.1) cardinality is [0..1]. Found 0 time(s).",
+                        "comments": "Field 'Set ID - PV1' (PV1.1) usage is X; absent.",
                         "value": ""
                     }
                 ],
@@ -1163,7 +1163,7 @@
                         "LongName": "Patient Class",
                         "Datatype": "IS",
                         "hasError": false,
-                        "comments": "Field 'Patient Class' (PV1.2) cardinality is [1..1]. Found 1 time(s). Field 'Patient Class' (PV1.2) value (N) exists in table 0004 (User defined tables).",
+                        "comments": "Field 'Patient Class' (PV1.2) usage is R. Field 'Patient Class' (PV1.2) cardinality is [1..1]. Found 1 time(s). Field 'Patient Class' (PV1.2) length (1) does not exceed the length defined in the message profile (1). Field 'Patient Class' (PV1.2) value has displayable characters only (IS). Field 'Patient Class' (PV1.2) value (N) exists in table 0004 (User table).",
                         "value": "N"
                     }
                 ],
@@ -1175,7 +1175,7 @@
                         "LongName": "Assigned Patient Location",
                         "Datatype": "PL",
                         "hasError": true,
-                        "comments": "Field 'Assigned Patient Location' (PV1.3) is not allowed. Field 'Assigned Patient Location' (PV1.3) cardinality is [0..1]. Found 1 time(s).",
+                        "comments": "Field 'Assigned Patient Location' (PV1.3) is not allowed.",
                         "value": "WARD1^101^1^SENDFAC",
                         "components": {
                             "1": {
@@ -1185,7 +1185,7 @@
                                 "LongName": "Point of Care",
                                 "Datatype": "IS",
                                 "hasError": false,
-                                "comments": "Component 'Point of Care' (PL.1) value (WARD1) not checked: table 0302 not found in the profile.",
+                                "comments": "",
                                 "value": "WARD1"
                             },
                             "2": {
@@ -1195,7 +1195,7 @@
                                 "LongName": "Room",
                                 "Datatype": "IS",
                                 "hasError": false,
-                                "comments": "Component 'Room' (PL.2) value (101) not checked: table 0303 not found in the profile.",
+                                "comments": "",
                                 "value": "101"
                             },
                             "3": {
@@ -1205,7 +1205,7 @@
                                 "LongName": "Bed",
                                 "Datatype": "IS",
                                 "hasError": false,
-                                "comments": "Component 'Bed' (PL.3) value (1) not checked: table 0304 not found in the profile.",
+                                "comments": "",
                                 "value": "1"
                             },
                             "4": {
@@ -1225,7 +1225,7 @@
                                         "LongName": "Namespace ID",
                                         "Datatype": "IS",
                                         "hasError": false,
-                                        "comments": "SubComponent 'Namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 not found in the profile.",
+                                        "comments": "",
                                         "value": "SENDFAC"
                                     }
                                 }

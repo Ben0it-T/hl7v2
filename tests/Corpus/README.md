@@ -98,12 +98,12 @@ The test compares every expected difference with the actual one, in order: locat
 
 ## Snapshots
 
-Each suite also compares the outputs of the current validator with snapshots, so that any change of behaviour during the redesign is seen and reviewed.
+Each suite also compares the outputs of the validator, through the facade (`HL7Message::validateWithProfile()`, on the profiles of `profiles-next/`), with snapshots, so that any change of behaviour during the redesign is seen and reviewed.
 Snapshots record what the code does; `expected` and `knownBug` record what the specification requires.
 
 | Cases | Directory | Outputs |
 |---|---|---|
-| Messages | `snapshots/messages/<id>/` | `test-report.json`, `findings.json` (every finding, Infos included), `validation-report.json`, `profiled-message.json`, `message.hl7`, `structural.xml`, `datatype.xml` |
+| Messages | `snapshots/messages/<id>/` | `test-report.json`, `findings-next.json` (every finding, Infos included), `validation-report.json`, `profiled-message.json`, `message.hl7`, `structural.xml`, `datatype.xml`; `findings.json` holds the findings of the former validator, kept as a frozen reference |
 | Fragments | `snapshots/fragments/json-<profile>/<datatype>/<n>/` | `test-report.json`, restricted to the entries of the injected field |
 | Comparisons | `snapshots/comparisons/<id>/` | `differences.json` (compared paths and differences) |
 | HL7 examples | `hl7-examples/snapshots/<id>/` (local) | same as messages |
@@ -122,9 +122,9 @@ For the local HL7 examples, copy `hl7-examples/snapshots` before writing the new
 
 ## Shadow mode
 
-During the redesign, the new validator (`MessageValidator`, on the profiles of `profiles-next/`) runs on the same cases next to the current one, which the facade still uses.
+During the redesign, the new validator (`MessageValidator`, on the profiles of `profiles-next/`) is also called directly on the same cases. The facade now uses it too; the tests below are merged with those of the facade once their snapshots are reviewed.
 
-- `MessageCorpusTest::testStructureFindingsNext` compares its findings with the expected ones, within what it checks so far: the findings without location or located on a segment (`PD1[2]`), Errors and Warnings only. The `path` is compared when the case gives it. `knownBug` describes the current validator: it does not apply here, and any difference fails.
+- `MessageCorpusTest::testStructureFindingsNext` compares its findings with the expected ones, within what it checks so far: the findings without location or located on a segment (`PD1[2]`), Errors and Warnings only. The `path` is compared when the case gives it. `knownBug` describes the former validator: it does not apply here, and any difference fails.
 - `testSnapshotNext` (messages and HL7 examples) records its findings, Infos included, in `findings-next.json`, next to `findings.json`.
 
 Write only these snapshots with `UPDATE_SNAPSHOTS=1 vendor/bin/phpunit tests/Corpus --filter testSnapshotNext`.

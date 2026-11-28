@@ -1,13 +1,175 @@
 [
     {
-        "Location": "SIU_S12",
+        "Location": "MSH",
         "Description": "Segment 'MSH' usage is R.",
         "Type": "Usage",
         "Result": true
     },
     {
-        "Location": "SIU_S12",
+        "Location": "MSH",
         "Description": "Segment 'MSH' cardinality is [1..1]. Found 1 time(s).",
+        "Type": "Cardinality",
+        "Result": true
+    },
+    {
+        "Location": "SCH",
+        "Description": "Segment 'SCH' usage is R.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "SCH",
+        "Description": "Segment 'SCH' cardinality is [1..1]. Found 1 time(s).",
+        "Type": "Cardinality",
+        "Result": true
+    },
+    {
+        "Location": "NTE",
+        "Description": "Segment 'NTE' usage is O; absent.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "PATIENT[1]",
+        "Description": "Group 'PATIENT' usage is O.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "PID",
+        "Description": "Segment 'PID' usage is R.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "PATIENT[1]/PID",
+        "Description": "Segment 'PID' cardinality is [1..1]. Found 1 time(s).",
+        "Type": "Cardinality",
+        "Result": true
+    },
+    {
+        "Location": "PATIENT[1]/PV1",
+        "Description": "Segment 'PV1' usage is O; absent.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "PATIENT[1]/PV2",
+        "Description": "Segment 'PV2' usage is O; absent.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "PATIENT[1]/OBX",
+        "Description": "Segment 'OBX' usage is O; absent.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "PATIENT[1]/DG1",
+        "Description": "Segment 'DG1' usage is O; absent.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "PATIENT",
+        "Description": "Group 'PATIENT' cardinality is [0..*]. Found 1 time(s).",
+        "Type": "Cardinality",
+        "Result": true
+    },
+    {
+        "Location": "RESOURCES[1]",
+        "Description": "Group 'RESOURCES' usage is R.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "RGS",
+        "Description": "Segment 'RGS' usage is R.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "RESOURCES[1]/RGS",
+        "Description": "Segment 'RGS' cardinality is [1..1]. Found 1 time(s).",
+        "Type": "Cardinality",
+        "Result": true
+    },
+    {
+        "Location": "RESOURCES[1]/SERVICE[1]",
+        "Description": "Group 'SERVICE' usage is O.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "AIS",
+        "Description": "Segment 'AIS' usage is R.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "RESOURCES[1]/SERVICE[1]/AIS",
+        "Description": "Segment 'AIS' cardinality is [1..1]. Found 1 time(s).",
+        "Type": "Cardinality",
+        "Result": true
+    },
+    {
+        "Location": "RESOURCES[1]/SERVICE[1]/NTE",
+        "Description": "Segment 'NTE' usage is O; absent.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "RESOURCES[1]/SERVICE",
+        "Description": "Group 'SERVICE' cardinality is [0..*]. Found 1 time(s).",
+        "Type": "Cardinality",
+        "Result": true
+    },
+    {
+        "Location": "RESOURCES[1]/GENERAL_RESOURCE",
+        "Description": "Group 'GENERAL_RESOURCE' usage is O; absent.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "RESOURCES[1]/LOCATION_RESOURCE",
+        "Description": "Group 'LOCATION_RESOURCE' usage is O; absent.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "RESOURCES[1]/PERSONNEL_RESOURCE[1]",
+        "Description": "Group 'PERSONNEL_RESOURCE' usage is O.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "AIP",
+        "Description": "Segment 'AIP' usage is R.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "RESOURCES[1]/PERSONNEL_RESOURCE[1]/AIP",
+        "Description": "Segment 'AIP' cardinality is [1..1]. Found 1 time(s).",
+        "Type": "Cardinality",
+        "Result": true
+    },
+    {
+        "Location": "RESOURCES[1]/PERSONNEL_RESOURCE[1]/NTE",
+        "Description": "Segment 'NTE' usage is O; absent.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "RESOURCES[1]/PERSONNEL_RESOURCE",
+        "Description": "Group 'PERSONNEL_RESOURCE' cardinality is [0..*]. Found 1 time(s).",
+        "Type": "Cardinality",
+        "Result": true
+    },
+    {
+        "Location": "RESOURCES",
+        "Description": "Group 'RESOURCES' cardinality is [1..*]. Found 1 time(s).",
         "Type": "Cardinality",
         "Result": true
     },
@@ -25,16 +187,9 @@
     },
     {
         "Location": "MSH-1",
-        "Description": "Field 'Field Separator' (MSH.1) length does not exceed the length defined in the message profile (1).",
+        "Description": "Field 'Field Separator' (MSH.1) length (1) does not exceed the length defined in the message profile (1).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-1",
-        "Description": "Field 'Field Separator' (MSH.1) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-2",
@@ -50,16 +205,9 @@
     },
     {
         "Location": "MSH-2",
-        "Description": "Field 'Encoding Characters' (MSH.2) length does not exceed the length defined in the message profile (4).",
+        "Description": "Field 'Encoding Characters' (MSH.2) length (4) does not exceed the length defined in the message profile (4).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-2",
-        "Description": "Field 'Encoding Characters' (MSH.2) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-3",
@@ -75,16 +223,9 @@
     },
     {
         "Location": "MSH-3",
-        "Description": "Field 'Sending Application' (MSH.3) length does not exceed the length defined in the message profile (180).",
+        "Description": "Field 'Sending Application' (MSH.3) length (7) does not exceed the length defined in the message profile (180).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-3",
-        "Description": "Field 'Sending Application' (MSH.3) datatype is 'HD'. No validator registered for datatype 'HD'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-3.1",
@@ -94,27 +235,26 @@
     },
     {
         "Location": "MSH-3.1",
-        "Description": "Component 'namespace ID' (HD.1) datatype is 'IS'. No validator registered for datatype 'IS'. Datatype validation skipped.",
+        "Description": "Component 'namespace ID' (HD.1) value has displayable characters only (IS).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-3.1",
-        "Description": "Component 'namespace ID' (HD.1) value (SENDAPP) not checked: table 0300 (User defined tables) has no values in the profile.",
+        "Description": "Component 'namespace ID' (HD.1) value (SENDAPP) not checked: table 0300 has no codes in the profile.",
         "Type": "Table",
         "Result": true,
         "Severity": "Info"
     },
     {
         "Location": "MSH-3.2",
-        "Description": "Component 'universal ID' (HD.2) usage is O.",
+        "Description": "Component 'universal ID' (HD.2) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-3.3",
-        "Description": "Component 'universal ID type' (HD.3) usage is O.",
+        "Description": "Component 'universal ID type' (HD.3) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
@@ -132,16 +272,9 @@
     },
     {
         "Location": "MSH-4",
-        "Description": "Field 'Sending Facility' (MSH.4) length does not exceed the length defined in the message profile (180).",
+        "Description": "Field 'Sending Facility' (MSH.4) length (7) does not exceed the length defined in the message profile (180).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-4",
-        "Description": "Field 'Sending Facility' (MSH.4) datatype is 'HD'. No validator registered for datatype 'HD'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-4.1",
@@ -151,27 +284,26 @@
     },
     {
         "Location": "MSH-4.1",
-        "Description": "Component 'namespace ID' (HD.1) datatype is 'IS'. No validator registered for datatype 'IS'. Datatype validation skipped.",
+        "Description": "Component 'namespace ID' (HD.1) value has displayable characters only (IS).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-4.1",
-        "Description": "Component 'namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 (User defined tables) has no values in the profile.",
+        "Description": "Component 'namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 has no codes in the profile.",
         "Type": "Table",
         "Result": true,
         "Severity": "Info"
     },
     {
         "Location": "MSH-4.2",
-        "Description": "Component 'universal ID' (HD.2) usage is O.",
+        "Description": "Component 'universal ID' (HD.2) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-4.3",
-        "Description": "Component 'universal ID type' (HD.3) usage is O.",
+        "Description": "Component 'universal ID type' (HD.3) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
@@ -189,16 +321,9 @@
     },
     {
         "Location": "MSH-5",
-        "Description": "Field 'Receiving Application' (MSH.5) length does not exceed the length defined in the message profile (180).",
+        "Description": "Field 'Receiving Application' (MSH.5) length (7) does not exceed the length defined in the message profile (180).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-5",
-        "Description": "Field 'Receiving Application' (MSH.5) datatype is 'HD'. No validator registered for datatype 'HD'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-5.1",
@@ -208,27 +333,26 @@
     },
     {
         "Location": "MSH-5.1",
-        "Description": "Component 'namespace ID' (HD.1) datatype is 'IS'. No validator registered for datatype 'IS'. Datatype validation skipped.",
+        "Description": "Component 'namespace ID' (HD.1) value has displayable characters only (IS).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-5.1",
-        "Description": "Component 'namespace ID' (HD.1) value (RECVAPP) not checked: table 0300 (User defined tables) has no values in the profile.",
+        "Description": "Component 'namespace ID' (HD.1) value (RECVAPP) not checked: table 0300 has no codes in the profile.",
         "Type": "Table",
         "Result": true,
         "Severity": "Info"
     },
     {
         "Location": "MSH-5.2",
-        "Description": "Component 'universal ID' (HD.2) usage is O.",
+        "Description": "Component 'universal ID' (HD.2) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-5.3",
-        "Description": "Component 'universal ID type' (HD.3) usage is O.",
+        "Description": "Component 'universal ID type' (HD.3) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
@@ -246,16 +370,9 @@
     },
     {
         "Location": "MSH-6",
-        "Description": "Field 'Receiving Facility' (MSH.6) length does not exceed the length defined in the message profile (180).",
+        "Description": "Field 'Receiving Facility' (MSH.6) length (7) does not exceed the length defined in the message profile (180).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-6",
-        "Description": "Field 'Receiving Facility' (MSH.6) datatype is 'HD'. No validator registered for datatype 'HD'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-6.1",
@@ -265,54 +382,46 @@
     },
     {
         "Location": "MSH-6.1",
-        "Description": "Component 'namespace ID' (HD.1) datatype is 'IS'. No validator registered for datatype 'IS'. Datatype validation skipped.",
+        "Description": "Component 'namespace ID' (HD.1) value has displayable characters only (IS).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-6.1",
-        "Description": "Component 'namespace ID' (HD.1) value (RECVFAC) not checked: table 0300 (User defined tables) has no values in the profile.",
+        "Description": "Component 'namespace ID' (HD.1) value (RECVFAC) not checked: table 0300 has no codes in the profile.",
         "Type": "Table",
         "Result": true,
         "Severity": "Info"
     },
     {
         "Location": "MSH-6.2",
-        "Description": "Component 'universal ID' (HD.2) usage is O.",
+        "Description": "Component 'universal ID' (HD.2) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-6.3",
-        "Description": "Component 'universal ID type' (HD.3) usage is O.",
+        "Description": "Component 'universal ID type' (HD.3) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-7",
-        "Description": "Field 'Date/Time of Message' (MSH.7) usage is O.",
+        "Description": "Field 'Date/Time Of Message' (MSH.7) usage is O.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-7",
-        "Description": "Field 'Date/Time of Message' (MSH.7) cardinality is [0..1]. Found 1 time(s).",
+        "Description": "Field 'Date/Time Of Message' (MSH.7) cardinality is [0..1]. Found 1 time(s).",
         "Type": "Cardinality",
         "Result": true
     },
     {
         "Location": "MSH-7",
-        "Description": "Field 'Date/Time of Message' (MSH.7) length does not exceed the length defined in the message profile (26).",
+        "Description": "Field 'Date/Time Of Message' (MSH.7) length (14) does not exceed the length defined in the message profile (26).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-7",
-        "Description": "Field 'Date/Time of Message' (MSH.7) datatype is 'TS'. No validator registered for datatype 'TS'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-7.1",
@@ -322,27 +431,20 @@
     },
     {
         "Location": "MSH-7.1",
-        "Description": "Component 'time of an event' (TS.1) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'time of an event' (TS.1) value is a valid DTM.",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-7.2",
-        "Description": "Component 'degree of precision' (TS.2) usage is O.",
+        "Description": "Component 'degree of precision' (TS.2) usage is B; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-8",
-        "Description": "Field 'Security' (MSH.8) usage is O.",
+        "Description": "Field 'Security' (MSH.8) usage is O; absent.",
         "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "MSH-8",
-        "Description": "Field 'Security' (MSH.8) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
         "Result": true
     },
     {
@@ -359,16 +461,9 @@
     },
     {
         "Location": "MSH-9",
-        "Description": "Field 'Message Type' (MSH.9) length does not exceed the length defined in the message profile (7).",
+        "Description": "Field 'Message Type' (MSH.9) length (7) does not exceed the length defined in the message profile (7).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-9",
-        "Description": "Field 'Message Type' (MSH.9) datatype is 'CM_MSG'. No validator registered for datatype 'CM_MSG'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-9.1",
@@ -378,10 +473,9 @@
     },
     {
         "Location": "MSH-9.1",
-        "Description": "Component 'message type' (CM_MSG.1) datatype is 'ID'. No validator registered for datatype 'ID'. Datatype validation skipped.",
+        "Description": "Component 'message type' (CM_MSG.1) value has displayable characters only (ID).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-9.2",
@@ -391,10 +485,9 @@
     },
     {
         "Location": "MSH-9.2",
-        "Description": "Component 'trigger event' (CM_MSG.2) datatype is 'ID'. No validator registered for datatype 'ID'. Datatype validation skipped.",
+        "Description": "Component 'trigger event' (CM_MSG.2) value has displayable characters only (ID).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-10",
@@ -410,16 +503,15 @@
     },
     {
         "Location": "MSH-10",
-        "Description": "Field 'Message Control ID' (MSH.10) length does not exceed the length defined in the message profile (20).",
+        "Description": "Field 'Message Control ID' (MSH.10) length (7) does not exceed the length defined in the message profile (20).",
         "Type": "Length",
         "Result": true
     },
     {
         "Location": "MSH-10",
-        "Description": "Field 'Message Control ID' (MSH.10) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Field 'Message Control ID' (MSH.10) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-11",
@@ -435,16 +527,9 @@
     },
     {
         "Location": "MSH-11",
-        "Description": "Field 'Processing ID' (MSH.11) length does not exceed the length defined in the message profile (3).",
+        "Description": "Field 'Processing ID' (MSH.11) length (1) does not exceed the length defined in the message profile (3).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-11",
-        "Description": "Field 'Processing ID' (MSH.11) datatype is 'PT'. No validator registered for datatype 'PT'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-11.1",
@@ -454,20 +539,19 @@
     },
     {
         "Location": "MSH-11.1",
-        "Description": "Component 'processing ID' (PT.1) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'processing ID' (PT.1) value has displayable characters only (ID).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-11.1",
-        "Description": "Component 'processing ID' (PT.1) value (P) exists in table 0103 (HL7 standard tables).",
+        "Description": "Component 'processing ID' (PT.1) value (P) exists in table 0103 (HL7 table).",
         "Type": "Table",
         "Result": true
     },
     {
         "Location": "MSH-11.2",
-        "Description": "Component 'processing mode' (PT.2) usage is O.",
+        "Description": "Component 'processing mode' (PT.2) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
@@ -485,117 +569,62 @@
     },
     {
         "Location": "MSH-12",
-        "Description": "Field 'Version ID' (MSH.12) length does not exceed the length defined in the message profile (8).",
+        "Description": "Field 'Version ID' (MSH.12) length (3) does not exceed the length defined in the message profile (8).",
         "Type": "Length",
         "Result": true
     },
     {
         "Location": "MSH-12",
-        "Description": "Field 'Version ID' (MSH.12) datatype is 'ID'. No validator registered for datatype 'ID'. Datatype validation skipped.",
+        "Description": "Field 'Version ID' (MSH.12) value has displayable characters only (ID).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-12",
-        "Description": "Field 'Version ID' (MSH.12) value (2.3) exists in table 0104 (HL7 standard tables).",
+        "Description": "Field 'Version ID' (MSH.12) value (2.3) exists in table 0104 (HL7 table).",
         "Type": "Table",
         "Result": true
     },
     {
         "Location": "MSH-13",
-        "Description": "Field 'Sequence Number' (MSH.13) usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "MSH-13",
-        "Description": "Field 'Sequence Number' (MSH.13) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "MSH-14",
-        "Description": "Field 'Continuation Pointer' (MSH.14) usage is O.",
+        "Description": "Field 'Sequence Number' (MSH.13) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-14",
-        "Description": "Field 'Continuation Pointer' (MSH.14) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "MSH-15",
-        "Description": "Field 'Accept Acknowledgment Type' (MSH.15) usage is O.",
+        "Description": "Field 'Continuation Pointer' (MSH.14) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-15",
-        "Description": "Field 'Accept Acknowledgment Type' (MSH.15) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "MSH-16",
-        "Description": "Field 'Application Acknowledgment Type' (MSH.16) usage is O.",
+        "Description": "Field 'Accept Acknowledgment Type' (MSH.15) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-16",
-        "Description": "Field 'Application Acknowledgment Type' (MSH.16) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "MSH-17",
-        "Description": "Field 'Country Code' (MSH.17) usage is O.",
+        "Description": "Field 'Application Acknowledgment Type' (MSH.16) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-17",
-        "Description": "Field 'Country Code' (MSH.17) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "MSH-18",
-        "Description": "Field 'Character Set' (MSH.18) usage is O.",
+        "Description": "Field 'Country Code' (MSH.17) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-18",
-        "Description": "Field 'Character Set' (MSH.18) cardinality is [0..3]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "MSH-19",
-        "Description": "Field 'Principal Language of Message' (MSH.19) usage is O.",
+        "Description": "Field 'Character Set' (MSH.18) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-19",
-        "Description": "Field 'Principal Language of Message' (MSH.19) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'SCH' usage is R.",
+        "Description": "Field 'Principal Language Of Message' (MSH.19) usage is O; absent.",
         "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'SCH' cardinality is [1..1]. Found 1 time(s).",
-        "Type": "Cardinality",
         "Result": true
     },
     {
@@ -612,16 +641,9 @@
     },
     {
         "Location": "SCH-1",
-        "Description": "Field 'Placer Appointment ID' (SCH.1) length does not exceed the length defined in the message profile (75).",
+        "Description": "Field 'Placer Appointment ID' (SCH.1) length (7) does not exceed the length defined in the message profile (75).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "SCH-1",
-        "Description": "Field 'Placer Appointment ID' (SCH.1) datatype is 'EI'. No validator registered for datatype 'EI'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "SCH-1.1",
@@ -631,75 +653,50 @@
     },
     {
         "Location": "SCH-1.1",
-        "Description": "Component 'entity identifier' (EI.1) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'entity identifier' (EI.1) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "SCH-1.2",
-        "Description": "Component 'namespace ID' (EI.2) usage is O.",
+        "Description": "Component 'namespace ID' (EI.2) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-1.3",
-        "Description": "Component 'universal ID' (EI.3) usage is O.",
+        "Description": "Component 'universal ID' (EI.3) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-1.4",
-        "Description": "Component 'universal ID type' (EI.4) usage is O.",
+        "Description": "Component 'universal ID type' (EI.4) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-2",
-        "Description": "Field 'Filler Appointment ID' (SCH.2) usage is C.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SCH-2",
-        "Description": "Field 'Filler Appointment ID' (SCH.2) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SCH-3",
-        "Description": "Field 'Occurrence Number' (SCH.3) usage is C.",
+        "Description": "Field 'Filler Appointment ID' (SCH.2) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-3",
-        "Description": "Field 'Occurrence Number' (SCH.3) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SCH-4",
-        "Description": "Field 'Placer Group Number' (SCH.4) usage is O.",
+        "Description": "Field 'Occurrence Number' (SCH.3) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-4",
-        "Description": "Field 'Placer Group Number' (SCH.4) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SCH-5",
-        "Description": "Field 'Schedule ID' (SCH.5) usage is O.",
+        "Description": "Field 'Placer Group Number' (SCH.4) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-5",
-        "Description": "Field 'Schedule ID' (SCH.5) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
+        "Description": "Field 'Schedule ID' (SCH.5) usage is O; absent.",
+        "Type": "Usage",
         "Result": true
     },
     {
@@ -716,16 +713,9 @@
     },
     {
         "Location": "SCH-6",
-        "Description": "Field 'Event Reason' (SCH.6) length does not exceed the length defined in the message profile (200).",
+        "Description": "Field 'Event Reason' (SCH.6) length (15) does not exceed the length defined in the message profile (200).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "SCH-6",
-        "Description": "Field 'Event Reason' (SCH.6) datatype is 'CE'. No validator registered for datatype 'CE'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "SCH-6.1",
@@ -735,10 +725,9 @@
     },
     {
         "Location": "SCH-6.1",
-        "Description": "Component 'identifier' (CE.1) datatype is 'ID'. No validator registered for datatype 'ID'. Datatype validation skipped.",
+        "Description": "Component 'identifier' (CE.1) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "SCH-6.2",
@@ -748,81 +737,56 @@
     },
     {
         "Location": "SCH-6.2",
-        "Description": "Component 'text' (CE.2) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'text' (CE.2) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "SCH-6.3",
-        "Description": "Component 'name of coding system' (CE.3) usage is O.",
+        "Description": "Component 'name of coding system' (CE.3) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-6.4",
-        "Description": "Component 'alternate identifier' (CE.4) usage is O.",
+        "Description": "Component 'alternate identifier' (CE.4) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-6.5",
-        "Description": "Component 'alternate text' (CE.5) usage is O.",
+        "Description": "Component 'alternate text' (CE.5) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-6.6",
-        "Description": "Component 'name of alternate coding system' (CE.6) usage is O.",
+        "Description": "Component 'name of alternate coding system' (CE.6) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-7",
-        "Description": "Field 'Appointment Reason' (SCH.7) usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SCH-7",
-        "Description": "Field 'Appointment Reason' (SCH.7) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SCH-8",
-        "Description": "Field 'Appointment Type' (SCH.8) usage is O.",
+        "Description": "Field 'Appointment Reason' (SCH.7) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-8",
-        "Description": "Field 'Appointment Type' (SCH.8) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SCH-9",
-        "Description": "Field 'Appointment Duration' (SCH.9) usage is O.",
+        "Description": "Field 'Appointment Type' (SCH.8) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-9",
-        "Description": "Field 'Appointment Duration' (SCH.9) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SCH-10",
-        "Description": "Field 'Appointment Duration Units' (SCH.10) usage is O.",
+        "Description": "Field 'Appointment Duration' (SCH.9) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-10",
-        "Description": "Field 'Appointment Duration Units' (SCH.10) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
+        "Description": "Field 'Appointment Duration Units' (SCH.10) usage is O; absent.",
+        "Type": "Usage",
         "Result": true
     },
     {
@@ -839,26 +803,19 @@
     },
     {
         "Location": "SCH-11",
-        "Description": "Field 'Appointment Timing Quantity' (SCH.11) length does not exceed the length defined in the message profile (200).",
+        "Description": "Field 'Appointment Timing Quantity' (SCH.11) length (34) does not exceed the length defined in the message profile (200).",
         "Type": "Length",
         "Result": true
     },
     {
-        "Location": "SCH-11",
-        "Description": "Field 'Appointment Timing Quantity' (SCH.11) datatype is 'TQ'. No validator registered for datatype 'TQ'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
-    },
-    {
         "Location": "SCH-11.1",
-        "Description": "Component 'quantity' (TQ.1) usage is O.",
+        "Description": "Component 'quantity' (TQ.1) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-11.2",
-        "Description": "Component 'interval' (TQ.2) usage is O.",
+        "Description": "Component 'interval' (TQ.2) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
@@ -870,23 +827,15 @@
     },
     {
         "Location": "SCH-11.3",
-        "Description": "Component 'duration' (TQ.3) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'duration' (TQ.3) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "SCH-11.4",
         "Description": "Component 'start date/time' (TQ.4) usage is O.",
         "Type": "Usage",
         "Result": true
-    },
-    {
-        "Location": "SCH-11.4",
-        "Description": "Component 'start date/time' (TQ.4) datatype is 'TS'. No validator registered for datatype 'TS'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "SCH-11.4.1",
@@ -896,14 +845,13 @@
     },
     {
         "Location": "SCH-11.4.1",
-        "Description": "SubComponent 'time of an event' (TS.1) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "SubComponent 'time of an event' (TS.1) value is a valid DTM.",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "SCH-11.4.2",
-        "Description": "SubComponent 'degree of precision' (TS.2) usage is O.",
+        "Description": "SubComponent 'degree of precision' (TS.2) usage is B; absent.",
         "Type": "Usage",
         "Result": true
     },
@@ -914,13 +862,6 @@
         "Result": true
     },
     {
-        "Location": "SCH-11.5",
-        "Description": "Component 'end date/time' (TQ.5) datatype is 'TS'. No validator registered for datatype 'TS'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
-    },
-    {
         "Location": "SCH-11.5.1",
         "Description": "SubComponent 'time of an event' (TS.1) usage is O.",
         "Type": "Usage",
@@ -928,93 +869,68 @@
     },
     {
         "Location": "SCH-11.5.1",
-        "Description": "SubComponent 'time of an event' (TS.1) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "SubComponent 'time of an event' (TS.1) value is a valid DTM.",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "SCH-11.5.2",
-        "Description": "SubComponent 'degree of precision' (TS.2) usage is O.",
+        "Description": "SubComponent 'degree of precision' (TS.2) usage is B; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-11.6",
-        "Description": "Component 'priority' (TQ.6) usage is O.",
+        "Description": "Component 'priority' (TQ.6) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-11.7",
-        "Description": "Component 'condition' (TQ.7) usage is O.",
+        "Description": "Component 'condition' (TQ.7) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-11.8",
-        "Description": "Component 'text (TX)' (TQ.8) usage is O.",
+        "Description": "Component 'text (TX)' (TQ.8) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-11.9",
-        "Description": "Component 'conjunction' (TQ.9) usage is O.",
+        "Description": "Component 'conjunction' (TQ.9) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-11.10",
-        "Description": "Component 'order sequencing' (TQ.10) usage is O.",
+        "Description": "Component 'order sequencing' (TQ.10) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-12",
-        "Description": "Field 'Placer Contact Person' (SCH.12) usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SCH-12",
-        "Description": "Field 'Placer Contact Person' (SCH.12) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SCH-13",
-        "Description": "Field 'Placer Contact Phone Number' (SCH.13) usage is O.",
+        "Description": "Field 'Placer Contact Person' (SCH.12) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-13",
-        "Description": "Field 'Placer Contact Phone Number' (SCH.13) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SCH-14",
-        "Description": "Field 'Placer Contact Address' (SCH.14) usage is O.",
+        "Description": "Field 'Placer Contact Phone Number' (SCH.13) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-14",
-        "Description": "Field 'Placer Contact Address' (SCH.14) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SCH-15",
-        "Description": "Field 'Placer Contact Location' (SCH.15) usage is O.",
+        "Description": "Field 'Placer Contact Address' (SCH.14) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-15",
-        "Description": "Field 'Placer Contact Location' (SCH.15) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
+        "Description": "Field 'Placer Contact Location' (SCH.15) usage is O; absent.",
+        "Type": "Usage",
         "Result": true
     },
     {
@@ -1031,16 +947,9 @@
     },
     {
         "Location": "SCH-16",
-        "Description": "Field 'Filler Contact Person' (SCH.16) length does not exceed the length defined in the message profile (38).",
+        "Description": "Field 'Filler Contact Person' (SCH.16) length (17) does not exceed the length defined in the message profile (38).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "SCH-16",
-        "Description": "Field 'Filler Contact Person' (SCH.16) datatype is 'XCN'. No validator registered for datatype 'XCN'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "SCH-16.1",
@@ -1050,10 +959,9 @@
     },
     {
         "Location": "SCH-16.1",
-        "Description": "Component 'ID number (ST)' (XCN.1) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'ID number (ST)' (XCN.1) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "SCH-16.2",
@@ -1063,10 +971,9 @@
     },
     {
         "Location": "SCH-16.2",
-        "Description": "Component 'family name' (XCN.2) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'family name' (XCN.2) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "SCH-16.3",
@@ -1076,111 +983,92 @@
     },
     {
         "Location": "SCH-16.3",
-        "Description": "Component 'given name' (XCN.3) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'given name' (XCN.3) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "SCH-16.4",
-        "Description": "Component 'middle initial or name' (XCN.4) usage is O.",
+        "Description": "Component 'middle initial or name' (XCN.4) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-16.5",
-        "Description": "Component 'suffix (e.g., JR or III)' (XCN.5) usage is O.",
+        "Description": "Component 'suffix (e.g., JR or III)' (XCN.5) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-16.6",
-        "Description": "Component 'prefix (e.g., DR)' (XCN.6) usage is O.",
+        "Description": "Component 'prefix (e.g., DR)' (XCN.6) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-16.7",
-        "Description": "Component 'degree (e.g., MD)' (XCN.7) usage is O.",
+        "Description": "Component 'degree (e.g., MD)' (XCN.7) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-16.8",
-        "Description": "Component 'source table' (XCN.8) usage is O.",
+        "Description": "Component 'source table' (XCN.8) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-16.9",
-        "Description": "Component 'assigning authority' (XCN.9) usage is O.",
+        "Description": "Component 'assigning authority' (XCN.9) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-16.10",
-        "Description": "Component 'name type' (XCN.10) usage is O.",
+        "Description": "Component 'name type code' (XCN.10) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-16.11",
-        "Description": "Component 'identifier check digit' (XCN.11) usage is O.",
+        "Description": "Component 'identifier check digit' (XCN.11) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-16.12",
-        "Description": "Component 'code identifying the check digit scheme employed' (XCN.12) usage is O.",
+        "Description": "Component 'code identifying the check digit scheme employed' (XCN.12) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-16.13",
-        "Description": "Component 'identifier type code' (XCN.13) usage is O.",
+        "Description": "Component 'identifier type code' (XCN.13) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-16.14",
-        "Description": "Component 'assigning facility ID' (XCN.14) usage is O.",
+        "Description": "Component 'assigning facility ID' (XCN.14) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-17",
-        "Description": "Field 'Filler Contact Phone Number' (SCH.17) usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SCH-17",
-        "Description": "Field 'Filler Contact Phone Number' (SCH.17) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SCH-18",
-        "Description": "Field 'Filler Contact Address' (SCH.18) usage is O.",
+        "Description": "Field 'Filler Contact Phone Number' (SCH.17) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-18",
-        "Description": "Field 'Filler Contact Address' (SCH.18) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SCH-19",
-        "Description": "Field 'Filler Contact Location' (SCH.19) usage is O.",
+        "Description": "Field 'Filler Contact Address' (SCH.18) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-19",
-        "Description": "Field 'Filler Contact Location' (SCH.19) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
+        "Description": "Field 'Filler Contact Location' (SCH.19) usage is O; absent.",
+        "Type": "Usage",
         "Result": true
     },
     {
@@ -1197,16 +1085,9 @@
     },
     {
         "Location": "SCH-20",
-        "Description": "Field 'Entered by Person' (SCH.20) length does not exceed the length defined in the message profile (48).",
+        "Description": "Field 'Entered by Person' (SCH.20) length (17) does not exceed the length defined in the message profile (48).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "SCH-20",
-        "Description": "Field 'Entered by Person' (SCH.20) datatype is 'XCN'. No validator registered for datatype 'XCN'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "SCH-20.1",
@@ -1216,10 +1097,9 @@
     },
     {
         "Location": "SCH-20.1",
-        "Description": "Component 'ID number (ST)' (XCN.1) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'ID number (ST)' (XCN.1) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "SCH-20.2",
@@ -1229,10 +1109,9 @@
     },
     {
         "Location": "SCH-20.2",
-        "Description": "Component 'family name' (XCN.2) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'family name' (XCN.2) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "SCH-20.3",
@@ -1242,123 +1121,98 @@
     },
     {
         "Location": "SCH-20.3",
-        "Description": "Component 'given name' (XCN.3) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'given name' (XCN.3) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "SCH-20.4",
-        "Description": "Component 'middle initial or name' (XCN.4) usage is O.",
+        "Description": "Component 'middle initial or name' (XCN.4) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-20.5",
-        "Description": "Component 'suffix (e.g., JR or III)' (XCN.5) usage is O.",
+        "Description": "Component 'suffix (e.g., JR or III)' (XCN.5) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-20.6",
-        "Description": "Component 'prefix (e.g., DR)' (XCN.6) usage is O.",
+        "Description": "Component 'prefix (e.g., DR)' (XCN.6) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-20.7",
-        "Description": "Component 'degree (e.g., MD)' (XCN.7) usage is O.",
+        "Description": "Component 'degree (e.g., MD)' (XCN.7) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-20.8",
-        "Description": "Component 'source table' (XCN.8) usage is O.",
+        "Description": "Component 'source table' (XCN.8) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-20.9",
-        "Description": "Component 'assigning authority' (XCN.9) usage is O.",
+        "Description": "Component 'assigning authority' (XCN.9) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-20.10",
-        "Description": "Component 'name type' (XCN.10) usage is O.",
+        "Description": "Component 'name type code' (XCN.10) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-20.11",
-        "Description": "Component 'identifier check digit' (XCN.11) usage is O.",
+        "Description": "Component 'identifier check digit' (XCN.11) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-20.12",
-        "Description": "Component 'code identifying the check digit scheme employed' (XCN.12) usage is O.",
+        "Description": "Component 'code identifying the check digit scheme employed' (XCN.12) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-20.13",
-        "Description": "Component 'identifier type code' (XCN.13) usage is O.",
+        "Description": "Component 'identifier type code' (XCN.13) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-20.14",
-        "Description": "Component 'assigning facility ID' (XCN.14) usage is O.",
+        "Description": "Component 'assigning facility ID' (XCN.14) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-21",
-        "Description": "Field 'Entered by Phone Number' (SCH.21) usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SCH-21",
-        "Description": "Field 'Entered by Phone Number' (SCH.21) cardinality is [0..*]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SCH-22",
-        "Description": "Field 'Entered by Location' (SCH.22) usage is O.",
+        "Description": "Field 'Entered by Phone Number' (SCH.21) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-22",
-        "Description": "Field 'Entered by Location' (SCH.22) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SCH-23",
-        "Description": "Field 'Parent Placer Appointment ID' (SCH.23) usage is O.",
+        "Description": "Field 'Entered by Location' (SCH.22) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-23",
-        "Description": "Field 'Parent Placer Appointment ID' (SCH.23) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SCH-24",
-        "Description": "Field 'Parent Filler Appointment ID' (SCH.24) usage is C.",
+        "Description": "Field 'Parent Placer Appointment ID' (SCH.23) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-24",
-        "Description": "Field 'Parent Filler Appointment ID' (SCH.24) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
+        "Description": "Field 'Parent Filler Appointment ID' (SCH.24) usage is O; absent.",
+        "Type": "Usage",
         "Result": true
     },
     {
@@ -1375,21 +1229,8 @@
     },
     {
         "Location": "SCH-25",
-        "Description": "Field 'Filler Status Code' (SCH.25) length does not exceed the length defined in the message profile (200).",
+        "Description": "Field 'Filler Status Code' (SCH.25) length (6) does not exceed the length defined in the message profile (200).",
         "Type": "Length",
-        "Result": true
-    },
-    {
-        "Location": "SCH-25",
-        "Description": "Field 'Filler Status Code' (SCH.25) datatype is 'CE'. No validator registered for datatype 'CE'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
-    },
-    {
-        "Location": "SCH-25",
-        "Description": "Field 'Filler Status Code' (SCH.25) value (BOOKED) exists in table 0278 (User defined tables).",
-        "Type": "Table",
         "Result": true
     },
     {
@@ -1400,111 +1241,74 @@
     },
     {
         "Location": "SCH-25.1",
-        "Description": "Component 'identifier' (CE.1) datatype is 'ID'. No validator registered for datatype 'ID'. Datatype validation skipped.",
+        "Description": "Component 'identifier' (CE.1) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
+    },
+    {
+        "Location": "SCH-25.1",
+        "Description": "Component 'identifier' (CE.1) value (BOOKED) exists in table 0278 (User table).",
+        "Type": "Table",
+        "Result": true
     },
     {
         "Location": "SCH-25.2",
-        "Description": "Component 'text' (CE.2) usage is O.",
+        "Description": "Component 'text' (CE.2) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-25.3",
-        "Description": "Component 'name of coding system' (CE.3) usage is O.",
+        "Description": "Component 'name of coding system' (CE.3) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-25.4",
-        "Description": "Component 'alternate identifier' (CE.4) usage is O.",
+        "Description": "Component 'alternate identifier' (CE.4) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-25.5",
-        "Description": "Component 'alternate text' (CE.5) usage is O.",
+        "Description": "Component 'alternate text' (CE.5) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "SCH-25.6",
-        "Description": "Component 'name of alternate coding system' (CE.6) usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'NTE' usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'NTE' cardinality is [0..*]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Group 'PATIENT' usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Group 'PATIENT' cardinality is [0..*]. Found 1 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'PID' usage is R.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'PID' cardinality is [1..1]. Found 1 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-1",
-        "Description": "Field 'Set ID - PID' (PID.1) usage is O.",
+        "Description": "Component 'name of alternate coding system' (CE.6) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-1",
-        "Description": "Field 'Set ID - PID' (PID.1) cardinality is [0..1]. Found 1 time(s).",
+        "Description": "Field 'Set ID - Patient ID' (PID.1) usage is O.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "PID-1",
+        "Description": "Field 'Set ID - Patient ID' (PID.1) cardinality is [0..1]. Found 1 time(s).",
         "Type": "Cardinality",
         "Result": true
     },
     {
         "Location": "PID-1",
-        "Description": "Field 'Set ID - PID' (PID.1) length does not exceed the length defined in the message profile (4).",
+        "Description": "Field 'Set ID - Patient ID' (PID.1) length (1) does not exceed the length defined in the message profile (4).",
         "Type": "Length",
         "Result": true
     },
     {
         "Location": "PID-1",
-        "Description": "Field 'Set ID - PID' (PID.1) datatype 'SI' is valid.",
+        "Description": "Field 'Set ID - Patient ID' (PID.1) value is a valid SI.",
         "Type": "Datatype",
         "Result": true
     },
     {
         "Location": "PID-2",
-        "Description": "Field 'Patient ID (External ID)' (PID.2) usage is O.",
+        "Description": "Field 'Patient ID (External ID)' (PID.2) usage is O; absent.",
         "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "PID-2",
-        "Description": "Field 'Patient ID (External ID)' (PID.2) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
         "Result": true
     },
     {
@@ -1521,16 +1325,9 @@
     },
     {
         "Location": "PID-3",
-        "Description": "Field 'Patient ID (Internal ID)' (PID.3) length does not exceed the length defined in the message profile (20).",
+        "Description": "Field 'Patient ID (Internal ID)' (PID.3) length (16) does not exceed the length defined in the message profile (20).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "PID-3",
-        "Description": "Field 'Patient ID (Internal ID)' (PID.3) datatype is 'CX'. No validator registered for datatype 'CX'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "PID-3.1",
@@ -1540,20 +1337,19 @@
     },
     {
         "Location": "PID-3.1",
-        "Description": "Component 'ID' (CX.1) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'ID' (CX.1) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "PID-3.2",
-        "Description": "Component 'check digit' (CX.2) usage is O.",
+        "Description": "Component 'check digit' (CX.2) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-3.3",
-        "Description": "Component 'code identifying the check digit scheme employed' (CX.3) usage is O.",
+        "Description": "Component 'code identifying the check digit scheme employed' (CX.3) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
@@ -1564,13 +1360,6 @@
         "Result": true
     },
     {
-        "Location": "PID-3.4",
-        "Description": "Component 'assigning authority' (CX.4) datatype is 'HD'. No validator registered for datatype 'HD'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
-    },
-    {
         "Location": "PID-3.4.1",
         "Description": "SubComponent 'namespace ID' (HD.1) usage is O.",
         "Type": "Usage",
@@ -1578,27 +1367,26 @@
     },
     {
         "Location": "PID-3.4.1",
-        "Description": "SubComponent 'namespace ID' (HD.1) datatype is 'IS'. No validator registered for datatype 'IS'. Datatype validation skipped.",
+        "Description": "SubComponent 'namespace ID' (HD.1) value has displayable characters only (IS).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "PID-3.4.1",
-        "Description": "SubComponent 'namespace ID' (HD.1) value (HOSP) not checked: table 0300 (User defined tables) has no values in the profile.",
+        "Description": "SubComponent 'namespace ID' (HD.1) value (HOSP) not checked: table 0300 has no codes in the profile.",
         "Type": "Table",
         "Result": true,
         "Severity": "Info"
     },
     {
         "Location": "PID-3.4.2",
-        "Description": "SubComponent 'universal ID' (HD.2) usage is O.",
+        "Description": "SubComponent 'universal ID' (HD.2) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-3.4.3",
-        "Description": "SubComponent 'universal ID type' (HD.3) usage is O.",
+        "Description": "SubComponent 'universal ID type' (HD.3) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
@@ -1610,33 +1398,26 @@
     },
     {
         "Location": "PID-3.5",
-        "Description": "Component 'identifier type code' (CX.5) datatype is 'IS'. No validator registered for datatype 'IS'. Datatype validation skipped.",
+        "Description": "Component 'identifier type code' (CX.5) value has displayable characters only (IS).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "PID-3.5",
-        "Description": "Component 'identifier type code' (CX.5) value (PI) exists in table 0203 (User defined tables).",
+        "Description": "Component 'identifier type code' (CX.5) value (PI) exists in table 0203 (User table).",
         "Type": "Table",
         "Result": true
     },
     {
         "Location": "PID-3.6",
-        "Description": "Component 'assigning facility' (CX.6) usage is O.",
+        "Description": "Component 'assigning facility' (CX.6) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-4",
-        "Description": "Field 'Alternate Patient ID - PID' (PID.4) usage is O.",
+        "Description": "Field 'Alternate Patient ID - PID' (PID.4) usage is O; absent.",
         "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "PID-4",
-        "Description": "Field 'Alternate Patient ID - PID' (PID.4) cardinality is [0..*]. Found 0 time(s).",
-        "Type": "Cardinality",
         "Result": true
     },
     {
@@ -1653,16 +1434,9 @@
     },
     {
         "Location": "PID-5",
-        "Description": "Field 'Patient Name' (PID.5) length does not exceed the length defined in the message profile (48).",
+        "Description": "Field 'Patient Name' (PID.5) length (8) does not exceed the length defined in the message profile (48).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "PID-5",
-        "Description": "Field 'Patient Name' (PID.5) datatype is 'XPN'. No validator registered for datatype 'XPN'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "PID-5.1",
@@ -1672,10 +1446,9 @@
     },
     {
         "Location": "PID-5.1",
-        "Description": "Component 'family name' (XPN.1) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'family name' (XPN.1) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "PID-5.2",
@@ -1685,57 +1458,50 @@
     },
     {
         "Location": "PID-5.2",
-        "Description": "Component 'given name' (XPN.2) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'given name' (XPN.2) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "PID-5.3",
-        "Description": "Component 'middle initial or name' (XPN.3) usage is O.",
+        "Description": "Component 'middle initial or name' (XPN.3) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-5.4",
-        "Description": "Component 'suffix (e.g., JR or III)' (XPN.4) usage is O.",
+        "Description": "Component 'suffix (e.g., JR or III)' (XPN.4) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-5.5",
-        "Description": "Component 'prefix (e.g., DR)' (XPN.5) usage is O.",
+        "Description": "Component 'prefix (e.g., DR)' (XPN.5) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-5.6",
-        "Description": "Component 'degree (e.g., MD)' (XPN.6) usage is O.",
+        "Description": "Component 'degree (e.g., MD)' (XPN.6) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-5.7",
-        "Description": "Component 'name type code' (XPN.7) usage is O.",
+        "Description": "Component 'name type code' (XPN.7) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-5.8",
-        "Description": "Component 'Name Representation code' (XPN.8) usage is O.",
+        "Description": "Component 'Name Representation code' (XPN.8) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-6",
-        "Description": "Field 'Mother's Maiden Name' (PID.6) usage is O.",
+        "Description": "Field 'Mother's Maiden Name' (PID.6) usage is O; absent.",
         "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "PID-6",
-        "Description": "Field 'Mother's Maiden Name' (PID.6) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
         "Result": true
     },
     {
@@ -1752,16 +1518,9 @@
     },
     {
         "Location": "PID-7",
-        "Description": "Field 'Date/Time of Birth' (PID.7) length does not exceed the length defined in the message profile (26).",
+        "Description": "Field 'Date/Time of Birth' (PID.7) length (8) does not exceed the length defined in the message profile (26).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "PID-7",
-        "Description": "Field 'Date/Time of Birth' (PID.7) datatype is 'TS'. No validator registered for datatype 'TS'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "PID-7.1",
@@ -1771,14 +1530,13 @@
     },
     {
         "Location": "PID-7.1",
-        "Description": "Component 'time of an event' (TS.1) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'time of an event' (TS.1) value is a valid DTM.",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "PID-7.2",
-        "Description": "Component 'degree of precision' (TS.2) usage is O.",
+        "Description": "Component 'degree of precision' (TS.2) usage is B; absent.",
         "Type": "Usage",
         "Result": true
     },
@@ -1796,357 +1554,152 @@
     },
     {
         "Location": "PID-8",
-        "Description": "Field 'Sex' (PID.8) length does not exceed the length defined in the message profile (1).",
+        "Description": "Field 'Sex' (PID.8) length (1) does not exceed the length defined in the message profile (1).",
         "Type": "Length",
         "Result": true
     },
     {
         "Location": "PID-8",
-        "Description": "Field 'Sex' (PID.8) datatype is 'IS'. No validator registered for datatype 'IS'. Datatype validation skipped.",
+        "Description": "Field 'Sex' (PID.8) value has displayable characters only (IS).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "PID-8",
-        "Description": "Field 'Sex' (PID.8) value (F) exists in table 0001 (User defined tables).",
+        "Description": "Field 'Sex' (PID.8) value (F) exists in table 0001 (User table).",
         "Type": "Table",
         "Result": true
     },
     {
         "Location": "PID-9",
-        "Description": "Field 'Patient Alias' (PID.9) usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "PID-9",
-        "Description": "Field 'Patient Alias' (PID.9) cardinality is [0..*]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-10",
-        "Description": "Field 'Race' (PID.10) usage is O.",
+        "Description": "Field 'Patient Alias' (PID.9) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-10",
-        "Description": "Field 'Race' (PID.10) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-11",
-        "Description": "Field 'Patient Address' (PID.11) usage is O.",
+        "Description": "Field 'Race' (PID.10) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-11",
-        "Description": "Field 'Patient Address' (PID.11) cardinality is [0..*]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-12",
-        "Description": "Field 'County Code' (PID.12) usage is B.",
+        "Description": "Field 'Patient Address' (PID.11) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-12",
-        "Description": "Field 'County Code' (PID.12) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-13",
-        "Description": "Field 'Phone Number - Home' (PID.13) usage is O.",
+        "Description": "Field 'County Code' (PID.12) usage is B; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-13",
-        "Description": "Field 'Phone Number - Home' (PID.13) cardinality is [0..*]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-14",
-        "Description": "Field 'Phone Number - Business' (PID.14) usage is O.",
+        "Description": "Field 'Phone Number - Home' (PID.13) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-14",
-        "Description": "Field 'Phone Number - Business' (PID.14) cardinality is [0..*]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-15",
-        "Description": "Field 'Primary Language' (PID.15) usage is O.",
+        "Description": "Field 'Phone Number - Business' (PID.14) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-15",
-        "Description": "Field 'Primary Language' (PID.15) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-16",
-        "Description": "Field 'Marital Status' (PID.16) usage is O.",
+        "Description": "Field 'Primary Language' (PID.15) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-16",
-        "Description": "Field 'Marital Status' (PID.16) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-17",
-        "Description": "Field 'Religion' (PID.17) usage is O.",
+        "Description": "Field 'Marital Status' (PID.16) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-17",
-        "Description": "Field 'Religion' (PID.17) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-18",
-        "Description": "Field 'Patient Account Number' (PID.18) usage is O.",
+        "Description": "Field 'Religion' (PID.17) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-18",
-        "Description": "Field 'Patient Account Number' (PID.18) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-19",
-        "Description": "Field 'SSN Number - Patient' (PID.19) usage is O.",
+        "Description": "Field 'Patient Account Number' (PID.18) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-19",
-        "Description": "Field 'SSN Number - Patient' (PID.19) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-20",
-        "Description": "Field 'Driver's License - Patient' (PID.20) usage is O.",
+        "Description": "Field 'SSN Number - Patient' (PID.19) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-20",
-        "Description": "Field 'Driver's License - Patient' (PID.20) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-21",
-        "Description": "Field 'Mother's Identifier' (PID.21) usage is O.",
+        "Description": "Field 'Driver's License Number - Patient' (PID.20) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-21",
-        "Description": "Field 'Mother's Identifier' (PID.21) cardinality is [0..*]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-22",
-        "Description": "Field 'Ethnic Group' (PID.22) usage is O.",
+        "Description": "Field 'Mother's Identifier' (PID.21) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-22",
-        "Description": "Field 'Ethnic Group' (PID.22) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-23",
-        "Description": "Field 'Birth Place' (PID.23) usage is O.",
+        "Description": "Field 'Ethnic Group' (PID.22) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-23",
-        "Description": "Field 'Birth Place' (PID.23) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-24",
-        "Description": "Field 'Multiple Birth Indicator' (PID.24) usage is O.",
+        "Description": "Field 'Birth Place' (PID.23) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-24",
-        "Description": "Field 'Multiple Birth Indicator' (PID.24) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-25",
-        "Description": "Field 'Birth Order' (PID.25) usage is O.",
+        "Description": "Field 'Multiple Birth Indicator' (PID.24) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-25",
-        "Description": "Field 'Birth Order' (PID.25) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-26",
-        "Description": "Field 'Citizenship' (PID.26) usage is O.",
+        "Description": "Field 'Birth Order' (PID.25) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-26",
-        "Description": "Field 'Citizenship' (PID.26) cardinality is [0..*]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-27",
-        "Description": "Field 'Veterans Military Status' (PID.27) usage is O.",
+        "Description": "Field 'Citizenship' (PID.26) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-27",
-        "Description": "Field 'Veterans Military Status' (PID.27) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-28",
-        "Description": "Field 'Nationality' (PID.28) usage is O.",
+        "Description": "Field 'Veterans Military Status' (PID.27) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-28",
-        "Description": "Field 'Nationality' (PID.28) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-29",
-        "Description": "Field 'Patient Death Date and Time' (PID.29) usage is O.",
+        "Description": "Field 'Nationality' (PID.28) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-29",
-        "Description": "Field 'Patient Death Date and Time' (PID.29) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "PID-30",
-        "Description": "Field 'Patient Death Indicator' (PID.30) usage is O.",
+        "Description": "Field 'Patient Death Date and Time' (PID.29) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-30",
-        "Description": "Field 'Patient Death Indicator' (PID.30) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'PV1' usage is O.",
+        "Description": "Field 'Patient Death Indicator' (PID.30) usage is O; absent.",
         "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'PV1' cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'PV2' usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'PV2' cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'OBX' usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'OBX' cardinality is [0..*]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'DG1' usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'DG1' cardinality is [0..*]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Group 'RESOURCES' usage is R.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Group 'RESOURCES' cardinality is [1..*]. Found 1 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'RGS' usage is R.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'RGS' cardinality is [1..1]. Found 1 time(s).",
-        "Type": "Cardinality",
         "Result": true
     },
     {
@@ -2163,62 +1716,26 @@
     },
     {
         "Location": "RGS-1",
-        "Description": "Field 'Set ID - RGS' (RGS.1) length does not exceed the length defined in the message profile (4).",
+        "Description": "Field 'Set ID - RGS' (RGS.1) length (1) does not exceed the length defined in the message profile (4).",
         "Type": "Length",
         "Result": true
     },
     {
         "Location": "RGS-1",
-        "Description": "Field 'Set ID - RGS' (RGS.1) datatype 'SI' is valid.",
+        "Description": "Field 'Set ID - RGS' (RGS.1) value is a valid SI.",
         "Type": "Datatype",
         "Result": true
     },
     {
         "Location": "RGS-2",
-        "Description": "Field 'Segment Action Code' (RGS.2) usage is C.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "RGS-2",
-        "Description": "Field 'Segment Action Code' (RGS.2) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "RGS-3",
-        "Description": "Field 'Resource Group ID' (RGS.3) usage is O.",
+        "Description": "Field 'Segment Action Code' (RGS.2) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "RGS-3",
-        "Description": "Field 'Resource Group ID' (RGS.3) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Group 'SERVICE' usage is O.",
+        "Description": "Field 'Resource Group ID' (RGS.3) usage is O; absent.",
         "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Group 'SERVICE' cardinality is [0..*]. Found 1 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'AIS' usage is R.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'AIS' cardinality is [1..1]. Found 1 time(s).",
-        "Type": "Cardinality",
         "Result": true
     },
     {
@@ -2235,26 +1752,20 @@
     },
     {
         "Location": "AIS-1",
-        "Description": "Field 'Set ID - AIS' (AIS.1) length does not exceed the length defined in the message profile (4).",
+        "Description": "Field 'Set ID - AIS' (AIS.1) length (1) does not exceed the length defined in the message profile (4).",
         "Type": "Length",
         "Result": true
     },
     {
         "Location": "AIS-1",
-        "Description": "Field 'Set ID - AIS' (AIS.1) datatype 'SI' is valid.",
+        "Description": "Field 'Set ID - AIS' (AIS.1) value is a valid SI.",
         "Type": "Datatype",
         "Result": true
     },
     {
         "Location": "AIS-2",
-        "Description": "Field 'Segment Action Code' (AIS.2) usage is C.",
+        "Description": "Field 'Segment Action Code' (AIS.2) usage is C; absent.",
         "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "AIS-2",
-        "Description": "Field 'Segment Action Code' (AIS.2) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
         "Result": true
     },
     {
@@ -2271,16 +1782,9 @@
     },
     {
         "Location": "AIS-3",
-        "Description": "Field 'Universal Service Identifier' (AIS.3) length does not exceed the length defined in the message profile (200).",
+        "Description": "Field 'Universal Service Identifier' (AIS.3) length (17) does not exceed the length defined in the message profile (200).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "AIS-3",
-        "Description": "Field 'Universal Service Identifier' (AIS.3) datatype is 'CE'. No validator registered for datatype 'CE'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "AIS-3.1",
@@ -2290,10 +1794,9 @@
     },
     {
         "Location": "AIS-3.1",
-        "Description": "Component 'identifier' (CE.1) datatype is 'ID'. No validator registered for datatype 'ID'. Datatype validation skipped.",
+        "Description": "Component 'identifier' (CE.1) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "AIS-3.2",
@@ -2303,177 +1806,74 @@
     },
     {
         "Location": "AIS-3.2",
-        "Description": "Component 'text' (CE.2) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'text' (CE.2) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "AIS-3.3",
-        "Description": "Component 'name of coding system' (CE.3) usage is O.",
+        "Description": "Component 'name of coding system' (CE.3) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIS-3.4",
-        "Description": "Component 'alternate identifier' (CE.4) usage is O.",
+        "Description": "Component 'alternate identifier' (CE.4) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIS-3.5",
-        "Description": "Component 'alternate text' (CE.5) usage is O.",
+        "Description": "Component 'alternate text' (CE.5) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIS-3.6",
-        "Description": "Component 'name of alternate coding system' (CE.6) usage is O.",
+        "Description": "Component 'name of alternate coding system' (CE.6) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIS-4",
-        "Description": "Field 'Start Date/Time' (AIS.4) usage is C.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "AIS-4",
-        "Description": "Field 'Start Date/Time' (AIS.4) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "AIS-5",
-        "Description": "Field 'Start Date/Time Offset' (AIS.5) usage is C.",
+        "Description": "Field 'Start Date/Time' (AIS.4) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIS-5",
-        "Description": "Field 'Start Date/Time Offset' (AIS.5) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "AIS-6",
-        "Description": "Field 'Start Date/Time Offset Units' (AIS.6) usage is C.",
+        "Description": "Field 'Start Date/Time Offset' (AIS.5) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIS-6",
-        "Description": "Field 'Start Date/Time Offset Units' (AIS.6) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "AIS-7",
-        "Description": "Field 'Duration' (AIS.7) usage is O.",
+        "Description": "Field 'Start Date/Time Offset Units' (AIS.6) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIS-7",
-        "Description": "Field 'Duration' (AIS.7) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "AIS-8",
-        "Description": "Field 'Duration Units' (AIS.8) usage is O.",
+        "Description": "Field 'Duration' (AIS.7) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIS-8",
-        "Description": "Field 'Duration Units' (AIS.8) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "AIS-9",
-        "Description": "Field 'Allow Substitution Code' (AIS.9) usage is C.",
+        "Description": "Field 'Duration Units' (AIS.8) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIS-9",
-        "Description": "Field 'Allow Substitution Code' (AIS.9) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "AIS-10",
-        "Description": "Field 'Filler Status Code' (AIS.10) usage is C.",
+        "Description": "Field 'Allow Substitution Code' (AIS.9) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIS-10",
-        "Description": "Field 'Filler Status Code' (AIS.10) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'NTE' usage is O.",
+        "Description": "Field 'Filler Status Code' (AIS.10) usage is C; absent.",
         "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'NTE' cardinality is [0..*]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Group 'GENERAL_RESOURCE' usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Group 'GENERAL_RESOURCE' cardinality is [0..*]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Group 'LOCATION_RESOURCE' usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Group 'LOCATION_RESOURCE' cardinality is [0..*]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Group 'PERSONNEL_RESOURCE' usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Group 'PERSONNEL_RESOURCE' cardinality is [0..*]. Found 1 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'AIP' usage is R.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'AIP' cardinality is [1..1]. Found 1 time(s).",
-        "Type": "Cardinality",
         "Result": true
     },
     {
@@ -2490,31 +1890,25 @@
     },
     {
         "Location": "AIP-1",
-        "Description": "Field 'Set ID - AIP' (AIP.1) length does not exceed the length defined in the message profile (4).",
+        "Description": "Field 'Set ID - AIP' (AIP.1) length (1) does not exceed the length defined in the message profile (4).",
         "Type": "Length",
         "Result": true
     },
     {
         "Location": "AIP-1",
-        "Description": "Field 'Set ID - AIP' (AIP.1) datatype 'SI' is valid.",
+        "Description": "Field 'Set ID - AIP' (AIP.1) value is a valid SI.",
         "Type": "Datatype",
         "Result": true
     },
     {
         "Location": "AIP-2",
-        "Description": "Field 'Segment Action code' (AIP.2) usage is C.",
+        "Description": "Field 'Segment Action code' (AIP.2) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
-        "Location": "AIP-2",
-        "Description": "Field 'Segment Action code' (AIP.2) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
         "Location": "AIP-3",
-        "Description": "Field 'Personnel Resource ID' (AIP.3) optionality is set as 'conditional'. Refer to the specification to check the optionality which applies in the context of this message.",
+        "Description": "Field 'Personnel Resource ID' (AIP.3) usage is C: the condition is not evaluated.",
         "Type": "Conditional",
         "Result": true,
         "Severity": "Info"
@@ -2527,16 +1921,9 @@
     },
     {
         "Location": "AIP-3",
-        "Description": "Field 'Personnel Resource ID' (AIP.3) length does not exceed the length defined in the message profile (80).",
+        "Description": "Field 'Personnel Resource ID' (AIP.3) length (17) does not exceed the length defined in the message profile (80).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "AIP-3",
-        "Description": "Field 'Personnel Resource ID' (AIP.3) datatype is 'XCN'. No validator registered for datatype 'XCN'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "AIP-3.1",
@@ -2546,10 +1933,9 @@
     },
     {
         "Location": "AIP-3.1",
-        "Description": "Component 'ID number (ST)' (XCN.1) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'ID number (ST)' (XCN.1) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "AIP-3.2",
@@ -2559,10 +1945,9 @@
     },
     {
         "Location": "AIP-3.2",
-        "Description": "Component 'family name' (XCN.2) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'family name' (XCN.2) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "AIP-3.3",
@@ -2572,74 +1957,73 @@
     },
     {
         "Location": "AIP-3.3",
-        "Description": "Component 'given name' (XCN.3) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'given name' (XCN.3) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "AIP-3.4",
-        "Description": "Component 'middle initial or name' (XCN.4) usage is O.",
+        "Description": "Component 'middle initial or name' (XCN.4) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-3.5",
-        "Description": "Component 'suffix (e.g., JR or III)' (XCN.5) usage is O.",
+        "Description": "Component 'suffix (e.g., JR or III)' (XCN.5) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-3.6",
-        "Description": "Component 'prefix (e.g., DR)' (XCN.6) usage is O.",
+        "Description": "Component 'prefix (e.g., DR)' (XCN.6) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-3.7",
-        "Description": "Component 'degree (e.g., MD)' (XCN.7) usage is O.",
+        "Description": "Component 'degree (e.g., MD)' (XCN.7) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-3.8",
-        "Description": "Component 'source table' (XCN.8) usage is O.",
+        "Description": "Component 'source table' (XCN.8) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-3.9",
-        "Description": "Component 'assigning authority' (XCN.9) usage is O.",
+        "Description": "Component 'assigning authority' (XCN.9) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-3.10",
-        "Description": "Component 'name type' (XCN.10) usage is O.",
+        "Description": "Component 'name type code' (XCN.10) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-3.11",
-        "Description": "Component 'identifier check digit' (XCN.11) usage is O.",
+        "Description": "Component 'identifier check digit' (XCN.11) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-3.12",
-        "Description": "Component 'code identifying the check digit scheme employed' (XCN.12) usage is O.",
+        "Description": "Component 'code identifying the check digit scheme employed' (XCN.12) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-3.13",
-        "Description": "Component 'identifier type code' (XCN.13) usage is O.",
+        "Description": "Component 'identifier type code' (XCN.13) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-3.14",
-        "Description": "Component 'assigning facility ID' (XCN.14) usage is O.",
+        "Description": "Component 'assigning facility ID' (XCN.14) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
@@ -2657,16 +2041,9 @@
     },
     {
         "Location": "AIP-4",
-        "Description": "Field 'Resource Role' (AIP.4) length does not exceed the length defined in the message profile (200).",
+        "Description": "Field 'Resource Role' (AIP.4) length (13) does not exceed the length defined in the message profile (200).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "AIP-4",
-        "Description": "Field 'Resource Role' (AIP.4) datatype is 'CE'. No validator registered for datatype 'CE'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "AIP-4.1",
@@ -2676,10 +2053,9 @@
     },
     {
         "Location": "AIP-4.1",
-        "Description": "Component 'identifier' (CE.1) datatype is 'ID'. No validator registered for datatype 'ID'. Datatype validation skipped.",
+        "Description": "Component 'identifier' (CE.1) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "AIP-4.2",
@@ -2689,141 +2065,80 @@
     },
     {
         "Location": "AIP-4.2",
-        "Description": "Component 'text' (CE.2) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'text' (CE.2) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "AIP-4.3",
-        "Description": "Component 'name of coding system' (CE.3) usage is O.",
+        "Description": "Component 'name of coding system' (CE.3) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-4.4",
-        "Description": "Component 'alternate identifier' (CE.4) usage is O.",
+        "Description": "Component 'alternate identifier' (CE.4) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-4.5",
-        "Description": "Component 'alternate text' (CE.5) usage is O.",
+        "Description": "Component 'alternate text' (CE.5) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-4.6",
-        "Description": "Component 'name of alternate coding system' (CE.6) usage is O.",
+        "Description": "Component 'name of alternate coding system' (CE.6) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-5",
-        "Description": "Field 'Resource Group' (AIP.5) usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "AIP-5",
-        "Description": "Field 'Resource Group' (AIP.5) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "AIP-6",
-        "Description": "Field 'Start Date/Time' (AIP.6) usage is C.",
+        "Description": "Field 'Resource Group' (AIP.5) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-6",
-        "Description": "Field 'Start Date/Time' (AIP.6) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "AIP-7",
-        "Description": "Field 'Start Date/Time Offset' (AIP.7) usage is C.",
+        "Description": "Field 'Start Date/Time' (AIP.6) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-7",
-        "Description": "Field 'Start Date/Time Offset' (AIP.7) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "AIP-8",
-        "Description": "Field 'Start Date/Time Offset Units' (AIP.8) usage is C.",
+        "Description": "Field 'Start Date/Time Offset' (AIP.7) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-8",
-        "Description": "Field 'Start Date/Time Offset Units' (AIP.8) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "AIP-9",
-        "Description": "Field 'Duration' (AIP.9) usage is O.",
+        "Description": "Field 'Start Date/Time Offset Units' (AIP.8) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-9",
-        "Description": "Field 'Duration' (AIP.9) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "AIP-10",
-        "Description": "Field 'Duration Units' (AIP.10) usage is O.",
+        "Description": "Field 'Duration' (AIP.9) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-10",
-        "Description": "Field 'Duration Units' (AIP.10) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "AIP-11",
-        "Description": "Field 'Allow Substitution Code' (AIP.11) usage is C.",
+        "Description": "Field 'Duration Units' (AIP.10) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-11",
-        "Description": "Field 'Allow Substitution Code' (AIP.11) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "AIP-12",
-        "Description": "Field 'Filler Status Code' (AIP.12) usage is C.",
+        "Description": "Field 'Allow Substitution Code' (AIP.11) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "AIP-12",
-        "Description": "Field 'Filler Status Code' (AIP.12) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'NTE' usage is O.",
+        "Description": "Field 'Filler Status Code' (AIP.12) usage is C; absent.",
         "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "SIU_S12",
-        "Description": "Segment 'NTE' cardinality is [0..*]. Found 0 time(s).",
-        "Type": "Cardinality",
         "Result": true
     }
 ]

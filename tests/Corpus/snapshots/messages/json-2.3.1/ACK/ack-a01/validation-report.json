@@ -9,7 +9,7 @@
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 1,
-        "elementComments": "Segment 'MSH' cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Segment 'MSH' usage is R. Segment 'MSH' cardinality is [1..1]. Found 1 time(s)."
     },
     {
         "type": "Field",
@@ -28,7 +28,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Field Separator' (MSH.1) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Field Separator' (MSH.1) usage is R. Field 'Field Separator' (MSH.1) cardinality is [1..1]. Found 1 time(s). Field 'Field Separator' (MSH.1) length (1) does not exceed the length defined in the message profile (1)."
     },
     {
         "type": "Field",
@@ -47,7 +47,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Encoding Characters' (MSH.2) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Encoding Characters' (MSH.2) usage is R. Field 'Encoding Characters' (MSH.2) cardinality is [1..1]. Found 1 time(s). Field 'Encoding Characters' (MSH.2) length (4) does not exceed the length defined in the message profile (4)."
     },
     {
         "type": "Field",
@@ -66,7 +66,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Sending Application' (MSH.3) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Sending Application' (MSH.3) usage is O. Field 'Sending Application' (MSH.3) cardinality is [0..1]. Found 1 time(s). Field 'Sending Application' (MSH.3) length (7) does not exceed the length defined in the message profile (180)."
     },
     {
         "type": "Component",
@@ -82,14 +82,14 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'namespace ID' (HD.1) value (RECVAPP) not checked: table 0300 (User defined tables) has no values in the profile."
+        "elementComments": "Component 'namespace ID' (HD.1) usage is O. Component 'namespace ID' (HD.1) value has displayable characters only (IS). Component 'namespace ID' (HD.1) value (RECVAPP) not checked: table 0300 has no codes in the profile."
     },
     {
         "type": "Component",
         "location": "MSH-3.2",
         "name": "HD.2",
         "longName": "universal ID",
-        "usage": "O",
+        "usage": "C",
         "datatype": "ST",
         "length": "",
         "table": "",
@@ -98,14 +98,14 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'universal ID' (HD.2) usage is C; absent."
     },
     {
         "type": "Component",
         "location": "MSH-3.3",
         "name": "HD.3",
         "longName": "universal ID type",
-        "usage": "O",
+        "usage": "C",
         "datatype": "ID",
         "length": "",
         "table": "0301",
@@ -114,7 +114,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'universal ID type' (HD.3) usage is C; absent."
     },
     {
         "type": "Field",
@@ -133,7 +133,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Sending Facility' (MSH.4) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Sending Facility' (MSH.4) usage is O. Field 'Sending Facility' (MSH.4) cardinality is [0..1]. Found 1 time(s). Field 'Sending Facility' (MSH.4) length (7) does not exceed the length defined in the message profile (180)."
     },
     {
         "type": "Component",
@@ -149,14 +149,14 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'namespace ID' (HD.1) value (RECVFAC) not checked: table 0300 (User defined tables) has no values in the profile."
+        "elementComments": "Component 'namespace ID' (HD.1) usage is O. Component 'namespace ID' (HD.1) value has displayable characters only (IS). Component 'namespace ID' (HD.1) value (RECVFAC) not checked: table 0300 has no codes in the profile."
     },
     {
         "type": "Component",
         "location": "MSH-4.2",
         "name": "HD.2",
         "longName": "universal ID",
-        "usage": "O",
+        "usage": "C",
         "datatype": "ST",
         "length": "",
         "table": "",
@@ -165,14 +165,14 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'universal ID' (HD.2) usage is C; absent."
     },
     {
         "type": "Component",
         "location": "MSH-4.3",
         "name": "HD.3",
         "longName": "universal ID type",
-        "usage": "O",
+        "usage": "C",
         "datatype": "ID",
         "length": "",
         "table": "0301",
@@ -181,7 +181,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'universal ID type' (HD.3) usage is C; absent."
     },
     {
         "type": "Field",
@@ -200,7 +200,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Receiving Application' (MSH.5) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Receiving Application' (MSH.5) usage is O. Field 'Receiving Application' (MSH.5) cardinality is [0..1]. Found 1 time(s). Field 'Receiving Application' (MSH.5) length (7) does not exceed the length defined in the message profile (180)."
     },
     {
         "type": "Component",
@@ -216,14 +216,14 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'namespace ID' (HD.1) value (SENDAPP) not checked: table 0300 (User defined tables) has no values in the profile."
+        "elementComments": "Component 'namespace ID' (HD.1) usage is O. Component 'namespace ID' (HD.1) value has displayable characters only (IS). Component 'namespace ID' (HD.1) value (SENDAPP) not checked: table 0300 has no codes in the profile."
     },
     {
         "type": "Component",
         "location": "MSH-5.2",
         "name": "HD.2",
         "longName": "universal ID",
-        "usage": "O",
+        "usage": "C",
         "datatype": "ST",
         "length": "",
         "table": "",
@@ -232,14 +232,14 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'universal ID' (HD.2) usage is C; absent."
     },
     {
         "type": "Component",
         "location": "MSH-5.3",
         "name": "HD.3",
         "longName": "universal ID type",
-        "usage": "O",
+        "usage": "C",
         "datatype": "ID",
         "length": "",
         "table": "0301",
@@ -248,7 +248,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'universal ID type' (HD.3) usage is C; absent."
     },
     {
         "type": "Field",
@@ -267,7 +267,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Receiving Facility' (MSH.6) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Receiving Facility' (MSH.6) usage is O. Field 'Receiving Facility' (MSH.6) cardinality is [0..1]. Found 1 time(s). Field 'Receiving Facility' (MSH.6) length (7) does not exceed the length defined in the message profile (180)."
     },
     {
         "type": "Component",
@@ -283,14 +283,14 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 (User defined tables) has no values in the profile."
+        "elementComments": "Component 'namespace ID' (HD.1) usage is O. Component 'namespace ID' (HD.1) value has displayable characters only (IS). Component 'namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 has no codes in the profile."
     },
     {
         "type": "Component",
         "location": "MSH-6.2",
         "name": "HD.2",
         "longName": "universal ID",
-        "usage": "O",
+        "usage": "C",
         "datatype": "ST",
         "length": "",
         "table": "",
@@ -299,14 +299,14 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'universal ID' (HD.2) usage is C; absent."
     },
     {
         "type": "Component",
         "location": "MSH-6.3",
         "name": "HD.3",
         "longName": "universal ID type",
-        "usage": "O",
+        "usage": "C",
         "datatype": "ID",
         "length": "",
         "table": "0301",
@@ -315,7 +315,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'universal ID type' (HD.3) usage is C; absent."
     },
     {
         "type": "Field",
@@ -334,7 +334,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Date/Time Of Message' (MSH.7) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Date/Time Of Message' (MSH.7) usage is O. Field 'Date/Time Of Message' (MSH.7) cardinality is [0..1]. Found 1 time(s). Field 'Date/Time Of Message' (MSH.7) length (14) does not exceed the length defined in the message profile (26)."
     },
     {
         "type": "Component",
@@ -342,7 +342,7 @@
         "name": "TS.1",
         "longName": "time of an event",
         "usage": "O",
-        "datatype": "ST",
+        "datatype": "DTM",
         "length": "",
         "table": "",
         "impNote": "",
@@ -350,14 +350,14 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'time of an event' (TS.1) usage is O. Component 'time of an event' (TS.1) value is a valid DTM."
     },
     {
         "type": "Component",
         "location": "MSH-7.2",
         "name": "TS.2",
         "longName": "degree of precision",
-        "usage": "O",
+        "usage": "B",
         "datatype": "ST",
         "length": "",
         "table": "",
@@ -366,7 +366,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'degree of precision' (TS.2) usage is B; absent."
     },
     {
         "type": "Field",
@@ -385,7 +385,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Security' (MSH.8) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Security' (MSH.8) usage is O; absent."
     },
     {
         "type": "Field",
@@ -404,7 +404,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Message Type' (MSH.9) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Message Type' (MSH.9) usage is R. Field 'Message Type' (MSH.9) cardinality is [1..1]. Found 1 time(s). Field 'Message Type' (MSH.9) length (7) does not exceed the length defined in the message profile (7)."
     },
     {
         "type": "Component",
@@ -420,7 +420,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'message type' (MSG.1) value (ACK) exists in table 0076 (HL7 standard tables)."
+        "elementComments": "Component 'message type' (MSG.1) usage is O. Component 'message type' (MSG.1) value has displayable characters only (ID). Component 'message type' (MSG.1) value (ACK) exists in table 0076 (HL7 table)."
     },
     {
         "type": "Component",
@@ -436,7 +436,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'trigger event' (MSG.2) value (A01) exists in table 0003 (HL7 standard tables)."
+        "elementComments": "Component 'trigger event' (MSG.2) usage is O. Component 'trigger event' (MSG.2) value has displayable characters only (ID). Component 'trigger event' (MSG.2) value (A01) exists in table 0003 (HL7 table)."
     },
     {
         "type": "Component",
@@ -452,7 +452,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'message structure' (MSG.3) usage is O; absent."
     },
     {
         "type": "Field",
@@ -471,7 +471,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Message Control ID' (MSH.10) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Message Control ID' (MSH.10) usage is R. Field 'Message Control ID' (MSH.10) cardinality is [1..1]. Found 1 time(s). Field 'Message Control ID' (MSH.10) length (7) does not exceed the length defined in the message profile (20). Field 'Message Control ID' (MSH.10) value has displayable characters only (ST)."
     },
     {
         "type": "Field",
@@ -490,7 +490,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Processing ID' (MSH.11) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Processing ID' (MSH.11) usage is R. Field 'Processing ID' (MSH.11) cardinality is [1..1]. Found 1 time(s). Field 'Processing ID' (MSH.11) length (1) does not exceed the length defined in the message profile (3)."
     },
     {
         "type": "Component",
@@ -506,7 +506,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'processing ID' (PT.1) value (P) exists in table 0103 (HL7 standard tables)."
+        "elementComments": "Component 'processing ID' (PT.1) usage is O. Component 'processing ID' (PT.1) value has displayable characters only (ID). Component 'processing ID' (PT.1) value (P) exists in table 0103 (HL7 table)."
     },
     {
         "type": "Component",
@@ -522,7 +522,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'processing mode' (PT.2) usage is O; absent."
     },
     {
         "type": "Field",
@@ -541,7 +541,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Version ID' (MSH.12) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Version ID' (MSH.12) usage is R. Field 'Version ID' (MSH.12) cardinality is [1..1]. Found 1 time(s). Field 'Version ID' (MSH.12) length (5) does not exceed the length defined in the message profile (60)."
     },
     {
         "type": "Component",
@@ -557,7 +557,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'version ID' (VID.1) value (2.3.1) exists in table 0104 (HL7 standard tables)."
+        "elementComments": "Component 'version ID' (VID.1) usage is O. Component 'version ID' (VID.1) value has displayable characters only (ID). Component 'version ID' (VID.1) value (2.3.1) exists in table 0104 (HL7 table)."
     },
     {
         "type": "Component",
@@ -573,7 +573,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'internationalization code' (VID.2) usage is O; absent."
     },
     {
         "type": "Component",
@@ -589,7 +589,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'international version ID' (VID.3) usage is O; absent."
     },
     {
         "type": "Field",
@@ -608,7 +608,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Sequence Number' (MSH.13) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Sequence Number' (MSH.13) usage is O; absent."
     },
     {
         "type": "Field",
@@ -627,7 +627,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Continuation Pointer' (MSH.14) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Continuation Pointer' (MSH.14) usage is O; absent."
     },
     {
         "type": "Field",
@@ -646,7 +646,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Accept Acknowledgment Type' (MSH.15) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Accept Acknowledgment Type' (MSH.15) usage is O; absent."
     },
     {
         "type": "Field",
@@ -665,7 +665,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Application Acknowledgment Type' (MSH.16) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Application Acknowledgment Type' (MSH.16) usage is O; absent."
     },
     {
         "type": "Field",
@@ -684,7 +684,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Country Code' (MSH.17) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Country Code' (MSH.17) usage is O; absent."
     },
     {
         "type": "Field",
@@ -703,7 +703,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Character Set' (MSH.18) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Character Set' (MSH.18) usage is O; absent."
     },
     {
         "type": "Field",
@@ -722,7 +722,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Principal Language Of Message' (MSH.19) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Principal Language Of Message' (MSH.19) usage is O; absent."
     },
     {
         "type": "Field",
@@ -741,7 +741,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Alternate Character Set Handling Scheme' (MSH.20) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Alternate Character Set Handling Scheme' (MSH.20) usage is O; absent."
     },
     {
         "type": "Segment",
@@ -753,7 +753,7 @@
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 1,
-        "elementComments": "Segment 'MSA' cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Segment 'MSA' usage is R. Segment 'MSA' cardinality is [1..1]. Found 1 time(s)."
     },
     {
         "type": "Field",
@@ -772,7 +772,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Acknowledgment Code' (MSA.1) cardinality is [1..1]. Found 1 time(s). Field 'Acknowledgment Code' (MSA.1) value (AA) exists in table 0008 (HL7 standard tables)."
+        "elementComments": "Field 'Acknowledgment Code' (MSA.1) usage is R. Field 'Acknowledgment Code' (MSA.1) cardinality is [1..1]. Found 1 time(s). Field 'Acknowledgment Code' (MSA.1) length (2) does not exceed the length defined in the message profile (2). Field 'Acknowledgment Code' (MSA.1) value has displayable characters only (ID). Field 'Acknowledgment Code' (MSA.1) value (AA) exists in table 0008 (HL7 table)."
     },
     {
         "type": "Field",
@@ -791,7 +791,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Message Control ID' (MSA.2) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Message Control ID' (MSA.2) usage is R. Field 'Message Control ID' (MSA.2) cardinality is [1..1]. Found 1 time(s). Field 'Message Control ID' (MSA.2) length (7) does not exceed the length defined in the message profile (20). Field 'Message Control ID' (MSA.2) value has displayable characters only (ST)."
     },
     {
         "type": "Field",
@@ -810,7 +810,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Text Message' (MSA.3) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Text Message' (MSA.3) usage is O; absent."
     },
     {
         "type": "Field",
@@ -829,7 +829,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Expected Sequence Number' (MSA.4) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Expected Sequence Number' (MSA.4) usage is O; absent."
     },
     {
         "type": "Field",
@@ -848,7 +848,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Delayed Acknowledgment Type' (MSA.5) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Delayed Acknowledgment Type' (MSA.5) usage is B; absent."
     },
     {
         "type": "Field",
@@ -867,7 +867,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Error Condition' (MSA.6) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Error Condition' (MSA.6) usage is O; absent."
     },
     {
         "type": "Segment",
@@ -875,10 +875,10 @@
         "longName": "Error segment",
         "usage": "O",
         "card": "[0..1]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'ERR' cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Segment 'ERR' usage is O; absent."
     }
 ]

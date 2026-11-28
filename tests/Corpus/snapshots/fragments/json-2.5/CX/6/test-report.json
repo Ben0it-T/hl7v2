@@ -13,16 +13,9 @@
     },
     {
         "Location": "PID-3",
-        "Description": "Field 'Patient Identifier List' (PID.3) length does not exceed the length defined in the message profile (250).",
+        "Description": "Field 'Patient Identifier List' (PID.3) length (25) does not exceed the length defined in the message profile (250).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "PID-3",
-        "Description": "Field 'Patient Identifier List' (PID.3) datatype is 'CX'. No validator registered for datatype 'CX'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "PID-3.1",
@@ -32,27 +25,37 @@
     },
     {
         "Location": "PID-3.1",
-        "Description": "Component 'ID Number' (CX.1) length exceeds the length defined in the message profile (15).",
+        "Description": "Component 'ID Number' (CX.1) length (15) does not exceed the length defined in the message profile (15).",
         "Type": "Length",
-        "Result": false,
-        "Severity": "Error"
+        "Result": true
     },
     {
         "Location": "PID-3.1",
-        "Description": "Component 'ID Number' (CX.1) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'ID Number' (CX.1) escape sequences are well formed.",
+        "Type": "Escape",
+        "Result": true
+    },
+    {
+        "Location": "PID-3.1",
+        "Description": "Component 'ID Number' (CX.1) escape sequences are allowed in data type ST.",
+        "Type": "Escape",
+        "Result": true
+    },
+    {
+        "Location": "PID-3.1",
+        "Description": "Component 'ID Number' (CX.1) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "PID-3.2",
-        "Description": "Component 'Check Digit' (CX.2) usage is O.",
+        "Description": "Component 'Check Digit' (CX.2) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-3.3",
-        "Description": "Component 'Check Digit Scheme' (CX.3) usage is O.",
+        "Description": "Component 'Check Digit Scheme' (CX.3) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
@@ -64,16 +67,9 @@
     },
     {
         "Location": "PID-3.4",
-        "Description": "Component 'Assigning Authority' (CX.4) length does not exceed the length defined in the message profile (227).",
+        "Description": "Component 'Assigning Authority' (CX.4) length (4) does not exceed the length defined in the message profile (227).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "PID-3.4",
-        "Description": "Component 'Assigning Authority' (CX.4) datatype is 'HD'. No validator registered for datatype 'HD'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "PID-3.4.1",
@@ -83,33 +79,32 @@
     },
     {
         "Location": "PID-3.4.1",
-        "Description": "SubComponent 'Namespace ID' (HD.1) length does not exceed the length defined in the message profile (20).",
+        "Description": "SubComponent 'Namespace ID' (HD.1) length (4) does not exceed the length defined in the message profile (20).",
         "Type": "Length",
         "Result": true
     },
     {
         "Location": "PID-3.4.1",
-        "Description": "SubComponent 'Namespace ID' (HD.1) datatype is 'IS'. No validator registered for datatype 'IS'. Datatype validation skipped.",
+        "Description": "SubComponent 'Namespace ID' (HD.1) value has displayable characters only (IS).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "PID-3.4.1",
-        "Description": "SubComponent 'Namespace ID' (HD.1) value (HOSP) not checked: table 0300 (User defined tables) has no values in the profile.",
+        "Description": "SubComponent 'Namespace ID' (HD.1) value (HOSP) not checked: table 0300 has no codes in the profile.",
         "Type": "Table",
         "Result": true,
         "Severity": "Info"
     },
     {
         "Location": "PID-3.4.2",
-        "Description": "SubComponent 'Universal ID' (HD.2) usage is C.",
+        "Description": "SubComponent 'Universal ID' (HD.2) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-3.4.3",
-        "Description": "SubComponent 'Universal ID Type' (HD.3) usage is C.",
+        "Description": "SubComponent 'Universal ID Type' (HD.3) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
@@ -121,50 +116,49 @@
     },
     {
         "Location": "PID-3.5",
-        "Description": "Component 'Identifier Type Code' (CX.5) length does not exceed the length defined in the message profile (5).",
+        "Description": "Component 'Identifier Type Code' (CX.5) length (2) does not exceed the length defined in the message profile (5).",
         "Type": "Length",
         "Result": true
     },
     {
         "Location": "PID-3.5",
-        "Description": "Component 'Identifier Type Code' (CX.5) datatype is 'ID'. No validator registered for datatype 'ID'. Datatype validation skipped.",
+        "Description": "Component 'Identifier Type Code' (CX.5) value has displayable characters only (ID).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "PID-3.5",
-        "Description": "Component 'Identifier Type Code' (CX.5) value (PI) exists in table 0203 (HL7 standard tables).",
+        "Description": "Component 'Identifier Type Code' (CX.5) value (PI) exists in table 0203 (HL7 table).",
         "Type": "Table",
         "Result": true
     },
     {
         "Location": "PID-3.6",
-        "Description": "Component 'Assigning Facility' (CX.6) usage is O.",
+        "Description": "Component 'Assigning Facility' (CX.6) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-3.7",
-        "Description": "Component 'Effective Date' (CX.7) usage is O.",
+        "Description": "Component 'Effective Date' (CX.7) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-3.8",
-        "Description": "Component 'Expiration Date' (CX.8) usage is O.",
+        "Description": "Component 'Expiration Date' (CX.8) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-3.9",
-        "Description": "Component 'Assigning Jurisdiction' (CX.9) usage is O.",
+        "Description": "Component 'Assigning Jurisdiction' (CX.9) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "PID-3.10",
-        "Description": "Component 'Assigning Agency or Department' (CX.10) usage is O.",
+        "Description": "Component 'Assigning Agency or Department' (CX.10) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     }

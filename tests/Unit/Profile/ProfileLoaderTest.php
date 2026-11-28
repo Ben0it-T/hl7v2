@@ -17,6 +17,7 @@ use PHPUnit\Framework\TestCase;
 final class ProfileLoaderTest extends TestCase
 {
     private const PROFILES = __DIR__ . '/../../../profiles';
+    private const PROFILES_NEXT = __DIR__ . '/../../../profiles-next';
 
     /**
      * @return iterable<string, array{string, string, array{string, string, string}, string}>
@@ -92,7 +93,7 @@ final class ProfileLoaderTest extends TestCase
         // Without profile: <type>_<event>.
         $this->assertStringContainsString('<ADT_A04 xmlns="urn:hl7-org:v2xml">', $hl7->toStructuralXml());
 
-        $hl7->validate(self::PROFILES);
+        $hl7->validate(self::PROFILES_NEXT);
 
         // After validation: the structure resolved by the profile.
         $this->assertStringContainsString('<ADT_A01 xmlns="urn:hl7-org:v2xml">', $hl7->toStructuralXml());

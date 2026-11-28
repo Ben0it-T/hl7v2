@@ -3,11 +3,12 @@ declare(strict_types=1);
 
 namespace HL7v2\Tests\Unit\Validation;
 
-use HL7v2\HL7Message;
+use HL7v2\Parser\HL7Parser;
 use HL7v2\Profile\HL7TableLoader;
 use HL7v2\Profile\ProfileLoader;
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\ValidationResult;
+use HL7v2\Validation\Validator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -101,14 +102,13 @@ final class ValidatorFindingsTest extends TestCase
 
     public function testValidationReportFlagsFollowTheSeverity(): void
     {
-        $hl7 = new HL7Message();
-        $hl7->parse(
+        [$result, $validator] = $this->validateWithFormer(
             self::MSH
             . "PID|1||1^^^AUTH^PI~2^^^AUTH^QQ||DOE^JANE||19800214|Z\r"
             . "PV1|1|I\r"
             . "ZZA|1"
         );
-        $report = $hl7->validate(self::PROFILES)->getValidationReport();
+        $report = $result->getValidationReport();
 
         // elementError and elementSeverity, by name; a component error is not
         // carried by its field (PID.3 (Rep. 2)).
@@ -134,7 +134,7 @@ final class ValidatorFindingsTest extends TestCase
             )
         );
 
-        $pid8 = $hl7->getProfiledMessage()['segments'][2]['fields'][8][0] ?? null;
+        $pid8 = $validator->getProfiledMessage()['segments'][2]['fields'][8][0] ?? null;
         $this->assertIsArray($pid8);
         $this->assertSame('PID-8', $pid8['LocName']);
         $this->assertFalse($pid8['hasError']);
@@ -154,15 +154,11 @@ final class ValidatorFindingsTest extends TestCase
     #[DataProvider('unavailableTables')]
     public function testUnavailableTableGivesAnInfo(string $profileId, string $reason): void
     {
-        $hl7 = new HL7Message();
-        $hl7->parse(
+        [$result] = $this->validateWithFormer(
             self::MSH
             . "PID|1||1^^^AUTH^PI||DOE^JANE\r"
-            . 'PV1|1|I' . str_repeat('|', 16) . 'X'
-        );
-        $result = $hl7->validateWith(
-            (new ProfileLoader(self::PROFILES))->load($profileId, 'ADT', 'A01', 'ADT_A01'),
-            (new HL7TableLoader(self::PROFILES))->load($profileId)
+            . 'PV1|1|I' . str_repeat('|', 16) . 'X',
+            $profileId
         );
 
         $findings = array_values(array_filter(
@@ -189,13 +185,11 @@ final class ValidatorFindingsTest extends TestCase
     public function testParseIssuesComeFirstAsErrors(): void
     {
         // MSH-18 empty (UTF-8), PID-5 encoded in ISO-8859-1; MSH-18 = KS X 1001 is not supported.
-        $hl7 = new HL7Message();
-        $hl7->parse(
+        [$result] = $this->validateWithFormer(
             str_replace('|P|2.5', '|P|2.5||||||KS X 1001', self::MSH)
             . "PID|1||1^^^AUTH^PI||D\xC9SIR\xC9\r"
             . 'PV1|1|I'
         );
-        $result = $hl7->validate(self::PROFILES);
 
         $this->assertSame(
             [
@@ -219,10 +213,28 @@ final class ValidatorFindingsTest extends TestCase
 
     private function validate(string $segments): ValidationResult
     {
-        $hl7 = new HL7Message();
-        $hl7->parse(self::MSH . $segments);
+        return $this->validateWithFormer(self::MSH . $segments)[0];
+    }
 
-        return $hl7->validate(self::PROFILES);
+    /**
+     * Validate a message with the former validator, against the profile
+     * profiles/json-<profile> (old format).
+     *
+     * @return array{ValidationResult, Validator}
+     */
+    private function validateWithFormer(string $raw, string $profileId = '2.5'): array
+    {
+        $message = (new HL7Parser())->parse($raw);
+        $profile = (new ProfileLoader(self::PROFILES))->load(
+            $profileId,
+            $message->getMessageCode(),
+            $message->getTriggerEvent(),
+            $message->getStructure()
+        );
+        $validator = new Validator();
+        $result = $validator->validate($message, $profile, (new HL7TableLoader(self::PROFILES))->load($profileId));
+
+        return [$result, $validator];
     }
 
     /**

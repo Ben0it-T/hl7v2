@@ -9,7 +9,7 @@
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 1,
-        "elementComments": "Segment 'MSH' cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Segment 'MSH' usage is R. Segment 'MSH' cardinality is [1..1]. Found 1 time(s)."
     },
     {
         "type": "Field",
@@ -28,7 +28,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Field Separator' (MSH.1) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Field Separator' (MSH.1) usage is R. Field 'Field Separator' (MSH.1) cardinality is [1..1]. Found 1 time(s). Field 'Field Separator' (MSH.1) length (1) does not exceed the length defined in the message profile (1)."
     },
     {
         "type": "Field",
@@ -47,7 +47,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Encoding Characters' (MSH.2) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Encoding Characters' (MSH.2) usage is R. Field 'Encoding Characters' (MSH.2) cardinality is [1..1]. Found 1 time(s). Field 'Encoding Characters' (MSH.2) length (4) does not exceed the length defined in the message profile (4)."
     },
     {
         "type": "Field",
@@ -66,7 +66,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Sending Application' (MSH.3) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Sending Application' (MSH.3) usage is O. Field 'Sending Application' (MSH.3) cardinality is [0..1]. Found 1 time(s). Field 'Sending Application' (MSH.3) length (7) does not exceed the length defined in the message profile (227)."
     },
     {
         "type": "Component",
@@ -82,7 +82,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Namespace ID' (HD.1) value (SENDAPP) not checked: table 0300 (User defined tables) has no values in the profile."
+        "elementComments": "Component 'Namespace ID' (HD.1) usage is O. Component 'Namespace ID' (HD.1) length (7) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (HD.1) value has displayable characters only (IS). Component 'Namespace ID' (HD.1) value (SENDAPP) not checked: table 0300 has no codes in the profile."
     },
     {
         "type": "Component",
@@ -98,7 +98,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID' (HD.2) usage is C; absent."
     },
     {
         "type": "Component",
@@ -114,7 +114,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID Type' (HD.3) usage is C; absent."
     },
     {
         "type": "Field",
@@ -133,7 +133,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Sending Facility' (MSH.4) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Sending Facility' (MSH.4) usage is O. Field 'Sending Facility' (MSH.4) cardinality is [0..1]. Found 1 time(s). Field 'Sending Facility' (MSH.4) length (7) does not exceed the length defined in the message profile (227)."
     },
     {
         "type": "Component",
@@ -149,7 +149,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 (User defined tables) has no values in the profile."
+        "elementComments": "Component 'Namespace ID' (HD.1) usage is O. Component 'Namespace ID' (HD.1) length (7) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (HD.1) value has displayable characters only (IS). Component 'Namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 has no codes in the profile."
     },
     {
         "type": "Component",
@@ -165,7 +165,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID' (HD.2) usage is C; absent."
     },
     {
         "type": "Component",
@@ -181,7 +181,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID Type' (HD.3) usage is C; absent."
     },
     {
         "type": "Field",
@@ -200,7 +200,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Receiving Application' (MSH.5) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Receiving Application' (MSH.5) usage is O. Field 'Receiving Application' (MSH.5) cardinality is [0..1]. Found 1 time(s). Field 'Receiving Application' (MSH.5) length (7) does not exceed the length defined in the message profile (227)."
     },
     {
         "type": "Component",
@@ -216,7 +216,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Namespace ID' (HD.1) value (RECVAPP) not checked: table 0300 (User defined tables) has no values in the profile."
+        "elementComments": "Component 'Namespace ID' (HD.1) usage is O. Component 'Namespace ID' (HD.1) length (7) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (HD.1) value has displayable characters only (IS). Component 'Namespace ID' (HD.1) value (RECVAPP) not checked: table 0300 has no codes in the profile."
     },
     {
         "type": "Component",
@@ -232,7 +232,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID' (HD.2) usage is C; absent."
     },
     {
         "type": "Component",
@@ -248,7 +248,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID Type' (HD.3) usage is C; absent."
     },
     {
         "type": "Field",
@@ -267,7 +267,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Receiving Facility' (MSH.6) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Receiving Facility' (MSH.6) usage is O. Field 'Receiving Facility' (MSH.6) cardinality is [0..1]. Found 1 time(s). Field 'Receiving Facility' (MSH.6) length (7) does not exceed the length defined in the message profile (227)."
     },
     {
         "type": "Component",
@@ -283,7 +283,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Namespace ID' (HD.1) value (RECVFAC) not checked: table 0300 (User defined tables) has no values in the profile."
+        "elementComments": "Component 'Namespace ID' (HD.1) usage is O. Component 'Namespace ID' (HD.1) length (7) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (HD.1) value has displayable characters only (IS). Component 'Namespace ID' (HD.1) value (RECVFAC) not checked: table 0300 has no codes in the profile."
     },
     {
         "type": "Component",
@@ -299,7 +299,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID' (HD.2) usage is C; absent."
     },
     {
         "type": "Component",
@@ -315,7 +315,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID Type' (HD.3) usage is C; absent."
     },
     {
         "type": "Field",
@@ -334,7 +334,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Date/Time Of Message' (MSH.7) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Date/Time Of Message' (MSH.7) usage is R. Field 'Date/Time Of Message' (MSH.7) cardinality is [1..1]. Found 1 time(s). Field 'Date/Time Of Message' (MSH.7) length (14) does not exceed the length defined in the message profile (26)."
     },
     {
         "type": "Component",
@@ -350,7 +350,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Time' (TS.1) usage is R. Component 'Time' (TS.1) length (14) does not exceed the length defined in the message profile (24). Component 'Time' (TS.1) value is a valid DTM."
     },
     {
         "type": "Component",
@@ -366,7 +366,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Degree of Precision' (TS.2) usage is B; absent."
     },
     {
         "type": "Field",
@@ -385,7 +385,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Security' (MSH.8) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Security' (MSH.8) usage is O; absent."
     },
     {
         "type": "Field",
@@ -404,7 +404,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Message Type' (MSH.9) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Message Type' (MSH.9) usage is R. Field 'Message Type' (MSH.9) cardinality is [1..1]. Found 1 time(s). Field 'Message Type' (MSH.9) length (15) does not exceed the length defined in the message profile (15)."
     },
     {
         "type": "Component",
@@ -420,7 +420,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Message Code' (MSG.1) value (ORU) exists in table 0076 (HL7 standard tables)."
+        "elementComments": "Component 'Message Code' (MSG.1) usage is R. Component 'Message Code' (MSG.1) length (3) does not exceed the length defined in the message profile (3). Component 'Message Code' (MSG.1) value has displayable characters only (ID). Component 'Message Code' (MSG.1) value (ORU) exists in table 0076 (HL7 table)."
     },
     {
         "type": "Component",
@@ -436,7 +436,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Trigger Event' (MSG.2) value (R01) exists in table 0003 (HL7 standard tables)."
+        "elementComments": "Component 'Trigger Event' (MSG.2) usage is R. Component 'Trigger Event' (MSG.2) length (3) does not exceed the length defined in the message profile (3). Component 'Trigger Event' (MSG.2) value has displayable characters only (ID). Component 'Trigger Event' (MSG.2) value (R01) exists in table 0003 (HL7 table)."
     },
     {
         "type": "Component",
@@ -452,7 +452,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Message Structure' (MSG.3) value (ORU_R01) exists in table 0354 (HL7 standard tables)."
+        "elementComments": "Component 'Message Structure' (MSG.3) usage is R. Component 'Message Structure' (MSG.3) length (7) does not exceed the length defined in the message profile (7). Component 'Message Structure' (MSG.3) value has displayable characters only (ID). Component 'Message Structure' (MSG.3) value (ORU_R01) exists in table 0354 (HL7 table)."
     },
     {
         "type": "Field",
@@ -471,7 +471,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Message Control ID' (MSH.10) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Message Control ID' (MSH.10) usage is R. Field 'Message Control ID' (MSH.10) cardinality is [1..1]. Found 1 time(s). Field 'Message Control ID' (MSH.10) length (7) does not exceed the length defined in the message profile (20). Field 'Message Control ID' (MSH.10) value has displayable characters only (ST)."
     },
     {
         "type": "Field",
@@ -490,7 +490,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Processing ID' (MSH.11) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Processing ID' (MSH.11) usage is R. Field 'Processing ID' (MSH.11) cardinality is [1..1]. Found 1 time(s). Field 'Processing ID' (MSH.11) length (1) does not exceed the length defined in the message profile (3)."
     },
     {
         "type": "Component",
@@ -506,7 +506,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Processing ID' (PT.1) value (P) exists in table 0103 (HL7 standard tables)."
+        "elementComments": "Component 'Processing ID' (PT.1) usage is O. Component 'Processing ID' (PT.1) length (1) does not exceed the length defined in the message profile (1). Component 'Processing ID' (PT.1) value has displayable characters only (ID). Component 'Processing ID' (PT.1) value (P) exists in table 0103 (HL7 table)."
     },
     {
         "type": "Component",
@@ -522,7 +522,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Processing Mode' (PT.2) usage is O; absent."
     },
     {
         "type": "Field",
@@ -541,7 +541,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Version ID' (MSH.12) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Version ID' (MSH.12) usage is R. Field 'Version ID' (MSH.12) cardinality is [1..1]. Found 1 time(s). Field 'Version ID' (MSH.12) length (3) does not exceed the length defined in the message profile (60)."
     },
     {
         "type": "Component",
@@ -557,7 +557,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Version ID' (VID.1) value (2.5) exists in table 0104 (HL7 standard tables)."
+        "elementComments": "Component 'Version ID' (VID.1) usage is O. Component 'Version ID' (VID.1) length (3) does not exceed the length defined in the message profile (5). Component 'Version ID' (VID.1) value has displayable characters only (ID). Component 'Version ID' (VID.1) value (2.5) exists in table 0104 (HL7 table)."
     },
     {
         "type": "Component",
@@ -573,7 +573,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Internationalization Code' (VID.2) usage is O; absent."
     },
     {
         "type": "Component",
@@ -589,7 +589,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'International Version ID' (VID.3) usage is O; absent."
     },
     {
         "type": "Field",
@@ -608,7 +608,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Sequence Number' (MSH.13) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Sequence Number' (MSH.13) usage is O; absent."
     },
     {
         "type": "Field",
@@ -627,7 +627,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Continuation Pointer' (MSH.14) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Continuation Pointer' (MSH.14) usage is O; absent."
     },
     {
         "type": "Field",
@@ -646,7 +646,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Accept Acknowledgment Type' (MSH.15) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Accept Acknowledgment Type' (MSH.15) usage is O; absent."
     },
     {
         "type": "Field",
@@ -665,7 +665,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Application Acknowledgment Type' (MSH.16) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Application Acknowledgment Type' (MSH.16) usage is O; absent."
     },
     {
         "type": "Field",
@@ -684,7 +684,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Country Code' (MSH.17) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Country Code' (MSH.17) usage is O; absent."
     },
     {
         "type": "Field",
@@ -703,7 +703,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Character Set' (MSH.18) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Character Set' (MSH.18) usage is O; absent."
     },
     {
         "type": "Field",
@@ -722,7 +722,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Principal Language Of Message' (MSH.19) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Principal Language Of Message' (MSH.19) usage is O; absent."
     },
     {
         "type": "Field",
@@ -741,7 +741,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Alternate Character Set Handling Scheme' (MSH.20) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Alternate Character Set Handling Scheme' (MSH.20) usage is O; absent."
     },
     {
         "type": "Field",
@@ -760,7 +760,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Message Profile Identifier' (MSH.21) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Message Profile Identifier' (MSH.21) usage is O; absent."
     },
     {
         "type": "Segment",
@@ -768,11 +768,11 @@
         "longName": "Software Segment",
         "usage": "O",
         "card": "[0..*]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'SFT' cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Segment 'SFT' usage is O; absent."
     },
     {
         "type": "Group",
@@ -780,35 +780,47 @@
         "longName": "--- PATIENT_RESULT begin",
         "usage": "R",
         "card": "[1..*]",
-        "elementExists": false,
-        "elementError": true,
-        "elementSeverity": "Error",
-        "elementReps": 0,
-        "elementComments": "Group 'PATIENT_RESULT' is required. Group 'PATIENT_RESULT' cardinality is [1..*]. Must have at least 1 repetition(s) (found 0)."
+        "elementExists": true,
+        "elementError": false,
+        "elementSeverity": null,
+        "elementReps": 1,
+        "elementComments": "Group 'PATIENT_RESULT' usage is R. Group 'PATIENT_RESULT' cardinality is [1..*]. Found 1 time(s)."
     },
     {
         "type": "Group",
         "name": "---",
-        "longName": "--- PATIENT_RESULT end",
-        "usage": "R",
-        "card": "[1..*]",
+        "longName": "--- PATIENT begin",
+        "usage": "O",
+        "card": "[0..1]",
         "elementExists": false,
-        "elementError": true,
-        "elementSeverity": "Error",
+        "elementError": false,
+        "elementSeverity": null,
+        "elementReps": 0,
+        "elementComments": "Group 'PATIENT' usage is O; absent."
+    },
+    {
+        "type": "Group",
+        "name": "---",
+        "longName": "--- PATIENT end",
+        "usage": "",
+        "card": "",
+        "elementExists": false,
+        "elementError": false,
+        "elementSeverity": null,
         "elementReps": "",
         "elementComments": ""
     },
     {
-        "type": "Segment",
-        "name": "DSC",
-        "longName": "Continuation Pointer",
-        "usage": "O",
-        "card": "[0..1]",
+        "type": "Group",
+        "name": "---",
+        "longName": "--- ORDER_OBSERVATION begin",
+        "usage": "R",
+        "card": "[1..*]",
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementReps": 0,
-        "elementComments": "Segment 'DSC' cardinality is [0..1]. Found 0 time(s)."
+        "elementReps": 1,
+        "elementComments": "Group 'ORDER_OBSERVATION' usage is R. Group 'ORDER_OBSERVATION' cardinality is [1..*]. Found 1 time(s)."
     },
     {
         "type": "Segment",
@@ -817,14 +829,14 @@
         "usage": "O",
         "card": "[0..1]",
         "elementExists": true,
-        "elementError": true,
-        "elementSeverity": "Error",
+        "elementError": false,
+        "elementSeverity": null,
         "elementReps": 1,
-        "elementComments": "Segment 'ORC' is defined in the message profile, but error in position (sequence) within the hierarchy of the message structure."
+        "elementComments": "Segment 'ORC' usage is O. Segment 'ORC' cardinality is [0..1]. Found 1 time(s)."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-1",
+        "location": "ORC-1",
         "name": "ORC.1",
         "longName": "Order Control",
         "usage": "R",
@@ -839,11 +851,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Order Control' (ORC.1) cardinality is [1..1]. Found 1 time(s). Field 'Order Control' (ORC.1) value (RE) exists in table 0119 (HL7 standard tables)."
+        "elementComments": "Field 'Order Control' (ORC.1) usage is R. Field 'Order Control' (ORC.1) cardinality is [1..1]. Found 1 time(s). Field 'Order Control' (ORC.1) length (2) does not exceed the length defined in the message profile (2). Field 'Order Control' (ORC.1) value has displayable characters only (ID). Field 'Order Control' (ORC.1) value (RE) exists in table 0119 (HL7 table)."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-2",
+        "location": "ORC-2",
         "name": "ORC.2",
         "longName": "Placer Order Number",
         "usage": "C",
@@ -858,11 +870,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Placer Order Number' (ORC.2) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Placer Order Number' (ORC.2) usage is C: the condition is not evaluated. Field 'Placer Order Number' (ORC.2) cardinality is [0..1]. Found 1 time(s). Field 'Placer Order Number' (ORC.2) length (15) does not exceed the length defined in the message profile (22)."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-2.1",
+        "location": "ORC-2.1",
         "name": "EI.1",
         "longName": "Entity Identifier",
         "usage": "O",
@@ -874,11 +886,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Entity Identifier' (EI.1) usage is O. Component 'Entity Identifier' (EI.1) length (7) does not exceed the length defined in the message profile (199). Component 'Entity Identifier' (EI.1) value has displayable characters only (ST)."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-2.2",
+        "location": "ORC-2.2",
         "name": "EI.2",
         "longName": "Namespace ID",
         "usage": "O",
@@ -890,11 +902,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Namespace ID' (EI.2) value (SENDAPP) not checked: table 0363 (User defined tables) has no values in the profile."
+        "elementComments": "Component 'Namespace ID' (EI.2) usage is O. Component 'Namespace ID' (EI.2) length (7) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (EI.2) value has displayable characters only (IS). Component 'Namespace ID' (EI.2) value (SENDAPP) not checked: table 0363 has no codes in the profile."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-2.3",
+        "location": "ORC-2.3",
         "name": "EI.3",
         "longName": "Universal ID",
         "usage": "C",
@@ -906,11 +918,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID' (EI.3) usage is C; absent."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-2.4",
+        "location": "ORC-2.4",
         "name": "EI.4",
         "longName": "Universal ID Type",
         "usage": "C",
@@ -922,11 +934,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID Type' (EI.4) usage is C; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-3",
+        "location": "ORC-3",
         "name": "ORC.3",
         "longName": "Filler Order Number",
         "usage": "C",
@@ -941,11 +953,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Filler Order Number' (ORC.3) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Filler Order Number' (ORC.3) usage is C; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-4",
+        "location": "ORC-4",
         "name": "ORC.4",
         "longName": "Placer Group Number",
         "usage": "O",
@@ -960,11 +972,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Placer Group Number' (ORC.4) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Placer Group Number' (ORC.4) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-5",
+        "location": "ORC-5",
         "name": "ORC.5",
         "longName": "Order Status",
         "usage": "O",
@@ -979,11 +991,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Order Status' (ORC.5) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Order Status' (ORC.5) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-6",
+        "location": "ORC-6",
         "name": "ORC.6",
         "longName": "Response Flag",
         "usage": "O",
@@ -998,11 +1010,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Response Flag' (ORC.6) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Response Flag' (ORC.6) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-7",
+        "location": "ORC-7",
         "name": "ORC.7",
         "longName": "Quantity/Timing",
         "usage": "B",
@@ -1017,11 +1029,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Quantity/Timing' (ORC.7) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Quantity/Timing' (ORC.7) usage is B; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-8",
+        "location": "ORC-8",
         "name": "ORC.8",
         "longName": "Parent",
         "usage": "O",
@@ -1036,11 +1048,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Parent' (ORC.8) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Parent' (ORC.8) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-9",
+        "location": "ORC-9",
         "name": "ORC.9",
         "longName": "Date/Time of Transaction",
         "usage": "O",
@@ -1055,11 +1067,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Date/Time of Transaction' (ORC.9) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Date/Time of Transaction' (ORC.9) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-10",
+        "location": "ORC-10",
         "name": "ORC.10",
         "longName": "Entered By",
         "usage": "O",
@@ -1074,11 +1086,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Entered By' (ORC.10) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Entered By' (ORC.10) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-11",
+        "location": "ORC-11",
         "name": "ORC.11",
         "longName": "Verified By",
         "usage": "O",
@@ -1093,11 +1105,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Verified By' (ORC.11) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Verified By' (ORC.11) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-12",
+        "location": "ORC-12",
         "name": "ORC.12",
         "longName": "Ordering Provider",
         "usage": "O",
@@ -1112,11 +1124,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Ordering Provider' (ORC.12) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Ordering Provider' (ORC.12) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-13",
+        "location": "ORC-13",
         "name": "ORC.13",
         "longName": "Enterer's Location",
         "usage": "O",
@@ -1131,11 +1143,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Enterer's Location' (ORC.13) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Enterer's Location' (ORC.13) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-14",
+        "location": "ORC-14",
         "name": "ORC.14",
         "longName": "Call Back Phone Number",
         "usage": "O",
@@ -1150,11 +1162,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Call Back Phone Number' (ORC.14) cardinality is [0..2]. Found 0 time(s)."
+        "elementComments": "Field 'Call Back Phone Number' (ORC.14) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-15",
+        "location": "ORC-15",
         "name": "ORC.15",
         "longName": "Order Effective Date/Time",
         "usage": "O",
@@ -1169,11 +1181,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Order Effective Date/Time' (ORC.15) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Order Effective Date/Time' (ORC.15) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-16",
+        "location": "ORC-16",
         "name": "ORC.16",
         "longName": "Order Control Code Reason",
         "usage": "O",
@@ -1188,11 +1200,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Order Control Code Reason' (ORC.16) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Order Control Code Reason' (ORC.16) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-17",
+        "location": "ORC-17",
         "name": "ORC.17",
         "longName": "Entering Organization",
         "usage": "O",
@@ -1207,11 +1219,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Entering Organization' (ORC.17) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Entering Organization' (ORC.17) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-18",
+        "location": "ORC-18",
         "name": "ORC.18",
         "longName": "Entering Device",
         "usage": "O",
@@ -1226,11 +1238,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Entering Device' (ORC.18) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Entering Device' (ORC.18) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-19",
+        "location": "ORC-19",
         "name": "ORC.19",
         "longName": "Action By",
         "usage": "O",
@@ -1245,11 +1257,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Action By' (ORC.19) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Action By' (ORC.19) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-20",
+        "location": "ORC-20",
         "name": "ORC.20",
         "longName": "Advanced Beneficiary Notice Code",
         "usage": "O",
@@ -1264,11 +1276,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Advanced Beneficiary Notice Code' (ORC.20) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Advanced Beneficiary Notice Code' (ORC.20) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-21",
+        "location": "ORC-21",
         "name": "ORC.21",
         "longName": "Ordering Facility Name",
         "usage": "O",
@@ -1283,11 +1295,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Ordering Facility Name' (ORC.21) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Ordering Facility Name' (ORC.21) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-22",
+        "location": "ORC-22",
         "name": "ORC.22",
         "longName": "Ordering Facility Address",
         "usage": "O",
@@ -1302,11 +1314,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Ordering Facility Address' (ORC.22) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Ordering Facility Address' (ORC.22) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-23",
+        "location": "ORC-23",
         "name": "ORC.23",
         "longName": "Ordering Facility Phone Number",
         "usage": "O",
@@ -1321,11 +1333,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Ordering Facility Phone Number' (ORC.23) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Ordering Facility Phone Number' (ORC.23) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-24",
+        "location": "ORC-24",
         "name": "ORC.24",
         "longName": "Ordering Provider Address",
         "usage": "O",
@@ -1340,11 +1352,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Ordering Provider Address' (ORC.24) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Ordering Provider Address' (ORC.24) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-25",
+        "location": "ORC-25",
         "name": "ORC.25",
         "longName": "Order Status Modifier",
         "usage": "O",
@@ -1359,11 +1371,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Order Status Modifier' (ORC.25) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Order Status Modifier' (ORC.25) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-26",
+        "location": "ORC-26",
         "name": "ORC.26",
         "longName": "Advanced Beneficiary Notice Override Reason",
         "usage": "C",
@@ -1378,11 +1390,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Advanced Beneficiary Notice Override Reason' (ORC.26) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Advanced Beneficiary Notice Override Reason' (ORC.26) usage is C; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-27",
+        "location": "ORC-27",
         "name": "ORC.27",
         "longName": "Filler's Expected Availability Date/Time",
         "usage": "O",
@@ -1397,11 +1409,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Filler's Expected Availability Date/Time' (ORC.27) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Filler's Expected Availability Date/Time' (ORC.27) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-28",
+        "location": "ORC-28",
         "name": "ORC.28",
         "longName": "Confidentiality Code",
         "usage": "O",
@@ -1416,11 +1428,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Confidentiality Code' (ORC.28) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Confidentiality Code' (ORC.28) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-29",
+        "location": "ORC-29",
         "name": "ORC.29",
         "longName": "Order Type",
         "usage": "O",
@@ -1435,11 +1447,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Order Type' (ORC.29) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Order Type' (ORC.29) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-30",
+        "location": "ORC-30",
         "name": "ORC.30",
         "longName": "Enterer Authorization Mode",
         "usage": "O",
@@ -1454,7 +1466,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Enterer Authorization Mode' (ORC.30) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Enterer Authorization Mode' (ORC.30) usage is O; absent."
     },
     {
         "type": "Segment",
@@ -1463,14 +1475,14 @@
         "usage": "R",
         "card": "[1..1]",
         "elementExists": true,
-        "elementError": true,
-        "elementSeverity": "Error",
+        "elementError": false,
+        "elementSeverity": null,
         "elementReps": 1,
-        "elementComments": "Segment 'OBR' is defined in the message profile, but error in position (sequence) within the hierarchy of the message structure."
+        "elementComments": "Segment 'OBR' usage is R. Segment 'OBR' cardinality is [1..1]. Found 1 time(s)."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-1",
+        "location": "OBR-1",
         "name": "OBR.1",
         "longName": "Set ID - OBR",
         "usage": "O",
@@ -1485,11 +1497,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Set ID - OBR' (OBR.1) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Set ID - OBR' (OBR.1) usage is O. Field 'Set ID - OBR' (OBR.1) cardinality is [0..1]. Found 1 time(s). Field 'Set ID - OBR' (OBR.1) length (1) does not exceed the length defined in the message profile (4). Field 'Set ID - OBR' (OBR.1) value is a valid SI."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-2",
+        "location": "OBR-2",
         "name": "OBR.2",
         "longName": "Placer Order Number",
         "usage": "C",
@@ -1504,11 +1516,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Placer Order Number' (OBR.2) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Placer Order Number' (OBR.2) usage is C: the condition is not evaluated. Field 'Placer Order Number' (OBR.2) cardinality is [0..1]. Found 1 time(s). Field 'Placer Order Number' (OBR.2) length (15) does not exceed the length defined in the message profile (22)."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-2.1",
+        "location": "OBR-2.1",
         "name": "EI.1",
         "longName": "Entity Identifier",
         "usage": "O",
@@ -1520,11 +1532,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Entity Identifier' (EI.1) usage is O. Component 'Entity Identifier' (EI.1) length (7) does not exceed the length defined in the message profile (199). Component 'Entity Identifier' (EI.1) value has displayable characters only (ST)."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-2.2",
+        "location": "OBR-2.2",
         "name": "EI.2",
         "longName": "Namespace ID",
         "usage": "O",
@@ -1536,11 +1548,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Namespace ID' (EI.2) value (SENDAPP) not checked: table 0363 (User defined tables) has no values in the profile."
+        "elementComments": "Component 'Namespace ID' (EI.2) usage is O. Component 'Namespace ID' (EI.2) length (7) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (EI.2) value has displayable characters only (IS). Component 'Namespace ID' (EI.2) value (SENDAPP) not checked: table 0363 has no codes in the profile."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-2.3",
+        "location": "OBR-2.3",
         "name": "EI.3",
         "longName": "Universal ID",
         "usage": "C",
@@ -1552,11 +1564,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID' (EI.3) usage is C; absent."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-2.4",
+        "location": "OBR-2.4",
         "name": "EI.4",
         "longName": "Universal ID Type",
         "usage": "C",
@@ -1568,11 +1580,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID Type' (EI.4) usage is C; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-3",
+        "location": "OBR-3",
         "name": "OBR.3",
         "longName": "Filler Order Number",
         "usage": "C",
@@ -1587,11 +1599,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Filler Order Number' (OBR.3) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Filler Order Number' (OBR.3) usage is C; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-4",
+        "location": "OBR-4",
         "name": "OBR.4",
         "longName": "Universal Service Identifier",
         "usage": "R",
@@ -1606,11 +1618,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Universal Service Identifier' (OBR.4) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Universal Service Identifier' (OBR.4) usage is R. Field 'Universal Service Identifier' (OBR.4) cardinality is [1..1]. Found 1 time(s). Field 'Universal Service Identifier' (OBR.4) length (13) does not exceed the length defined in the message profile (250)."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-4.1",
+        "location": "OBR-4.1",
         "name": "CE.1",
         "longName": "Identifier",
         "usage": "O",
@@ -1622,11 +1634,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Identifier' (CE.1) usage is O. Component 'Identifier' (CE.1) length (3) does not exceed the length defined in the message profile (20). Component 'Identifier' (CE.1) value has displayable characters only (ST). Component 'Identifier' (CE.1) value (GLU) not checked: coding system 'L' is not a table of the profile."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-4.2",
+        "location": "OBR-4.2",
         "name": "CE.2",
         "longName": "Text",
         "usage": "O",
@@ -1638,11 +1650,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Text' (CE.2) usage is O. Component 'Text' (CE.2) length (7) does not exceed the length defined in the message profile (199). Component 'Text' (CE.2) value has displayable characters only (ST)."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-4.3",
+        "location": "OBR-4.3",
         "name": "CE.3",
         "longName": "Name of Coding System",
         "usage": "O",
@@ -1654,11 +1666,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Name of Coding System' (CE.3) value (L) exists in table 0396 (HL7 standard tables)."
+        "elementComments": "Component 'Name of Coding System' (CE.3) usage is O. Component 'Name of Coding System' (CE.3) length (1) does not exceed the length defined in the message profile (20). Component 'Name of Coding System' (CE.3) value has displayable characters only (ID). Component 'Name of Coding System' (CE.3) value (L) exists in table 0396 (HL7 table)."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-4.4",
+        "location": "OBR-4.4",
         "name": "CE.4",
         "longName": "Alternate Identifier",
         "usage": "O",
@@ -1670,11 +1682,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Alternate Identifier' (CE.4) usage is O; absent."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-4.5",
+        "location": "OBR-4.5",
         "name": "CE.5",
         "longName": "Alternate Text",
         "usage": "O",
@@ -1686,11 +1698,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Alternate Text' (CE.5) usage is O; absent."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-4.6",
+        "location": "OBR-4.6",
         "name": "CE.6",
         "longName": "Name of Alternate Coding System",
         "usage": "O",
@@ -1702,11 +1714,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Name of Alternate Coding System' (CE.6) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-5",
+        "location": "OBR-5",
         "name": "OBR.5",
         "longName": "Priority - OBR",
         "usage": "B",
@@ -1721,11 +1733,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Priority - OBR' (OBR.5) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Priority - OBR' (OBR.5) usage is B; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-6",
+        "location": "OBR-6",
         "name": "OBR.6",
         "longName": "Requested Date/Time",
         "usage": "B",
@@ -1740,11 +1752,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Requested Date/Time' (OBR.6) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Requested Date/Time' (OBR.6) usage is B; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-7",
+        "location": "OBR-7",
         "name": "OBR.7",
         "longName": "Observation Date/Time",
         "usage": "C",
@@ -1759,11 +1771,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Observation Date/Time' (OBR.7) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Observation Date/Time' (OBR.7) usage is C; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-8",
+        "location": "OBR-8",
         "name": "OBR.8",
         "longName": "Observation End Date/Time",
         "usage": "O",
@@ -1778,11 +1790,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Observation End Date/Time' (OBR.8) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Observation End Date/Time' (OBR.8) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-9",
+        "location": "OBR-9",
         "name": "OBR.9",
         "longName": "Collection Volume",
         "usage": "O",
@@ -1797,11 +1809,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Collection Volume' (OBR.9) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Collection Volume' (OBR.9) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-10",
+        "location": "OBR-10",
         "name": "OBR.10",
         "longName": "Collector Identifier",
         "usage": "O",
@@ -1816,11 +1828,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Collector Identifier' (OBR.10) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Collector Identifier' (OBR.10) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-11",
+        "location": "OBR-11",
         "name": "OBR.11",
         "longName": "Specimen Action Code",
         "usage": "O",
@@ -1835,11 +1847,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Specimen Action Code' (OBR.11) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Specimen Action Code' (OBR.11) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-12",
+        "location": "OBR-12",
         "name": "OBR.12",
         "longName": "Danger Code",
         "usage": "O",
@@ -1854,11 +1866,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Danger Code' (OBR.12) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Danger Code' (OBR.12) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-13",
+        "location": "OBR-13",
         "name": "OBR.13",
         "longName": "Relevant Clinical Information",
         "usage": "O",
@@ -1873,11 +1885,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Relevant Clinical Information' (OBR.13) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Relevant Clinical Information' (OBR.13) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-14",
+        "location": "OBR-14",
         "name": "OBR.14",
         "longName": "Specimen Received Date/Time",
         "usage": "B",
@@ -1892,11 +1904,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Specimen Received Date/Time' (OBR.14) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Specimen Received Date/Time' (OBR.14) usage is B; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-15",
+        "location": "OBR-15",
         "name": "OBR.15",
         "longName": "Specimen Source",
         "usage": "B",
@@ -1911,11 +1923,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Specimen Source' (OBR.15) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Specimen Source' (OBR.15) usage is B; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-16",
+        "location": "OBR-16",
         "name": "OBR.16",
         "longName": "Ordering Provider",
         "usage": "O",
@@ -1930,11 +1942,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Ordering Provider' (OBR.16) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Ordering Provider' (OBR.16) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-17",
+        "location": "OBR-17",
         "name": "OBR.17",
         "longName": "Order Callback Phone Number",
         "usage": "O",
@@ -1949,11 +1961,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Order Callback Phone Number' (OBR.17) cardinality is [0..2]. Found 0 time(s)."
+        "elementComments": "Field 'Order Callback Phone Number' (OBR.17) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-18",
+        "location": "OBR-18",
         "name": "OBR.18",
         "longName": "Placer Field 1",
         "usage": "O",
@@ -1968,11 +1980,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Placer Field 1' (OBR.18) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Placer Field 1' (OBR.18) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-19",
+        "location": "OBR-19",
         "name": "OBR.19",
         "longName": "Placer Field 2",
         "usage": "O",
@@ -1987,11 +1999,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Placer Field 2' (OBR.19) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Placer Field 2' (OBR.19) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-20",
+        "location": "OBR-20",
         "name": "OBR.20",
         "longName": "Filler Field 1",
         "usage": "O",
@@ -2006,11 +2018,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Filler Field 1' (OBR.20) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Filler Field 1' (OBR.20) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-21",
+        "location": "OBR-21",
         "name": "OBR.21",
         "longName": "Filler Field 2",
         "usage": "O",
@@ -2025,11 +2037,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Filler Field 2' (OBR.21) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Filler Field 2' (OBR.21) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-22",
+        "location": "OBR-22",
         "name": "OBR.22",
         "longName": "Results Rpt/Status Chng - Date/Time",
         "usage": "C",
@@ -2044,11 +2056,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Results Rpt/Status Chng - Date/Time' (OBR.22) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Results Rpt/Status Chng - Date/Time' (OBR.22) usage is C; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-23",
+        "location": "OBR-23",
         "name": "OBR.23",
         "longName": "Charge to Practice",
         "usage": "O",
@@ -2063,11 +2075,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Charge to Practice' (OBR.23) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Charge to Practice' (OBR.23) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-24",
+        "location": "OBR-24",
         "name": "OBR.24",
         "longName": "Diagnostic Serv Sect ID",
         "usage": "O",
@@ -2082,11 +2094,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Diagnostic Serv Sect ID' (OBR.24) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Diagnostic Serv Sect ID' (OBR.24) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-25",
+        "location": "OBR-25",
         "name": "OBR.25",
         "longName": "Result Status",
         "usage": "C",
@@ -2101,11 +2113,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Result Status' (OBR.25) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Result Status' (OBR.25) usage is C; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-26",
+        "location": "OBR-26",
         "name": "OBR.26",
         "longName": "Parent Result",
         "usage": "O",
@@ -2120,11 +2132,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Parent Result' (OBR.26) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Parent Result' (OBR.26) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-27",
+        "location": "OBR-27",
         "name": "OBR.27",
         "longName": "Quantity/Timing",
         "usage": "B",
@@ -2139,11 +2151,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Quantity/Timing' (OBR.27) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Quantity/Timing' (OBR.27) usage is B; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-28",
+        "location": "OBR-28",
         "name": "OBR.28",
         "longName": "Result Copies To",
         "usage": "O",
@@ -2158,11 +2170,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Result Copies To' (OBR.28) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Result Copies To' (OBR.28) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-29",
+        "location": "OBR-29",
         "name": "OBR.29",
         "longName": "Parent",
         "usage": "O",
@@ -2177,11 +2189,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Parent' (OBR.29) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Parent' (OBR.29) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-30",
+        "location": "OBR-30",
         "name": "OBR.30",
         "longName": "Transportation Mode",
         "usage": "O",
@@ -2196,11 +2208,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Transportation Mode' (OBR.30) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Transportation Mode' (OBR.30) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-31",
+        "location": "OBR-31",
         "name": "OBR.31",
         "longName": "Reason for Study",
         "usage": "O",
@@ -2215,11 +2227,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Reason for Study' (OBR.31) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Reason for Study' (OBR.31) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-32",
+        "location": "OBR-32",
         "name": "OBR.32",
         "longName": "Principal Result Interpreter",
         "usage": "O",
@@ -2234,11 +2246,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Principal Result Interpreter' (OBR.32) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Principal Result Interpreter' (OBR.32) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-33",
+        "location": "OBR-33",
         "name": "OBR.33",
         "longName": "Assistant Result Interpreter",
         "usage": "O",
@@ -2253,11 +2265,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Assistant Result Interpreter' (OBR.33) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Assistant Result Interpreter' (OBR.33) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-34",
+        "location": "OBR-34",
         "name": "OBR.34",
         "longName": "Technician",
         "usage": "O",
@@ -2272,11 +2284,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Technician' (OBR.34) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Technician' (OBR.34) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-35",
+        "location": "OBR-35",
         "name": "OBR.35",
         "longName": "Transcriptionist",
         "usage": "O",
@@ -2291,11 +2303,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Transcriptionist' (OBR.35) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Transcriptionist' (OBR.35) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-36",
+        "location": "OBR-36",
         "name": "OBR.36",
         "longName": "Scheduled Date/Time",
         "usage": "O",
@@ -2310,11 +2322,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Scheduled Date/Time' (OBR.36) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Scheduled Date/Time' (OBR.36) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-37",
+        "location": "OBR-37",
         "name": "OBR.37",
         "longName": "Number of Sample Containers",
         "usage": "O",
@@ -2329,11 +2341,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Number of Sample Containers' (OBR.37) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Number of Sample Containers' (OBR.37) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-38",
+        "location": "OBR-38",
         "name": "OBR.38",
         "longName": "Transport Logistics of Collected Sample",
         "usage": "O",
@@ -2348,11 +2360,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Transport Logistics of Collected Sample' (OBR.38) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Transport Logistics of Collected Sample' (OBR.38) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-39",
+        "location": "OBR-39",
         "name": "OBR.39",
         "longName": "Collector's Comment",
         "usage": "O",
@@ -2367,11 +2379,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Collector's Comment' (OBR.39) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Collector's Comment' (OBR.39) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-40",
+        "location": "OBR-40",
         "name": "OBR.40",
         "longName": "Transport Arrangement Responsibility",
         "usage": "O",
@@ -2386,11 +2398,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Transport Arrangement Responsibility' (OBR.40) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Transport Arrangement Responsibility' (OBR.40) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-41",
+        "location": "OBR-41",
         "name": "OBR.41",
         "longName": "Transport Arranged",
         "usage": "O",
@@ -2405,11 +2417,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Transport Arranged' (OBR.41) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Transport Arranged' (OBR.41) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-42",
+        "location": "OBR-42",
         "name": "OBR.42",
         "longName": "Escort Required",
         "usage": "O",
@@ -2424,11 +2436,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Escort Required' (OBR.42) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Escort Required' (OBR.42) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-43",
+        "location": "OBR-43",
         "name": "OBR.43",
         "longName": "Planned Patient Transport Comment",
         "usage": "O",
@@ -2443,11 +2455,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Planned Patient Transport Comment' (OBR.43) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Planned Patient Transport Comment' (OBR.43) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-44",
+        "location": "OBR-44",
         "name": "OBR.44",
         "longName": "Procedure Code",
         "usage": "O",
@@ -2462,11 +2474,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Procedure Code' (OBR.44) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Procedure Code' (OBR.44) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-45",
+        "location": "OBR-45",
         "name": "OBR.45",
         "longName": "Procedure Code Modifier",
         "usage": "O",
@@ -2481,11 +2493,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Procedure Code Modifier' (OBR.45) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Procedure Code Modifier' (OBR.45) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-46",
+        "location": "OBR-46",
         "name": "OBR.46",
         "longName": "Placer Supplemental Service Information",
         "usage": "O",
@@ -2500,11 +2512,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Placer Supplemental Service Information' (OBR.46) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Placer Supplemental Service Information' (OBR.46) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-47",
+        "location": "OBR-47",
         "name": "OBR.47",
         "longName": "Filler Supplemental Service Information",
         "usage": "O",
@@ -2519,11 +2531,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Filler Supplemental Service Information' (OBR.47) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Filler Supplemental Service Information' (OBR.47) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-48",
+        "location": "OBR-48",
         "name": "OBR.48",
         "longName": "Medically Necessary Duplicate Procedure Reason.",
         "usage": "C",
@@ -2538,11 +2550,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Medically Necessary Duplicate Procedure Reason.' (OBR.48) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Medically Necessary Duplicate Procedure Reason.' (OBR.48) usage is C; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-49",
+        "location": "OBR-49",
         "name": "OBR.49",
         "longName": "Result Handling",
         "usage": "O",
@@ -2557,7 +2569,67 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Result Handling' (OBR.49) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Result Handling' (OBR.49) usage is O; absent."
+    },
+    {
+        "type": "Segment",
+        "name": "NTE",
+        "longName": "Notes and Comments",
+        "usage": "O",
+        "card": "[0..*]",
+        "elementExists": false,
+        "elementError": false,
+        "elementSeverity": null,
+        "elementReps": 0,
+        "elementComments": "Segment 'NTE' usage is O; absent."
+    },
+    {
+        "type": "Group",
+        "name": "---",
+        "longName": "--- TIMING_QTY begin",
+        "usage": "O",
+        "card": "[0..*]",
+        "elementExists": false,
+        "elementError": false,
+        "elementSeverity": null,
+        "elementReps": 0,
+        "elementComments": "Group 'TIMING_QTY' usage is O; absent."
+    },
+    {
+        "type": "Group",
+        "name": "---",
+        "longName": "--- TIMING_QTY end",
+        "usage": "",
+        "card": "",
+        "elementExists": false,
+        "elementError": false,
+        "elementSeverity": null,
+        "elementReps": "",
+        "elementComments": ""
+    },
+    {
+        "type": "Segment",
+        "name": "CTD",
+        "longName": "Contact Data",
+        "usage": "O",
+        "card": "[0..1]",
+        "elementExists": false,
+        "elementError": false,
+        "elementSeverity": null,
+        "elementReps": 0,
+        "elementComments": "Segment 'CTD' usage is O; absent."
+    },
+    {
+        "type": "Group",
+        "name": "---",
+        "longName": "--- OBSERVATION begin",
+        "usage": "O",
+        "card": "[0..*]",
+        "elementExists": true,
+        "elementError": false,
+        "elementSeverity": null,
+        "elementReps": 1,
+        "elementComments": "Group 'OBSERVATION' usage is O. Group 'OBSERVATION' cardinality is [0..*]. Found 1 time(s)."
     },
     {
         "type": "Segment",
@@ -2566,14 +2638,14 @@
         "usage": "R",
         "card": "[1..1]",
         "elementExists": true,
-        "elementError": true,
-        "elementSeverity": "Error",
+        "elementError": false,
+        "elementSeverity": null,
         "elementReps": 1,
-        "elementComments": "Segment 'OBX' is defined in the message profile, but error in position (sequence) within the hierarchy of the message structure."
+        "elementComments": "Segment 'OBX' usage is R. Segment 'OBX' cardinality is [1..1]. Found 1 time(s)."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-1",
+        "location": "OBX-1",
         "name": "OBX.1",
         "longName": "Set ID - OBX",
         "usage": "O",
@@ -2588,17 +2660,17 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Set ID - OBX' (OBX.1) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Set ID - OBX' (OBX.1) usage is O. Field 'Set ID - OBX' (OBX.1) cardinality is [0..1]. Found 1 time(s). Field 'Set ID - OBX' (OBX.1) length (1) does not exceed the length defined in the message profile (4). Field 'Set ID - OBX' (OBX.1) value is a valid SI."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-2",
+        "location": "OBX-2",
         "name": "OBX.2",
         "longName": "Value Type",
         "usage": "C",
         "card": "[0..1]",
         "datatype": "ID",
-        "length": "2",
+        "length": "3",
         "itemNo": "00570",
         "table": "0125",
         "reference": "7.4.2.2",
@@ -2607,11 +2679,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Value Type' (OBX.2) cardinality is [0..1]. Found 1 time(s). Field 'Value Type' (OBX.2) value (NM) exists in table 0125 (HL7 standard tables)."
+        "elementComments": "Field 'Value Type' (OBX.2) usage is C: the condition is not evaluated. Field 'Value Type' (OBX.2) cardinality is [0..1]. Found 1 time(s). Field 'Value Type' (OBX.2) length (2) does not exceed the length defined in the message profile (3). Field 'Value Type' (OBX.2) value has displayable characters only (ID). Field 'Value Type' (OBX.2) value (NM) exists in table 0125 (HL7 table)."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-3",
+        "location": "OBX-3",
         "name": "OBX.3",
         "longName": "Observation Identifier",
         "usage": "R",
@@ -2626,11 +2698,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Observation Identifier' (OBX.3) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Observation Identifier' (OBX.3) usage is R. Field 'Observation Identifier' (OBX.3) cardinality is [1..1]. Found 1 time(s). Field 'Observation Identifier' (OBX.3) length (13) does not exceed the length defined in the message profile (250)."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-3.1",
+        "location": "OBX-3.1",
         "name": "CE.1",
         "longName": "Identifier",
         "usage": "O",
@@ -2642,11 +2714,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Identifier' (CE.1) usage is O. Component 'Identifier' (CE.1) length (3) does not exceed the length defined in the message profile (20). Component 'Identifier' (CE.1) value has displayable characters only (ST). Component 'Identifier' (CE.1) value (GLU) not checked: coding system 'L' is not a table of the profile."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-3.2",
+        "location": "OBX-3.2",
         "name": "CE.2",
         "longName": "Text",
         "usage": "O",
@@ -2658,11 +2730,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Text' (CE.2) usage is O. Component 'Text' (CE.2) length (7) does not exceed the length defined in the message profile (199). Component 'Text' (CE.2) value has displayable characters only (ST)."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-3.3",
+        "location": "OBX-3.3",
         "name": "CE.3",
         "longName": "Name of Coding System",
         "usage": "O",
@@ -2674,11 +2746,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Name of Coding System' (CE.3) value (L) exists in table 0396 (HL7 standard tables)."
+        "elementComments": "Component 'Name of Coding System' (CE.3) usage is O. Component 'Name of Coding System' (CE.3) length (1) does not exceed the length defined in the message profile (20). Component 'Name of Coding System' (CE.3) value has displayable characters only (ID). Component 'Name of Coding System' (CE.3) value (L) exists in table 0396 (HL7 table)."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-3.4",
+        "location": "OBX-3.4",
         "name": "CE.4",
         "longName": "Alternate Identifier",
         "usage": "O",
@@ -2690,11 +2762,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Alternate Identifier' (CE.4) usage is O; absent."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-3.5",
+        "location": "OBX-3.5",
         "name": "CE.5",
         "longName": "Alternate Text",
         "usage": "O",
@@ -2706,11 +2778,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Alternate Text' (CE.5) usage is O; absent."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-3.6",
+        "location": "OBX-3.6",
         "name": "CE.6",
         "longName": "Name of Alternate Coding System",
         "usage": "O",
@@ -2722,11 +2794,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Name of Alternate Coding System' (CE.6) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-4",
+        "location": "OBX-4",
         "name": "OBX.4",
         "longName": "Observation Sub-ID",
         "usage": "C",
@@ -2741,11 +2813,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Observation Sub-ID' (OBX.4) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Observation Sub-ID' (OBX.4) usage is C; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-5",
+        "location": "OBX-5",
         "name": "OBX.5",
         "longName": "Observation Value",
         "usage": "C",
@@ -2760,11 +2832,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Observation Value' (OBX.5) cardinality is [0..*]. Found 1 time(s)."
+        "elementComments": "Field 'Observation Value' (OBX.5) usage is C: the condition is not evaluated. Field 'Observation Value' (OBX.5) cardinality is [0..*]. Found 1 time(s). Field 'Observation Value' (OBX.5) data type is NM, given by OBX-2. Field 'Observation Value' (OBX.5) length (3) does not exceed the length defined in the message profile (99999). Field 'Observation Value' (OBX.5) value is a valid NM."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-6",
+        "location": "OBX-6",
         "name": "OBX.6",
         "longName": "Units",
         "usage": "O",
@@ -2779,11 +2851,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Units' (OBX.6) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Units' (OBX.6) usage is O. Field 'Units' (OBX.6) cardinality is [0..1]. Found 1 time(s). Field 'Units' (OBX.6) length (6) does not exceed the length defined in the message profile (250)."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-6.1",
+        "location": "OBX-6.1",
         "name": "CE.1",
         "longName": "Identifier",
         "usage": "O",
@@ -2795,11 +2867,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Identifier' (CE.1) usage is O. Component 'Identifier' (CE.1) length (6) does not exceed the length defined in the message profile (20). Component 'Identifier' (CE.1) value has displayable characters only (ST)."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-6.2",
+        "location": "OBX-6.2",
         "name": "CE.2",
         "longName": "Text",
         "usage": "O",
@@ -2811,11 +2883,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Text' (CE.2) usage is O; absent."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-6.3",
+        "location": "OBX-6.3",
         "name": "CE.3",
         "longName": "Name of Coding System",
         "usage": "O",
@@ -2827,11 +2899,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Name of Coding System' (CE.3) usage is O; absent."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-6.4",
+        "location": "OBX-6.4",
         "name": "CE.4",
         "longName": "Alternate Identifier",
         "usage": "O",
@@ -2843,11 +2915,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Alternate Identifier' (CE.4) usage is O; absent."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-6.5",
+        "location": "OBX-6.5",
         "name": "CE.5",
         "longName": "Alternate Text",
         "usage": "O",
@@ -2859,11 +2931,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Alternate Text' (CE.5) usage is O; absent."
     },
     {
         "type": "Component",
-        "location": "ORU_R01-6.6",
+        "location": "OBX-6.6",
         "name": "CE.6",
         "longName": "Name of Alternate Coding System",
         "usage": "O",
@@ -2875,11 +2947,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Name of Alternate Coding System' (CE.6) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-7",
+        "location": "OBX-7",
         "name": "OBX.7",
         "longName": "References Range",
         "usage": "O",
@@ -2894,11 +2966,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'References Range' (OBX.7) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'References Range' (OBX.7) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-8",
+        "location": "OBX-8",
         "name": "OBX.8",
         "longName": "Abnormal Flags",
         "usage": "O",
@@ -2913,11 +2985,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Abnormal Flags' (OBX.8) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Abnormal Flags' (OBX.8) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-9",
+        "location": "OBX-9",
         "name": "OBX.9",
         "longName": "Probability",
         "usage": "O",
@@ -2932,11 +3004,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Probability' (OBX.9) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Probability' (OBX.9) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-10",
+        "location": "OBX-10",
         "name": "OBX.10",
         "longName": "Nature of Abnormal Test",
         "usage": "O",
@@ -2951,11 +3023,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Nature of Abnormal Test' (OBX.10) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Nature of Abnormal Test' (OBX.10) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-11",
+        "location": "OBX-11",
         "name": "OBX.11",
         "longName": "Observation Result Status",
         "usage": "R",
@@ -2970,11 +3042,11 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Observation Result Status' (OBX.11) cardinality is [1..1]. Found 1 time(s). Field 'Observation Result Status' (OBX.11) value (F) exists in table 0085 (HL7 standard tables)."
+        "elementComments": "Field 'Observation Result Status' (OBX.11) usage is R. Field 'Observation Result Status' (OBX.11) cardinality is [1..1]. Found 1 time(s). Field 'Observation Result Status' (OBX.11) length (1) does not exceed the length defined in the message profile (1). Field 'Observation Result Status' (OBX.11) value has displayable characters only (ID). Field 'Observation Result Status' (OBX.11) value (F) exists in table 0085 (HL7 table)."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-12",
+        "location": "OBX-12",
         "name": "OBX.12",
         "longName": "Effective Date of Reference Range",
         "usage": "O",
@@ -2989,11 +3061,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Effective Date of Reference Range' (OBX.12) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Effective Date of Reference Range' (OBX.12) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-13",
+        "location": "OBX-13",
         "name": "OBX.13",
         "longName": "User Defined Access Checks",
         "usage": "O",
@@ -3008,11 +3080,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'User Defined Access Checks' (OBX.13) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'User Defined Access Checks' (OBX.13) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-14",
+        "location": "OBX-14",
         "name": "OBX.14",
         "longName": "Date/Time of the Observation",
         "usage": "O",
@@ -3027,11 +3099,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Date/Time of the Observation' (OBX.14) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Date/Time of the Observation' (OBX.14) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-15",
+        "location": "OBX-15",
         "name": "OBX.15",
         "longName": "Producer's ID",
         "usage": "O",
@@ -3046,11 +3118,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Producer's ID' (OBX.15) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Producer's ID' (OBX.15) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-16",
+        "location": "OBX-16",
         "name": "OBX.16",
         "longName": "Responsible Observer",
         "usage": "O",
@@ -3065,11 +3137,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Responsible Observer' (OBX.16) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Responsible Observer' (OBX.16) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-17",
+        "location": "OBX-17",
         "name": "OBX.17",
         "longName": "Observation Method",
         "usage": "O",
@@ -3084,11 +3156,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Observation Method' (OBX.17) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Observation Method' (OBX.17) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-18",
+        "location": "OBX-18",
         "name": "OBX.18",
         "longName": "Equipment Instance Identifier",
         "usage": "O",
@@ -3103,11 +3175,11 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Equipment Instance Identifier' (OBX.18) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Equipment Instance Identifier' (OBX.18) usage is O; absent."
     },
     {
         "type": "Field",
-        "location": "ORU_R01-19",
+        "location": "OBX-19",
         "name": "OBX.19",
         "longName": "Date/Time of the Analysis",
         "usage": "O",
@@ -3122,6 +3194,114 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Date/Time of the Analysis' (OBX.19) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Date/Time of the Analysis' (OBX.19) usage is O; absent."
+    },
+    {
+        "type": "Segment",
+        "name": "NTE",
+        "longName": "Notes and Comments",
+        "usage": "O",
+        "card": "[0..*]",
+        "elementExists": false,
+        "elementError": false,
+        "elementSeverity": null,
+        "elementReps": 0,
+        "elementComments": "Segment 'NTE' usage is O; absent."
+    },
+    {
+        "type": "Group",
+        "name": "---",
+        "longName": "--- OBSERVATION end",
+        "usage": "",
+        "card": "",
+        "elementExists": true,
+        "elementError": false,
+        "elementSeverity": null,
+        "elementReps": "",
+        "elementComments": ""
+    },
+    {
+        "type": "Segment",
+        "name": "FT1",
+        "longName": "Financial Transaction",
+        "usage": "O",
+        "card": "[0..*]",
+        "elementExists": false,
+        "elementError": false,
+        "elementSeverity": null,
+        "elementReps": 0,
+        "elementComments": "Segment 'FT1' usage is O; absent."
+    },
+    {
+        "type": "Segment",
+        "name": "CTI",
+        "longName": "Clinical Trial Identification",
+        "usage": "O",
+        "card": "[0..*]",
+        "elementExists": false,
+        "elementError": false,
+        "elementSeverity": null,
+        "elementReps": 0,
+        "elementComments": "Segment 'CTI' usage is O; absent."
+    },
+    {
+        "type": "Group",
+        "name": "---",
+        "longName": "--- SPECIMEN begin",
+        "usage": "O",
+        "card": "[0..*]",
+        "elementExists": false,
+        "elementError": false,
+        "elementSeverity": null,
+        "elementReps": 0,
+        "elementComments": "Group 'SPECIMEN' usage is O; absent."
+    },
+    {
+        "type": "Group",
+        "name": "---",
+        "longName": "--- SPECIMEN end",
+        "usage": "",
+        "card": "",
+        "elementExists": false,
+        "elementError": false,
+        "elementSeverity": null,
+        "elementReps": "",
+        "elementComments": ""
+    },
+    {
+        "type": "Group",
+        "name": "---",
+        "longName": "--- ORDER_OBSERVATION end",
+        "usage": "",
+        "card": "",
+        "elementExists": true,
+        "elementError": false,
+        "elementSeverity": null,
+        "elementReps": "",
+        "elementComments": ""
+    },
+    {
+        "type": "Group",
+        "name": "---",
+        "longName": "--- PATIENT_RESULT end",
+        "usage": "",
+        "card": "",
+        "elementExists": true,
+        "elementError": false,
+        "elementSeverity": null,
+        "elementReps": "",
+        "elementComments": ""
+    },
+    {
+        "type": "Segment",
+        "name": "DSC",
+        "longName": "Continuation Pointer",
+        "usage": "O",
+        "card": "[0..1]",
+        "elementExists": false,
+        "elementError": false,
+        "elementSeverity": null,
+        "elementReps": 0,
+        "elementComments": "Segment 'DSC' usage is O; absent."
     }
 ]

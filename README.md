@@ -78,22 +78,32 @@ Parsing issues (unknown character set, invalid bytes) do not stop parsing. They 
 
 ### Validate a message
 
-Validate using a profile directory:
+Validate one message (for example a web request). With the directory of the profiles, the profile of the version of the message (MSH-12) is used:
 
 ```php
-$result = $hl7->validate(
-    __DIR__ . '/profiles'
-);
+$result = $hl7->validate(__DIR__ . '/profiles');
 ```
 
-Or validate using already loaded objects:
+With a profile directory, the message is validated against that profile:
 
 ```php
-$result = $hl7->validateWith(
-    $profile,
-    $tables
-);
+$result = $hl7->validate(__DIR__ . '/profiles/json-2.5-IHEPAMFR');
 ```
+
+Validate a batch of messages: open the profile once and reuse it.
+
+```php
+use HL7v2\Profile\ProfileDirectory;
+
+$profile = ProfileDirectory::open(__DIR__ . '/profiles/json-2.5');
+
+foreach ($messages as $rawMessage) {
+    $hl7->parse($rawMessage);
+    $result = $hl7->validateWithProfile($profile);
+}
+```
+
+In the profile, the message profile is chosen by the message type (MSH-9).
 
 Check validation result:
 
@@ -272,15 +282,3 @@ Methods may throw `HL7Exception` when:
 - exporting a message that has not been parsed
 - exporting datatype-aware XML before validation
 - loading invalid profile definitions
-
-### Debug logging
-
-```php
-use HL7v2\Log\LoggerFactory;
-
-$logger = LoggerFactory::createOutputLogger();
-
-$hl7 = new HL7Message($logger);
-
-$hl7->setDebug(true);
-```

@@ -9,25 +9,17 @@ use HL7v2\Comparator\HL7Comparator;
 use HL7v2\Model\Message;
 use HL7v2\Parser\HL7Parser;
 use HL7v2\Parser\InputEncoding;
-use HL7v2\Profile\Profile;
-use HL7v2\Profile\HL7Tables;
-use HL7v2\Profile\ProfileLoader;
-use HL7v2\Profile\HL7TableLoader;
+use HL7v2\Profile\ProfileDirectory;
 use HL7v2\Serializer\HL7DatatypeXmlSerializer;
 use HL7v2\Serializer\HL7StringSerializer;
 use HL7v2\Serializer\HL7StructuralXmlSerializer;
 use HL7v2\Validation\Finding;
-use HL7v2\Validation\Validator;
+use HL7v2\Validation\MessageValidator;
+use HL7v2\Validation\ValidationArrays;
 use HL7v2\Validation\ValidationResult;
-
-use Psr\Log\LoggerInterface;
 
 class HL7Message
 {
-
-    private bool $debug = false;
-    private ?LoggerInterface $logger = null;
-
     private ?Message $message = null;
     private HL7Parser $parser;
     private HL7Comparator $comparator;
@@ -49,11 +41,11 @@ class HL7Message
 
 
     /**
-     * @param LoggerInterface|null $logger
+     * The validator does not log yet: the constructor takes no logger for
+     * now (an argument passed by a caller is ignored).
      */
-    public function __construct(?LoggerInterface $logger = null)
+    public function __construct()
     {
-        $this->logger = $logger;
         $this->parser = new HL7Parser();
         $this->comparator = new HL7Comparator();
     }
@@ -61,11 +53,13 @@ class HL7Message
     /**
      * Enable or disable debug logging.
      *
+     * Not used for now: the validator does not log yet.
+     *
      * @param bool $debug
      */
     public function setDebug(bool $debug): void
     {
-        $this->debug = $debug;
+        // Nothing to do until the validator logs.
     }
 
     /**
@@ -92,68 +86,76 @@ class HL7Message
     }
 
     /**
-     * Validate the parsed HL7 message using profile definitions
-     * and HL7 tables loaded from the specified profile path.
+     * Validate the parsed message, opening the profile on each call
+     * (one message, for example a web request).
      *
-     * @param string $profilePath Path to HL7 profile definitions.
+     * @param string $profilePath Either the directory of the profiles
+     *          (profiles/, which holds json-2.3 to json-2.5): the profile of
+     *          the version of the message (MSH-12) is used;
+     *          or a profile directory (profiles/json-2.5-IHEPAMFR, which
+     *          holds profile.json): the message is validated against it.
+     *          In the profile, the message profile is chosen by MSH-9.
      *
      * @return ValidationResult
      *
-     * @throws HL7Exception If no message has been parsed
-     *                      or if the profile/tables cannot be loaded.
+     * @throws HL7Exception If no message has been parsed, if the version of
+     *                      the message has no profile, if the profile cannot
+     *                      be read, or if the message is unknown to it.
      */
     public function validate(string $profilePath): ValidationResult
     {
-        if ($this->message === null) {
-            throw new HL7Exception(
-                'No message parsed.'
-            );
+        $message = $this->parsedMessage();
+        $profilePath = rtrim($profilePath, '/');
+
+        if (!is_file("$profilePath/profile.json")) {
+            $version = $message->getVersionId();
+            if (!is_dir("$profilePath/json-$version")) {
+                throw new HL7Exception(sprintf('HL7 version %s is not supported.', $version));
+            }
+            $profilePath .= "/json-$version";
         }
 
-        $profileLoader = new ProfileLoader($profilePath);
-        $profile = $profileLoader->load(
-            $this->message->getVersionId(),
-            $this->message->getMessageCode(),
-            $this->message->getTriggerEvent(),
-            $this->message->getStructure()
-        );
-
-        $hl7TableLoader = new HL7TableLoader($profilePath);
-        $tables = $hl7TableLoader->load($this->message->getVersionId());
-
-        $validator = new Validator($this->logger);
-        $validator->setDebug($this->debug);
-        $this->validationResult = $validator->validate($this->message, $profile, $tables);
-        $this->profiledMessage = $validator->getProfiledMessage();
-        $this->structure = $profile->getStructure();
-
-        return $this->validationResult;
+        return $this->validateWithProfile(ProfileDirectory::open($profilePath));
     }
 
     /**
-     * Validate the parsed HL7 message using the provided profile
-     * definition and HL7 tables.
+     * Validate the parsed message against a profile already opened
+     * (a batch opens the profile once and reuses it). In the profile, the
+     * message profile is chosen by MSH-9.
      *
-     * @param Profile $profile
-     * @param HL7Tables $tables
+     * Example:
+     *     $profile = ProfileDirectory::open('profiles/json-2.5');
+     *     foreach ($messages as $raw) {
+     *         $hl7->parse($raw);
+     *         $result = $hl7->validateWithProfile($profile);
+     *     }
+     *
+     * @param ProfileDirectory $profile A profile (2.5, IHE PAM FR...) already opened.
      *
      * @return ValidationResult
      *
-     * @throws HL7Exception if no message has been parsed.
+     * @throws HL7Exception If no message has been parsed, or if the message
+     *                      is unknown to the profile.
      */
-    public function validateWith(Profile $profile, HL7Tables $tables): ValidationResult
+    public function validateWithProfile(ProfileDirectory $profile): ValidationResult
     {
-        if ($this->message === null) {
-            throw new HL7Exception(
-                'No message parsed.'
-            );
+        $message = $this->parsedMessage();
+
+        $messageProfile = $profile->messageProfile(
+            $message->getMessageCode(),
+            $message->getTriggerEvent(),
+            $message->getStructure()
+        );
+
+        $outcome = (new MessageValidator())->validate($message, $messageProfile);
+        $arrays = new ValidationArrays($outcome->profiledMessage, $message, $messageProfile);
+        foreach ($arrays->validationReport() as $entry) {
+            $outcome->result->addValidationReport($entry);
         }
 
-        $validator = new Validator($this->logger);
-        $validator->setDebug($this->debug);
-        $this->validationResult = $validator->validate($this->message, $profile, $tables);
-        $this->profiledMessage = $validator->getProfiledMessage();
-        $this->structure = $profile->getStructure();
+        $this->validationResult = $outcome->result;
+        $this->profiledMessage = $arrays->profiledMessage();
+        $this->structure = $messageProfile->structure;
 
         return $this->validationResult;
     }
@@ -265,6 +267,18 @@ class HL7Message
     public function toString(): string
     {
         return $this->toHl7();
+    }
+
+    /**
+     * Get the parsed message.
+     *
+     * @return Message
+     *
+     * @throws HL7Exception If no message has been parsed.
+     */
+    private function parsedMessage(): Message
+    {
+        return $this->message ?? throw new HL7Exception('No message parsed.');
     }
 
     /**

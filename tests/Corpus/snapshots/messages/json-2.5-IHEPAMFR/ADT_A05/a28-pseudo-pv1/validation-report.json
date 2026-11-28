@@ -9,7 +9,7 @@
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 1,
-        "elementComments": "Segment 'MSH' cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Segment 'MSH' usage is R. Segment 'MSH' cardinality is [1..1]. Found 1 time(s)."
     },
     {
         "type": "Field",
@@ -28,7 +28,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Field Separator' (MSH.1) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Field Separator' (MSH.1) usage is R. Field 'Field Separator' (MSH.1) cardinality is [1..1]. Found 1 time(s). Field 'Field Separator' (MSH.1) length (1) does not exceed the length defined in the message profile (1)."
     },
     {
         "type": "Field",
@@ -47,7 +47,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Encoding Characters' (MSH.2) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Encoding Characters' (MSH.2) usage is R. Field 'Encoding Characters' (MSH.2) cardinality is [1..1]. Found 1 time(s). Field 'Encoding Characters' (MSH.2) length (4) does not exceed the length defined in the message profile (4)."
     },
     {
         "type": "Field",
@@ -66,7 +66,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Sending Application' (MSH.3) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Sending Application' (MSH.3) usage is R. Field 'Sending Application' (MSH.3) cardinality is [1..1]. Found 1 time(s). Field 'Sending Application' (MSH.3) length (7) does not exceed the length defined in the message profile (227)."
     },
     {
         "type": "Component",
@@ -82,7 +82,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Namespace ID' (HD.1) value (SENDAPP) not checked: table 0300 not found in the profile."
+        "elementComments": "Component 'Namespace ID' (HD.1) usage is R. Component 'Namespace ID' (HD.1) length (7) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (HD.1) value has displayable characters only (IS). Component 'Namespace ID' (HD.1) value (SENDAPP) not checked: table 0300 has no codes in the profile."
     },
     {
         "type": "Component",
@@ -98,7 +98,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID' (HD.2) usage is C; absent."
     },
     {
         "type": "Component",
@@ -114,7 +114,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID Type' (HD.3) usage is C; absent."
     },
     {
         "type": "Field",
@@ -133,7 +133,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Sending Facility' (MSH.4) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Sending Facility' (MSH.4) usage is R. Field 'Sending Facility' (MSH.4) cardinality is [1..1]. Found 1 time(s). Field 'Sending Facility' (MSH.4) length (7) does not exceed the length defined in the message profile (227)."
     },
     {
         "type": "Component",
@@ -149,7 +149,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 not found in the profile."
+        "elementComments": "Component 'Namespace ID' (HD.1) usage is R. Component 'Namespace ID' (HD.1) length (7) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (HD.1) value has displayable characters only (IS). Component 'Namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 has no codes in the profile."
     },
     {
         "type": "Component",
@@ -165,7 +165,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID' (HD.2) usage is C; absent."
     },
     {
         "type": "Component",
@@ -181,7 +181,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID Type' (HD.3) usage is C; absent."
     },
     {
         "type": "Field",
@@ -200,7 +200,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Receiving Application' (MSH.5) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Receiving Application' (MSH.5) usage is R. Field 'Receiving Application' (MSH.5) cardinality is [1..1]. Found 1 time(s). Field 'Receiving Application' (MSH.5) length (7) does not exceed the length defined in the message profile (227)."
     },
     {
         "type": "Component",
@@ -216,7 +216,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Namespace ID' (HD.1) value (RECVAPP) not checked: table 0300 not found in the profile."
+        "elementComments": "Component 'Namespace ID' (HD.1) usage is R. Component 'Namespace ID' (HD.1) length (7) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (HD.1) value has displayable characters only (IS). Component 'Namespace ID' (HD.1) value (RECVAPP) not checked: table 0300 has no codes in the profile."
     },
     {
         "type": "Component",
@@ -232,7 +232,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID' (HD.2) usage is C; absent."
     },
     {
         "type": "Component",
@@ -248,7 +248,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID Type' (HD.3) usage is C; absent."
     },
     {
         "type": "Field",
@@ -267,7 +267,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Receiving Facility' (MSH.6) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Receiving Facility' (MSH.6) usage is R. Field 'Receiving Facility' (MSH.6) cardinality is [1..1]. Found 1 time(s). Field 'Receiving Facility' (MSH.6) length (7) does not exceed the length defined in the message profile (227)."
     },
     {
         "type": "Component",
@@ -283,7 +283,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Namespace ID' (HD.1) value (RECVFAC) not checked: table 0300 not found in the profile."
+        "elementComments": "Component 'Namespace ID' (HD.1) usage is R. Component 'Namespace ID' (HD.1) length (7) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (HD.1) value has displayable characters only (IS). Component 'Namespace ID' (HD.1) value (RECVFAC) not checked: table 0300 has no codes in the profile."
     },
     {
         "type": "Component",
@@ -299,7 +299,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID' (HD.2) usage is C; absent."
     },
     {
         "type": "Component",
@@ -315,7 +315,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID Type' (HD.3) usage is C; absent."
     },
     {
         "type": "Field",
@@ -334,7 +334,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Date/Time Of Message' (MSH.7) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Date/Time Of Message' (MSH.7) usage is R. Field 'Date/Time Of Message' (MSH.7) cardinality is [1..1]. Found 1 time(s). Field 'Date/Time Of Message' (MSH.7) length (14) does not exceed the length defined in the message profile (26)."
     },
     {
         "type": "Component",
@@ -350,7 +350,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Time' (TS.1) usage is R. Component 'Time' (TS.1) length (14) does not exceed the length defined in the message profile (24). Component 'Time' (TS.1) value is a valid DTM."
     },
     {
         "type": "Component",
@@ -366,7 +366,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Degree of Precision' (TS.2) usage is X; absent."
     },
     {
         "type": "Field",
@@ -385,7 +385,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Security' (MSH.8) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'Security' (MSH.8) usage is X; absent."
     },
     {
         "type": "Field",
@@ -404,7 +404,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Message Type' (MSH.9) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Message Type' (MSH.9) usage is R. Field 'Message Type' (MSH.9) cardinality is [1..1]. Found 1 time(s). Field 'Message Type' (MSH.9) length (15) does not exceed the length defined in the message profile (15)."
     },
     {
         "type": "Component",
@@ -420,7 +420,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Message Code' (MSG.1) value (ADT) exists in table 0076 (HL7 standard tables)."
+        "elementComments": "Component 'Message Code' (MSG.1) usage is R. Component 'Message Code' (MSG.1) length (3) does not exceed the length defined in the message profile (3). Component 'Message Code' (MSG.1) value has displayable characters only (ID). Component 'Message Code' (MSG.1) value (ADT) exists in table 0076 (HL7 table)."
     },
     {
         "type": "Component",
@@ -436,7 +436,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Trigger Event' (MSG.2) value (A28) exists in table 0003 (HL7 standard tables)."
+        "elementComments": "Component 'Trigger Event' (MSG.2) usage is R. Component 'Trigger Event' (MSG.2) length (3) does not exceed the length defined in the message profile (3). Component 'Trigger Event' (MSG.2) value has displayable characters only (ID). Component 'Trigger Event' (MSG.2) value (A28) exists in table 0003 (HL7 table)."
     },
     {
         "type": "Component",
@@ -452,7 +452,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Message Structure' (MSG.3) value (ADT_A05) exists in table 0354 (HL7 standard tables)."
+        "elementComments": "Component 'Message Structure' (MSG.3) usage is R. Component 'Message Structure' (MSG.3) length (7) does not exceed the length defined in the message profile (7). Component 'Message Structure' (MSG.3) value has displayable characters only (ID). Component 'Message Structure' (MSG.3) value (ADT_A05) exists in table 0354 (HL7 table)."
     },
     {
         "type": "Field",
@@ -471,7 +471,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Message Control ID' (MSH.10) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Message Control ID' (MSH.10) usage is R. Field 'Message Control ID' (MSH.10) cardinality is [1..1]. Found 1 time(s). Field 'Message Control ID' (MSH.10) length (7) does not exceed the length defined in the message profile (20). Field 'Message Control ID' (MSH.10) value has displayable characters only (ST)."
     },
     {
         "type": "Field",
@@ -490,7 +490,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Processing ID' (MSH.11) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Processing ID' (MSH.11) usage is R. Field 'Processing ID' (MSH.11) cardinality is [1..1]. Found 1 time(s). Field 'Processing ID' (MSH.11) length (1) does not exceed the length defined in the message profile (3)."
     },
     {
         "type": "Component",
@@ -506,7 +506,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Processing ID' (PT.1) value (P) exists in table 0103 (HL7 standard tables)."
+        "elementComments": "Component 'Processing ID' (PT.1) usage is O. Component 'Processing ID' (PT.1) length (1) does not exceed the length defined in the message profile (1). Component 'Processing ID' (PT.1) value has displayable characters only (ID). Component 'Processing ID' (PT.1) value (P) exists in table 0103 (HL7 table)."
     },
     {
         "type": "Component",
@@ -522,7 +522,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Processing Mode' (PT.2) usage is O; absent."
     },
     {
         "type": "Field",
@@ -541,7 +541,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Version ID' (MSH.12) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Version ID' (MSH.12) usage is R. Field 'Version ID' (MSH.12) cardinality is [1..1]. Found 1 time(s). Field 'Version ID' (MSH.12) length (12) does not exceed the length defined in the message profile (60)."
     },
     {
         "type": "Component",
@@ -557,7 +557,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Version ID' (VID.1) value (2.5) exists in table 0104 (HL7 standard tables)."
+        "elementComments": "Component 'Version ID' (VID.1) usage is R. Component 'Version ID' (VID.1) length (3) does not exceed the length defined in the message profile (5). Component 'Version ID' (VID.1) value has displayable characters only (ID). Component 'Version ID' (VID.1) value (2.5) exists in table 0104 (HL7 table)."
     },
     {
         "type": "Component",
@@ -573,7 +573,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Internationalization Code' (VID.2) usage is R. Component 'Internationalization Code' (VID.2) length (3) does not exceed the length defined in the message profile (483)."
     },
     {
         "type": "SubComponent",
@@ -590,7 +590,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Identifier' (CE.1) usage is O. SubComponent 'Identifier' (CE.1) length (3) does not exceed the length defined in the message profile (20). SubComponent 'Identifier' (CE.1) value has displayable characters only (ST). SubComponent 'Identifier' (CE.1) value (FRA) exists in table 0399 (HL7 table)."
     },
     {
         "type": "SubComponent",
@@ -607,7 +607,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Text' (CE.2) usage is O; absent."
     },
     {
         "type": "SubComponent",
@@ -624,7 +624,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Name of Coding System' (CE.3) usage is O; absent."
     },
     {
         "type": "SubComponent",
@@ -641,7 +641,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Alternate Identifier' (CE.4) usage is O; absent."
     },
     {
         "type": "SubComponent",
@@ -658,7 +658,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Alternate Text' (CE.5) usage is O; absent."
     },
     {
         "type": "SubComponent",
@@ -675,7 +675,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Name of Alternate Coding System' (CE.6) usage is O; absent."
     },
     {
         "type": "Component",
@@ -691,7 +691,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'International Version ID' (VID.3) usage is R. Component 'International Version ID' (VID.3) length (4) does not exceed the length defined in the message profile (483)."
     },
     {
         "type": "SubComponent",
@@ -708,7 +708,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Identifier' (CE.1) usage is O. SubComponent 'Identifier' (CE.1) length (4) does not exceed the length defined in the message profile (20). SubComponent 'Identifier' (CE.1) value has displayable characters only (ST)."
     },
     {
         "type": "SubComponent",
@@ -725,7 +725,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Text' (CE.2) usage is O; absent."
     },
     {
         "type": "SubComponent",
@@ -742,7 +742,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Name of Coding System' (CE.3) usage is O; absent."
     },
     {
         "type": "SubComponent",
@@ -759,7 +759,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Alternate Identifier' (CE.4) usage is O; absent."
     },
     {
         "type": "SubComponent",
@@ -776,7 +776,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Alternate Text' (CE.5) usage is O; absent."
     },
     {
         "type": "SubComponent",
@@ -793,7 +793,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Name of Alternate Coding System' (CE.6) usage is O; absent."
     },
     {
         "type": "Field",
@@ -812,7 +812,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Sequence Number' (MSH.13) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Sequence Number' (MSH.13) usage is O; absent."
     },
     {
         "type": "Field",
@@ -831,7 +831,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Continuation Pointer' (MSH.14) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'Continuation Pointer' (MSH.14) usage is X; absent."
     },
     {
         "type": "Field",
@@ -850,7 +850,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Accept Acknowledgment Type' (MSH.15) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Accept Acknowledgment Type' (MSH.15) usage is O; absent."
     },
     {
         "type": "Field",
@@ -869,7 +869,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Application Acknowledgment Type' (MSH.16) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Application Acknowledgment Type' (MSH.16) usage is O; absent."
     },
     {
         "type": "Field",
@@ -888,7 +888,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Country Code' (MSH.17) cardinality is [0..1]. Found 1 time(s). Field 'Country Code' (MSH.17) value (FRA) exists in table 0399 (HL7 standard tables)."
+        "elementComments": "Field 'Country Code' (MSH.17) usage is RE. Field 'Country Code' (MSH.17) cardinality is [0..1]. Found 1 time(s). Field 'Country Code' (MSH.17) length (3) does not exceed the length defined in the message profile (3). Field 'Country Code' (MSH.17) value has displayable characters only (ID). Field 'Country Code' (MSH.17) value (FRA) exists in table 0399 (HL7 table)."
     },
     {
         "type": "Field",
@@ -907,7 +907,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Character Set' (MSH.18) cardinality is [0..1]. Found 1 time(s). Field 'Character Set' (MSH.18) value (UNICODE UTF-8) exists in table 0211 (HL7 standard tables)."
+        "elementComments": "Field 'Character Set' (MSH.18) usage is C: the condition is not evaluated. Field 'Character Set' (MSH.18) cardinality is [0..1]. Found 1 time(s). Field 'Character Set' (MSH.18) length (13) does not exceed the length defined in the message profile (16). Field 'Character Set' (MSH.18) value has displayable characters only (ID). Field 'Character Set' (MSH.18) value (UNICODE UTF-8) exists in table 0211 (HL7 table)."
     },
     {
         "type": "Field",
@@ -926,7 +926,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Principal Language Of Message' (MSH.19) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Principal Language Of Message' (MSH.19) usage is RE; absent."
     },
     {
         "type": "Field",
@@ -945,15 +945,15 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Alternate Character Set Handling Scheme' (MSH.20) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'Alternate Character Set Handling Scheme' (MSH.20) usage is X; absent."
     },
     {
         "type": "Field",
         "location": "MSH-21",
         "name": "MSH.21",
         "longName": "Message Profile Identifier",
-        "usage": "O",
-        "card": "[0..1]",
+        "usage": "R",
+        "card": "[1..*]",
         "datatype": "EI",
         "length": "427",
         "itemNo": "01598",
@@ -964,7 +964,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Message Profile Identifier' (MSH.21) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Message Profile Identifier' (MSH.21) usage is R. Field 'Message Profile Identifier' (MSH.21) cardinality is [1..*]. Found 1 time(s). Field 'Message Profile Identifier' (MSH.21) length (24) does not exceed the length defined in the message profile (427)."
     },
     {
         "type": "Component",
@@ -980,7 +980,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Entity Identifier' (EI.1) usage is R. Component 'Entity Identifier' (EI.1) length (4) does not exceed the length defined in the message profile (128). Component 'Entity Identifier' (EI.1) value has displayable characters only (ST)."
     },
     {
         "type": "Component",
@@ -996,7 +996,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Namespace ID' (EI.2) value (IHE_FRANCE-2.11-PAM) not checked: table 0363 not found in the profile."
+        "elementComments": "Component 'Namespace ID' (EI.2) usage is C: the condition is not evaluated. Component 'Namespace ID' (EI.2) length (19) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (EI.2) value has displayable characters only (IS). Component 'Namespace ID' (EI.2) value (IHE_FRANCE-2.11-PAM) not checked: table 0363 has no codes in the profile."
     },
     {
         "type": "Component",
@@ -1012,7 +1012,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID' (EI.3) usage is C; absent."
     },
     {
         "type": "Component",
@@ -1028,7 +1028,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID Type' (EI.4) usage is C; absent."
     },
     {
         "type": "Segment",
@@ -1036,11 +1036,11 @@
         "longName": "Software Segment",
         "usage": "O",
         "card": "[0..*]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'SFT' cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Segment 'SFT' usage is O; absent."
     },
     {
         "type": "Segment",
@@ -1052,7 +1052,7 @@
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 1,
-        "elementComments": "Segment 'EVN' cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Segment 'EVN' usage is R. Segment 'EVN' cardinality is [1..1]. Found 1 time(s)."
     },
     {
         "type": "Field",
@@ -1071,7 +1071,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Event Type Code' (EVN.1) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'Event Type Code' (EVN.1) usage is X; absent."
     },
     {
         "type": "Field",
@@ -1090,7 +1090,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Recorded Date/Time' (EVN.2) cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Field 'Recorded Date/Time' (EVN.2) usage is R. Field 'Recorded Date/Time' (EVN.2) cardinality is [1..1]. Found 1 time(s). Field 'Recorded Date/Time' (EVN.2) length (14) does not exceed the length defined in the message profile (26)."
     },
     {
         "type": "Component",
@@ -1106,7 +1106,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Time' (TS.1) usage is R. Component 'Time' (TS.1) length (14) does not exceed the length defined in the message profile (24). Component 'Time' (TS.1) value is a valid DTM."
     },
     {
         "type": "Component",
@@ -1122,7 +1122,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Degree of Precision' (TS.2) usage is X; absent."
     },
     {
         "type": "Field",
@@ -1141,7 +1141,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Date/Time Planned Event' (EVN.3) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Date/Time Planned Event' (EVN.3) usage is C; absent."
     },
     {
         "type": "Field",
@@ -1160,7 +1160,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Event Reason Code' (EVN.4) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Event Reason Code' (EVN.4) usage is O; absent."
     },
     {
         "type": "Field",
@@ -1179,7 +1179,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Operator ID' (EVN.5) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Operator ID' (EVN.5) usage is O; absent."
     },
     {
         "type": "Field",
@@ -1198,7 +1198,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Event Occurred' (EVN.6) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Event Occurred' (EVN.6) usage is C; absent."
     },
     {
         "type": "Field",
@@ -1217,7 +1217,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Event Facility' (EVN.7) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Event Facility' (EVN.7) usage is RE. Field 'Event Facility' (EVN.7) cardinality is [0..1]. Found 1 time(s). Field 'Event Facility' (EVN.7) length (7) does not exceed the length defined in the message profile (241)."
     },
     {
         "type": "Component",
@@ -1233,7 +1233,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 not found in the profile."
+        "elementComments": "Component 'Namespace ID' (HD.1) usage is R. Component 'Namespace ID' (HD.1) length (7) does not exceed the length defined in the message profile (20). Component 'Namespace ID' (HD.1) value has displayable characters only (IS). Component 'Namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 has no codes in the profile."
     },
     {
         "type": "Component",
@@ -1249,7 +1249,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID' (HD.2) usage is C; absent."
     },
     {
         "type": "Component",
@@ -1265,7 +1265,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Universal ID Type' (HD.3) usage is C; absent."
     },
     {
         "type": "Segment",
@@ -1277,7 +1277,7 @@
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 1,
-        "elementComments": "Segment 'PID' cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Segment 'PID' usage is R. Segment 'PID' cardinality is [1..1]. Found 1 time(s)."
     },
     {
         "type": "Field",
@@ -1296,7 +1296,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Set ID - PID' (PID.1) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Set ID - PID' (PID.1) usage is O. Field 'Set ID - PID' (PID.1) cardinality is [0..1]. Found 1 time(s). Field 'Set ID - PID' (PID.1) length (1) does not exceed the length defined in the message profile (4). Field 'Set ID - PID' (PID.1) value is a valid SI."
     },
     {
         "type": "Field",
@@ -1315,7 +1315,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Patient ID' (PID.2) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'Patient ID' (PID.2) usage is X; absent."
     },
     {
         "type": "Field",
@@ -1334,7 +1334,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Patient Identifier List' (PID.3) cardinality is [1..*]. Found 1 time(s)."
+        "elementComments": "Field 'Patient Identifier List' (PID.3) usage is R. Field 'Patient Identifier List' (PID.3) cardinality is [1..*]. Found 1 time(s). Field 'Patient Identifier List' (PID.3) length (38) does not exceed the length defined in the message profile (250)."
     },
     {
         "type": "Component",
@@ -1350,7 +1350,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'ID Number' (CX.1) usage is R. Component 'ID Number' (CX.1) length (6) does not exceed the length defined in the message profile (128). Component 'ID Number' (CX.1) value has displayable characters only (ST)."
     },
     {
         "type": "Component",
@@ -1366,7 +1366,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Check Digit' (CX.2) usage is O; absent."
     },
     {
         "type": "Component",
@@ -1382,7 +1382,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Check Digit Scheme' (CX.3) usage is O; absent."
     },
     {
         "type": "Component",
@@ -1398,7 +1398,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Assigning Authority' (CX.4) usage is R. Component 'Assigning Authority' (CX.4) length (26) does not exceed the length defined in the message profile (227)."
     },
     {
         "type": "SubComponent",
@@ -1415,7 +1415,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "SubComponent 'Namespace ID' (HD.1) value (HOSP) not checked: table 0300 not found in the profile."
+        "elementComments": "SubComponent 'Namespace ID' (HD.1) usage is R. SubComponent 'Namespace ID' (HD.1) length (4) does not exceed the length defined in the message profile (20). SubComponent 'Namespace ID' (HD.1) value has displayable characters only (IS). SubComponent 'Namespace ID' (HD.1) value (HOSP) not checked: table 0300 has no codes in the profile."
     },
     {
         "type": "SubComponent",
@@ -1432,7 +1432,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Universal ID' (HD.2) usage is C: the condition is not evaluated. SubComponent 'Universal ID' (HD.2) length (17) does not exceed the length defined in the message profile (199). SubComponent 'Universal ID' (HD.2) value has displayable characters only (ST)."
     },
     {
         "type": "SubComponent",
@@ -1449,7 +1449,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "SubComponent 'Universal ID Type' (HD.3) value (ISO) exists in table 0301 (User defined tables)."
+        "elementComments": "SubComponent 'Universal ID Type' (HD.3) usage is C: the condition is not evaluated. SubComponent 'Universal ID Type' (HD.3) length (3) does not exceed the length defined in the message profile (6). SubComponent 'Universal ID Type' (HD.3) value has displayable characters only (ID). SubComponent 'Universal ID Type' (HD.3) value (ISO) exists in table 0301 (HL7 table)."
     },
     {
         "type": "Component",
@@ -1465,7 +1465,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Identifier Type Code' (CX.5) value (PI) exists in table 0203 (User defined tables)."
+        "elementComments": "Component 'Identifier Type Code' (CX.5) usage is RE. Component 'Identifier Type Code' (CX.5) length (2) does not exceed the length defined in the message profile (5). Component 'Identifier Type Code' (CX.5) value has displayable characters only (ID). Component 'Identifier Type Code' (CX.5) value (PI) exists in table 0203 (HL7 table)."
     },
     {
         "type": "Component",
@@ -1481,7 +1481,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Assigning Facility' (CX.6) usage is O; absent."
     },
     {
         "type": "Component",
@@ -1497,7 +1497,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Effective Date' (CX.7) usage is C; absent."
     },
     {
         "type": "Component",
@@ -1513,7 +1513,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Expiration Date' (CX.8) usage is O; absent."
     },
     {
         "type": "Component",
@@ -1529,7 +1529,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Assigning Jurisdiction' (CX.9) usage is O; absent."
     },
     {
         "type": "Component",
@@ -1545,7 +1545,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Assigning Agency or Department' (CX.10) usage is O; absent."
     },
     {
         "type": "Field",
@@ -1564,7 +1564,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Alternate Patient ID - PID' (PID.4) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'Alternate Patient ID - PID' (PID.4) usage is X; absent."
     },
     {
         "type": "Field",
@@ -1583,7 +1583,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Patient Name' (PID.5) cardinality is [1..*]. Found 1 time(s)."
+        "elementComments": "Field 'Patient Name' (PID.5) usage is R. Field 'Patient Name' (PID.5) cardinality is [1..*]. Found 1 time(s). Field 'Patient Name' (PID.5) length (14) does not exceed the length defined in the message profile (250)."
     },
     {
         "type": "Component",
@@ -1599,7 +1599,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Family Name' (XPN.1) usage is RE. Component 'Family Name' (XPN.1) length (3) does not exceed the length defined in the message profile (194)."
     },
     {
         "type": "SubComponent",
@@ -1616,7 +1616,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Surname' (FN.1) usage is R. SubComponent 'Surname' (FN.1) length (3) does not exceed the length defined in the message profile (50). SubComponent 'Surname' (FN.1) value has displayable characters only (ST)."
     },
     {
         "type": "SubComponent",
@@ -1633,7 +1633,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Own Surname Prefix' (FN.2) usage is O; absent."
     },
     {
         "type": "SubComponent",
@@ -1650,7 +1650,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Own Surname' (FN.3) usage is O; absent."
     },
     {
         "type": "SubComponent",
@@ -1667,7 +1667,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Surname Prefix From Partner/Spouse' (FN.4) usage is O; absent."
     },
     {
         "type": "SubComponent",
@@ -1684,7 +1684,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "SubComponent 'Surname From Partner/Spouse' (FN.5) usage is O; absent."
     },
     {
         "type": "Component",
@@ -1700,7 +1700,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Given Name' (XPN.2) usage is C: the condition is not evaluated. Component 'Given Name' (XPN.2) length (4) does not exceed the length defined in the message profile (194). Component 'Given Name' (XPN.2) value has displayable characters only (ST)."
     },
     {
         "type": "Component",
@@ -1716,7 +1716,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Second and Further Given Names or Initials Thereof' (XPN.3) usage is C; absent."
     },
     {
         "type": "Component",
@@ -1732,7 +1732,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Suffix (e.g., JR or III)' (XPN.4) usage is X; absent."
     },
     {
         "type": "Component",
@@ -1748,7 +1748,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Prefix (e.g., DR)' (XPN.5) usage is O; absent."
     },
     {
         "type": "Component",
@@ -1764,7 +1764,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Degree (e.g., MD)' (XPN.6) usage is X; absent."
     },
     {
         "type": "Component",
@@ -1780,7 +1780,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Component 'Name Type Code' (XPN.7) value (L) exists in table 0200 (User defined tables)."
+        "elementComments": "Component 'Name Type Code' (XPN.7) usage is R. Component 'Name Type Code' (XPN.7) length (1) does not exceed the length defined in the message profile (1). Component 'Name Type Code' (XPN.7) value has displayable characters only (ID). Component 'Name Type Code' (XPN.7) value (L) exists in table 0200 (HL7 table)."
     },
     {
         "type": "Component",
@@ -1796,7 +1796,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Name Representation Code' (XPN.8) usage is X; absent."
     },
     {
         "type": "Component",
@@ -1812,7 +1812,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Name Context' (XPN.9) usage is X; absent."
     },
     {
         "type": "Component",
@@ -1828,7 +1828,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Name Validity Range' (XPN.10) usage is X; absent."
     },
     {
         "type": "Component",
@@ -1844,7 +1844,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Name Assembly Order' (XPN.11) usage is X; absent."
     },
     {
         "type": "Component",
@@ -1860,7 +1860,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Effective Date' (XPN.12) usage is X; absent."
     },
     {
         "type": "Component",
@@ -1876,7 +1876,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Expiration Date' (XPN.13) usage is X; absent."
     },
     {
         "type": "Component",
@@ -1892,7 +1892,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Professional Suffix' (XPN.14) usage is X; absent."
     },
     {
         "type": "Field",
@@ -1911,14 +1911,14 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Mother's Maiden Name' (PID.6) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Mother's Maiden Name' (PID.6) usage is O; absent."
     },
     {
         "type": "Field",
         "location": "PID-7",
         "name": "PID.7",
         "longName": "Date/Time of Birth",
-        "usage": "RE",
+        "usage": "C",
         "card": "[0..1]",
         "datatype": "TS",
         "length": "26",
@@ -1930,7 +1930,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Date/Time of Birth' (PID.7) cardinality is [0..1]. Found 1 time(s)."
+        "elementComments": "Field 'Date/Time of Birth' (PID.7) usage is C: the condition is not evaluated. Field 'Date/Time of Birth' (PID.7) cardinality is [0..1]. Found 1 time(s). Field 'Date/Time of Birth' (PID.7) length (8) does not exceed the length defined in the message profile (26)."
     },
     {
         "type": "Component",
@@ -1946,7 +1946,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Time' (TS.1) usage is R. Component 'Time' (TS.1) length (8) does not exceed the length defined in the message profile (24). Component 'Time' (TS.1) value is a valid DTM."
     },
     {
         "type": "Component",
@@ -1962,14 +1962,14 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": ""
+        "elementComments": "Component 'Degree of Precision' (TS.2) usage is X; absent."
     },
     {
         "type": "Field",
         "location": "PID-8",
         "name": "PID.8",
         "longName": "Administrative Sex",
-        "usage": "RE",
+        "usage": "C",
         "card": "[0..1]",
         "datatype": "IS",
         "length": "1",
@@ -1981,7 +1981,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Administrative Sex' (PID.8) cardinality is [0..1]. Found 1 time(s). Field 'Administrative Sex' (PID.8) value (F) exists in table 0001 (User defined tables)."
+        "elementComments": "Field 'Administrative Sex' (PID.8) usage is C: the condition is not evaluated. Field 'Administrative Sex' (PID.8) cardinality is [0..1]. Found 1 time(s). Field 'Administrative Sex' (PID.8) length (1) does not exceed the length defined in the message profile (1). Field 'Administrative Sex' (PID.8) value has displayable characters only (IS). Field 'Administrative Sex' (PID.8) value (F) exists in table 0001 (User table)."
     },
     {
         "type": "Field",
@@ -2000,7 +2000,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Patient Alias' (PID.9) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'Patient Alias' (PID.9) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2019,7 +2019,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Race' (PID.10) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'Race' (PID.10) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2038,7 +2038,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Patient Address' (PID.11) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Patient Address' (PID.11) usage is RE; absent."
     },
     {
         "type": "Field",
@@ -2057,7 +2057,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'County Code' (PID.12) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'County Code' (PID.12) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2076,7 +2076,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Phone Number - Home' (PID.13) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Phone Number - Home' (PID.13) usage is O; absent."
     },
     {
         "type": "Field",
@@ -2095,7 +2095,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Phone Number - Business' (PID.14) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Phone Number - Business' (PID.14) usage is O; absent."
     },
     {
         "type": "Field",
@@ -2114,7 +2114,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Primary Language' (PID.15) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Primary Language' (PID.15) usage is O; absent."
     },
     {
         "type": "Field",
@@ -2133,7 +2133,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Marital Status' (PID.16) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Marital Status' (PID.16) usage is O; absent."
     },
     {
         "type": "Field",
@@ -2152,7 +2152,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Religion' (PID.17) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'Religion' (PID.17) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2171,7 +2171,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Patient Account Number' (PID.18) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Patient Account Number' (PID.18) usage is C; absent."
     },
     {
         "type": "Field",
@@ -2190,7 +2190,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'SSN Number - Patient' (PID.19) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'SSN Number - Patient' (PID.19) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2209,7 +2209,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Driver's License Number - Patient' (PID.20) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'Driver's License Number - Patient' (PID.20) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2228,7 +2228,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Mother's Identifier' (PID.21) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Mother's Identifier' (PID.21) usage is O; absent."
     },
     {
         "type": "Field",
@@ -2247,7 +2247,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Ethnic Group' (PID.22) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'Ethnic Group' (PID.22) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2266,7 +2266,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Birth Place' (PID.23) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Birth Place' (PID.23) usage is O; absent."
     },
     {
         "type": "Field",
@@ -2285,7 +2285,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Multiple Birth Indicator' (PID.24) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Multiple Birth Indicator' (PID.24) usage is O; absent."
     },
     {
         "type": "Field",
@@ -2304,7 +2304,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Birth Order' (PID.25) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Birth Order' (PID.25) usage is C; absent."
     },
     {
         "type": "Field",
@@ -2323,7 +2323,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Citizenship' (PID.26) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Citizenship' (PID.26) usage is O; absent."
     },
     {
         "type": "Field",
@@ -2342,7 +2342,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Veterans Military Status' (PID.27) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Veterans Military Status' (PID.27) usage is O; absent."
     },
     {
         "type": "Field",
@@ -2361,7 +2361,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Nationality' (PID.28) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'Nationality' (PID.28) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2380,7 +2380,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Patient Death Date and Time' (PID.29) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Patient Death Date and Time' (PID.29) usage is O; absent."
     },
     {
         "type": "Field",
@@ -2399,14 +2399,14 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Patient Death Indicator' (PID.30) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Patient Death Indicator' (PID.30) usage is O; absent."
     },
     {
         "type": "Field",
         "location": "PID-31",
         "name": "PID.31",
         "longName": "Identity Unknown Indicator",
-        "usage": "CE",
+        "usage": "RE",
         "card": "[0..1]",
         "datatype": "ID",
         "length": "1",
@@ -2418,7 +2418,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Identity Unknown Indicator' (PID.31) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Identity Unknown Indicator' (PID.31) usage is RE; absent."
     },
     {
         "type": "Field",
@@ -2437,7 +2437,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Identity Reliability Code' (PID.32) cardinality is [1..*]. Found 1 time(s). Field 'Identity Reliability Code' (PID.32) value (PROV) exists in table 0445 (User defined tables)."
+        "elementComments": "Field 'Identity Reliability Code' (PID.32) usage is R. Field 'Identity Reliability Code' (PID.32) cardinality is [1..*]. Found 1 time(s). Field 'Identity Reliability Code' (PID.32) length (4) does not exceed the length defined in the message profile (20). Field 'Identity Reliability Code' (PID.32) value has displayable characters only (IS). Field 'Identity Reliability Code' (PID.32) value (PROV) exists in table 0445 (User table)."
     },
     {
         "type": "Field",
@@ -2456,7 +2456,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Last Update Date/Time' (PID.33) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Last Update Date/Time' (PID.33) usage is RE; absent."
     },
     {
         "type": "Field",
@@ -2475,7 +2475,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Last Update Facility' (PID.34) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Last Update Facility' (PID.34) usage is O; absent."
     },
     {
         "type": "Field",
@@ -2494,7 +2494,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Species Code' (PID.35) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Species Code' (PID.35) usage is C; absent."
     },
     {
         "type": "Field",
@@ -2513,7 +2513,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Breed Code' (PID.36) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Breed Code' (PID.36) usage is C; absent."
     },
     {
         "type": "Field",
@@ -2532,7 +2532,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Strain' (PID.37) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Strain' (PID.37) usage is O; absent."
     },
     {
         "type": "Field",
@@ -2551,7 +2551,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Production Class Code' (PID.38) cardinality is [0..2]. Found 0 time(s)."
+        "elementComments": "Field 'Production Class Code' (PID.38) usage is O; absent."
     },
     {
         "type": "Field",
@@ -2570,7 +2570,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Tribal Citizenship' (PID.39) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Tribal Citizenship' (PID.39) usage is O; absent."
     },
     {
         "type": "Segment",
@@ -2578,11 +2578,11 @@
         "longName": "Patient Additional Demographic",
         "usage": "O",
         "card": "[0..1]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'PD1' cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Segment 'PD1' usage is O; absent."
     },
     {
         "type": "Segment",
@@ -2590,11 +2590,11 @@
         "longName": "Role",
         "usage": "O",
         "card": "[0..*]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'ROL' cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Segment 'ROL' usage is O; absent."
     },
     {
         "type": "Segment",
@@ -2602,11 +2602,11 @@
         "longName": "Next of Kin / Associated Parties",
         "usage": "RE",
         "card": "[0..*]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'NK1' cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Segment 'NK1' usage is RE; absent."
     },
     {
         "type": "Segment",
@@ -2618,7 +2618,7 @@
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 1,
-        "elementComments": "Segment 'PV1' cardinality is [1..1]. Found 1 time(s)."
+        "elementComments": "Segment 'PV1' usage is R. Segment 'PV1' cardinality is [1..1]. Found 1 time(s)."
     },
     {
         "type": "Field",
@@ -2626,7 +2626,7 @@
         "name": "PV1.1",
         "longName": "Set ID - PV1",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "SI",
         "length": "4",
         "itemNo": "00131",
@@ -2637,7 +2637,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Set ID - PV1' (PV1.1) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Set ID - PV1' (PV1.1) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2656,7 +2656,7 @@
         "elementExists": true,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Patient Class' (PV1.2) cardinality is [1..1]. Found 1 time(s). Field 'Patient Class' (PV1.2) value (N) exists in table 0004 (User defined tables)."
+        "elementComments": "Field 'Patient Class' (PV1.2) usage is R. Field 'Patient Class' (PV1.2) cardinality is [1..1]. Found 1 time(s). Field 'Patient Class' (PV1.2) length (1) does not exceed the length defined in the message profile (1). Field 'Patient Class' (PV1.2) value has displayable characters only (IS). Field 'Patient Class' (PV1.2) value (N) exists in table 0004 (User table)."
     },
     {
         "type": "Field",
@@ -2664,7 +2664,7 @@
         "name": "PV1.3",
         "longName": "Assigned Patient Location",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "PL",
         "length": "80",
         "itemNo": "00133",
@@ -2675,7 +2675,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Assigned Patient Location' (PV1.3) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Assigned Patient Location' (PV1.3) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2683,7 +2683,7 @@
         "name": "PV1.4",
         "longName": "Admission Type",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "2",
         "itemNo": "00134",
@@ -2694,7 +2694,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Admission Type' (PV1.4) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Admission Type' (PV1.4) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2702,7 +2702,7 @@
         "name": "PV1.5",
         "longName": "Preadmit Number",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "CX",
         "length": "250",
         "itemNo": "00135",
@@ -2713,7 +2713,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Preadmit Number' (PV1.5) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Preadmit Number' (PV1.5) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2721,7 +2721,7 @@
         "name": "PV1.6",
         "longName": "Prior Patient Location",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "PL",
         "length": "80",
         "itemNo": "00136",
@@ -2732,7 +2732,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Prior Patient Location' (PV1.6) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Prior Patient Location' (PV1.6) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2740,7 +2740,7 @@
         "name": "PV1.7",
         "longName": "Attending Doctor",
         "usage": "X",
-        "card": "[0..*]",
+        "card": "[0..0]",
         "datatype": "XCN",
         "length": "250",
         "itemNo": "00137",
@@ -2751,7 +2751,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Attending Doctor' (PV1.7) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Attending Doctor' (PV1.7) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2759,7 +2759,7 @@
         "name": "PV1.8",
         "longName": "Referring Doctor",
         "usage": "X",
-        "card": "[0..*]",
+        "card": "[0..0]",
         "datatype": "XCN",
         "length": "250",
         "itemNo": "00138",
@@ -2770,7 +2770,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Referring Doctor' (PV1.8) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Referring Doctor' (PV1.8) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2789,7 +2789,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Consulting Doctor' (PV1.9) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'Consulting Doctor' (PV1.9) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2797,7 +2797,7 @@
         "name": "PV1.10",
         "longName": "Hospital Service",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "3",
         "itemNo": "00140",
@@ -2808,7 +2808,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Hospital Service' (PV1.10) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Hospital Service' (PV1.10) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2816,7 +2816,7 @@
         "name": "PV1.11",
         "longName": "Temporary Location",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "PL",
         "length": "80",
         "itemNo": "00141",
@@ -2827,7 +2827,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Temporary Location' (PV1.11) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Temporary Location' (PV1.11) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2835,7 +2835,7 @@
         "name": "PV1.12",
         "longName": "Preadmit Test Indicator",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "2",
         "itemNo": "00142",
@@ -2846,7 +2846,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Preadmit Test Indicator' (PV1.12) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Preadmit Test Indicator' (PV1.12) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2854,7 +2854,7 @@
         "name": "PV1.13",
         "longName": "Re-admission Indicator",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "2",
         "itemNo": "00143",
@@ -2865,7 +2865,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Re-admission Indicator' (PV1.13) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Re-admission Indicator' (PV1.13) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2873,7 +2873,7 @@
         "name": "PV1.14",
         "longName": "Admit Source",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "6",
         "itemNo": "00144",
@@ -2884,7 +2884,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Admit Source' (PV1.14) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Admit Source' (PV1.14) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2892,7 +2892,7 @@
         "name": "PV1.15",
         "longName": "Ambulatory Status",
         "usage": "X",
-        "card": "[0..*]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "2",
         "itemNo": "00145",
@@ -2903,7 +2903,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Ambulatory Status' (PV1.15) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Ambulatory Status' (PV1.15) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2911,7 +2911,7 @@
         "name": "PV1.16",
         "longName": "VIP Indicator",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "2",
         "itemNo": "00146",
@@ -2922,7 +2922,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'VIP Indicator' (PV1.16) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'VIP Indicator' (PV1.16) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2930,7 +2930,7 @@
         "name": "PV1.17",
         "longName": "Admitting Doctor",
         "usage": "X",
-        "card": "[0..*]",
+        "card": "[0..0]",
         "datatype": "XCN",
         "length": "250",
         "itemNo": "00147",
@@ -2941,7 +2941,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Admitting Doctor' (PV1.17) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Admitting Doctor' (PV1.17) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2949,7 +2949,7 @@
         "name": "PV1.18",
         "longName": "Patient Type",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "2",
         "itemNo": "00148",
@@ -2960,7 +2960,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Patient Type' (PV1.18) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Patient Type' (PV1.18) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2968,7 +2968,7 @@
         "name": "PV1.19",
         "longName": "Visit Number",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "CX",
         "length": "250",
         "itemNo": "00149",
@@ -2979,7 +2979,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Visit Number' (PV1.19) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Visit Number' (PV1.19) usage is X; absent."
     },
     {
         "type": "Field",
@@ -2987,7 +2987,7 @@
         "name": "PV1.20",
         "longName": "Financial Class",
         "usage": "X",
-        "card": "[0..*]",
+        "card": "[0..0]",
         "datatype": "FC",
         "length": "50",
         "itemNo": "00150",
@@ -2998,7 +2998,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Financial Class' (PV1.20) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Financial Class' (PV1.20) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3006,7 +3006,7 @@
         "name": "PV1.21",
         "longName": "Charge Price Indicator",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "2",
         "itemNo": "00151",
@@ -3017,7 +3017,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Charge Price Indicator' (PV1.21) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Charge Price Indicator' (PV1.21) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3025,7 +3025,7 @@
         "name": "PV1.22",
         "longName": "Courtesy Code",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "2",
         "itemNo": "00152",
@@ -3036,7 +3036,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Courtesy Code' (PV1.22) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Courtesy Code' (PV1.22) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3044,7 +3044,7 @@
         "name": "PV1.23",
         "longName": "Credit Rating",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "2",
         "itemNo": "00153",
@@ -3055,7 +3055,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Credit Rating' (PV1.23) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Credit Rating' (PV1.23) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3063,7 +3063,7 @@
         "name": "PV1.24",
         "longName": "Contract Code",
         "usage": "X",
-        "card": "[0..*]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "2",
         "itemNo": "00154",
@@ -3074,7 +3074,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Contract Code' (PV1.24) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Contract Code' (PV1.24) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3082,7 +3082,7 @@
         "name": "PV1.25",
         "longName": "Contract Effective Date",
         "usage": "X",
-        "card": "[0..*]",
+        "card": "[0..0]",
         "datatype": "DT",
         "length": "8",
         "itemNo": "00155",
@@ -3093,7 +3093,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Contract Effective Date' (PV1.25) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Contract Effective Date' (PV1.25) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3101,7 +3101,7 @@
         "name": "PV1.26",
         "longName": "Contract Amount",
         "usage": "X",
-        "card": "[0..*]",
+        "card": "[0..0]",
         "datatype": "NM",
         "length": "12",
         "itemNo": "00156",
@@ -3112,7 +3112,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Contract Amount' (PV1.26) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Contract Amount' (PV1.26) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3120,7 +3120,7 @@
         "name": "PV1.27",
         "longName": "Contract Period",
         "usage": "X",
-        "card": "[0..*]",
+        "card": "[0..0]",
         "datatype": "NM",
         "length": "3",
         "itemNo": "00157",
@@ -3131,7 +3131,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Contract Period' (PV1.27) cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Field 'Contract Period' (PV1.27) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3139,7 +3139,7 @@
         "name": "PV1.28",
         "longName": "Interest Code",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "2",
         "itemNo": "00158",
@@ -3150,7 +3150,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Interest Code' (PV1.28) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Interest Code' (PV1.28) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3158,7 +3158,7 @@
         "name": "PV1.29",
         "longName": "Transfer to Bad Debt Code",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "4",
         "itemNo": "00159",
@@ -3169,7 +3169,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Transfer to Bad Debt Code' (PV1.29) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Transfer to Bad Debt Code' (PV1.29) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3177,7 +3177,7 @@
         "name": "PV1.30",
         "longName": "Transfer to Bad Debt Date",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "DT",
         "length": "8",
         "itemNo": "00160",
@@ -3188,7 +3188,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Transfer to Bad Debt Date' (PV1.30) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Transfer to Bad Debt Date' (PV1.30) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3196,7 +3196,7 @@
         "name": "PV1.31",
         "longName": "Bad Debt Agency Code",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "10",
         "itemNo": "00161",
@@ -3207,7 +3207,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Bad Debt Agency Code' (PV1.31) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Bad Debt Agency Code' (PV1.31) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3215,7 +3215,7 @@
         "name": "PV1.32",
         "longName": "Bad Debt Transfer Amount",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "NM",
         "length": "12",
         "itemNo": "00162",
@@ -3226,7 +3226,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Bad Debt Transfer Amount' (PV1.32) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Bad Debt Transfer Amount' (PV1.32) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3234,7 +3234,7 @@
         "name": "PV1.33",
         "longName": "Bad Debt Recovery Amount",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "NM",
         "length": "12",
         "itemNo": "00163",
@@ -3245,7 +3245,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Bad Debt Recovery Amount' (PV1.33) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Bad Debt Recovery Amount' (PV1.33) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3253,7 +3253,7 @@
         "name": "PV1.34",
         "longName": "Delete Account Indicator",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "1",
         "itemNo": "00164",
@@ -3264,7 +3264,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Delete Account Indicator' (PV1.34) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Delete Account Indicator' (PV1.34) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3272,7 +3272,7 @@
         "name": "PV1.35",
         "longName": "Delete Account Date",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "DT",
         "length": "8",
         "itemNo": "00165",
@@ -3283,7 +3283,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Delete Account Date' (PV1.35) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Delete Account Date' (PV1.35) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3291,7 +3291,7 @@
         "name": "PV1.36",
         "longName": "Discharge Disposition",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "3",
         "itemNo": "00166",
@@ -3302,7 +3302,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Discharge Disposition' (PV1.36) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Discharge Disposition' (PV1.36) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3310,7 +3310,7 @@
         "name": "PV1.37",
         "longName": "Discharged to Location",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "DLD",
         "length": "47",
         "itemNo": "00167",
@@ -3321,7 +3321,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Discharged to Location' (PV1.37) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Discharged to Location' (PV1.37) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3329,7 +3329,7 @@
         "name": "PV1.38",
         "longName": "Diet Type",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "CE",
         "length": "250",
         "itemNo": "00168",
@@ -3340,7 +3340,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Diet Type' (PV1.38) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Diet Type' (PV1.38) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3348,7 +3348,7 @@
         "name": "PV1.39",
         "longName": "Servicing Facility",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "2",
         "itemNo": "00169",
@@ -3359,7 +3359,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Servicing Facility' (PV1.39) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Servicing Facility' (PV1.39) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3371,14 +3371,14 @@
         "datatype": "IS",
         "length": "1",
         "itemNo": "00170",
-        "table": "0116",
+        "table": "",
         "reference": "3.4.3.40",
         "impNote": "",
         "elementValue": "",
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Bed Status' (PV1.40) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'Bed Status' (PV1.40) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3386,7 +3386,7 @@
         "name": "PV1.41",
         "longName": "Account Status",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "2",
         "itemNo": "00171",
@@ -3397,7 +3397,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Account Status' (PV1.41) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Account Status' (PV1.41) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3405,7 +3405,7 @@
         "name": "PV1.42",
         "longName": "Pending Location",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "PL",
         "length": "80",
         "itemNo": "00172",
@@ -3416,7 +3416,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Pending Location' (PV1.42) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Pending Location' (PV1.42) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3424,7 +3424,7 @@
         "name": "PV1.43",
         "longName": "Prior Temporary Location",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "PL",
         "length": "80",
         "itemNo": "00173",
@@ -3435,7 +3435,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Prior Temporary Location' (PV1.43) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Prior Temporary Location' (PV1.43) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3443,7 +3443,7 @@
         "name": "PV1.44",
         "longName": "Admit Date/Time",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "TS",
         "length": "26",
         "itemNo": "00174",
@@ -3454,7 +3454,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Admit Date/Time' (PV1.44) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Admit Date/Time' (PV1.44) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3462,7 +3462,7 @@
         "name": "PV1.45",
         "longName": "Discharge Date/Time",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "TS",
         "length": "26",
         "itemNo": "00175",
@@ -3473,7 +3473,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Discharge Date/Time' (PV1.45) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Discharge Date/Time' (PV1.45) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3481,7 +3481,7 @@
         "name": "PV1.46",
         "longName": "Current Patient Balance",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "NM",
         "length": "12",
         "itemNo": "00176",
@@ -3492,7 +3492,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Current Patient Balance' (PV1.46) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Current Patient Balance' (PV1.46) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3500,7 +3500,7 @@
         "name": "PV1.47",
         "longName": "Total Charges",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "NM",
         "length": "12",
         "itemNo": "00177",
@@ -3511,7 +3511,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Total Charges' (PV1.47) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Total Charges' (PV1.47) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3519,7 +3519,7 @@
         "name": "PV1.48",
         "longName": "Total Adjustments",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "NM",
         "length": "12",
         "itemNo": "00178",
@@ -3530,7 +3530,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Total Adjustments' (PV1.48) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Total Adjustments' (PV1.48) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3538,7 +3538,7 @@
         "name": "PV1.49",
         "longName": "Total Payments",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "NM",
         "length": "12",
         "itemNo": "00179",
@@ -3549,7 +3549,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Total Payments' (PV1.49) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Total Payments' (PV1.49) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3557,7 +3557,7 @@
         "name": "PV1.50",
         "longName": "Alternate Visit ID",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "CX",
         "length": "250",
         "itemNo": "00180",
@@ -3568,7 +3568,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Alternate Visit ID' (PV1.50) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Alternate Visit ID' (PV1.50) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3576,7 +3576,7 @@
         "name": "PV1.51",
         "longName": "Visit Indicator",
         "usage": "X",
-        "card": "[0..1]",
+        "card": "[0..0]",
         "datatype": "IS",
         "length": "1",
         "itemNo": "01226",
@@ -3587,7 +3587,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Visit Indicator' (PV1.51) cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Field 'Visit Indicator' (PV1.51) usage is X; absent."
     },
     {
         "type": "Field",
@@ -3606,7 +3606,7 @@
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
-        "elementComments": "Field 'Other Healthcare Provider' (PV1.52) cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Field 'Other Healthcare Provider' (PV1.52) usage is X; absent."
     },
     {
         "type": "Segment",
@@ -3614,11 +3614,11 @@
         "longName": "Patient Visit - Additional Information",
         "usage": "X",
         "card": "[0..0]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'PV2' cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Segment 'PV2' usage is X; absent."
     },
     {
         "type": "Segment",
@@ -3626,11 +3626,11 @@
         "longName": "Statut DMP",
         "usage": "O",
         "card": "[0..1]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'ZFA' cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Segment 'ZFA' usage is O; absent."
     },
     {
         "type": "Segment",
@@ -3638,11 +3638,11 @@
         "longName": "Complément démographique",
         "usage": "O",
         "card": "[0..1]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'ZFD' cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Segment 'ZFD' usage is O; absent."
     },
     {
         "type": "Segment",
@@ -3650,11 +3650,11 @@
         "longName": "Mode légal de soins en psychiatrie",
         "usage": "O",
         "card": "[0..*]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'ZFS' cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Segment 'ZFS' usage is O; absent."
     },
     {
         "type": "Segment",
@@ -3662,11 +3662,11 @@
         "longName": "Role",
         "usage": "X",
         "card": "[0..0]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'ROL' cardinality is [0..0]. Found 0 time(s)."
+        "elementComments": "Segment 'ROL' usage is X; absent."
     },
     {
         "type": "Segment",
@@ -3674,11 +3674,11 @@
         "longName": "Disability",
         "usage": "O",
         "card": "[0..*]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'DB1' cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Segment 'DB1' usage is O; absent."
     },
     {
         "type": "Segment",
@@ -3686,11 +3686,11 @@
         "longName": "Observation/Result",
         "usage": "O",
         "card": "[0..*]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'OBX' cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Segment 'OBX' usage is O; absent."
     },
     {
         "type": "Segment",
@@ -3698,11 +3698,11 @@
         "longName": "Patient Allergy Information",
         "usage": "O",
         "card": "[0..*]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'AL1' cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Segment 'AL1' usage is O; absent."
     },
     {
         "type": "Segment",
@@ -3710,11 +3710,11 @@
         "longName": "Diagnosis",
         "usage": "O",
         "card": "[0..*]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'DG1' cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Segment 'DG1' usage is O; absent."
     },
     {
         "type": "Segment",
@@ -3722,11 +3722,11 @@
         "longName": "Diagnosis Related Group",
         "usage": "O",
         "card": "[0..1]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'DRG' cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Segment 'DRG' usage is O; absent."
     },
     {
         "type": "Group",
@@ -3738,14 +3738,14 @@
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Group 'PROCEDURE' cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Group 'PROCEDURE' usage is O; absent."
     },
     {
         "type": "Group",
         "name": "---",
         "longName": "--- PROCEDURE end",
-        "usage": "O",
-        "card": "[0..*]",
+        "usage": "",
+        "card": "",
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
@@ -3758,11 +3758,11 @@
         "longName": "Guarantor",
         "usage": "O",
         "card": "[0..*]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'GT1' cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Segment 'GT1' usage is O; absent."
     },
     {
         "type": "Group",
@@ -3774,14 +3774,14 @@
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Group 'INSURANCE' cardinality is [0..*]. Found 0 time(s)."
+        "elementComments": "Group 'INSURANCE' usage is O; absent."
     },
     {
         "type": "Group",
         "name": "---",
         "longName": "--- INSURANCE end",
-        "usage": "O",
-        "card": "[0..*]",
+        "usage": "",
+        "card": "",
         "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
@@ -3794,11 +3794,11 @@
         "longName": "Accident",
         "usage": "O",
         "card": "[0..1]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'ACC' cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Segment 'ACC' usage is O; absent."
     },
     {
         "type": "Segment",
@@ -3806,11 +3806,11 @@
         "longName": "UB82",
         "usage": "O",
         "card": "[0..1]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'UB1' cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Segment 'UB1' usage is O; absent."
     },
     {
         "type": "Segment",
@@ -3818,10 +3818,10 @@
         "longName": "UB92 Data",
         "usage": "O",
         "card": "[0..1]",
-        "elementExists": true,
+        "elementExists": false,
         "elementError": false,
         "elementSeverity": null,
         "elementReps": 0,
-        "elementComments": "Segment 'UB2' cardinality is [0..1]. Found 0 time(s)."
+        "elementComments": "Segment 'UB2' usage is O; absent."
     }
 ]

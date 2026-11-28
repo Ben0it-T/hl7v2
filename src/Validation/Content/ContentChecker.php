@@ -204,7 +204,7 @@ final class ContentChecker
     }
 
     /**
-     * Record a check, and attach its finding to the segment element.
+     * Record a check, and attach it, with its finding, to the segment element.
      *
      * @param SegmentOccurrence|UnplacedSegment $element
      * @param Check $check
@@ -214,6 +214,7 @@ final class ContentChecker
     private function record(SegmentOccurrence|UnplacedSegment $element, Check $check): void
     {
         $finding = $this->recorder->record($check);
+        $this->profiled->attachCheck($element, $check, $finding);
         if ($finding !== null) {
             $this->profiled->attach($element, $finding);
         }
@@ -273,6 +274,9 @@ final class ContentChecker
         $type = $this->dataType($definition->dataType);
         if ($type->name === 'varies') {
             $type = $this->variesType($item, $field, $value, $label, $location);
+            if ($type !== null) {
+                $this->profiled->attachVariesType($item, $field->position, $type);
+            }
         }
         // MSH-1 (field separator) and MSH-2 (encoding characters) hold the
         // separators and the escape character themselves: their Raw value is

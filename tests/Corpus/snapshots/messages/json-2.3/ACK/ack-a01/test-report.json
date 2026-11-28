@@ -1,14 +1,32 @@
 [
     {
-        "Location": "ACK",
+        "Location": "MSH",
         "Description": "Segment 'MSH' usage is R.",
         "Type": "Usage",
         "Result": true
     },
     {
-        "Location": "ACK",
+        "Location": "MSH",
         "Description": "Segment 'MSH' cardinality is [1..1]. Found 1 time(s).",
         "Type": "Cardinality",
+        "Result": true
+    },
+    {
+        "Location": "MSA",
+        "Description": "Segment 'MSA' usage is R.",
+        "Type": "Usage",
+        "Result": true
+    },
+    {
+        "Location": "MSA",
+        "Description": "Segment 'MSA' cardinality is [1..1]. Found 1 time(s).",
+        "Type": "Cardinality",
+        "Result": true
+    },
+    {
+        "Location": "ERR",
+        "Description": "Segment 'ERR' usage is O; absent.",
+        "Type": "Usage",
         "Result": true
     },
     {
@@ -25,16 +43,9 @@
     },
     {
         "Location": "MSH-1",
-        "Description": "Field 'Field Separator' (MSH.1) length does not exceed the length defined in the message profile (1).",
+        "Description": "Field 'Field Separator' (MSH.1) length (1) does not exceed the length defined in the message profile (1).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-1",
-        "Description": "Field 'Field Separator' (MSH.1) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-2",
@@ -50,16 +61,9 @@
     },
     {
         "Location": "MSH-2",
-        "Description": "Field 'Encoding Characters' (MSH.2) length does not exceed the length defined in the message profile (4).",
+        "Description": "Field 'Encoding Characters' (MSH.2) length (4) does not exceed the length defined in the message profile (4).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-2",
-        "Description": "Field 'Encoding Characters' (MSH.2) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-3",
@@ -75,16 +79,9 @@
     },
     {
         "Location": "MSH-3",
-        "Description": "Field 'Sending Application' (MSH.3) length does not exceed the length defined in the message profile (180).",
+        "Description": "Field 'Sending Application' (MSH.3) length (7) does not exceed the length defined in the message profile (180).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-3",
-        "Description": "Field 'Sending Application' (MSH.3) datatype is 'HD'. No validator registered for datatype 'HD'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-3.1",
@@ -94,27 +91,26 @@
     },
     {
         "Location": "MSH-3.1",
-        "Description": "Component 'namespace ID' (HD.1) datatype is 'IS'. No validator registered for datatype 'IS'. Datatype validation skipped.",
+        "Description": "Component 'namespace ID' (HD.1) value has displayable characters only (IS).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-3.1",
-        "Description": "Component 'namespace ID' (HD.1) value (RECVAPP) not checked: table 0300 (User defined tables) has no values in the profile.",
+        "Description": "Component 'namespace ID' (HD.1) value (RECVAPP) not checked: table 0300 has no codes in the profile.",
         "Type": "Table",
         "Result": true,
         "Severity": "Info"
     },
     {
         "Location": "MSH-3.2",
-        "Description": "Component 'universal ID' (HD.2) usage is O.",
+        "Description": "Component 'universal ID' (HD.2) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-3.3",
-        "Description": "Component 'universal ID type' (HD.3) usage is O.",
+        "Description": "Component 'universal ID type' (HD.3) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
@@ -132,16 +128,9 @@
     },
     {
         "Location": "MSH-4",
-        "Description": "Field 'Sending Facility' (MSH.4) length does not exceed the length defined in the message profile (180).",
+        "Description": "Field 'Sending Facility' (MSH.4) length (7) does not exceed the length defined in the message profile (180).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-4",
-        "Description": "Field 'Sending Facility' (MSH.4) datatype is 'HD'. No validator registered for datatype 'HD'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-4.1",
@@ -151,27 +140,26 @@
     },
     {
         "Location": "MSH-4.1",
-        "Description": "Component 'namespace ID' (HD.1) datatype is 'IS'. No validator registered for datatype 'IS'. Datatype validation skipped.",
+        "Description": "Component 'namespace ID' (HD.1) value has displayable characters only (IS).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-4.1",
-        "Description": "Component 'namespace ID' (HD.1) value (RECVFAC) not checked: table 0300 (User defined tables) has no values in the profile.",
+        "Description": "Component 'namespace ID' (HD.1) value (RECVFAC) not checked: table 0300 has no codes in the profile.",
         "Type": "Table",
         "Result": true,
         "Severity": "Info"
     },
     {
         "Location": "MSH-4.2",
-        "Description": "Component 'universal ID' (HD.2) usage is O.",
+        "Description": "Component 'universal ID' (HD.2) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-4.3",
-        "Description": "Component 'universal ID type' (HD.3) usage is O.",
+        "Description": "Component 'universal ID type' (HD.3) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
@@ -189,16 +177,9 @@
     },
     {
         "Location": "MSH-5",
-        "Description": "Field 'Receiving Application' (MSH.5) length does not exceed the length defined in the message profile (180).",
+        "Description": "Field 'Receiving Application' (MSH.5) length (7) does not exceed the length defined in the message profile (180).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-5",
-        "Description": "Field 'Receiving Application' (MSH.5) datatype is 'HD'. No validator registered for datatype 'HD'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-5.1",
@@ -208,27 +189,26 @@
     },
     {
         "Location": "MSH-5.1",
-        "Description": "Component 'namespace ID' (HD.1) datatype is 'IS'. No validator registered for datatype 'IS'. Datatype validation skipped.",
+        "Description": "Component 'namespace ID' (HD.1) value has displayable characters only (IS).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-5.1",
-        "Description": "Component 'namespace ID' (HD.1) value (SENDAPP) not checked: table 0300 (User defined tables) has no values in the profile.",
+        "Description": "Component 'namespace ID' (HD.1) value (SENDAPP) not checked: table 0300 has no codes in the profile.",
         "Type": "Table",
         "Result": true,
         "Severity": "Info"
     },
     {
         "Location": "MSH-5.2",
-        "Description": "Component 'universal ID' (HD.2) usage is O.",
+        "Description": "Component 'universal ID' (HD.2) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-5.3",
-        "Description": "Component 'universal ID type' (HD.3) usage is O.",
+        "Description": "Component 'universal ID type' (HD.3) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
@@ -246,16 +226,9 @@
     },
     {
         "Location": "MSH-6",
-        "Description": "Field 'Receiving Facility' (MSH.6) length does not exceed the length defined in the message profile (180).",
+        "Description": "Field 'Receiving Facility' (MSH.6) length (7) does not exceed the length defined in the message profile (180).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-6",
-        "Description": "Field 'Receiving Facility' (MSH.6) datatype is 'HD'. No validator registered for datatype 'HD'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-6.1",
@@ -265,54 +238,46 @@
     },
     {
         "Location": "MSH-6.1",
-        "Description": "Component 'namespace ID' (HD.1) datatype is 'IS'. No validator registered for datatype 'IS'. Datatype validation skipped.",
+        "Description": "Component 'namespace ID' (HD.1) value has displayable characters only (IS).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-6.1",
-        "Description": "Component 'namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 (User defined tables) has no values in the profile.",
+        "Description": "Component 'namespace ID' (HD.1) value (SENDFAC) not checked: table 0300 has no codes in the profile.",
         "Type": "Table",
         "Result": true,
         "Severity": "Info"
     },
     {
         "Location": "MSH-6.2",
-        "Description": "Component 'universal ID' (HD.2) usage is O.",
+        "Description": "Component 'universal ID' (HD.2) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-6.3",
-        "Description": "Component 'universal ID type' (HD.3) usage is O.",
+        "Description": "Component 'universal ID type' (HD.3) usage is C; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-7",
-        "Description": "Field 'Date/Time of Message' (MSH.7) usage is O.",
+        "Description": "Field 'Date/Time Of Message' (MSH.7) usage is O.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-7",
-        "Description": "Field 'Date/Time of Message' (MSH.7) cardinality is [0..1]. Found 1 time(s).",
+        "Description": "Field 'Date/Time Of Message' (MSH.7) cardinality is [0..1]. Found 1 time(s).",
         "Type": "Cardinality",
         "Result": true
     },
     {
         "Location": "MSH-7",
-        "Description": "Field 'Date/Time of Message' (MSH.7) length does not exceed the length defined in the message profile (26).",
+        "Description": "Field 'Date/Time Of Message' (MSH.7) length (14) does not exceed the length defined in the message profile (26).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-7",
-        "Description": "Field 'Date/Time of Message' (MSH.7) datatype is 'TS'. No validator registered for datatype 'TS'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-7.1",
@@ -322,27 +287,20 @@
     },
     {
         "Location": "MSH-7.1",
-        "Description": "Component 'time of an event' (TS.1) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'time of an event' (TS.1) value is a valid DTM.",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-7.2",
-        "Description": "Component 'degree of precision' (TS.2) usage is O.",
+        "Description": "Component 'degree of precision' (TS.2) usage is B; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-8",
-        "Description": "Field 'Security' (MSH.8) usage is O.",
+        "Description": "Field 'Security' (MSH.8) usage is O; absent.",
         "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "MSH-8",
-        "Description": "Field 'Security' (MSH.8) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
         "Result": true
     },
     {
@@ -359,16 +317,9 @@
     },
     {
         "Location": "MSH-9",
-        "Description": "Field 'Message Type' (MSH.9) length does not exceed the length defined in the message profile (7).",
+        "Description": "Field 'Message Type' (MSH.9) length (7) does not exceed the length defined in the message profile (7).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-9",
-        "Description": "Field 'Message Type' (MSH.9) datatype is 'CM_MSG'. No validator registered for datatype 'CM_MSG'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-9.1",
@@ -378,10 +329,9 @@
     },
     {
         "Location": "MSH-9.1",
-        "Description": "Component 'message type' (CM_MSG.1) datatype is 'ID'. No validator registered for datatype 'ID'. Datatype validation skipped.",
+        "Description": "Component 'message type' (CM_MSG.1) value has displayable characters only (ID).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-9.2",
@@ -391,10 +341,9 @@
     },
     {
         "Location": "MSH-9.2",
-        "Description": "Component 'trigger event' (CM_MSG.2) datatype is 'ID'. No validator registered for datatype 'ID'. Datatype validation skipped.",
+        "Description": "Component 'trigger event' (CM_MSG.2) value has displayable characters only (ID).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-10",
@@ -410,16 +359,15 @@
     },
     {
         "Location": "MSH-10",
-        "Description": "Field 'Message Control ID' (MSH.10) length does not exceed the length defined in the message profile (20).",
+        "Description": "Field 'Message Control ID' (MSH.10) length (7) does not exceed the length defined in the message profile (20).",
         "Type": "Length",
         "Result": true
     },
     {
         "Location": "MSH-10",
-        "Description": "Field 'Message Control ID' (MSH.10) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Field 'Message Control ID' (MSH.10) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-11",
@@ -435,16 +383,9 @@
     },
     {
         "Location": "MSH-11",
-        "Description": "Field 'Processing ID' (MSH.11) length does not exceed the length defined in the message profile (3).",
+        "Description": "Field 'Processing ID' (MSH.11) length (1) does not exceed the length defined in the message profile (3).",
         "Type": "Length",
         "Result": true
-    },
-    {
-        "Location": "MSH-11",
-        "Description": "Field 'Processing ID' (MSH.11) datatype is 'PT'. No validator registered for datatype 'PT'. Datatype validation skipped.",
-        "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
     },
     {
         "Location": "MSH-11.1",
@@ -454,20 +395,19 @@
     },
     {
         "Location": "MSH-11.1",
-        "Description": "Component 'processing ID' (PT.1) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Component 'processing ID' (PT.1) value has displayable characters only (ID).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-11.1",
-        "Description": "Component 'processing ID' (PT.1) value (P) exists in table 0103 (HL7 standard tables).",
+        "Description": "Component 'processing ID' (PT.1) value (P) exists in table 0103 (HL7 table).",
         "Type": "Table",
         "Result": true
     },
     {
         "Location": "MSH-11.2",
-        "Description": "Component 'processing mode' (PT.2) usage is O.",
+        "Description": "Component 'processing mode' (PT.2) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
@@ -485,117 +425,62 @@
     },
     {
         "Location": "MSH-12",
-        "Description": "Field 'Version ID' (MSH.12) length does not exceed the length defined in the message profile (8).",
+        "Description": "Field 'Version ID' (MSH.12) length (3) does not exceed the length defined in the message profile (8).",
         "Type": "Length",
         "Result": true
     },
     {
         "Location": "MSH-12",
-        "Description": "Field 'Version ID' (MSH.12) datatype is 'ID'. No validator registered for datatype 'ID'. Datatype validation skipped.",
+        "Description": "Field 'Version ID' (MSH.12) value has displayable characters only (ID).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSH-12",
-        "Description": "Field 'Version ID' (MSH.12) value (2.3) exists in table 0104 (HL7 standard tables).",
+        "Description": "Field 'Version ID' (MSH.12) value (2.3) exists in table 0104 (HL7 table).",
         "Type": "Table",
         "Result": true
     },
     {
         "Location": "MSH-13",
-        "Description": "Field 'Sequence Number' (MSH.13) usage is O.",
-        "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "MSH-13",
-        "Description": "Field 'Sequence Number' (MSH.13) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "MSH-14",
-        "Description": "Field 'Continuation Pointer' (MSH.14) usage is O.",
+        "Description": "Field 'Sequence Number' (MSH.13) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-14",
-        "Description": "Field 'Continuation Pointer' (MSH.14) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "MSH-15",
-        "Description": "Field 'Accept Acknowledgment Type' (MSH.15) usage is O.",
+        "Description": "Field 'Continuation Pointer' (MSH.14) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-15",
-        "Description": "Field 'Accept Acknowledgment Type' (MSH.15) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "MSH-16",
-        "Description": "Field 'Application Acknowledgment Type' (MSH.16) usage is O.",
+        "Description": "Field 'Accept Acknowledgment Type' (MSH.15) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-16",
-        "Description": "Field 'Application Acknowledgment Type' (MSH.16) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "MSH-17",
-        "Description": "Field 'Country Code' (MSH.17) usage is O.",
+        "Description": "Field 'Application Acknowledgment Type' (MSH.16) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-17",
-        "Description": "Field 'Country Code' (MSH.17) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "MSH-18",
-        "Description": "Field 'Character Set' (MSH.18) usage is O.",
+        "Description": "Field 'Country Code' (MSH.17) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-18",
-        "Description": "Field 'Character Set' (MSH.18) cardinality is [0..3]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "MSH-19",
-        "Description": "Field 'Principal Language of Message' (MSH.19) usage is O.",
+        "Description": "Field 'Character Set' (MSH.18) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSH-19",
-        "Description": "Field 'Principal Language of Message' (MSH.19) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "ACK",
-        "Description": "Segment 'MSA' usage is R.",
+        "Description": "Field 'Principal Language Of Message' (MSH.19) usage is O; absent.",
         "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "ACK",
-        "Description": "Segment 'MSA' cardinality is [1..1]. Found 1 time(s).",
-        "Type": "Cardinality",
         "Result": true
     },
     {
@@ -612,20 +497,19 @@
     },
     {
         "Location": "MSA-1",
-        "Description": "Field 'Acknowledgment Code' (MSA.1) length does not exceed the length defined in the message profile (2).",
+        "Description": "Field 'Acknowledgment Code' (MSA.1) length (2) does not exceed the length defined in the message profile (2).",
         "Type": "Length",
         "Result": true
     },
     {
         "Location": "MSA-1",
-        "Description": "Field 'Acknowledgment Code' (MSA.1) datatype is 'ID'. No validator registered for datatype 'ID'. Datatype validation skipped.",
+        "Description": "Field 'Acknowledgment Code' (MSA.1) value has displayable characters only (ID).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
+        "Result": true
     },
     {
         "Location": "MSA-1",
-        "Description": "Field 'Acknowledgment Code' (MSA.1) value (AA) exists in table 0008 (HL7 standard tables).",
+        "Description": "Field 'Acknowledgment Code' (MSA.1) value (AA) exists in table 0008 (HL7 table).",
         "Type": "Table",
         "Result": true
     },
@@ -643,75 +527,38 @@
     },
     {
         "Location": "MSA-2",
-        "Description": "Field 'Message Control ID' (MSA.2) length does not exceed the length defined in the message profile (20).",
+        "Description": "Field 'Message Control ID' (MSA.2) length (7) does not exceed the length defined in the message profile (20).",
         "Type": "Length",
         "Result": true
     },
     {
         "Location": "MSA-2",
-        "Description": "Field 'Message Control ID' (MSA.2) datatype is 'ST'. No validator registered for datatype 'ST'. Datatype validation skipped.",
+        "Description": "Field 'Message Control ID' (MSA.2) value has displayable characters only (ST).",
         "Type": "Datatype",
-        "Result": true,
-        "Severity": "Info"
-    },
-    {
-        "Location": "MSA-3",
-        "Description": "Field 'Text Message' (MSA.3) usage is O.",
-        "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSA-3",
-        "Description": "Field 'Text Message' (MSA.3) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "MSA-4",
-        "Description": "Field 'Expected Sequence Number' (MSA.4) usage is O.",
+        "Description": "Field 'Text Message' (MSA.3) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSA-4",
-        "Description": "Field 'Expected Sequence Number' (MSA.4) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "MSA-5",
-        "Description": "Field 'Delayed Acknowledgment Type' (MSA.5) usage is B.",
+        "Description": "Field 'Expected Sequence Number' (MSA.4) usage is O; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSA-5",
-        "Description": "Field 'Delayed Acknowledgment Type' (MSA.5) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "MSA-6",
-        "Description": "Field 'Error Condition' (MSA.6) usage is O.",
+        "Description": "Field 'Delayed Acknowledgment Type' (MSA.5) usage is B; absent.",
         "Type": "Usage",
         "Result": true
     },
     {
         "Location": "MSA-6",
-        "Description": "Field 'Error Condition' (MSA.6) cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
-        "Result": true
-    },
-    {
-        "Location": "ACK",
-        "Description": "Segment 'ERR' usage is O.",
+        "Description": "Field 'Error Condition' (MSA.6) usage is O; absent.",
         "Type": "Usage",
-        "Result": true
-    },
-    {
-        "Location": "ACK",
-        "Description": "Segment 'ERR' cardinality is [0..1]. Found 0 time(s).",
-        "Type": "Cardinality",
         "Result": true
     }
 ]

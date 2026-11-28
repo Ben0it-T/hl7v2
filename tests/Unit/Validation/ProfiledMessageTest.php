@@ -6,10 +6,12 @@ namespace HL7v2\Tests\Unit\Validation;
 use HL7v2\HL7Message;
 use HL7v2\Model\Location;
 use HL7v2\Profile\Definition\Cardinality;
+use HL7v2\Profile\Definition\DataTypeDefinition;
 use HL7v2\Profile\Definition\GroupNode;
 use HL7v2\Profile\Definition\SegmentDefinition;
 use HL7v2\Profile\Definition\SegmentNode;
 use HL7v2\Profile\Definition\Usage;
+use HL7v2\Validation\Check;
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\FindingType;
 use HL7v2\Validation\ProfiledMessage;
@@ -21,7 +23,8 @@ use HL7v2\Validation\Structure\UnplacedSegment;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Findings attached to the elements of the Profiled message.
+ * Findings, checks and data types of varies fields attached to the elements
+ * of the Profiled message.
  */
 final class ProfiledMessageTest extends TestCase
 {
@@ -86,6 +89,39 @@ final class ProfiledMessageTest extends TestCase
         $this->expectException(\OutOfRangeException::class);
         $profiled->rankOf(6);
     }
+    public function testChecksOfEachElementInOrderWithTheirFinding(): void
+    {
+        [$root, $msh, $pid] = $this->tree();
+        $profiled = new ProfiledMessage($root);
+
+        $usage = new Check('Usage', true, "Segment 'PID' usage is R.");
+        $length = new Check('Length', false, 'Too long.', FindingType::Length, Location::parse('PID-3'));
+        $finding = self::finding(Severity::Error, FindingType::Length);
+        $profiled->attachCheck($pid, $usage, null);
+        $profiled->attachCheck($pid, $length, $finding);
+
+        $this->assertSame(
+            [['check' => $usage, 'finding' => null], ['check' => $length, 'finding' => $finding]],
+            $profiled->checksOf($pid)
+        );
+        $this->assertSame([], $profiled->checksOf($msh));
+        // A check carries its finding; the findings of an element are attached apart.
+        $this->assertSame([], $profiled->findingsOf($pid));
+    }
+
+    public function testDataTypeOfAVariesField(): void
+    {
+        [$root, $msh, $pid] = $this->tree();
+        $profiled = new ProfiledMessage($root);
+        $type = new DataTypeDefinition('NM', []);
+
+        $profiled->attachVariesType($pid, 5, $type);
+
+        $this->assertSame($type, $profiled->variesTypeOf($pid, 5));
+        $this->assertNull($profiled->variesTypeOf($pid, 4));
+        $this->assertNull($profiled->variesTypeOf($msh, 5));
+    }
+
     /**
      * A tree MSH, PID with its two segment occurrences.
      *

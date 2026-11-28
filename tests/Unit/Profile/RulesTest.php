@@ -4,13 +4,14 @@ declare(strict_types=1);
 namespace HL7v2\Tests\Unit\Profile;
 
 use HL7v2\Exception\HL7Exception;
-use HL7v2\HL7Message;
+use HL7v2\Parser\HL7Parser;
 use HL7v2\Profile\HL7TableLoader;
 use HL7v2\Profile\Profile;
 use HL7v2\Profile\ProfileLoader;
 use HL7v2\Profile\Rules;
 use HL7v2\Validation\FindingType;
 use HL7v2\Validation\Severity;
+use HL7v2\Validation\Validator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -82,14 +83,14 @@ final class RulesTest extends TestCase
 
     public function testProfileWithoutRulesIsRefused(): void
     {
-        $hl7 = new HL7Message();
-        $hl7->parse(self::ADT_A01);
+        $message = (new HL7Parser())->parse(self::ADT_A01);
         $loaded = (new ProfileLoader(self::PROFILES))->load('2.5', 'ADT', 'A01', 'ADT_A01');
 
         $this->expectException(HL7Exception::class);
         $this->expectExceptionMessage('No validation rules');
 
-        $hl7->validateWith(
+        (new Validator())->validate(
+            $message,
             new Profile($loaded->getDefinition(), 'ADT_A01'),
             (new HL7TableLoader(self::PROFILES))->load('2.5')
         );
@@ -190,10 +191,10 @@ final class RulesTest extends TestCase
      */
     private function validate(Rules $rules): array
     {
-        $hl7 = new HL7Message();
-        $hl7->parse(self::ADT_A01);
+        $message = (new HL7Parser())->parse(self::ADT_A01);
         $loaded = (new ProfileLoader(self::PROFILES))->load('2.5', 'ADT', 'A01', 'ADT_A01');
-        $result = $hl7->validateWith(
+        $result = (new Validator())->validate(
+            $message,
             new Profile($loaded->getDefinition(), 'ADT_A01', $rules),
             (new HL7TableLoader(self::PROFILES))->load('2.5')
         );

@@ -5,9 +5,7 @@ namespace HL7v2\Tests\Corpus;
 
 use HL7v2\HL7Message;
 use Throwable;
-use HL7v2\Profile\HL7TableLoader;
 use HL7v2\Profile\ProfileDirectory;
-use HL7v2\Profile\ProfileLoader;
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\MessageValidator;
 use HL7v2\Validation\Severity;
@@ -30,7 +28,6 @@ use PHPUnit\Framework\TestCase;
  */
 abstract class CorpusTestCase extends TestCase
 {
-    protected const PROFILES = __DIR__ . '/../../profiles';
     protected const PROFILES_NEXT = __DIR__ . '/../../profiles-next';
 
     /**
@@ -49,23 +46,14 @@ abstract class CorpusTestCase extends TestCase
     }
 
     /**
-     * Parse and validate the message of a case.
+     * Parse and validate the message of a case through the facade, against
+     * profiles-next/json-<profile>.
      */
     protected function validateMessage(CorpusCase $case): HL7Message
     {
         $hl7 = new HL7Message();
         $hl7->parse($case->message);
-        $message = $hl7->getMessage();
-        $this->assertNotNull($message);
-
-        $profile = (new ProfileLoader(self::PROFILES))->load(
-            $case->profileId,
-            $message->getMessageCode(),
-            $message->getTriggerEvent(),
-            $message->getStructure()
-        );
-        $tables = (new HL7TableLoader(self::PROFILES))->load($case->profileId);
-        $hl7->validateWith($profile, $tables);
+        $hl7->validateWithProfile($this->directory($case));
 
         return $hl7;
     }
@@ -81,15 +69,22 @@ abstract class CorpusTestCase extends TestCase
         $message = $hl7->getMessage();
         $this->assertNotNull($message);
 
-        $directory = self::$directories[$case->profileId]
-            ??= ProfileDirectory::open(self::PROFILES_NEXT . '/json-' . $case->profileId);
-        $profile = $directory->messageProfile(
+        $profile = $this->directory($case)->messageProfile(
             $message->getMessageCode(),
             $message->getTriggerEvent(),
             $message->getStructure()
         );
 
         return (new MessageValidator())->validate($message, $profile);
+    }
+
+    /**
+     * Get the profile directory of a case, opened once.
+     */
+    private function directory(CorpusCase $case): ProfileDirectory
+    {
+        return self::$directories[$case->profileId]
+            ??= ProfileDirectory::open(self::PROFILES_NEXT . '/json-' . $case->profileId);
     }
 
     /**
@@ -191,11 +186,9 @@ abstract class CorpusTestCase extends TestCase
 
         $outputs = ['test-report.json' => fn (): string => $this->json($report)];
         if ($location === null) {
+            // findings.json (findings of the former validator) is kept as a
+            // frozen reference; findings-next.json holds those of the validator.
             $outputs += [
-                'findings.json'          => fn (): string => $this->json(array_map(
-                    static fn (Finding $finding): array => $finding->toArray(),
-                    $hl7->getFindings()
-                )),
                 'validation-report.json' => fn (): string => $this->json($result->getValidationReport()),
                 'profiled-message.json'  => fn (): string => $this->json($hl7->getProfiledMessage()),
                 'message.hl7'            => fn (): string => $hl7->toHl7(),

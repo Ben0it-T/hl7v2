@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace HL7v2\Validation;
 
 use HL7v2\Model\Location;
+use HL7v2\Profile\Definition\DataTypeDefinition;
+use HL7v2\Validation\Check;
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\Severity;
 use HL7v2\Validation\Structure\GroupOccurrence;
@@ -20,6 +22,11 @@ use HL7v2\Validation\Structure\UnplacedSegment;
  * - for an absent child, or a child under its minimum, the group
  *   occurrence that should hold it (the root for MSH, EVN, PV1...).
  * The findings of an element are its own, not those of its children.
+ *
+ * Each check is attached in the same way, with its finding if it gave one:
+ * a check on a field, a component or a sub-component is attached to its
+ * segment element, its Location gives the element. The data type that a
+ * varies field (OBX-5) takes is kept on its segment element.
  */
 final class ProfiledMessage
 {
@@ -30,6 +37,21 @@ final class ProfiledMessage
      * @var \WeakMap<GroupOccurrence|SegmentOccurrence|UnplacedSegment, list<Finding>>
      */
     private \WeakMap $findings;
+
+    /**
+     * Checks of each element, in validation order, each with its finding
+     * (null when the check gave none).
+     *
+     * @var \WeakMap<GroupOccurrence|SegmentOccurrence|UnplacedSegment, list<array{check: Check, finding: Finding|null}>>
+     */
+    private \WeakMap $checks;
+
+    /**
+     * Data type of the varies fields of each segment element, by field position.
+     *
+     * @var \WeakMap<SegmentOccurrence|UnplacedSegment, array<int, DataTypeDefinition>>
+     */
+    private \WeakMap $variesTypes;
 
     /**
      * Segment elements by position in the message (1-based).
@@ -52,6 +74,8 @@ final class ProfiledMessage
         public readonly GroupOccurrence $root
     ) {
         $this->findings = new \WeakMap();
+        $this->checks = new \WeakMap();
+        $this->variesTypes = new \WeakMap();
 
         $counts = [];
         foreach ($root->segments() as $item) {
@@ -144,5 +168,66 @@ final class ProfiledMessage
         }
 
         return false;
+    }
+
+    /**
+     * Attach a check to an element of the tree, with its finding.
+     *
+     * @internal Used by the passes of the validation.
+     *
+     * @param GroupOccurrence|SegmentOccurrence|UnplacedSegment $element
+     * @param Check $check
+     * @param Finding|null $finding Finding given by the check; null when it gave none.
+     *
+     * @return void
+     */
+    public function attachCheck(GroupOccurrence|SegmentOccurrence|UnplacedSegment $element, Check $check, ?Finding $finding): void
+    {
+        // Spread operator (...): puts the elements of the array one after the other, followed by the new check.
+        $this->checks[$element] = [...($this->checks[$element] ?? []), ['check' => $check, 'finding' => $finding]];
+    }
+
+    /**
+     * Get the checks of an element, in validation order, each with its finding.
+     *
+     * @param GroupOccurrence|SegmentOccurrence|UnplacedSegment $element
+     *
+     * @return list<array{check: Check, finding: Finding|null}>
+     */
+    public function checksOf(GroupOccurrence|SegmentOccurrence|UnplacedSegment $element): array
+    {
+        return $this->checks[$element] ?? [];
+    }
+
+    /**
+     * Keep the data type that a varies field of a segment element takes.
+     *
+     * @internal Used by the passes of the validation.
+     *
+     * @param SegmentOccurrence|UnplacedSegment $element
+     * @param int $field Position of the varies field (1-based).
+     * @param DataTypeDefinition $type
+     *
+     * @return void
+     */
+    public function attachVariesType(SegmentOccurrence|UnplacedSegment $element, int $field, DataTypeDefinition $type): void
+    {
+        $types = $this->variesTypes[$element] ?? [];
+        $types[$field] = $type;
+        $this->variesTypes[$element] = $types;
+    }
+
+    /**
+     * Get the data type that a varies field of a segment element takes.
+     *
+     * @param SegmentOccurrence|UnplacedSegment $element
+     * @param int $field Position of the varies field (1-based).
+     *
+     * @return DataTypeDefinition|null Null when the field is not a varies
+     *                                 field, or when its data type is undetermined.
+     */
+    public function variesTypeOf(SegmentOccurrence|UnplacedSegment $element, int $field): ?DataTypeDefinition
+    {
+        return ($this->variesTypes[$element] ?? [])[$field] ?? null;
     }
 }
