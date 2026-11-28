@@ -56,8 +56,7 @@
                         "summary": "escape not allowed in ID"
                     }
                 ]
-            },
-            "knownBug": "The table is checked on the Raw value (\\X59\\), not on the Decoded value (Y); escape sequences are not checked against the data type."
+            }
         },
         {
             "value": "Y\tN",
@@ -86,8 +85,7 @@
                         "summary": "not in table 0136"
                     }
                 ]
-            },
-            "knownBug": "The characters of an ID are not checked."
+            }
         }
     ]
 }

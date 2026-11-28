@@ -75,8 +75,7 @@
             "expected": {
                 "valid": true,
                 "findings": []
-            },
-            "knownBug": "The length is counted on the characters as written: \\F\\ counts 3 instead of 1."
+            }
         },
         {
             "value": "123456789012345\\F\\^^^HOSP^PI",

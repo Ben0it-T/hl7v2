@@ -13,8 +13,7 @@
             "expected": {
                 "valid": true,
                 "findings": []
-            },
-            "knownBug": "Table 0396 of profiles/json-2.4 holds the single code \"99zzz or L\" instead of the two codes 99zzz and L; L is reported outside the table (Warning)."
+            }
         },
         {
             "value": "fr^French^99LOC",
@@ -24,8 +23,7 @@
             "expected": {
                 "valid": true,
                 "findings": []
-            },
-            "knownBug": "Table 0396 of profiles/json-2.4 holds the single code \"99zzz or L\", and the pattern 99zzz is compared literally; 99LOC is reported outside the table (Warning)."
+            }
         },
         {
             "value": "fr^French^ZZZ",

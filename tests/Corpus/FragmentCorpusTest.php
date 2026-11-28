@@ -7,7 +7,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 
 /**
- * Runs isolated values (fragments) through the current validator.
+ * Runs isolated values (fragments) through the validator, by the facade.
  *
  * Each value of fragments/json-<profile>/<datatype>.json replaces a field of
  * the carrier message carriers/json-<profile>.hl7, at the location given by
@@ -71,18 +71,6 @@ final class FragmentCorpusTest extends CorpusTestCase
     public function testFindings(CorpusCase $case): void
     {
         $this->assertExpectedFindings($case, $this->validate($case));
-    }
-
-    #[DataProvider('cases')]
-    public function testValidityNext(CorpusCase $case): void
-    {
-        $this->assertExpectedValidityNext($case, $this->validateNext($case));
-    }
-
-    #[DataProvider('cases')]
-    public function testFindingsNext(CorpusCase $case): void
-    {
-        $this->assertExpectedFindingsNext($case, $this->validateNext($case));
     }
 
     #[DataProvider('cases')]

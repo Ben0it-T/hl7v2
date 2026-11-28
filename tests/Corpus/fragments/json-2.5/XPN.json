@@ -76,8 +76,7 @@
                         "summary": "escape not allowed in ST"
                     }
                 ]
-            },
-            "knownBug": "Escape sequences are not checked against the data type of a sub-component."
+            }
         },
         {
             "value": "DO\tE^JANE^^^^^L",
@@ -94,8 +93,7 @@
                         "summary": "control character in ST"
                     }
                 ]
-            },
-            "knownBug": "The characters of an ST are not checked."
+            }
         },
         {
             "value": "DOE^JANE^^^^^L^^^20200101&Y",
@@ -112,8 +110,7 @@
                         "summary": "DR.2 not a DTM"
                     }
                 ]
-            },
-            "knownBug": "The data type of a composite at the sub-component level (DR.2, a TS) is not checked."
+            }
         },
         {
             "value": "DOE^JANE^^^^^L^^^20200101^Y",
@@ -153,8 +150,7 @@
                         "summary": "not a DTM"
                     }
                 ]
-            },
-            "knownBug": "Escape sequences and data type are not checked below a DR component."
+            }
         }
     ]
 }

@@ -7,20 +7,13 @@ use HL7v2\HL7Message;
 use Throwable;
 use HL7v2\Profile\ProfileDirectory;
 use HL7v2\Validation\Finding;
-use HL7v2\Validation\MessageValidator;
 use HL7v2\Validation\Severity;
-use HL7v2\Validation\ValidationOutcome;
 use HL7v2\Validation\ValidationResult;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Validates corpus cases with the current validator, against the profiles
- * in profiles/ (old format), and compares its outputs with snapshots.
- *
- * Shadow mode: the new validator (MessageValidator, profiles in
- * profiles-next/) runs on the same cases; its findings are compared with
- * the expected ones within what it checks so far, and recorded in
- * findings-next.json.
+ * Validates corpus cases with the validator, by the facade, against the
+ * profiles in profiles-next/, and compares its outputs with snapshots.
  *
  * Snapshots record what the current code does, not what the specification
  * requires (see expected and knownBug in the case files). Run the suite with
@@ -59,107 +52,12 @@ abstract class CorpusTestCase extends TestCase
     }
 
     /**
-     * Parse the message of a case and validate it with the new validator,
-     * against profiles-next/json-<profile>.
-     */
-    protected function validateNext(CorpusCase $case): ValidationOutcome
-    {
-        $hl7 = new HL7Message();
-        $hl7->parse($case->message);
-        $message = $hl7->getMessage();
-        $this->assertNotNull($message);
-
-        $profile = $this->directory($case)->messageProfile(
-            $message->getMessageCode(),
-            $message->getTriggerEvent(),
-            $message->getStructure()
-        );
-
-        return (new MessageValidator())->validate($message, $profile);
-    }
-
-    /**
      * Get the profile directory of a case, opened once.
      */
     private function directory(CorpusCase $case): ProfileDirectory
     {
         return self::$directories[$case->profileId]
             ??= ProfileDirectory::open(self::PROFILES_NEXT . '/json-' . $case->profileId);
-    }
-
-    /**
-     * Compare the findings of the new validator with the snapshot
-     * findings-next.json of the directory (every finding, Infos included).
-     */
-    protected function assertNextSnapshot(ValidationOutcome $outcome, string $dir): void
-    {
-        $this->assertSnapshot($dir . '/findings-next.json', $this->json(array_map(
-            static fn (Finding $finding): array => $finding->toArray(),
-            $outcome->result->getFindings()
-        )));
-    }
-
-    /**
-     * Compare the validity given by the new validator with the expected one.
-     * knownBug describes the current validator, not the new one: any
-     * difference fails.
-     */
-    protected function assertExpectedValidityNext(CorpusCase $case, ValidationOutcome $outcome): void
-    {
-        $this->assertSame($case->expectedValid, $outcome->result->isValid(), $case->title);
-    }
-
-    /**
-     * Compare the findings of the new validator with the expected ones,
-     * Errors and Warnings only (Infos describe the tool, not the
-     * specification), on every position: structure and content. The path is
-     * compared when the case gives it. knownBug describes the current
-     * validator, not the new one: any difference fails.
-     */
-    protected function assertExpectedFindingsNext(CorpusCase $case, ValidationOutcome $outcome): void
-    {
-        $unexpected = array_values(array_filter(
-            $outcome->result->getFindings(),
-            static fn (Finding $finding): bool => $finding->severity !== Severity::Info
-        ));
-        $expectedFindings = $case->expectedFindings;
-
-        $missing = [];
-        foreach ($expectedFindings as $expected) {
-            foreach ($unexpected as $i => $finding) {
-                if ($this->findingMatches($expected, $finding)
-                    && (!array_key_exists('path', $expected) || $expected['path'] === $finding->profilePath)
-                ) {
-                    unset($unexpected[$i]);
-                    continue 2;
-                }
-            }
-            $missing[] = $expected;
-        }
-
-        $this->assertTrue(
-            $missing === [] && $unexpected === [],
-            sprintf(
-                "%s\nMissing findings:\n%s\nUnexpected findings:\n%s",
-                $case->title,
-                implode("\n", array_map(
-                    static fn (array $expected): string => '- ' . json_encode($expected, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
-                    $missing
-                )),
-                implode("\n", array_map(
-                    static fn (Finding $finding): string => sprintf(
-                        '- %s %s %s %s (segment %s): %s',
-                        $finding->severity->value,
-                        $finding->type->value,
-                        $finding->profilePath ?? '-',
-                        $finding->location?->toShortString() ?? '-',
-                        $finding->segment ?? '-',
-                        $finding->message
-                    ),
-                    $unexpected
-                ))
-            )
-        );
     }
 
     /**
@@ -189,6 +87,10 @@ abstract class CorpusTestCase extends TestCase
             // findings.json (findings of the former validator) is kept as a
             // frozen reference; findings-next.json holds those of the validator.
             $outputs += [
+                'findings-next.json'     => fn (): string => $this->json(array_map(
+                    static fn (Finding $finding): array => $finding->toArray(),
+                    $hl7->getFindings()
+                )),
                 'validation-report.json' => fn (): string => $this->json($result->getValidationReport()),
                 'profiled-message.json'  => fn (): string => $this->json($hl7->getProfiledMessage()),
                 'message.hl7'            => fn (): string => $hl7->toHl7(),
@@ -266,8 +168,8 @@ abstract class CorpusTestCase extends TestCase
      * (Infos describe the tool, not the specification). Each expected finding
      * must match one actual finding of the same severity, on the positions it
      * gives: location, and segment when given; an expected finding with only
-     * a path matches a finding without location (the path is not compared:
-     * the current validator does not give it). An unexpected Error or Warning
+     * a path matches a finding without location; the path is compared when
+     * the case gives it. An unexpected Error or Warning
      * fails the test. When the findings differ and the case documents a known
      * bug, the test is marked incomplete instead of failing.
      */
@@ -281,7 +183,9 @@ abstract class CorpusTestCase extends TestCase
         $missing = [];
         foreach ($case->expectedFindings as $expected) {
             foreach ($unexpected as $i => $finding) {
-                if ($this->findingMatches($expected, $finding)) {
+                if ($this->findingMatches($expected, $finding)
+                    && (!array_key_exists('path', $expected) || $expected['path'] === $finding->profilePath)
+                ) {
                     unset($unexpected[$i]);
                     continue 2;
                 }
@@ -304,9 +208,10 @@ abstract class CorpusTestCase extends TestCase
                 )),
                 implode("\n", array_map(
                     static fn (Finding $finding): string => sprintf(
-                        '- %s %s %s (segment %s): %s',
+                        '- %s %s %s %s (segment %s): %s',
                         $finding->severity->value,
                         $finding->type->value,
+                        $finding->profilePath ?? '-',
                         $finding->location?->toShortString() ?? '-',
                         $finding->segment ?? '-',
                         $finding->message

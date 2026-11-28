@@ -28,8 +28,7 @@ tests/Corpus/
     "expected": {
         "valid": true,
         "findings": []
-    },
-    "knownBug": "Only the first child opens a group; ..."
+    }
 }
 ```
 
@@ -41,16 +40,16 @@ tests/Corpus/
 | `basedOn` | no | Example of the specification the message was modelled on (rewritten, never copied). |
 | `expected.valid` | yes | Validity according to the specification (only Errors make a message invalid). |
 | `expected.findings` | yes | Expected findings according to the specification (may be empty). |
-| `knownBug` | no | How the current validator departs from the expected result. |
+| `knownBug` | no | How the validator departs from the expected result (no case has one today). |
 
 A finding has a `severity` (`Error`, `Warning`, `Info`), a `summary`, and as many positions as apply:
 `segment` (1-based rank of the segment in the message), `path` (path in the profile, for example `PATIENT_RESULT[2]/ORDER_OBSERVATION`) and `location` (HL7 Location, 1-based, for example `OBR-4.1`).
 
 `expected` always describes what the specification requires, never what the current code does.
-When the current validator disagrees, the case documents it in `knownBug`: the test is then marked incomplete instead of failing, and the bug is never frozen as the expected result.
+When the validator disagrees, the case documents it in `knownBug`: the test is then marked incomplete instead of failing, and the bug is never frozen as the expected result.
 
 The test compares the validity, then the findings. Only Errors and Warnings are compared: Infos (for example a datatype without validator) describe the tool, not the specification, and are only recorded in the snapshots.
-Each expected finding must match one actual finding of the same severity, on the positions it gives: `location`, and `segment` when given. `summary` is free text and is not compared. `path` is not compared yet (the current validator does not give it): an expected finding with only a `path` matches a finding without location.
+Each expected finding must match one actual finding of the same severity, on the positions it gives: `location`, and `segment` when given. `summary` is free text and is not compared. `path` is compared when given; an expected finding with only a `path` matches a finding without location.
 An actual Error or Warning that no expected finding matches fails the test.
 
 ## Fragments
@@ -119,15 +118,6 @@ Reviewing a change of behaviour:
 
 The summary lists the TestReports whose error count changes (and the cases that become valid or invalid), then the TestReport entries removed and added, each distinct entry shown once with the cases it appears in, then the other outputs that changed.
 For the local HL7 examples, copy `hl7-examples/snapshots` before writing the new snapshots, and compare the two directories with `--old=<dir> --new=<dir>`.
-
-## Shadow mode
-
-During the redesign, the new validator (`MessageValidator`, on the profiles of `profiles-next/`) is also called directly on the same cases. The facade now uses it too; the tests below are merged with those of the facade once their snapshots are reviewed.
-
-- `MessageCorpusTest::testStructureFindingsNext` compares its findings with the expected ones, within what it checks so far: the findings without location or located on a segment (`PD1[2]`), Errors and Warnings only. The `path` is compared when the case gives it. `knownBug` describes the former validator: it does not apply here, and any difference fails.
-- `testSnapshotNext` (messages and HL7 examples) records its findings, Infos included, in `findings-next.json`, next to `findings.json`.
-
-Write only these snapshots with `UPDATE_SNAPSHOTS=1 vendor/bin/phpunit tests/Corpus --filter testSnapshotNext`.
 
 ## Running
 
