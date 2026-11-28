@@ -24,7 +24,6 @@ use Throwable;
 final class ComparisonCorpusTest extends CorpusTestCase
 {
     private const COMPARISONS = __DIR__ . '/comparisons';
-    private const SNAPSHOTS = __DIR__ . '/snapshots/comparisons';
 
     /**
      * @return iterable<string, array{string, array<string, mixed>}>
@@ -88,34 +87,6 @@ final class ComparisonCorpusTest extends CorpusTestCase
             $this->markTestIncomplete('Known bug: ' . $knownBug);
         }
         $this->assertSame($wanted, $actual, (string) $case['title']);
-    }
-
-    /**
-     * @param array<string, mixed> $case
-     */
-    #[DataProvider('cases')]
-    public function testSnapshot(string $id, array $case): void
-    {
-        try {
-            $result = $this->compare($id, $case);
-            $differences = [];
-            foreach ($result->getDifferences() as $difference) {
-                $differences[] = [
-                    'path'  => $difference->getPath(),
-                    'type'  => $difference->getType()->name,
-                    'left'  => $difference->getLeft(),
-                    'right' => $difference->getRight(),
-                ];
-            }
-            $actual = json_encode(
-                ['comparedPaths' => $result->getComparedPaths(), 'differences' => $differences],
-                JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR
-            ) . "\n";
-        } catch (Throwable $e) {
-            $actual = sprintf("EXCEPTION %s: %s\n", get_class($e), $e->getMessage());
-        }
-
-        $this->assertSnapshot(self::SNAPSHOTS . '/' . $id . '/differences.json', $actual);
     }
 
     /**

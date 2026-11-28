@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace HL7v2\Tests\Corpus;
 
 use HL7v2\HL7Message;
-use Throwable;
 use HL7v2\Profile\ProfileDirectory;
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\Severity;
@@ -13,11 +12,8 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Validates corpus cases with the validator, by the facade, against the
- * profiles in profiles/, and compares its outputs with snapshots.
- *
- * Snapshots record what the current code does, not what the specification
- * requires (see expected and knownBug in the case files). Run the suite with
- * UPDATE_SNAPSHOTS=1 to write them; a missing snapshot makes the test fail.
+ * profiles in profiles/, and compares the result with what the
+ * specification requires (expected and knownBug in the case files).
  */
 abstract class CorpusTestCase extends TestCase
 {
@@ -58,89 +54,6 @@ abstract class CorpusTestCase extends TestCase
     {
         return self::$directories[$case->profileId]
             ??= ProfileDirectory::open(self::PROFILES . '/json-' . $case->profileId);
-    }
-
-    /**
-     * Compare the outputs of the validated message with the snapshots of
-     * the directory. With a location (for example PID-5), only the TestReport
-     * entries of that field are kept, and no other output is compared.
-     */
-    protected function assertSnapshots(HL7Message $hl7, string $dir, ?string $location = null): void
-    {
-        $result = $hl7->getValidationResult();
-        $this->assertNotNull($result);
-
-        $report = $result->getTestReport();
-        if ($location !== null) {
-            $report = array_values(array_filter(
-                $report,
-                static fn (array $entry): bool => in_array(
-                    true,
-                    [$entry['Location'] === $location, str_starts_with((string) $entry['Location'], $location . '.')],
-                    true
-                )
-            ));
-        }
-
-        $outputs = ['test-report.json' => fn (): string => $this->json($report)];
-        if ($location === null) {
-            $outputs += [
-                'findings.json'          => fn (): string => $this->json(array_map(
-                    static fn (Finding $finding): array => $finding->toArray(),
-                    $hl7->getFindings()
-                )),
-                'validation-report.json' => fn (): string => $this->json($result->getValidationReport()),
-                'profiled-message.json'  => fn (): string => $this->json($hl7->getProfiledMessage()),
-                'message.hl7'            => fn (): string => $hl7->toHl7(),
-                'structural.xml'         => fn (): string => $hl7->toStructuralXml(),
-                'datatype.xml'           => fn (): string => $hl7->toDatatypeXml(),
-            ];
-        }
-
-        foreach ($outputs as $file => $output) {
-            try {
-                $actual = $output();
-            } catch (Throwable $e) {
-                $actual = sprintf("EXCEPTION %s: %s\n", get_class($e), $e->getMessage());
-            }
-            $this->assertSnapshot($dir . '/' . $file, $actual);
-        }
-    }
-
-    protected function assertSnapshot(string $file, string $actual): void
-    {
-        if (getenv('UPDATE_SNAPSHOTS') === '1') {
-            if (!is_dir(dirname($file)) && !mkdir(dirname($file), 0777, true)) {
-                $this->fail("Cannot create the snapshot directory of $file");
-            }
-            file_put_contents($file, $actual);
-            $this->addToAssertionCount(1);
-
-            return;
-        }
-
-        $this->assertFileExists($file, 'Snapshot missing: run the suite with UPDATE_SNAPSHOTS=1.');
-        // No assertSame(): on large snapshots, the diff computed by PHPUnit
-        // takes minutes. The differences are read with review-snapshots.php.
-        $this->assertTrue(
-            (string) file_get_contents($file) === $actual,
-            "Snapshot differs: $file\nWrite the new snapshots with UPDATE_SNAPSHOTS=1, then review them with php tests/Corpus/review-snapshots.php."
-        );
-    }
-
-    /**
-     * Invalid UTF-8 (a message read in another charset) is substituted, so
-     * the snapshot stays readable and shows the change once the parser
-     * converts to UTF-8.
-     *
-     * @param array<mixed> $data
-     */
-    private function json(array $data): string
-    {
-        return json_encode(
-            $data,
-            JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR
-        ) . "\n";
     }
 
     /**

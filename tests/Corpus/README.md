@@ -48,7 +48,7 @@ A finding has a `severity` (`Error`, `Warning`, `Info`), a `summary`, and as man
 `expected` always describes what the specification requires, never what the current code does.
 When the validator disagrees, the case documents it in `knownBug`: the test is then marked incomplete instead of failing, and the bug is never frozen as the expected result.
 
-The test compares the validity, then the findings. Only Errors and Warnings are compared: Infos (for example a datatype without validator) describe the tool, not the specification, and are only recorded in the snapshots.
+The test compares the validity, then the findings. Only Errors and Warnings are compared: Infos (for example a datatype without validator) describe the tool, not the specification.
 Each expected finding must match one actual finding of the same severity, on the positions it gives: `location`, and `segment` when given. `summary` is free text and is not compared. `path` is compared when given; an expected finding with only a `path` matches a finding without location.
 An actual Error or Warning that no expected finding matches fails the test.
 
@@ -95,33 +95,8 @@ A comparison case is a pair of messages and a case file: `comparisons/<id>/left.
 `ignore` lists the ignore rules passed to `compare()`. `expected` states whether the messages are identical and lists the differences, in the Location notation (1-based, a segment ranked among the segments of the same name); `"expected": { "error": true }` means the ignore rules must be refused. `knownBug` has the same meaning as in a case file.
 The test compares every expected difference with the actual one, in order: location (long or short form), type, left and right Raw values. The types are `ADDED`, `REMOVED`, `CHANGED` (data) and `EMPTY_ADDED`, `EMPTY_REMOVED` (form: empty element present on one side only).
 
-## Snapshots
-
-Each suite also compares the outputs of the validator, through the facade (`HL7Message::validateWithProfile()`, on the profiles of `profiles/`), with snapshots, so that any change of behaviour during the redesign is seen and reviewed.
-Snapshots record what the code does; `expected` and `knownBug` record what the specification requires.
-
-| Cases | Directory | Outputs |
-|---|---|---|
-| Messages | `snapshots/messages/<id>/` | `test-report.json`, `findings.json` (every finding, Infos included), `validation-report.json`, `profiled-message.json`, `message.hl7`, `structural.xml`, `datatype.xml` |
-| Fragments | `snapshots/fragments/json-<profile>/<datatype>/<n>/` | `test-report.json`, restricted to the entries of the injected field |
-| Comparisons | `snapshots/comparisons/<id>/` | `differences.json` (compared paths and differences) |
-| HL7 examples | `hl7-examples/snapshots/<id>/` (local) | same as messages |
-
-An output that throws an exception is recorded as `EXCEPTION <class>: <message>`.
-A missing snapshot makes the test fail.
-
-Reviewing a change of behaviour:
-
-1. write the new snapshots: `UPDATE_SNAPSHOTS=1 vendor/bin/phpunit`;
-2. summarize the differences with `php tests/Corpus/review-snapshots.php` (against `HEAD`; `--against=<revision>` for another revision, `--details` to list every case and the changed lines);
-3. accept by committing the snapshots with the change, or reject with `git checkout -- tests/Corpus/snapshots`.
-
-The summary lists the TestReports whose error count changes (and the cases that become valid or invalid), then the TestReport entries removed and added, each distinct entry shown once with the cases it appears in, then the other outputs that changed.
-For the local HL7 examples, copy `hl7-examples/snapshots` before writing the new snapshots, and compare the two directories with `--old=<dir> --new=<dir>`.
-
 ## Running
 
 ```bash
 vendor/bin/phpunit tests/Corpus
-UPDATE_SNAPSHOTS=1 vendor/bin/phpunit tests/Corpus
 ```

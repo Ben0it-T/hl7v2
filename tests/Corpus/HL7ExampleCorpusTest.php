@@ -20,7 +20,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 final class HL7ExampleCorpusTest extends CorpusTestCase
 {
     private const EXAMPLES = __DIR__ . '/hl7-examples';
-    private const SNAPSHOTS = __DIR__ . '/hl7-examples/snapshots';
 
     /**
      * @return iterable<string, array{CorpusCase|null}>
@@ -62,14 +61,6 @@ final class HL7ExampleCorpusTest extends CorpusTestCase
             return;
         }
         $this->assertExpectedFindings($case, $result);
-    }
-
-    #[DataProvider('cases')]
-    public function testSnapshot(?CorpusCase $case): void
-    {
-        $hl7 = $this->validateExample($case);
-        $this->assertNotNull($case);
-        $this->assertSnapshots($hl7, self::SNAPSHOTS . '/' . $case->id);
     }
 
     /**

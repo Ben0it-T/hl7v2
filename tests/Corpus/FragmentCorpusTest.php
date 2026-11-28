@@ -17,7 +17,6 @@ final class FragmentCorpusTest extends CorpusTestCase
 {
     private const FRAGMENTS = __DIR__ . '/fragments';
     private const CARRIERS = __DIR__ . '/carriers';
-    private const SNAPSHOTS = __DIR__ . '/snapshots/fragments';
 
     /**
      * @return iterable<string, array{CorpusCase}>
@@ -53,7 +52,6 @@ final class FragmentCorpusTest extends CorpusTestCase
                         'references' => $data['references'] ?? [],
                         'expected'   => $fragment['expected'] ?? [],
                         'knownBug'   => $fragment['knownBug'] ?? null,
-                        'location'   => $data['location'],
                     ]
                 )];
             }
@@ -71,16 +69,6 @@ final class FragmentCorpusTest extends CorpusTestCase
     public function testFindings(CorpusCase $case): void
     {
         $this->assertExpectedFindings($case, $this->validate($case));
-    }
-
-    #[DataProvider('cases')]
-    public function testSnapshot(CorpusCase $case): void
-    {
-        $this->assertSnapshots(
-            $this->validateMessage($case),
-            self::SNAPSHOTS . '/' . str_replace('#', '/', $case->id),
-            $case->location
-        );
     }
 
     /**

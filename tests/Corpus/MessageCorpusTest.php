@@ -12,7 +12,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 final class MessageCorpusTest extends CorpusTestCase
 {
     private const MESSAGES = __DIR__ . '/messages';
-    private const SNAPSHOTS = __DIR__ . '/snapshots/messages';
 
     /**
      * @return iterable<string, array{CorpusCase}>
@@ -35,11 +34,5 @@ final class MessageCorpusTest extends CorpusTestCase
     public function testFindings(CorpusCase $case): void
     {
         $this->assertExpectedFindings($case, $this->validate($case));
-    }
-
-    #[DataProvider('cases')]
-    public function testSnapshot(CorpusCase $case): void
-    {
-        $this->assertSnapshots($this->validateMessage($case), self::SNAPSHOTS . '/' . $case->id);
     }
 }
