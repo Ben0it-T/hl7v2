@@ -5,14 +5,15 @@ PHP library to parse, validate, compare and serialize HL7 v2.x messages.
 ## Features
 
 - Parse HL7 v2.x messages
-- Validate messages against HL7 profiles
+- Validate messages against HL7 profiles (HL7 2.3 to 2.5, IHE PAM France)
 - Support HL7 standard and custom tables
 - Compare two HL7 messages
 - Ignore selected fields, repetitions, components or sub-components during comparison
 - Export messages to HL7 text format
 - Export messages to structural XML
 - Export messages to datatype-aware XML
-- Expose validation results and profiled messages
+- Report findings with a severity (Error, Warning, Info) and the location of the element
+- Expose validation reports and profiled messages
 
 ## Usage
 
@@ -105,15 +106,55 @@ foreach ($messages as $rawMessage) {
 
 In the profile, the message profile is chosen by the message type (MSH-9).
 
-Check validation result:
+### Profiles
+
+`profiles/` holds one profile directory per HL7 version or derived profile: `json-2.3`, `json-2.3.1`, `json-2.4`, `json-2.5` and `json-2.5-IHEPAMFR` (IHE PAM France). The profiles are generated from the HL7 schemas by the scripts of `scripts/` (see [scripts/README.md](scripts/README.md)); their format is described in [profiles/README.md](profiles/README.md). The XML profiles (`xml-<v>`, for Gazelle and HAPI) are produced by the same scripts and are not versioned.
+
+### Read the validation result
+
+The message is valid when the validation gives no finding of severity Error: Warnings and Infos keep it valid.
 
 ```php
-$validationReport = $result->getValidationReport();
-$testReport = $result->getTestReport();
-
-if ($result->hasErrors()) {
+if (!$result->isValid()) {
     echo $result->getErrorCount();
 }
+```
+
+Each finding gives its severity, its type, its message and its positions:
+
+```php
+foreach ($hl7->getFindings() as $finding) {
+    printf(
+        "%s %s %s: %s\n",
+        $finding->severity->value,
+        $finding->type->value,
+        $finding->location?->toShortString() ?? $finding->profilePath,
+        $finding->message
+    );
+}
+```
+
+```
+Warning zSegmentNotDefined ZZA: Segment 'ZZA' is not defined in the message structure.
+Error requiredAbsent PV1: Segment 'PV1' is required (R, [1..1]).
+Error tableHL7 PID-3[2].5: Component 'Identifier Type Code' (CX.5) value (QQ) not in table 0203 (HL7 table).
+Error requiredAbsent PID-5: Field 'Patient Name' (PID.5) is required.
+Warning tableUser PID-8: Field 'Administrative Sex' (PID.8) value (Z) not in table 0001 (User table).
+```
+
+The positions of a finding:
+
+- `location`: the element in the message, counted from 1 (`PID-3[2].5`: component 5 of the second repetition of PID-3; `NK1[2]-3`: field 3 of the second NK1); null for a group, or for a segment absent from the message;
+- `profilePath`: the place in the message profile (`PATIENT_RESULT[1]/ORDER_OBSERVATION[2]/OBR[1]`);
+- `segment`: the position of the segment in the message, counted from 1.
+
+The severity of each finding type is set by the profile, in its `rules.json` (see [profiles/README.md](profiles/README.md#rulesjson)): for example, a value outside a User table is a Warning, a value outside an HL7 table an Error.
+
+The validation also gives every check made, passed or failed (TestReport), and every element of the profile with its value and its checks (ValidationReport):
+
+```php
+$testReport = $result->getTestReport();
+$validationReport = $result->getValidationReport();
 ```
 
 Validation produces a profiled message.
