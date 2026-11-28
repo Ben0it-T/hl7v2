@@ -9,6 +9,7 @@ use HL7v2\Validation\Element\FieldElement;
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\RecordedCheck;
 use HL7v2\Validation\Severity;
+use HL7v2\Validation\Structure\ChildNode;
 use HL7v2\Validation\Structure\GroupOccurrence;
 use HL7v2\Validation\Structure\SegmentOccurrence;
 use HL7v2\Validation\Structure\UnplacedSegment;
@@ -22,9 +23,12 @@ use HL7v2\Validation\Structure\UnplacedSegment;
  * only to it: each level holds its own checks and findings, not those of
  * its children.
  * - An occurrence (group or segment), or a segment without place: the
- *   checks on it (attachCheck(), checksOf(), findingsOf()); for an absent
- *   child, or a child under its minimum, the group occurrence that should
- *   hold it (the root for MSH, EVN, PV1...).
+ *   checks on it (attachCheck(), checksOf(), findingsOf()).
+ * - A child node of a group occurrence, present or not: the checks on the
+ *   node as a whole (usage of an absent node, required node absent, count
+ *   of its occurrences), recorded on the group occurrence that holds, or
+ *   should hold, it (the root for MSH, EVN, PV1...) and read by node with
+ *   childrenOf().
  * - Each segment element holds its fields (fieldsOf()), down to the
  *   sub-components (FieldElement, RepetitionElement, ComponentElement,
  *   SubComponentElement), each with the checks made on it (Element::checks()).
@@ -180,6 +184,38 @@ final class ProfiledMessage
     public function checksOf(GroupOccurrence|SegmentOccurrence|UnplacedSegment $element): array
     {
         return $this->checks[$element] ?? [];
+    }
+
+    /**
+     * Get the child nodes of a group occurrence, in profile order, present
+     * in the message or not, each with its occurrences and the checks made
+     * on it. The segments without place are read in the items of the group
+     * occurrence, at their place in the message.
+     *
+     * @param GroupOccurrence $group
+     *
+     * @return list<ChildNode>
+     */
+    public function childrenOf(GroupOccurrence $group): array
+    {
+        $checks = $this->checksOf($group);
+        $pathNames = $group->node->childPathNames();
+
+        $children = [];
+        foreach ($group->node->children as $index => $node) {
+            $path = ($group->path === '' ? '' : "{$group->path}/") . $pathNames[$index];
+            $children[] = new ChildNode(
+                $node,
+                $path,
+                $group->occurrencesOf($node),
+                array_values(array_filter(
+                    $checks,
+                    static fn (RecordedCheck $check): bool => $check->check->profilePath === $path
+                ))
+            );
+        }
+
+        return $children;
     }
 
     /**

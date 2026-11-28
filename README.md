@@ -190,13 +190,31 @@ ProfiledMessage
  ├─ root                    the group occurrences and segment occurrences of the message
  │                          (GroupOccurrence, SegmentOccurrence, UnplacedSegment)
  │                          root->segments(): the segments, in message order
+ ├─ childrenOf($group)      ChildNode: each child node of the profile in a group occurrence,
+ │                          present or not, with its occurrences
  └─ fieldsOf($segment)      FieldElement: definition (field), data type, value
      └─ repetitions         RepetitionElement: value, raw
          └─ components      ComponentElement: definition, data type, value, raw
              └─ subComponents   SubComponentElement: definition, value, raw
 ```
 
-Each element holds its own checks (`checks()`) and findings (`findings()`), not those of its children: the finding on PID-3[2].5 is on that component, not on PID-3 nor on PID. The checks of a group or a segment occurrence are read with `$tree->checksOf($occurrence)` and `$tree->findingsOf($occurrence)`. The value of a field is judged on each of its repetitions: the finding on the value of PID-8 is on `PID-8[1]`, the location `Location::parse('PID-8')` gives.
+Each element holds its own checks (`checks()`) and findings (`findings()`), not those of its children: the finding on PID-3[2].5 is on that component, not on PID-3 nor on PID. The checks of a group or a segment occurrence are read with `$tree->checksOf($occurrence)` and `$tree->findingsOf($occurrence)`; the checks of a child node as a whole (usage of an absent node, required node absent, count of its occurrences) with `childrenOf()`:
+
+```php
+foreach ($tree->childrenOf($tree->root) as $child) {
+    if (!$child->isPresent()) {
+        foreach ($child->findings() as $finding) {
+            echo "{$child->path}: {$finding->message}\n";
+        }
+    }
+}
+```
+
+```
+PV1: Segment 'PV1' is required (R, [1..1]).
+```
+
+The segments without place (not expected, not defined) are not child nodes: they are read in the items of their group occurrence (`$occurrence->items`), at their place in the message. The value of a field is judged on each of its repetitions: the finding on the value of PID-8 is on `PID-8[1]`, the location `Location::parse('PID-8')` gives.
 
 The same results exist as arrays: every check made (TestReport), every element of the profile with its value and its checks (ValidationReport), and the profiled message:
 

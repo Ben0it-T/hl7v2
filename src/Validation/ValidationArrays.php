@@ -16,6 +16,7 @@ use HL7v2\Validation\Element\RepetitionElement;
 use HL7v2\Validation\ProfiledMessage;
 use HL7v2\Validation\RecordedCheck;
 use HL7v2\Validation\Severity;
+use HL7v2\Validation\Structure\ChildNode;
 use HL7v2\Validation\Structure\GroupOccurrence;
 use HL7v2\Validation\Structure\SegmentOccurrence;
 use HL7v2\Validation\Structure\UnplacedSegment;
@@ -30,9 +31,8 @@ use HL7v2\Validation\Structure\UnplacedSegment;
  * definitions, values and checks, and judge nothing. Each element carries
  * the checks attached to it:
  * - a group or segment occurrence: its own checks (ProfiledMessage::checksOf()),
- *   and the checks of its node recorded on the occurrence that holds it
- *   (cardinality);
- * - an absent node: the checks recorded on the occurrence that should hold it;
+ *   and the checks of its node (ProfiledMessage::childrenOf(): cardinality);
+ * - an absent node: the checks of its node (usage, required node absent);
  * - a field repetition: the checks of its field, and its own (Element::checks());
  * - a component or a sub-component: its own checks.
  * Comments: the descriptions of these checks, in validation order. Severity:
@@ -102,8 +102,8 @@ final class ValidationArrays
      */
     private function groupItems(GroupOccurrence $occurrence): array
     {
-        $children = $occurrence->node->children;
-        $pathNames = $occurrence->node->childPathNames();
+        $children = $this->profiled->childrenOf($occurrence);
+        $nodes = array_map(static fn (ChildNode $child): StructureNode => $child->node, $children);
         $next = 0; // Children before $next are walked.
         $entries = [];
 
@@ -113,41 +113,39 @@ final class ValidationArrays
                 continue;
             }
 
-            $index = array_search($item->node, $children, true);
+            $index = array_search($item->node, $nodes, true);
             if (!is_int($index)) {
                 throw new \LogicException("Node {$item->node->name} is not a child of {$occurrence->node->name}.");
             }
             for (; $next < $index; $next++) {
-                $this->absent($occurrence, $children[$next], $pathNames[$next]);
+                $this->absent($children[$next]);
             }
             $next = max($next, $index + 1);
 
-            $nodeChecks = $this->checksAt($occurrence, self::path($occurrence, $pathNames[$index]));
-            $count = count($occurrence->occurrencesOf($item->node));
+            $child = $children[$index];
             $entries[] = $item instanceof GroupOccurrence
-                ? $this->group($item, $nodeChecks, $count)
-                : $this->segment($item, $nodeChecks, $count);
+                ? $this->group($item, $child->checks(), count($child->occurrences))
+                : $this->segment($item, $child->checks(), count($child->occurrences));
         }
 
         for (; $next < count($children); $next++) {
-            $this->absent($occurrence, $children[$next], $pathNames[$next]);
+            $this->absent($children[$next]);
         }
 
         return $entries;
     }
 
     /**
-     * Add the ValidationReport entries of a node absent from a group occurrence.
+     * Add the ValidationReport entries of a child node absent from a group occurrence.
      *
-     * @param GroupOccurrence $parent Occurrence that should hold the node.
-     * @param StructureNode $node
-     * @param string $pathName Name of the node in the path (ROL, ROL2).
+     * @param ChildNode $child
      *
      * @return void
      */
-    private function absent(GroupOccurrence $parent, StructureNode $node, string $pathName): void
+    private function absent(ChildNode $child): void
     {
-        $checks = $this->checksAt($parent, self::path($parent, $pathName));
+        $node = $child->node;
+        $checks = $child->checks();
 
         if ($node instanceof GroupNode) {
             $this->report[] = $this->groupEntry($node, $node->name . ' begin', false, 0, $checks);
@@ -547,30 +545,6 @@ final class ValidationArrays
             'elementReps'     => '',
             'elementComments' => '',
         ];
-    }
-
-    /**
-     * Get the checks recorded on a group occurrence for one of its child nodes.
-     *
-     * @param GroupOccurrence $occurrence
-     * @param string $path Path of the child node, without index.
-     *
-     * @return list<RecordedCheck>
-     */
-    private function checksAt(GroupOccurrence $occurrence, string $path): array
-    {
-        return array_values(array_filter(
-            $this->profiled->checksOf($occurrence),
-            static fn (RecordedCheck $entry): bool => $entry->check->profilePath === $path
-        ));
-    }
-
-    /**
-     * Path of a child node in a group occurrence, without index.
-     */
-    private static function path(GroupOccurrence $occurrence, string $pathName): string
-    {
-        return ($occurrence->path === '' ? '' : "{$occurrence->path}/") . $pathName;
     }
 
     /**
