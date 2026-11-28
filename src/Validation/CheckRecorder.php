@@ -6,6 +6,7 @@ namespace HL7v2\Validation;
 use HL7v2\Profile\Rules;
 use HL7v2\Validation\Check;
 use HL7v2\Validation\Finding;
+use HL7v2\Validation\RecordedCheck;
 use HL7v2\Validation\ValidationResult;
 
 /**
@@ -25,9 +26,9 @@ final class CheckRecorder
     /**
      * Record a check.
      *
-     * @return Finding|null The finding added, for the Profiled message.
+     * @return RecordedCheck The check with its finding, for the Profiled message.
      */
-    public function record(Check $check): ?Finding
+    public function record(Check $check): RecordedCheck
     {
         $finding = null;
         if ($check->finding !== null) {
@@ -37,8 +38,9 @@ final class CheckRecorder
             );
         }
 
-        $this->result->addCheck($check, $finding);
+        $recorded = new RecordedCheck($check, $finding);
+        $this->result->addCheck($recorded);
 
-        return $finding;
+        return $recorded;
     }
 }

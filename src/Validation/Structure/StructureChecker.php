@@ -72,11 +72,7 @@ final class StructureChecker
      */
     private function record(GroupOccurrence|SegmentOccurrence|UnplacedSegment $element, Check $check): void
     {
-        $finding = $this->recorder->record($check);
-        $this->profiled->attachCheck($element, $check, $finding);
-        if ($finding !== null) {
-            $this->profiled->attach($element, $finding);
-        }
+        $this->profiled->attachCheck($element, $this->recorder->record($check));
     }
 
     /**

@@ -10,7 +10,6 @@ use HL7v2\Validation\CheckRecorder;
 use HL7v2\Validation\Content\ContentChecker;
 use HL7v2\Validation\Element\SegmentElementBuilder;
 use HL7v2\Validation\FindingType;
-use HL7v2\Validation\RecordedCheck;
 use HL7v2\Validation\Structure\StructureChecker;
 use HL7v2\Validation\Structure\StructureMatcher;
 use HL7v2\Validation\ValidationOutcome;
@@ -19,8 +18,8 @@ use HL7v2\Validation\ValidationResult;
 /**
  * Validates a message against a message profile of the normalized format:
  * structure > elements of each segment > problems met while parsing > content pass
- * A problem met while parsing is attached to the segment it is located on,
- * and to the element its location gives.
+ * A problem met while parsing is attached to the element its location gives
+ * (MSH-18), otherwise to the segment it is located on.
  *
  * Every check is recorded through one CheckRecorder: the TestReport and the
  * findings of the result, with the severities of the rules of the profile
@@ -51,13 +50,12 @@ final class MessageValidator
                 'Parse', false, $issue->message, FindingType::ParseIssue,
                 $issue->location, null, $segment?->position
             );
-            $finding = $recorder->record($check);
-            if ($segment !== null) {
-                $profiled->attachCheck($segment, $check, $finding);
-                $profiled->elementAt($issue->location)?->attachCheck(new RecordedCheck($check, $finding));
-                if ($finding !== null) {
-                    $profiled->attach($segment, $finding);
-                }
+            $recorded = $recorder->record($check);
+            $element = $issue->location === null ? null : $profiled->elementAt($issue->location);
+            if ($element !== null) {
+                $element->attachCheck($recorded);
+            } elseif ($segment !== null) {
+                $profiled->attachCheck($segment, $recorded);
             }
         }
 

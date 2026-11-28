@@ -45,14 +45,20 @@ final class MessageValidatorTest extends TestCase
         ], self::summary($outcome));
     }
 
-    public function testParseIssueIsAttachedToItsSegment(): void
+    public function testParseIssueIsAttachedToItsElement(): void
     {
         $outcome = $this->validate("MSH|^~\\&|||||20260101120000||ADT^A01^ADT_A01|1|P|2.5||||||FOO-CHARSET\rEVN||20260101120000\rPID|1||123||DOE^JOHN\rPV1|1|I");
 
         $this->assertSame(['Error parseIssue MSH-18 segment=1', 'Error tableHL7 MSH-18 segment=1'], self::summary($outcome));
 
+        // The parse issue on the field MSH-18, the table check on its value
+        // (the repetition), none on MSH itself: each level holds its own findings.
         $msh = $outcome->profiledMessage->root->segments()[0];
-        $this->assertSame($outcome->result->getFindings(), $outcome->profiledMessage->findingsOf($msh));
+        $msh18 = $outcome->profiledMessage->fieldsOf($msh)[17];
+        [$parseIssue, $table] = $outcome->result->getFindings();
+        $this->assertSame([$parseIssue], $msh18->findings());
+        $this->assertSame([$table], $msh18->repetitions[0]->findings());
+        $this->assertSame([], $outcome->profiledMessage->findingsOf($msh));
 
         $entries = array_values(array_filter(
             $outcome->result->getTestReport(),

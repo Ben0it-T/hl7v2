@@ -6,7 +6,6 @@ namespace HL7v2\Tests\Unit\Validation;
 use HL7v2\HL7Message;
 use HL7v2\Model\Location;
 use HL7v2\Profile\Definition\Cardinality;
-use HL7v2\Profile\Definition\DataTypeDefinition;
 use HL7v2\Profile\Definition\GroupNode;
 use HL7v2\Profile\Definition\SegmentDefinition;
 use HL7v2\Profile\Definition\SegmentNode;
@@ -15,6 +14,7 @@ use HL7v2\Validation\Check;
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\FindingType;
 use HL7v2\Validation\ProfiledMessage;
+use HL7v2\Validation\RecordedCheck;
 use HL7v2\Validation\Severity;
 use HL7v2\Validation\Structure\GroupOccurrence;
 use HL7v2\Validation\Structure\SegmentOccurrence;
@@ -23,8 +23,8 @@ use HL7v2\Validation\Structure\UnplacedSegment;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Findings, checks and data types of varies fields attached to the elements
- * of the Profiled message.
+ * Checks, with their findings, attached to the occurrences of the Profiled
+ * message: each element holds its own.
  */
 final class ProfiledMessageTest extends TestCase
 {
@@ -33,16 +33,17 @@ final class ProfiledMessageTest extends TestCase
         [$root, $msh, $pid] = $this->tree();
         $profiled = new ProfiledMessage($root);
 
-        $first = self::finding(Severity::Warning, FindingType::WithdrawnPresent);
-        $second = self::finding(Severity::Error, FindingType::Cardinality);
-        $other = self::finding(Severity::Error, FindingType::RequiredAbsent);
-        $profiled->attach($pid, $first);
-        $profiled->attach($root, $other);
-        $profiled->attach($pid, $second);
+        $first = self::recorded(Severity::Warning, FindingType::WithdrawnPresent);
+        $second = self::recorded(Severity::Error, FindingType::Cardinality);
+        $other = self::recorded(Severity::Error, FindingType::RequiredAbsent);
+        $profiled->attachCheck($pid, $first);
+        $profiled->attachCheck($root, $other);
+        $profiled->attachCheck($pid, new RecordedCheck(new Check('Usage', true, "Segment 'PID' usage is R.")));
+        $profiled->attachCheck($pid, $second);
 
         $this->assertSame($root, $profiled->root);
-        $this->assertSame([$first, $second], $profiled->findingsOf($pid));
-        $this->assertSame([$other], $profiled->findingsOf($root));
+        $this->assertSame([$first->finding, $second->finding], $profiled->findingsOf($pid));
+        $this->assertSame([$other->finding], $profiled->findingsOf($root));
         $this->assertSame([], $profiled->findingsOf($msh));
     }
 
@@ -51,9 +52,9 @@ final class ProfiledMessageTest extends TestCase
         [$root, $msh, $pid] = $this->tree();
         $profiled = new ProfiledMessage($root);
 
-        $profiled->attach($msh, self::finding(Severity::Warning, FindingType::ZSegmentNotDefined));
-        $profiled->attach($msh, self::finding(Severity::Info, FindingType::BackwardPresent));
-        $profiled->attach($pid, self::finding(Severity::Error, FindingType::NotAllowedPresent));
+        $profiled->attachCheck($msh, self::recorded(Severity::Warning, FindingType::ZSegmentNotDefined));
+        $profiled->attachCheck($msh, self::recorded(Severity::Info, FindingType::BackwardPresent));
+        $profiled->attachCheck($pid, self::recorded(Severity::Error, FindingType::NotAllowedPresent));
 
         $this->assertFalse($profiled->hasError($msh));
         $this->assertTrue($profiled->hasError($pid));
@@ -94,32 +95,14 @@ final class ProfiledMessageTest extends TestCase
         [$root, $msh, $pid] = $this->tree();
         $profiled = new ProfiledMessage($root);
 
-        $usage = new Check('Usage', true, "Segment 'PID' usage is R.");
-        $length = new Check('Length', false, 'Too long.', FindingType::Length, Location::parse('PID-3'));
-        $finding = self::finding(Severity::Error, FindingType::Length);
-        $profiled->attachCheck($pid, $usage, null);
-        $profiled->attachCheck($pid, $length, $finding);
+        $usage = new RecordedCheck(new Check('Usage', true, "Segment 'PID' usage is R."));
+        $length = self::recorded(Severity::Error, FindingType::Length);
+        $profiled->attachCheck($pid, $usage);
+        $profiled->attachCheck($pid, $length);
 
-        $this->assertSame(
-            [['check' => $usage, 'finding' => null], ['check' => $length, 'finding' => $finding]],
-            $profiled->checksOf($pid)
-        );
+        $this->assertSame([$usage, $length], $profiled->checksOf($pid));
         $this->assertSame([], $profiled->checksOf($msh));
-        // A check carries its finding; the findings of an element are attached apart.
-        $this->assertSame([], $profiled->findingsOf($pid));
-    }
-
-    public function testDataTypeOfAVariesField(): void
-    {
-        [$root, $msh, $pid] = $this->tree();
-        $profiled = new ProfiledMessage($root);
-        $type = new DataTypeDefinition('NM', []);
-
-        $profiled->attachVariesType($pid, 5, $type);
-
-        $this->assertSame($type, $profiled->variesTypeOf($pid, 5));
-        $this->assertNull($profiled->variesTypeOf($pid, 4));
-        $this->assertNull($profiled->variesTypeOf($msh, 5));
+        $this->assertSame([], $profiled->fieldsOf($pid));
     }
 
     /**
@@ -147,8 +130,14 @@ final class ProfiledMessageTest extends TestCase
         return [$root, $msh, $pid];
     }
 
-    private static function finding(Severity $severity, FindingType $type): Finding
+    /**
+     * A check that gives a finding of a type, with a severity.
+     */
+    private static function recorded(Severity $severity, FindingType $type): RecordedCheck
     {
-        return new Finding($severity, $type, $type->value);
+        return new RecordedCheck(
+            new Check($type->value, false, $type->value, $type),
+            new Finding($severity, $type, $type->value)
+        );
     }
 }

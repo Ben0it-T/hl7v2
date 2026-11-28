@@ -27,7 +27,6 @@ use HL7v2\Validation\Element\SubComponentElement;
 use HL7v2\Validation\Element\VariesType;
 use HL7v2\Validation\FindingType;
 use HL7v2\Validation\ProfiledMessage;
-use HL7v2\Validation\RecordedCheck;
 use HL7v2\Validation\Structure\SegmentOccurrence;
 use HL7v2\Validation\Value\DisplayableText;
 use HL7v2\Validation\Value\EscapePolicy;
@@ -125,10 +124,10 @@ use HL7v2\Validation\Value\TableMembership;
  * tableUnavailable. An empty component 1 of a CWE (text only) is not
  * checked: the leaf has no value.
  *
- * Each check is attached to the element it is made on (FieldElement,
- * RepetitionElement, ComponentElement, SubComponentElement), and, with its
- * finding, to the segment element; its Location gives the element
- * (PID[1]-3, PID[1]-3[2], PID[1]-5.10, PID[1]-5.10.1).
+ * Each check is attached, with its finding, to the element it is made on
+ * (FieldElement, RepetitionElement, ComponentElement, SubComponentElement),
+ * and only to it; its Location gives the element (PID[1]-3, PID[1]-3[2],
+ * PID[1]-5.10, PID[1]-5.10.1).
  */
 final class ContentChecker
 {
@@ -136,11 +135,6 @@ final class ContentChecker
      * Recorder of the checks of the current call to check().
      */
     private CheckRecorder $recorder;
-
-    /**
-     * Profiled message of the current call to check().
-     */
-    private ProfiledMessage $profiled;
 
     /**
      * Message of the current call to check(): separators and escape sequences.
@@ -192,7 +186,6 @@ final class ContentChecker
      */
     public function check(ProfiledMessage $profiled, Message $message, CheckRecorder $recorder): void
     {
-        $this->profiled = $profiled;
         $this->message = $message;
         $this->recorder = $recorder;
 
@@ -206,8 +199,7 @@ final class ContentChecker
     }
 
     /**
-     * Record a check, and attach it, with its finding, to the element it is
-     * made on and to its segment element.
+     * Record a check, and attach it, with its finding, to the element it is made on.
      *
      * @param Element $element
      * @param Check $check
@@ -216,12 +208,7 @@ final class ContentChecker
      */
     private function record(Element $element, Check $check): void
     {
-        $finding = $this->recorder->record($check);
-        $element->attachCheck(new RecordedCheck($check, $finding));
-        $this->profiled->attachCheck($element->segment, $check, $finding);
-        if ($finding !== null) {
-            $this->profiled->attach($element->segment, $finding);
-        }
+        $element->attachCheck($this->recorder->record($check));
     }
 
     /**
@@ -320,7 +307,7 @@ final class ContentChecker
 
     /**
      * Record the data type of a varies field with a value, given by another
-     * field of its segment (OBX-5 by OBX-2), and keep it on its segment element.
+     * field of its segment (OBX-5 by OBX-2).
      *
      * @param FieldElement $element The varies field.
      * @param VariesType $varies How it takes its data type.
@@ -355,9 +342,6 @@ final class ContentChecker
                 "$label data type is $name, given by $segment-$typePosition.", null),
         });
 
-        if ($varies->type !== null) {
-            $this->profiled->attachVariesType($element->segment, $element->position, $varies->type);
-        }
     }
 
     /**

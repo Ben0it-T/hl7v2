@@ -182,7 +182,7 @@ final class ValidationArraysTest extends TestCase
         );
         $outcome = (new MessageValidator())->validate($message, $profile);
 
-        return new ValidationArrays($outcome->profiledMessage, $message, $profile);
+        return new ValidationArrays($outcome->profiledMessage, $profile);
     }
 
     private function validateWithFacade(string $raw): HL7Message

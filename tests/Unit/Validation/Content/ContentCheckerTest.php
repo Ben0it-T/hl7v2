@@ -140,7 +140,10 @@ final class ContentCheckerTest extends TestCase
         [$outcome, $profiled] = $this->check('PID||||||||X~Y');
 
         $this->assertSame(['Error requiredAbsent PID-1'], self::summary($outcome));
-        $this->assertSame($outcome->getFindings(), $profiled->findingsOf($this->pidElement($profiled)));
+        // On its field only: each level holds its own findings.
+        $pid = $this->pidElement($profiled);
+        $this->assertSame($outcome->getFindings(), $profiled->fieldsOf($pid)[0]->findings());
+        $this->assertSame([], $profiled->findingsOf($pid));
     }
 
     public function testRequiredFieldWithEmptyComponentsIsAbsent(): void
@@ -271,9 +274,10 @@ final class ContentCheckerTest extends TestCase
 
         $unplaced = $profiled->root->segments()[3];
         $this->assertInstanceOf(UnplacedSegment::class, $unplaced);
-        $this->assertSame(['Error requiredAbsent PID[2]-1'], self::summary($outcome, $profiled->findingsOf($unplaced)));
-        $this->assertSame(4, $profiled->findingsOf($unplaced)[0]->segment);
-        $this->assertNull($profiled->findingsOf($unplaced)[0]->profilePath);
+        $findings = $profiled->fieldsOf($unplaced)[0]->findings();
+        $this->assertSame(['Error requiredAbsent PID[2]-1'], self::summary($outcome, $findings));
+        $this->assertSame(4, $findings[0]->segment);
+        $this->assertNull($findings[0]->profilePath);
     }
 
     public function testNotDefinedSegmentIsNotChecked(): void

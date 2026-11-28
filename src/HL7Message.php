@@ -148,7 +148,7 @@ class HL7Message
         );
 
         $outcome = (new MessageValidator())->validate($message, $messageProfile);
-        $arrays = new ValidationArrays($outcome->profiledMessage, $message, $messageProfile);
+        $arrays = new ValidationArrays($outcome->profiledMessage, $messageProfile);
         foreach ($arrays->validationReport() as $entry) {
             $outcome->result->addValidationReport($entry);
         }

@@ -25,9 +25,10 @@ final class CheckRecorderTest extends TestCase
     {
         [$recorder, $result] = $this->recorder();
 
-        $finding = $recorder->record(new Check('Usage', true, "Segment 'PID' usage is R.", null, new Location('PID'), 'PID[1]', 3));
+        $recorded = $recorder->record(new Check('Usage', true, "Segment 'PID' usage is R.", null, new Location('PID'), 'PID[1]', 3));
 
-        $this->assertNull($finding);
+        $this->assertNull($recorded->finding);
+        $this->assertSame([$recorded], $result->getChecks());
         $this->assertSame([], $result->getFindings());
         $this->assertSame([[
             'Location'    => 'PID',
@@ -44,7 +45,7 @@ final class CheckRecorderTest extends TestCase
         $finding = $recorder->record(new Check(
             'Structure', false, "Segment 'ZZA' is not defined in the message structure.",
             FindingType::ZSegmentNotDefined, new Location('ZZA', 2), null, 7
-        ));
+        ))->finding;
 
         $this->assertNotNull($finding);
         $this->assertSame([$finding], $result->getFindings());
@@ -65,7 +66,7 @@ final class CheckRecorderTest extends TestCase
     {
         [$recorder, $result] = $this->recorder();
 
-        $finding = $recorder->record(new Check('Conditional', true, 'C present.', FindingType::ConditionalPresent));
+        $finding = $recorder->record(new Check('Conditional', true, 'C present.', FindingType::ConditionalPresent))->finding;
 
         $this->assertSame(Severity::Info, $finding?->severity);
         $this->assertTrue($result->getTestReport()[0]['Result']);
@@ -87,20 +88,16 @@ final class CheckRecorderTest extends TestCase
     {
         [$recorder, $result] = $this->recorder();
 
-        $passed = new Check('Usage', true, "Segment 'PID' usage is R.", null, new Location('PID'), 'PID[1]', 3);
-        $info = new Check('Conditional', true, 'C present.', FindingType::ConditionalPresent);
-        $failed = new Check('Required element', false, 'PV1 required.', FindingType::RequiredAbsent, null, 'PV1');
-        $recorder->record($passed);
-        $infoFinding = $recorder->record($info);
-        $failedFinding = $recorder->record($failed);
+        $passed = $recorder->record(new Check('Usage', true, "Segment 'PID' usage is R.", null, new Location('PID'), 'PID[1]', 3));
+        $info = $recorder->record(new Check('Conditional', true, 'C present.', FindingType::ConditionalPresent));
+        $failed = $recorder->record(new Check('Required element', false, 'PV1 required.', FindingType::RequiredAbsent, null, 'PV1'));
 
-        $checks = $result->getChecks();
-        $this->assertCount(3, $checks);
-        $this->assertSame([$passed, $info, $failed], array_map(static fn ($recorded) => $recorded->check, $checks));
-        $this->assertNull($checks[0]->finding);
-        $this->assertSame($infoFinding, $checks[1]->finding);
-        $this->assertSame($failedFinding, $checks[2]->finding);
-        $this->assertSame([$infoFinding, $failedFinding], $result->getFindings());
+        // The same objects, attached to the Profiled message.
+        $this->assertSame([$passed, $info, $failed], $result->getChecks());
+        $this->assertNull($passed->finding);
+        $this->assertSame(Severity::Info, $info->finding?->severity);
+        $this->assertSame(Severity::Error, $failed->finding?->severity);
+        $this->assertSame([$info->finding, $failed->finding], $result->getFindings());
     }
 
     public function testTestReportIsDerivedFromTheChecks(): void

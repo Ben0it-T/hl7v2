@@ -3,23 +3,18 @@ declare(strict_types=1);
 
 namespace HL7v2\Validation;
 
-use HL7v2\Model\Component;
-use HL7v2\Model\FieldRepeat;
 use HL7v2\Model\Location;
-use HL7v2\Model\Message;
-use HL7v2\Model\SubComponent;
 use HL7v2\Profile\Definition\ComponentDefinition;
-use HL7v2\Profile\Definition\DataTypeDefinition;
 use HL7v2\Profile\Definition\GroupNode;
 use HL7v2\Profile\Definition\SegmentDefinition;
-use HL7v2\Profile\Definition\SegmentField;
 use HL7v2\Profile\Definition\SegmentNode;
 use HL7v2\Profile\Definition\StructureNode;
 use HL7v2\Profile\MessageProfile;
-use HL7v2\Serializer\HL7StringSerializer;
-use HL7v2\Validation\Check;
-use HL7v2\Validation\Finding;
+use HL7v2\Validation\Element\ComponentElement;
+use HL7v2\Validation\Element\FieldElement;
+use HL7v2\Validation\Element\RepetitionElement;
 use HL7v2\Validation\ProfiledMessage;
+use HL7v2\Validation\RecordedCheck;
 use HL7v2\Validation\Severity;
 use HL7v2\Validation\Structure\GroupOccurrence;
 use HL7v2\Validation\Structure\SegmentOccurrence;
@@ -31,22 +26,23 @@ use HL7v2\Validation\Structure\UnplacedSegment;
  * profile, present or absent) and the Profiled message as an array (the
  * elements present in the message, read by HL7DatatypeXmlSerializer).
  *
- * Each element carries the checks attached to it (ProfiledMessage::checksOf()):
- * - a group or segment occurrence: its own checks, and the checks of its
- *   node recorded on the occurrence that holds it (cardinality);
+ * The arrays are a conversion of the tree: they read its elements, their
+ * definitions, values and checks, and judge nothing. Each element carries
+ * the checks attached to it:
+ * - a group or segment occurrence: its own checks (ProfiledMessage::checksOf()),
+ *   and the checks of its node recorded on the occurrence that holds it
+ *   (cardinality);
  * - an absent node: the checks recorded on the occurrence that should hold it;
- * - a field repetition: the checks of its field, and its own;
+ * - a field repetition: the checks of its field, and its own (Element::checks());
  * - a component or a sub-component: its own checks.
  * Comments: the descriptions of these checks, in validation order. Severity:
  * the highest severity of their findings (Error or Warning; Infos are read
  * with the findings).
  *
- * Children of an element: those of its data type, named by the data type
- * (CX.1); beyond them, or when the data type is primitive or unknown and the
- * element has several children, each child is named UNKNOWN.n. The data type
- * of a varies field (OBX-5) is the one it takes in the validation.
- * The ValidationReport lists every child of the data type of a present
- * element; the Profiled message lists the children found in the message.
+ * Children of an element: those of the tree (SegmentElementBuilder), named
+ * by their definition (CX.1); a child without definition is named UNKNOWN.n.
+ * The ValidationReport lists every child of the tree, present or not; the
+ * Profiled message lists the children found in the message.
  */
 final class ValidationArrays
 {
@@ -60,19 +56,14 @@ final class ValidationArrays
      */
     private array $tree;
 
-    private HL7StringSerializer $serializer;
-
     /**
      * @param ProfiledMessage $profiled Profiled message of the validation.
-     * @param Message $message The validated message.
      * @param MessageProfile $profile Message profile the message was validated against.
      */
     public function __construct(
         private readonly ProfiledMessage $profiled,
-        private readonly Message $message,
-        private readonly MessageProfile $profile
+        MessageProfile $profile
     ) {
-        $this->serializer = new HL7StringSerializer();
         $this->tree = [
             'Type'     => 'group',
             'Name'     => $profile->structure,
@@ -183,7 +174,7 @@ final class ValidationArrays
      * Walk a group occurrence.
      *
      * @param GroupOccurrence $occurrence
-     * @param list<array{check: Check, finding: Finding|null}> $nodeChecks Checks of its node,
+     * @param list<RecordedCheck> $nodeChecks Checks of its node,
      *        recorded on the occurrence that holds it.
      * @param int $count Number of occurrences of its node in that occurrence.
      *
@@ -194,7 +185,7 @@ final class ValidationArrays
         $node = $occurrence->node;
         $own = array_values(array_filter(
             $this->profiled->checksOf($occurrence),
-            static fn (array $entry): bool => $entry['check']->profilePath === $occurrence->path
+            static fn (RecordedCheck $entry): bool => $entry->check->profilePath === $occurrence->path
         ));
         $repetition = $count > 1 ? " (Rep. {$occurrence->repetition}/$count)" : '';
 
@@ -215,7 +206,7 @@ final class ValidationArrays
      * Walk a segment occurrence.
      *
      * @param SegmentOccurrence $occurrence
-     * @param list<array{check: Check, finding: Finding|null}> $nodeChecks Checks of its node,
+     * @param list<RecordedCheck> $nodeChecks Checks of its node,
      *        recorded on the occurrence that holds it.
      * @param int $count Number of occurrences of its node in that occurrence.
      *
@@ -225,7 +216,7 @@ final class ValidationArrays
     {
         $node = $occurrence->node;
         // Spread operator (...): puts the elements of each array one after the other, as array_merge() does for lists.
-        $checks = [...$this->segmentChecks($occurrence), ...$nodeChecks];
+        $checks = [...$this->profiled->checksOf($occurrence), ...$nodeChecks];
 
         $this->report[] = [
             'type'            => 'Segment',
@@ -253,7 +244,7 @@ final class ValidationArrays
      */
     private function unplaced(UnplacedSegment $item): array
     {
-        $checks = $this->segmentChecks($item);
+        $checks = $this->profiled->checksOf($item);
         $definition = $item->nearest?->definition;
 
         $this->report[] = [
@@ -279,7 +270,7 @@ final class ValidationArrays
      * @param SegmentOccurrence|UnplacedSegment $item
      * @param SegmentDefinition|null $definition Null for a not defined segment.
      * @param string $longName
-     * @param list<array{check: Check, finding: Finding|null}> $checks Checks of the segment.
+     * @param list<RecordedCheck> $checks Checks of the segment.
      * @param bool $report Whether its fields go in the ValidationReport.
      *
      * @return array<string, mixed>
@@ -291,20 +282,12 @@ final class ValidationArrays
         array $checks,
         bool $report
     ): array {
-        $elementChecks = $this->elementChecks($item);
-
-        $defined = [];
-        foreach ($definition->fields ?? [] as $field) {
-            $defined[$field->position] = $field;
-        }
-
         $fields = [];
         $found = $item->segment->countFields();
-        $last = max($found, $report ? count($defined) : 0);
-        for ($position = 1; $position <= $last; $position++) {
-            $entries = $this->field($item, $position, $defined[$position] ?? null, $elementChecks, $report);
-            if ($position <= $found) {
-                $fields[$position] = $entries;
+        foreach ($this->profiled->fieldsOf($item) as $field) {
+            $entries = $this->field($item, $field, $report);
+            if ($field->position <= $found) {
+                $fields[$field->position] = $entries;
             }
         }
 
@@ -323,54 +306,40 @@ final class ValidationArrays
      * a single entry when the field is absent.
      *
      * @param SegmentOccurrence|UnplacedSegment $item
-     * @param int $position Field position (1-based).
-     * @param SegmentField|null $field Field of the definition; null beyond it, or without definition.
-     * @param array<string, list<array{check: Check, finding: Finding|null}>> $elementChecks
+     * @param FieldElement $field
      * @param bool $report Whether the field goes in the ValidationReport.
      *
      * @return list<array<string, mixed>> Its Profiled message entries.
      */
-    private function field(
-        SegmentOccurrence|UnplacedSegment $item,
-        int $position,
-        ?SegmentField $field,
-        array $elementChecks,
-        bool $report
-    ): array {
+    private function field(SegmentOccurrence|UnplacedSegment $item, FieldElement $field, bool $report): array
+    {
         $segment = $item->segment->getName();
-        $value = $item->segment->getField($position);
-        $definition = $field?->definition;
-        $type = $definition === null ? null
-            : ($definition->dataType === 'varies'
-                ? $this->profiled->variesTypeOf($item, $position)
-                : $this->profile->directory->dataType($definition->dataType));
-        $fieldChecks = $elementChecks[self::key($position)] ?? [];
-        $location = new Location($segment, $this->profiled->rankOf($item->position), $position);
+        $position = $field->position;
+        $definition = $field->field?->definition;
 
-        $repeats = $value?->getRepeats() ?? [];
-        if ($repeats === []) {
-            $repeats = [null];
+        $repetitions = $field->repetitions;
+        if ($repetitions === []) {
+            $repetitions = [null];
         }
 
         $entries = [];
-        foreach ($repeats as $index => $repeat) {
-            $repLocation = new Location($location->segment, $location->segmentRank, $position, $index + 1);
+        foreach ($repetitions as $repetition) {
             // Spread operator (...): puts the elements of each array one after the other, as array_merge() does for lists.
-            $checks = $repeat === null
-                ? $fieldChecks
-                : [...$fieldChecks, ...($elementChecks[self::key($position, $index + 1)] ?? [])];
-            $raw = $repeat === null ? '' : $this->serializer->serializeFieldRepeat($repeat, $this->message);
+            $checks = $repetition === null
+                ? $field->checks()
+                : [...$field->checks(), ...$repetition->checks()];
+            $raw = $repetition->raw ?? '';
             $name = $definition->id ?? "$segment.$position";
-            $locName = ($repeat === null ? $location : $repLocation)->toShortString();
+            $locName = ($repetition ?? $field)->location->toShortString();
 
-            if ($report && ($field !== null || $raw !== '')) {
+            if ($report && ($field->field !== null || $raw !== '')) {
                 $this->report[] = [
                     'type'            => 'Field',
                     'location'        => $locName,
                     'name'            => $name,
                     'longName'        => $definition->longName ?? 'Not defined field',
-                    'usage'           => $field?->usage->value ?? '',
-                    'card'            => $field?->cardinality->toString() ?? '',
+                    'usage'           => $field->field?->usage->value ?? '',
+                    'card'            => $field->field?->cardinality->toString() ?? '',
                     'datatype'        => $definition->dataType ?? 'UNKNOWN',
                     'length'          => (string) ($definition->maxLength ?? ''),
                     'itemNo'          => $definition->item ?? '',
@@ -395,8 +364,8 @@ final class ValidationArrays
                 'comments' => self::comments($checks),
                 'value'    => $raw,
             ];
-            if ($repeat !== null && $raw !== '') {
-                $components = $this->components($repeat, $type, $repLocation, $elementChecks, $report);
+            if ($repetition !== null) {
+                $components = $this->components($repetition, $report);
                 if ($components !== []) {
                     $entry['components'] = $components;
                 }
@@ -408,104 +377,56 @@ final class ValidationArrays
     }
 
     /**
-     * Walk the components of a field repetition with a value.
+     * Walk the components of a field repetition.
      *
-     * @param FieldRepeat $repeat
-     * @param DataTypeDefinition|null $type Data type of the field; null when unknown.
-     * @param Location $location Location of the repetition.
-     * @param array<string, list<array{check: Check, finding: Finding|null}>> $elementChecks
+     * @param RepetitionElement $repetition
      * @param bool $report Whether the components go in the ValidationReport.
      *
      * @return array<int, array<string, mixed>> Its Profiled message entries,
-     *         by position; empty for a primitive with a single component.
+     *         by position; empty when the repetition has no components in the tree.
      */
-    private function components(
-        FieldRepeat $repeat,
-        ?DataTypeDefinition $type,
-        Location $location,
-        array $elementChecks,
-        bool $report
-    ): array {
-        $found = $repeat->countComponents();
-        $defined = $type === null || $type->isPrimitive() ? [] : $type->components;
-        if ($defined === [] && $found <= 1) {
-            return [];
-        }
-
+    private function components(RepetitionElement $repetition, bool $report): array
+    {
         $entries = [];
-        $last = max(count($defined), $found);
-        for ($position = 1; $position <= $last; $position++) {
-            $component = $repeat->getComponent($position);
-            $definition = $defined[$position - 1] ?? null;
-            $componentLocation = new Location(
-                $location->segment, $location->segmentRank, $location->field, $location->repetition, $position
-            );
-            $checks = $elementChecks[self::key($location->field ?? 0, $location->repetition, $position)] ?? [];
-            $raw = $component === null ? '' : $this->serializer->serializeComponent($component, $this->message);
-            $componentType = $definition === null ? null : $this->profile->directory->dataType($definition->dataType);
-
+        foreach ($repetition->components as $component) {
+            $checks = $component->checks();
             if ($report) {
-                $this->report[] = $this->leafEntry('Component', $componentLocation, $definition, $raw, $checks);
+                $this->report[] = $this->leafEntry('Component', $component->location, $component->definition, $component->raw, $checks);
             }
-            if ($component === null) {
+            if ($component->value === null) {
                 continue;
             }
 
-            $entry = $this->arrayEntry('component', $componentLocation, $definition, $raw, $checks);
-            if ($raw !== '') {
-                $subComponents = $this->subComponents($component, $componentType, $componentLocation, $elementChecks, $report);
-                if ($subComponents !== []) {
-                    $entry['subcomponents'] = $subComponents;
-                }
+            $entry = $this->arrayEntry('component', $component->location, $component->definition, $component->raw, $checks);
+            $subComponents = $this->subComponents($component, $report);
+            if ($subComponents !== []) {
+                $entry['subcomponents'] = $subComponents;
             }
-            $entries[$position] = $entry;
+            $entries[$component->position] = $entry;
         }
 
         return $entries;
     }
 
     /**
-     * Walk the sub-components of a component with a value.
+     * Walk the sub-components of a component.
      *
-     * @param Component $component
-     * @param DataTypeDefinition|null $type Data type of the component; null when unknown.
-     * @param Location $location Location of the component.
-     * @param array<string, list<array{check: Check, finding: Finding|null}>> $elementChecks
+     * @param ComponentElement $component
      * @param bool $report Whether the sub-components go in the ValidationReport.
      *
      * @return array<int, array<string, mixed>> Its Profiled message entries,
-     *         by position; empty for a primitive with a single sub-component.
+     *         by position; empty when the component has no sub-components in the tree.
      */
-    private function subComponents(
-        Component $component,
-        ?DataTypeDefinition $type,
-        Location $location,
-        array $elementChecks,
-        bool $report
-    ): array {
-        $found = $component->countSubComponents();
-        $defined = $type === null || $type->isPrimitive() ? [] : $type->components;
-        if ($defined === [] && $found <= 1) {
-            return [];
-        }
-
+    private function subComponents(ComponentElement $component, bool $report): array
+    {
         $entries = [];
-        $last = max(count($defined), $found);
-        for ($position = 1; $position <= $last; $position++) {
-            $subComponent = $component->getSubComponent($position);
-            $definition = $defined[$position - 1] ?? null;
-            $subLocation = new Location(
-                $location->segment, $location->segmentRank, $location->field, $location->repetition,
-                $location->component, $position
-            );
-            $checks = $elementChecks[self::key($location->field ?? 0, $location->repetition, $location->component, $position)] ?? [];
-            $raw = $subComponent instanceof SubComponent ? $subComponent->getRawValue() : '';
-
+        foreach ($component->subComponents as $subComponent) {
+            $checks = $subComponent->checks();
             if ($report) {
-                $this->report[] = $this->leafEntry('SubComponent', $subLocation, $definition, $raw, $checks);
+                $this->report[] = $this->leafEntry('SubComponent', $subComponent->location, $subComponent->definition, $subComponent->raw, $checks);
             }
-            if ($subComponent !== null) {
-                $entries[$position] = $this->arrayEntry('subcomponent', $subLocation, $definition, $raw, $checks);
+            if ($subComponent->value !== null) {
+                $entries[$subComponent->position] = $this->arrayEntry('subcomponent', $subComponent->location, $subComponent->definition, $subComponent->raw, $checks);
             }
         }
 
@@ -519,7 +440,7 @@ final class ValidationArrays
      * @param Location $location
      * @param ComponentDefinition|null $definition Null beyond the data type.
      * @param string $raw Raw value.
-     * @param list<array{check: Check, finding: Finding|null}> $checks
+     * @param list<RecordedCheck> $checks
      *
      * @return array<string, mixed>
      */
@@ -557,7 +478,7 @@ final class ValidationArrays
      * @param Location $location
      * @param ComponentDefinition|null $definition Null beyond the data type.
      * @param string $raw Raw value.
-     * @param list<array{check: Check, finding: Finding|null}> $checks
+     * @param list<RecordedCheck> $checks
      *
      * @return array<string, mixed>
      */
@@ -584,7 +505,7 @@ final class ValidationArrays
      * @param string $label Name, begin, repetition.
      * @param bool $exists
      * @param int $count Number of occurrences.
-     * @param list<array{check: Check, finding: Finding|null}> $checks
+     * @param list<RecordedCheck> $checks
      *
      * @return array<string, mixed>
      */
@@ -634,62 +555,14 @@ final class ValidationArrays
      * @param GroupOccurrence $occurrence
      * @param string $path Path of the child node, without index.
      *
-     * @return list<array{check: Check, finding: Finding|null}>
+     * @return list<RecordedCheck>
      */
     private function checksAt(GroupOccurrence $occurrence, string $path): array
     {
         return array_values(array_filter(
             $this->profiled->checksOf($occurrence),
-            static fn (array $entry): bool => $entry['check']->profilePath === $path
+            static fn (RecordedCheck $entry): bool => $entry->check->profilePath === $path
         ));
-    }
-
-    /**
-     * Get the checks of a segment element on the segment itself, not on one
-     * of its fields.
-     *
-     * @param SegmentOccurrence|UnplacedSegment $item
-     *
-     * @return list<array{check: Check, finding: Finding|null}>
-     */
-    private function segmentChecks(SegmentOccurrence|UnplacedSegment $item): array
-    {
-        return array_values(array_filter(
-            $this->profiled->checksOf($item),
-            static fn (array $entry): bool => $entry['check']->location?->field === null
-        ));
-    }
-
-    /**
-     * Get the checks of a segment element on its fields, components and
-     * sub-components, by element (self::key()).
-     *
-     * @param SegmentOccurrence|UnplacedSegment $item
-     *
-     * @return array<string, list<array{check: Check, finding: Finding|null}>>
-     */
-    private function elementChecks(SegmentOccurrence|UnplacedSegment $item): array
-    {
-        $checks = [];
-        foreach ($this->profiled->checksOf($item) as $entry) {
-            $location = $entry['check']->location;
-            if ($location?->field === null) {
-                continue;
-            }
-            $key = self::key($location->field, $location->repetition, $location->component, $location->subComponent);
-            $checks[$key][] = $entry;
-        }
-
-        return $checks;
-    }
-
-    /**
-     * Key of an element of a segment: field, repetition (none for the whole
-     * field), component, sub-component.
-     */
-    private static function key(int $field, ?int $repetition = null, ?int $component = null, ?int $subComponent = null): string
-    {
-        return "$field/" . ($repetition ?? '') . '/' . ($component ?? '') . '/' . ($subComponent ?? '');
     }
 
     /**
@@ -703,12 +576,12 @@ final class ValidationArrays
     /**
      * Get the comments of an element: the descriptions of its checks.
      *
-     * @param list<array{check: Check, finding: Finding|null}> $checks
+     * @param list<RecordedCheck> $checks
      */
     private static function comments(array $checks): string
     {
         return implode(' ', array_map(
-            static fn (array $entry): string => $entry['check']->description,
+            static fn (RecordedCheck $entry): string => $entry->check->description,
             $checks
         ));
     }
@@ -716,14 +589,14 @@ final class ValidationArrays
     /**
      * Get the highest severity of the findings of checks.
      *
-     * @param list<array{check: Check, finding: Finding|null}> $checks
+     * @param list<RecordedCheck> $checks
      */
     private function severity(array $checks): ?Severity
     {
         $rank = [Severity::Info->value => 1, Severity::Warning->value => 2, Severity::Error->value => 3];
         $highest = null;
         foreach ($checks as $entry) {
-            $severity = $entry['finding']?->severity;
+            $severity = $entry->finding?->severity;
             if ($severity !== null && ($highest === null || $rank[$severity->value] > $rank[$highest->value])) {
                 $highest = $severity;
             }

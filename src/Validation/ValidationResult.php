@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace HL7v2\Validation;
 
-use HL7v2\Validation\Check;
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\RecordedCheck;
 
@@ -37,14 +36,13 @@ class ValidationResult
     /**
      * Add a check, with the finding it gave (also added to the findings).
      *
-     * @param Check $check
-     * @param Finding|null $finding Finding given by the check, with its severity.
+     * @param RecordedCheck $recorded
      */
-    public function addCheck(Check $check, ?Finding $finding = null): void
+    public function addCheck(RecordedCheck $recorded): void
     {
-        $this->checks[] = new RecordedCheck($check, $finding);
-        if ($finding !== null) {
-            $this->addFinding($finding);
+        $this->checks[] = $recorded;
+        if ($recorded->finding !== null) {
+            $this->addFinding($recorded->finding);
         }
     }
 
