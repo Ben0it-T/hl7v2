@@ -15,6 +15,7 @@ use HL7v2\Serializer\HL7StringSerializer;
 use HL7v2\Serializer\HL7StructuralXmlSerializer;
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\MessageValidator;
+use HL7v2\Validation\ProfiledMessage;
 use HL7v2\Validation\ValidationArrays;
 use HL7v2\Validation\ValidationResult;
 
@@ -32,6 +33,12 @@ class HL7Message
      * @var array<string, mixed>
      */
     private array $profiledMessage = [];
+
+    /**
+     * Profiled message of the last validation, as a typed tree (null
+     * before validation).
+     */
+    private ?ProfiledMessage $profiledTree = null;
 
     /**
      * Message structure resolved by the profile at validation (empty
@@ -80,6 +87,7 @@ class HL7Message
     {
         $this->message          = null;
         $this->profiledMessage  = [];
+        $this->profiledTree     = null;
         $this->validationResult = null;
         $this->message = $this->parser->parse($rawMessage, $inputEncoding);
         $this->structure        = '';
@@ -155,6 +163,7 @@ class HL7Message
 
         $this->validationResult = $outcome->result;
         $this->profiledMessage = $arrays->profiledMessage();
+        $this->profiledTree = $outcome->profiledMessage;
         $this->structure = $messageProfile->structure;
 
         return $this->validationResult;
@@ -300,6 +309,25 @@ class HL7Message
     public function getProfiledMessage(): array
     {
         return $this->profiledMessage;
+    }
+
+    /**
+     * Get the Profiled message of the last validation, as a typed tree: the
+     * group and segment occurrences of the message in the structure of its
+     * profile, and under each segment its fields, repetitions, components
+     * and sub-components, each with its definition, its value and the
+     * checks made on it (with their findings). Each element holds its own
+     * checks, not those of its children.
+     *
+     * @return ProfiledMessage
+     *
+     * @throws HL7Exception If the message has not been validated.
+     */
+    public function getProfiledTree(): ProfiledMessage
+    {
+        return $this->profiledTree ?? throw new HL7Exception(
+            'No profiled message available. Validate the message first.'
+        );
     }
 
     /**

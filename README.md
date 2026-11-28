@@ -150,20 +150,63 @@ The positions of a finding:
 
 The severity of each finding type is set by the profile, in its `rules.json` (see [profiles/README.md](profiles/README.md#rulesjson)): for example, a value outside a User table is a Warning, a value outside an HL7 table an Error.
 
-The validation also gives every check made, passed or failed (TestReport), and every element of the profile with its value and its checks (ValidationReport):
+The validation also gives every check made, passed or failed, each with the finding it gave (null when it gave none). The checks that gave an Error:
+
+```php
+foreach ($result->getChecks() as $recorded) {
+    if ($recorded->finding?->isError()) {
+        printf("%s: %s\n", $recorded->check->type, $recorded->check->description);
+    }
+}
+```
+
+```
+Required element: Segment 'PV1' is required (R, [1..1]).
+Table: Component 'Identifier Type Code' (CX.5) value (QQ) not in table 0203 (HL7 table).
+Required element: Field 'Patient Name' (PID.5) is required.
+```
+
+### Read the profiled message
+
+The validation also gives the profiled message: the message in the structure of its profile, down to the sub-components, each element with its definition, its value and the checks made on it.
+
+```php
+use HL7v2\Model\Location;
+
+$tree = $hl7->getProfiledTree();
+
+$component = $tree->elementAt(Location::parse('PID-3[2].5'));
+echo $component->definition->longName; // Identifier Type Code
+echo $component->raw;                  // QQ
+foreach ($component->findings() as $finding) {
+    echo $finding->message;            // Component 'Identifier Type Code' (CX.5) value (QQ) not in table 0203 (HL7 table).
+}
+```
+
+The tree:
+
+```
+ProfiledMessage
+ ├─ root                    the group occurrences and segment occurrences of the message
+ │                          (GroupOccurrence, SegmentOccurrence, UnplacedSegment)
+ │                          root->segments(): the segments, in message order
+ └─ fieldsOf($segment)      FieldElement: definition (field), data type, value
+     └─ repetitions         RepetitionElement: value, raw
+         └─ components      ComponentElement: definition, data type, value, raw
+             └─ subComponents   SubComponentElement: definition, value, raw
+```
+
+Each element holds its own checks (`checks()`) and findings (`findings()`), not those of its children: the finding on PID-3[2].5 is on that component, not on PID-3 nor on PID. The checks of a group or a segment occurrence are read with `$tree->checksOf($occurrence)` and `$tree->findingsOf($occurrence)`. The value of a field is judged on each of its repetitions: the finding on the value of PID-8 is on `PID-8[1]`, the location `Location::parse('PID-8')` gives.
+
+The same results exist as arrays: every check made (TestReport), every element of the profile with its value and its checks (ValidationReport), and the profiled message:
 
 ```php
 $testReport = $result->getTestReport();
 $validationReport = $result->getValidationReport();
-```
-
-Validation produces a profiled message.
-
-```php
 $profiledMessage = $hl7->getProfiledMessage();
 ```
 
-The profiled message contains:
+The profiled message array contains:
 
 ```
 Group

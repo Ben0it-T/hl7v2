@@ -213,6 +213,8 @@ final class ProfiledMessage
     /**
      * Get the element a location gives: a field (no repetition), a
      * repetition, a component or a sub-component of a segment element.
+     * Location::parse() gives the first repetition of a field (PID-8 is
+     * PID[1]-8[1]): the field itself is new Location('PID', 1, 8).
      *
      * @param Location $location
      *
