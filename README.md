@@ -407,6 +407,43 @@ use HL7v2\Serializer\HL7DatatypeXmlSerializer;
 $xml = (new HL7DatatypeXmlSerializer())->serializeTree($hl7->getProfiledTree());
 ```
 
+### Log the validation
+
+The validation can write a log to a PSR-3 logger (Monolog, for example). The log tells how the validation went; the TestReport (`getChecks()`) tells what was checked.
+
+```php
+use HL7v2\Log\LoggerFactory;
+
+$logger = LoggerFactory::createFileLogger(__DIR__ . '/validation.log');
+
+$hl7 = new HL7Message($logger);
+$hl7->parse($rawMessage);
+$hl7->validate(__DIR__ . '/profiles');
+```
+
+With a logger, each validation logs its beginning (message, version, profile and message profile chosen) and its outcome, at the info level:
+
+```
+[2026-11-29 08:31:30] INFO: Validation of ADT^A01 (HL7 2.5) against /path/to/profiles/json-2.5, message profile ADT-A01-ADT_A01
+[2026-11-29 08:31:30] INFO: Validation done in 7.5 ms: 231 checks, 3 Errors, 2 Warnings, 7 Infos: invalid
+```
+
+In debug mode, it also logs the place of each segment in the profile (or why it has none), then each check, at the debug level:
+
+```php
+$hl7->setDebug(true);
+```
+
+```
+[2026-11-29 08:31:30] DEBUG: Segment 3 PID placed at PID[1]
+[2026-11-29 08:31:30] DEBUG: Segment 4 ZZA not placed: not defined in the message structure, met in the root
+[2026-11-29 08:31:30] DEBUG: Check Usage MSH passed: Segment 'MSH' usage is R.
+[2026-11-29 08:31:30] DEBUG: Check Required element PV1 failed (Error requiredAbsent): Segment 'PV1' is required (R, [1..1]).
+[2026-11-29 08:31:30] DEBUG: Check Table PID-3[2].5 failed (Error tableHL7): Component 'Identifier Type Code' (CX.5) value (QQ) not in table 0203 (HL7 table).
+```
+
+Each line is written in full and carries a PSR-3 context (`errors`, `warnings`, `valid`, `segment`, `path`, `severity`...), for a structured handler. Without a logger, nothing is logged.
+
 ### Error handling
 
 Methods may throw `HL7Exception` when:

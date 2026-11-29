@@ -18,6 +18,8 @@ use HL7v2\Validation\MessageValidator;
 use HL7v2\Validation\ProfiledMessage;
 use HL7v2\Validation\ValidationArrays;
 use HL7v2\Validation\ValidationResult;
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 
 class HL7Message
 {
@@ -46,27 +48,29 @@ class HL7Message
      */
     private string $structure = '';
 
+    private bool $debug = false;
 
     /**
-     * The validator does not log yet: the constructor takes no logger for
-     * now (an argument passed by a caller is ignored).
+     * @param LoggerInterface|null $logger Receives the log of each validation:
+     *        its beginning and its outcome (info); in debug mode, the place of
+     *        each segment and each check too (debug). None by default.
      */
-    public function __construct()
-    {
+    public function __construct(
+        private readonly ?LoggerInterface $logger = null
+    ) {
         $this->parser = new HL7Parser();
         $this->comparator = new HL7Comparator();
     }
 
     /**
-     * Enable or disable debug logging.
-     *
-     * Not used for now: the validator does not log yet.
+     * Enable or disable debug logging: the place of each segment in the
+     * profile, and each check, logged at the debug level.
      *
      * @param bool $debug
      */
     public function setDebug(bool $debug): void
     {
-        // Nothing to do until the validator logs.
+        $this->debug = $debug;
     }
 
     /**
@@ -155,7 +159,7 @@ class HL7Message
             $message->getStructure()
         );
 
-        $outcome = (new MessageValidator())->validate($message, $messageProfile);
+        $outcome = (new MessageValidator($this->logger ?? new NullLogger(), $this->debug))->validate($message, $messageProfile);
         $arrays = new ValidationArrays($outcome->profiledMessage, $messageProfile);
         foreach ($arrays->validationReport() as $entry) {
             $outcome->result->addValidationReport($entry);
