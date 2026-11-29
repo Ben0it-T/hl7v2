@@ -985,6 +985,73 @@
         }
     },
     "structures": {
+        "DFT_P03": {
+            "source": "HL7 6.4.3",
+            "comment": "DG1, DRG, GT1 and the insurance (IN1, IN2, IN3, ROL) also within FINANCIAL, specific to the above FT1 (notes 3 to 5 of 6.4.3), as the message grammar of 6.4.3; they stay after FINANCIAL, global across all FT1s (notes 6 to 8). The XSD give them only after FINANCIAL. FINANCIAL_INSURANCE is named as the other groups specific to the FT1 (FINANCIAL_PROCEDURE, FINANCIAL_COMMON_ORDER).",
+            "FINANCIAL": {
+                "elements": [
+                    {
+                        "segment": "FT1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "FINANCIAL_PROCEDURE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "FINANCIAL_COMMON_ORDER",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "DG1",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "DRG",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "GT1",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "FINANCIAL_INSURANCE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            },
+            "FINANCIAL_INSURANCE": {
+                "elements": [
+                    {
+                        "segment": "IN1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "IN2",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "IN3",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "ROL",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
         "PGL_PC6": {
             "source": "HL7 12.3.1",
             "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.3.1 (\"OBR, etc.\": \"all possible combinations of pharmacy and other order detail segments\", note of chapter 12) and the choice made for HL7 v2.3; the XSD give OBR or RXO.",
