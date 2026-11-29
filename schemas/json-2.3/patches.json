@@ -3,6 +3,66 @@
         "HL7": "HL7 Messaging Standard Version 2.3"
     },
     "dataTypes": {
+        "CM_RI.1": {
+            "source": "HL7 2.8.33.1",
+            "comment": "Table 0335 of the repeat pattern: RI \"is equivalent to the definition of the Interval component of the Quantity/Timing field given in Chapter 4, Section 4.4.2\" (CM_RI), and \"The first component is defined by user-defined table 0335 - Repeat pattern\"; section 4.4.2.1 titles its list \"User-defined table 4001 - Repeat pattern\", a number the Appendix A does not give.",
+            "Table": "HL70335"
+        },
+        "CM_MSG.1": {
+            "source": "HL7 2.24.1.9",
+            "comment": "Table 0076 of MSH-9: \"The first component is the message type edited by HL7 table 0076 - Message type\"; the table of a composite field is not checked, its component holds the code.",
+            "Table": "HL70076"
+        },
+        "CM_MSG.2": {
+            "source": "HL7 2.24.1.9",
+            "comment": "Table 0003 of MSH-9: \"second is the trigger event code edited by HL7 table 0003 - Event type\"; the table of a composite field is not checked, its component holds the code.",
+            "Table": "HL70003"
+        },
+        "AD.6": {
+            "source": "HL7 2.8.1.6",
+            "comment": "Values of ISO 3166: \"ISO 3166 provides a list of country codes that may be used\"; the extract leaves the table blank. Not a table of the profile: the value is not checked.",
+            "Table": "ISO3166"
+        },
+        "XAD.6": {
+            "source": "HL7 2.8.45.6",
+            "comment": "Values of ISO 3166: \"ISO 3166 provides a list of country codes that may be used\"; the extract leaves the table blank. Not a table of the profile: the value is not checked.",
+            "Table": "ISO3166"
+        },
+        "MO.2": {
+            "source": "HL7 2.8.23.2",
+            "comment": "Values of ISO 4217: \"The values for the denomination component are those specified in ISO-4217\"; the extract leaves the table blank. Not a table of the profile: the value is not checked.",
+            "Table": "ISO4217"
+        },
+        "CM_PEN.1": {
+            "source": "HL7 6.4.8.5",
+            "comment": "Table 0148 of IN3-5 (<penalty type (IS)> ^ <penalty amount (NM)>): \"Refer to user-defined table 0148 - Penalty type for suggested values\"; the table of a composite field is not checked, its component holds the code.",
+            "Table": "HL70148"
+        },
+        "CM_DTN.1": {
+            "source": "HL7 6.4.8.11",
+            "comment": "Table 0149 of IN3-11 (<day type (IS)> ^ <number of days (NM)>): \"Refer to user-defined table 0149 - Day type for suggested values\"; the table of a composite field is not checked, its component holds the code.",
+            "Table": "HL70149"
+        },
+        "CM_PCF.1": {
+            "source": "HL7 6.4.8.20",
+            "comment": "Table 0150 of IN3-20: \"pre-certification patient type refers to user-defined table 0150 - Pre-certification patient type for suggested values\".",
+            "Table": "HL70150"
+        },
+        "CM_PCF.2": {
+            "source": "HL7 6.4.8.20",
+            "comment": "Table 0136 of IN3-20: \"pre-certification required refers to HL7 table 0136 - Yes/no indicator for valid values\".",
+            "Table": "HL70136"
+        },
+        "CM_RMC.2": {
+            "source": "HL7 6.4.7.28",
+            "comment": "Table 0146 of IN2-28 (<room type (IS)> ^ <amount type (IS)> ^ <coverage amount (NM)>): \"Refer to user-defined tables 0145 - Room type and 0146 - Amount type for suggested values\".",
+            "Table": "HL70146"
+        },
+        "CM_UVC.1": {
+            "source": "HL7 6.4.11.6",
+            "comment": "Table 0153 of UB1-10 (6.4.10.10) and UB2-6 (<value code (IS)> ^ <value amount (NM)>): \"Refer to user-defined table 0153 - Value code for suggested values\"; the table of a composite field is not checked, its component holds the code.",
+            "Table": "HL70153"
+        },
         "CE.1": {
             "source": "HL7 2.8.3",
             "comment": "Type of the CE definition (2.8.3.1, identifier ST); the CE fields of 2.3 write identifier (ID), as the XSD and the standard extract.",
@@ -208,11 +268,11 @@
         },
         "CM_DLD.1": {
             "Type": "IS",
-            "Table": "",
+            "Table": "HL70113",
             "LongName": "discharge location",
             "maxLength": "",
             "source": "HL7 3.3.3.37",
-            "comment": "IS, as the components of PV1-37 (<discharge location (IS)>)."
+            "comment": "IS, as the components of PV1-37 (<discharge location (IS)>). Table 0113: \"Refer to user-defined table 0113 - Discharged to location for suggested values\"; the table of a composite field is not checked, its first component holds the code."
         },
         "CM_LA1": {
             "source": "HL7 4.8.2.8",
@@ -1081,6 +1141,31 @@
         }
     },
     "fields": {
+        "MSH.17": {
+            "source": "HL7 2.24.1.17",
+            "comment": "Values of ISO 3166: \"ISO 3166 provides a list of country codes that may be used\"; the extract leaves the table blank. Not a table of the profile: the value is not checked.",
+            "Table": "ISO3166"
+        },
+        "PID.12": {
+            "source": "HL7 3.3.2.12",
+            "comment": "Table 0289: \"Refer to user-defined table 0289 - County/parish for suggested values\"; the extract leaves the table blank.",
+            "Table": "HL70289"
+        },
+        "IN2.49": {
+            "source": "HL7 6.4.7.49",
+            "comment": "No table: the attribute table leaves TBL# blank; the XSD give 0311.",
+            "Table": ""
+        },
+        "IN3.20": {
+            "source": "HL7 6.4.8.20",
+            "comment": "No table on the field: table 0150 is that of its first component (pre-certification patient type); the XSD give it to the field.",
+            "Table": ""
+        },
+        "UB2.7": {
+            "source": "HL7 6.4.11.7",
+            "comment": "No table: the attribute table leaves TBL# blank; the XSD give 0153.",
+            "Table": ""
+        },
         "AIG.2": {
             "source": "HL7 10.5.5.2",
             "comment": "Table 0206: the attribute table gives none; the field definition refers to HL7 table 0206 - Segment action code.",

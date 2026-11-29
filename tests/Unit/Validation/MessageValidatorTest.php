@@ -128,6 +128,17 @@ final class MessageValidatorTest extends TestCase
         $this->assertContains('Info tableUnavailable PID-11.6 segment=3', $summary);
     }
 
+    public function testComponentsOfTheMessageTypeAgainstTheirTables(): void
+    {
+        // HL7 v2.3: MSH-9.1 against table 0076, MSH-9.2 against table 0003
+        // (Z99 is a local code of table 0003, A99 is not in it).
+        $outcome = $this->validate("MSH|^~\\&|||||20260101120000||ACK^Z99|1|P|2.3\rMSA|AA|1", 'json-2.3');
+        $this->assertTrue($outcome->result->isValid());
+
+        $outcome = $this->validate("MSH|^~\\&|||||20260101120000||ACK^A99|1|P|2.3\rMSA|AA|1", 'json-2.3');
+        $this->assertSame(['Error tableHL7 MSH-9.2 segment=1'], self::summary($outcome));
+    }
+
     /**
      * The checks of the problems met while parsing.
      *
