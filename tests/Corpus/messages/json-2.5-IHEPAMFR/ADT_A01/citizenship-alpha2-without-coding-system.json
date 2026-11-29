@@ -1,0 +1,20 @@
+{
+    "title": "Citizenship FR without its coding system in PID-26",
+    "tests": [
+        "content: a code of 2 letters without its coding system is not in table 0399 (closed by the profile)"
+    ],
+    "references": [
+        "PAMFR 2.11.2 6.6.13"
+    ],
+    "expected": {
+        "valid": false,
+        "findings": [
+            {
+                "severity": "Error",
+                "segment": 3,
+                "location": "PID-26.1",
+                "summary": "FR not in table 0399"
+            }
+        ]
+    }
+}

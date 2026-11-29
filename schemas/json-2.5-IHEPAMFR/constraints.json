@@ -1239,6 +1239,11 @@
         }
     },
     "fields": {
+        "PID.26": {
+            "Table": "HL70399",
+            "source": "PAMFR 6.6.13",
+            "comment": "Codes of ISO 3166 alpha-3 by default, the table 0399 of XAD-6; a code of ISO 3166 alpha-2 names its coding system."
+        },
         "ACC.4": {
             "Table": "",
             "source": "PAMFR 6.12"
