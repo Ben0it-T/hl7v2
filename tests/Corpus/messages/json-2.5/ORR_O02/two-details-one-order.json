@@ -1,0 +1,20 @@
+{
+    "title": "Two order detail segments (OBR, RXO) under one ORC",
+    "tests": [
+        "structure: choice group holds exactly one alternative"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, ORR^O02 (4.4.2)"
+    ],
+    "expected": {
+        "valid": false,
+        "findings": [
+            {
+                "severity": "Error",
+                "segment": 5,
+                "path": "RESPONSE[1]/ORDER[1]/CHOICE[2]",
+                "summary": "Second alternative of the choice group: cardinality [1..1] exceeded"
+            }
+        ]
+    }
+}

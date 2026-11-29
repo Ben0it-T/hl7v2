@@ -1,0 +1,14 @@
+{
+    "title": "Pharmacy order accepted: ORC with an RXO detail, no patient",
+    "tests": [
+        "structure: choice group, RXO alternative",
+        "structure: PATIENT optional"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, ORR^O02 (4.4.2)"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

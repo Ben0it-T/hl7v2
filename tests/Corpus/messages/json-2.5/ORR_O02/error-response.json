@@ -1,0 +1,15 @@
+{
+    "title": "Application error: MSA AE with an ERR segment, no response group",
+    "tests": [
+        "structure: RESPONSE optional",
+        "content: ERR segment of the version"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, ORR^O02 (4.4.2)",
+        "HL7 2.5 ch. 2, ERR"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

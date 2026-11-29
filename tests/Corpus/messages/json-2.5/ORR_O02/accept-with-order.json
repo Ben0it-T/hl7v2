@@ -1,0 +1,14 @@
+{
+    "title": "Order accepted: patient, ORC with its OBR detail and a note",
+    "tests": [
+        "structure: RESPONSE with PATIENT and ORDER",
+        "structure: choice group, OBR alternative"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, ORR^O02 (4.4.2)"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

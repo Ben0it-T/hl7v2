@@ -1,0 +1,137 @@
+{
+    "ORR_O02": {
+        "elements": [
+            {
+                "segment": "MSH",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "MSA",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "ERR",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "NTE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "group": "RESPONSE",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "PATIENT": {
+        "elements": [
+            {
+                "segment": "PID",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "NTE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "ORDER_DETAIL": {
+        "elements": [
+            {
+                "segment": "OBR",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "RQD",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "RQ1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "RXO",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "ODS",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "ODT",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            }
+        ],
+        "choice": true
+    },
+    "ORDER": {
+        "elements": [
+            {
+                "segment": "ORC",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "group": "ORDER_DETAIL",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "NTE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "CTI",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "RESPONSE": {
+        "elements": [
+            {
+                "group": "PATIENT",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "group": "ORDER",
+                "usage": "R",
+                "min": "1",
+                "max": "*"
+            }
+        ]
+    }
+}
