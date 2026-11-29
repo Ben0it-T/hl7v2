@@ -13,15 +13,14 @@ use HL7v2\Validation\ValidationResult;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Single recording method of the checks: each check in the result
- * (TestReport), with a Finding with the severity of rules.json for each
- * check that gives one.
+ * Single recording method of the checks: each check in the result, with a
+ * Finding with the severity of rules.json for each check that gives one.
  */
 final class CheckRecorderTest extends TestCase
 {
     private const PROFILES = __DIR__ . '/../../../profiles';
 
-    public function testPassedCheckGivesOnlyATestReportEntry(): void
+    public function testPassedCheckGivesNoFinding(): void
     {
         [$recorder, $result] = $this->recorder();
 
@@ -30,12 +29,6 @@ final class CheckRecorderTest extends TestCase
         $this->assertNull($recorded->finding);
         $this->assertSame([$recorded], $result->getChecks());
         $this->assertSame([], $result->getFindings());
-        $this->assertSame([[
-            'Location'    => 'PID',
-            'Description' => "Segment 'PID' usage is R.",
-            'Type'        => 'Usage',
-            'Result'      => true,
-        ]], $result->getTestReport());
     }
 
     public function testFailedCheckGivesAFindingWithTheSeverityOfTheRules(): void
@@ -57,8 +50,7 @@ final class CheckRecorderTest extends TestCase
             'segment'     => 7,
             'message'     => "Segment 'ZZA' is not defined in the message structure.",
         ], $finding->toArray());
-        $this->assertSame('Warning', $result->getTestReport()[0]['Severity'] ?? null);
-        $this->assertFalse($result->getTestReport()[0]['Result']);
+        $this->assertFalse($result->getChecks()[0]->check->result);
         $this->assertTrue($result->isValid());
     }
 
@@ -69,19 +61,19 @@ final class CheckRecorderTest extends TestCase
         $finding = $recorder->record(new Check('Conditional', true, 'C present.', FindingType::ConditionalPresent))->finding;
 
         $this->assertSame(Severity::Info, $finding?->severity);
-        $this->assertTrue($result->getTestReport()[0]['Result']);
-        $this->assertSame('Info', $result->getTestReport()[0]['Severity'] ?? null);
+        $this->assertTrue($result->getChecks()[0]->check->result);
+        $this->assertSame([$finding], $result->getFindings());
     }
 
-    public function testTestReportLocationFallsBackOnPathThenStructure(): void
+    public function testOnlyErrorsCount(): void
     {
         [$recorder, $result] = $this->recorder();
 
         $recorder->record(new Check('Required element', false, 'PV1 required.', FindingType::RequiredAbsent, null, 'PV1'));
         $recorder->record(new Check('Usage', true, 'No position.'));
 
-        $this->assertSame(['PV1', 'ADT_A01'], array_column($result->getTestReport(), 'Location'));
         $this->assertSame(1, $result->getErrorCount());
+        $this->assertFalse($result->isValid());
     }
 
     public function testEachCheckIsKeptWithItsFinding(): void
@@ -98,19 +90,6 @@ final class CheckRecorderTest extends TestCase
         $this->assertSame(Severity::Info, $info->finding?->severity);
         $this->assertSame(Severity::Error, $failed->finding?->severity);
         $this->assertSame([$info->finding, $failed->finding], $result->getFindings());
-    }
-
-    public function testTestReportIsDerivedFromTheChecks(): void
-    {
-        [$recorder, $result] = $this->recorder();
-
-        $recorder->record(new Check('Usage', true, "Segment 'PID' usage is R.", null, new Location('PID'), 'PID[1]', 3));
-        $recorder->record(new Check('Required element', false, 'PV1 required.', FindingType::RequiredAbsent, null, 'PV1'));
-
-        $this->assertSame([
-            ['Location' => 'PID', 'Description' => "Segment 'PID' usage is R.", 'Type' => 'Usage', 'Result' => true],
-            ['Location' => 'PV1', 'Description' => 'PV1 required.', 'Type' => 'Required element', 'Result' => false, 'Severity' => 'Error'],
-        ], $result->getTestReport());
     }
 
     public function testFailedCheckWithoutFindingIsRefused(): void

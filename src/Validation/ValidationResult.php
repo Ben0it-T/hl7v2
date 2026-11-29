@@ -5,6 +5,7 @@ namespace HL7v2\Validation;
 
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\RecordedCheck;
+use HL7v2\Validation\ValidationArrays;
 
 class ValidationResult
 {
@@ -99,11 +100,7 @@ class ValidationResult
     }
 
     /**
-     * Get test report: every check done, as an array.
-     *
-     * Location: HL7 location of the check (short form), otherwise its path
-     * in the profile, otherwise the message structure.
-     * Severity: only on an entry that gives a finding.
+     * Get test report: every check done, as an array (ValidationArrays::testReport()).
      *
      * @deprecated Use getChecks(): each check, with the finding it gave.
      *
@@ -117,22 +114,7 @@ class ValidationResult
      */
     public function getTestReport(): array
     {
-        $testReport = [];
-        foreach ($this->checks as $recorded) {
-            $check = $recorded->check;
-            $entry = [
-                'Location'    => $check->location?->toShortString() ?? $check->profilePath ?? $this->structure,
-                'Description' => $check->description,
-                'Type'        => $check->type,
-                'Result'      => $check->result,
-            ];
-            if ($recorded->finding !== null) {
-                $entry['Severity'] = $recorded->finding->severity->value;
-            }
-            $testReport[] = $entry;
-        }
-
-        return $testReport;
+        return ValidationArrays::testReport($this->checks, $this->structure);
     }
 
     /**

@@ -22,10 +22,11 @@ use HL7v2\Validation\Structure\SegmentOccurrence;
 use HL7v2\Validation\Structure\UnplacedSegment;
 
 /**
- * The array outputs of a validation, built from its Profiled message in one
- * walk of the tree: the ValidationReport (a flat list of the elements of the
+ * The array outputs of a validation: the TestReport, built from its checks
+ * (testReport()); the ValidationReport (a flat list of the elements of the
  * profile, present or absent) and the Profiled message as an array (the
- * elements present in the message, read by HL7DatatypeXmlSerializer).
+ * elements present in the message, read by HL7DatatypeXmlSerializer), built
+ * from its Profiled message in one walk of the tree.
  *
  * The arrays are a conversion of the tree: they read its elements, their
  * definitions, values and checks, and judge nothing. Each element carries
@@ -70,6 +71,45 @@ final class ValidationArrays
             'LongName' => $profile->structure,
             'segments' => $this->groupItems($profiled->root),
         ];
+    }
+
+    /**
+     * Build the TestReport: every check done, as an array, in validation order.
+     *
+     * Location: HL7 location of the check (short form), otherwise its path
+     * in the profile, otherwise the message structure.
+     * Severity: only on an entry that gives a finding.
+     *
+     * @param list<RecordedCheck> $checks Checks of the validation (ValidationResult::getChecks()).
+     * @param string $structure Message structure (ADT_A01): location of a
+     *                          check that has no other position.
+     *
+     * @return list<array{
+     *     Location: string,
+     *     Description: string,
+     *     Type: string,
+     *     Result: bool,
+     *     Severity?: string
+     * }>
+     */
+    public static function testReport(array $checks, string $structure): array
+    {
+        $testReport = [];
+        foreach ($checks as $recorded) {
+            $check = $recorded->check;
+            $entry = [
+                'Location'    => $check->location?->toShortString() ?? $check->profilePath ?? $structure,
+                'Description' => $check->description,
+                'Type'        => $check->type,
+                'Result'      => $check->result,
+            ];
+            if ($recorded->finding !== null) {
+                $entry['Severity'] = $recorded->finding->severity->value;
+            }
+            $testReport[] = $entry;
+        }
+
+        return $testReport;
     }
 
     /**

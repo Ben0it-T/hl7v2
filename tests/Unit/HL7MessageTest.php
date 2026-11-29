@@ -35,7 +35,6 @@ final class HL7MessageTest extends TestCase
         $hl7->parse(self::ADT_A01);
 
         $this->assertNull($hl7->getValidationResult());
-        $this->assertSame([], $hl7->getProfiledMessage());
     }
 
     public function testParseResetsValidationState(): void
@@ -47,8 +46,8 @@ final class HL7MessageTest extends TestCase
 
         $hl7->parse(self::ADT_A03);
 
+        // The profiled message is reset too (getProfiledTree(), toDatatypeXml()).
         $this->assertNull($hl7->getValidationResult());
-        $this->assertSame([], $hl7->getProfiledMessage());
     }
 
     public function testDatatypeXmlRequiresValidationAfterNewParse(): void
@@ -207,8 +206,7 @@ final class HL7MessageTest extends TestCase
         $result = $hl7->validate(self::PROFILES);
 
         $this->assertTrue($result->isValid());
-        $this->assertSame('ADT_A01', $hl7->getProfiledMessage()['Name']);
-        $this->assertNotSame([], $result->getValidationReport());
+        $this->assertSame('ADT_A01', $hl7->getProfiledTree()->root->node->name);
         $this->assertStringContainsString('<ADT_A01 xmlns="urn:hl7-org:v2xml">', $hl7->toDatatypeXml());
     }
 
@@ -250,11 +248,11 @@ final class HL7MessageTest extends TestCase
 
         $hl7->parse(self::ADT_A01);
         $this->assertTrue($hl7->validateWithProfile($profile)->isValid());
-        $this->assertSame('ADT_A01', $hl7->getProfiledMessage()['Name']);
+        $this->assertSame('ADT_A01', $hl7->getProfiledTree()->root->node->name);
 
         $hl7->parse(self::ADT_A03);
         $this->assertTrue($hl7->validateWithProfile($profile)->isValid());
-        $this->assertSame('ADT_A03', $hl7->getProfiledMessage()['Name']);
+        $this->assertSame('ADT_A03', $hl7->getProfiledTree()->root->node->name);
     }
 
     public function testValidateWithProfileRequiresAParsedMessage(): void

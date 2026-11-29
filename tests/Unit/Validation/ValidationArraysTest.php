@@ -4,8 +4,14 @@ declare(strict_types=1);
 namespace HL7v2\Tests\Unit\Validation;
 
 use HL7v2\HL7Message;
+use HL7v2\Model\Location;
 use HL7v2\Profile\ProfileDirectory;
+use HL7v2\Validation\Check;
+use HL7v2\Validation\Finding;
+use HL7v2\Validation\FindingType;
 use HL7v2\Validation\MessageValidator;
+use HL7v2\Validation\RecordedCheck;
+use HL7v2\Validation\Severity;
 use HL7v2\Validation\ValidationArrays;
 use PHPUnit\Framework\TestCase;
 
@@ -210,6 +216,44 @@ final class ValidationArraysTest extends TestCase
             }
         }
         $this->fail("No $type entry $key in the ValidationReport.");
+    }
+
+    public function testTestReportEntryOfEachCheck(): void
+    {
+        $checks = [
+            new RecordedCheck(new Check('Usage', true, "Segment 'PID' usage is R.", null, new Location('PID'), 'PID[1]', 3)),
+            new RecordedCheck(
+                new Check('Required element', false, 'PV1 required.', FindingType::RequiredAbsent, null, 'PV1'),
+                new Finding(Severity::Error, FindingType::RequiredAbsent, 'PV1 required.', null, 'PV1')
+            ),
+            new RecordedCheck(
+                new Check('Conditional', true, 'C present.', FindingType::ConditionalPresent),
+                new Finding(Severity::Info, FindingType::ConditionalPresent, 'C present.')
+            ),
+        ];
+
+        // Location: HL7 location, otherwise the path, otherwise the structure;
+        // Severity only on an entry that gives a finding, an Info included.
+        $this->assertSame([
+            ['Location' => 'PID', 'Description' => "Segment 'PID' usage is R.", 'Type' => 'Usage', 'Result' => true],
+            ['Location' => 'PV1', 'Description' => 'PV1 required.', 'Type' => 'Required element', 'Result' => false, 'Severity' => 'Error'],
+            ['Location' => 'ADT_A01', 'Description' => 'C present.', 'Type' => 'Conditional', 'Result' => true, 'Severity' => 'Info'],
+        ], ValidationArrays::testReport($checks, 'ADT_A01'));
+    }
+
+    public function testTestReportOfAValidation(): void
+    {
+        $hl7 = new HL7Message();
+        $hl7->parse(self::ADT_A01);
+        $result = $hl7->validate(self::PROFILES);
+
+        $testReport = ValidationArrays::testReport($result->getChecks(), 'ADT_A01');
+
+        $this->assertCount(count($result->getChecks()), $testReport);
+        $this->assertSame(
+            count(array_filter($result->getChecks(), static fn (RecordedCheck $recorded): bool => $recorded->finding !== null)),
+            count(array_filter($testReport, static fn (array $entry): bool => isset($entry['Severity'])))
+        );
     }
 
     /**
