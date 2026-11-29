@@ -380,6 +380,33 @@ Example:
 
 The datatype-aware XML uses HL7 datatypes from the profile and preserves segment groups.
 
+The XML follows the profile used for validation, **even when it does not conform to the HL7 XSD** of the version:
+
+- the groups are those of the profile: an A47 validated against IHE PAM France has the `ADT_A30.PATIENT` group of IHE (IHE ITI TF-2 3.30.6.5.2), which the HL7 2.5 XSD does not have; validated against HL7 2.5, it has none:
+
+  ```
+  IHE PAM France                HL7 2.5
+  <ADT_A30>                     <ADT_A30>
+    <MSH> <EVN>                   <MSH> <EVN>
+    <ADT_A30.PATIENT>             <PID>
+      <PID> <MRG>                 <MRG>
+    </ADT_A30.PATIENT>          </ADT_A30>
+  </ADT_A30>
+  ```
+
+- a segment without place (not expected, or not defined, such as a Z segment) is exported where the message has it;
+- an element beyond its definition is named after its position: a field `PID.40`, a component or sub-component `UNKNOWN.11`; the fields of a not defined segment are named `ZZA.1`, `ZZA.2`.
+
+The segments without place and the elements beyond their definition each have their finding in the validation result (`segmentNotExpected`, `segmentNotDefined`, `zSegmentNotDefined`, `elementInExcess`); a group of the profile has none.
+
+The XML can also be built from the profiled message:
+
+```php
+use HL7v2\Serializer\HL7DatatypeXmlSerializer;
+
+$xml = (new HL7DatatypeXmlSerializer())->serializeTree($hl7->getProfiledTree());
+```
+
 ### Error handling
 
 Methods may throw `HL7Exception` when:

@@ -25,7 +25,7 @@ use HL7v2\Validation\Structure\UnplacedSegment;
  * The array outputs of a validation: the TestReport, built from its checks
  * (testReport()); the ValidationReport (a flat list of the elements of the
  * profile, present or absent) and the Profiled message as an array (the
- * elements present in the message, read by HL7DatatypeXmlSerializer), built
+ * elements present in the message), built
  * from its Profiled message in one walk of the tree.
  *
  * The arrays are a conversion of the tree: they read its elements, their
@@ -123,7 +123,7 @@ final class ValidationArrays
     }
 
     /**
-     * Get the Profiled message as an array (HL7DatatypeXmlSerializer).
+     * Get the Profiled message as an array (HL7Message::getProfiledMessage()).
      *
      * @return array<string, mixed>
      */

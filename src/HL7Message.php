@@ -231,15 +231,7 @@ class HL7Message
      */
     public function toDatatypeXml(bool $includeNamespace = true): string
     {
-        if ($this->profiledMessage === []) {
-            throw new HL7Exception(
-                'No profiled message available. Validate the message first.'
-            );
-        }
-
-        $serializer = new HL7DatatypeXmlSerializer();
-
-        return $serializer->serialize($this->profiledMessage, $includeNamespace);
+        return (new HL7DatatypeXmlSerializer())->serializeTree($this->getProfiledTree(), $includeNamespace);
     }
 
     /**
