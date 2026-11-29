@@ -84,6 +84,23 @@ final class MessageValidatorTest extends TestCase
         }
     }
 
+    public function testValuesOfAnExternalTerminologyAreNotChecked(): void
+    {
+        // MO.2 (ISO 4217) in IN1-37.1, RPT.6 and RPT.10 (UCUM) in TQ1-3:
+        // the standard names a terminology, no table of the profile.
+        $outcome = $this->validate("MSH|^~\\&|||||20260101120000||ADT^A01^ADT_A01|1|P|2.5\rEVN||20260101120000\rPID|1||123||DOE^JOHN\rPV1|1|I\r"
+            . 'IN1|1|PLAN01^Plan one^L|INS01^^^HOSP^NII|ACME INSURANCE' . str_repeat('|', 33) . '500.00&EUR');
+        $this->assertTrue($outcome->result->isValid());
+        $this->assertContains('Info tableUnavailable IN1-37.1.2 segment=5', self::summary($outcome));
+
+        $outcome = $this->validate("MSH|^~\\&|||||20260101120000||ORU^R01^ORU_R01|1|P|2.5\rPID|1||123||DOE^JOHN\rORC|RE|ORD1\r"
+            . "OBR|1|ORD1||GLU^Glucose^L\rTQ1|1||Q6H^^^^6^h^^HS^30^min\rOBX|1|NM|GLU^Glucose^L||5.4|mmol/L|||||F");
+        $this->assertTrue($outcome->result->isValid());
+        $summary = self::summary($outcome);
+        $this->assertContains('Info tableUnavailable TQ1-3.6 segment=5', $summary);
+        $this->assertContains('Info tableUnavailable TQ1-3.10 segment=5', $summary);
+    }
+
     /**
      * The checks of the problems met while parsing.
      *

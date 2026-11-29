@@ -2,6 +2,28 @@
     "documents": {
         "HL7": "HL7 Messaging Standard Version 2.5"
     },
+    "dataTypes": {
+        "MO.2": {
+            "source": "HL7 2.A.41.2",
+            "comment": "Values of ISO 4217: \"The values for the denomination component are those specified in ISO-4217\"; the component table leaves TBL# blank. Not a table of the profile: the value is not checked.",
+            "Table": "ISO4217"
+        },
+        "MOP.3": {
+            "source": "HL7 2.A.43.3",
+            "comment": "Values of ISO 4217: \"The values for the denomination component are those specified in ISO-4217\"; the component table leaves TBL# blank. Not a table of the profile: the value is not checked.",
+            "Table": "ISO4217"
+        },
+        "RPT.6": {
+            "source": "HL7 2.A.66.6",
+            "comment": "Values of UCUM: \"The codes for unit of measure are specified in the Unified Code for Units of Measure (UCUM)\"; the component table leaves TBL# blank. Not a table of the profile: the value is not checked.",
+            "Table": "UCUM"
+        },
+        "RPT.10": {
+            "source": "HL7 2.A.66.10",
+            "comment": "Values of UCUM: \"The codes for unit of measure are specified in the Unified Code for Units of Measure (UCUM)\"; the component table leaves TBL# blank. Not a table of the profile: the value is not checked.",
+            "Table": "UCUM"
+        }
+    },
     "fields": {
         "LDP.7": {
             "source": "HL7 8.9.5.7",

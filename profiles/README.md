@@ -45,7 +45,7 @@ All values are **strings**. An absent value is `""` (not defined by the standard
 | `max` | a positive integer, `*` (unbounded), or `0` | `"*"` |
 | `dataType` | datatype name | `"CX"` |
 | `maxLength` | a positive integer, or `""` | `"250"` |
-| `table` | 4 digits for an HL7 table, an identifier for another table, or `""` | `"0203"` |
+| `table` | 4 digits for an HL7 table, an identifier for another table, the name of an external terminology the standard gives instead of a table (`ISO4217`, `UCUM`: not in the profile, so not checked), or `""` | `"0203"` |
 | `item` | 5 digits, or `""` | `"00106"` |
 | `longName` | text | `"Patient Identifier List"` |
 | `chapter` | section of the standard, or `""` | `"3.4.2.3"` |
