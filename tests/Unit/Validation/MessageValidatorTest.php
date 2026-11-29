@@ -115,6 +115,19 @@ final class MessageValidatorTest extends TestCase
         $this->assertContains('Info tableUnavailable IN1-37.1.2 segment=5', $summary);
     }
 
+    public function testCountryCodesOfIso3166AreNotChecked(): void
+    {
+        // HL7 v2.3.1: MSH-17 and XAD.6 (PID-11.6) take the codes of ISO 3166,
+        // no table of the profile.
+        $outcome = $this->validate("MSH|^~\\&|||||20260101120000||ADT^A01|1|P|2.3.1|||||US\rEVN|A01|20260101120000\r"
+            . "PID|1||123||DOE^JOHN||||||1 MAIN ST^^LIMA^OH^45801^USA\rPV1|1|I", 'json-2.3.1');
+
+        $this->assertTrue($outcome->result->isValid());
+        $summary = self::summary($outcome);
+        $this->assertContains('Info tableUnavailable MSH-17 segment=1', $summary);
+        $this->assertContains('Info tableUnavailable PID-11.6 segment=3', $summary);
+    }
+
     /**
      * The checks of the problems met while parsing.
      *
