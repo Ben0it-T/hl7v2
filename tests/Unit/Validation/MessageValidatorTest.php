@@ -117,9 +117,9 @@ final class MessageValidatorTest extends TestCase
 
     public function testCountryCodesOfIso3166AreNotChecked(): void
     {
-        // HL7 v2.3.1: MSH-17 and XAD.6 (PID-11.6) take the codes of ISO 3166,
+        // HL7 v2.3.1: MSH-17 (3 letters) and XAD.6 (PID-11.6) take the codes of ISO 3166,
         // no table of the profile.
-        $outcome = $this->validate("MSH|^~\\&|||||20260101120000||ADT^A01|1|P|2.3.1|||||US\rEVN|A01|20260101120000\r"
+        $outcome = $this->validate("MSH|^~\\&|||||20260101120000||ADT^A01|1|P|2.3.1|||||USA\rEVN|A01|20260101120000\r"
             . "PID|1||123||DOE^JOHN||||||1 MAIN ST^^LIMA^OH^45801^USA\rPV1|1|I", 'json-2.3.1');
 
         $this->assertTrue($outcome->result->isValid());

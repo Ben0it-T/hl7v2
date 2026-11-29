@@ -577,8 +577,9 @@
     "fields": {
         "MSH.17": {
             "source": "HL7 2.24.1.17",
-            "comment": "Values of ISO 3166: \"ISO 3166 provides a list of country codes that may be used\"; the extract leaves the table blank. Not a table of the profile: the value is not checked.",
-            "Table": "ISO3166"
+            "comment": "Values of ISO 3166: \"ISO 3166 provides a list of country codes that may be used\"; the extract leaves the table blank. Not a table of the profile: the value is not checked. Length 3: \"HL7 specifies that the 3-character (alphabetic) form be used for the country code\"; the attribute table gives 2, which would refuse it.",
+            "Table": "ISO3166",
+            "maxLength": "3"
         },
         "NSC.1": {
             "source": "HL7 C.2.3.1",
