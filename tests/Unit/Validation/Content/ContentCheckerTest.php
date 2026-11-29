@@ -731,10 +731,11 @@ final class ContentCheckerTest extends TestCase
 
     public function testCodedElementOfAnotherCodingSystemIsNotChecked(): void
     {
-        // ISO3166 is in table 0396 (pattern ISOnnnn); CE.1 is not checked.
+        // ISO3166 is in table 0396 (pattern ISOnnnn); CE.1 is not checked,
+        // an Info says so (a code set the profile does not have).
         [$outcome] = $this->check(self::pidWith([17 => 'FR^France^ISO3166']));
 
-        $this->assertSame([], self::summary($outcome));
+        $this->assertSame(['Info tableUnavailable PID-17.1'], self::summary($outcome));
         $this->assertContains(
             "Table PID-17.1 ok Component 'Identifier' (CE.1) value (FR) not checked: coding system 'ISO3166' is not a table of the profile.",
             self::entries($outcome)
@@ -745,11 +746,12 @@ final class ContentCheckerTest extends TestCase
     {
         // PAM FR 2.11.2 section 6.6.13: not in table 0396 of HL7 2.5, added to
         // table 0396 of IHE PAM FR.
+        // In both profiles, CE.1 is not checked against that external code set (Info).
         [$outcome] = $this->check(self::pidWith([17 => 'FR^^ISO 3166 alpha-2']));
-        $this->assertSame(['Error tableHL7 PID-17.3'], self::summary($outcome));
+        $this->assertSame(['Info tableUnavailable PID-17.1', 'Error tableHL7 PID-17.3'], self::summary($outcome));
 
         [$outcome] = $this->check(self::pidWith([17 => 'FR^^ISO 3166 alpha-2']), 'json-2.5-IHEPAMFR');
-        $this->assertSame([], self::summary($outcome));
+        $this->assertSame(['Info tableUnavailable PID-17.1'], self::summary($outcome));
     }
 
     public function testAlternateIdentifierAgainstTheTableOfItsCodingSystem(): void
@@ -824,9 +826,9 @@ final class ContentCheckerTest extends TestCase
             $outcome->getFindings()[0]->message
         );
 
-        // An external coding system: CNE.1 is not checked.
+        // An external coding system: CNE.1 is not checked (Info).
         [$outcome] = $this->check(self::pidWith([26 => 'Y^Yes^LN']));
-        $this->assertSame([], self::summary($outcome));
+        $this->assertSame(['Info tableUnavailable PID-26.1'], self::summary($outcome));
     }
 
     public function testAlternateIdentifierOfACodedWithNoExceptions(): void
@@ -835,9 +837,9 @@ final class ContentCheckerTest extends TestCase
         [$outcome] = $this->check(self::pidWith([26 => 'Y^Yes^^Q^^HL70136']));
         $this->assertSame(['Error tableClosed PID-26.4'], self::summary($outcome));
 
-        // The alternate components may hold a local code.
+        // The alternate components may hold a local code, not checked (Info).
         [$outcome] = $this->check(self::pidWith([26 => 'Y^Yes^^Q^Local^L']));
-        $this->assertSame([], self::summary($outcome));
+        $this->assertSame(['Info tableUnavailable PID-26.4'], self::summary($outcome));
     }
 
     public function testCodedWithExceptionsAllowsLocalValues(): void
@@ -850,9 +852,10 @@ final class ContentCheckerTest extends TestCase
             $outcome->getFindings()[0]->message
         );
 
-        // A local code (Z...) of a table that accepts them; a local coding system.
+        // A local code (Z...) of a table that accepts them: accepted; a local
+        // coding system: not checked (Info).
         [$outcome] = $this->check(self::pidWith([31 => 'Z01', 27 => 'LOC^Local^L']));
-        $this->assertSame([], self::summary($outcome));
+        $this->assertSame(['Info tableUnavailable PID-27.1'], self::summary($outcome));
     }
 
     public function testCodedWithExceptionsInATableClosedByTheProfile(): void

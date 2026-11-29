@@ -63,7 +63,10 @@ enum FindingType: string
     /** Value not in a table closed by the profile, or in the table of a CNE (no local value). */
     case TableClosed = 'tableClosed';
 
-    /** Table absent from the profile: no check done. */
+    /**
+     * Table absent from the profile, or without codes, or coding system of a
+     * coded element that names no table of the profile (LN, I10, L): no check done.
+     */
     case TableUnavailable = 'tableUnavailable';
 
     /** No validator for the data type: no check done. */

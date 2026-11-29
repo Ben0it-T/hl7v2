@@ -252,7 +252,7 @@ Finding types, with their severity in the profiles of this repository (the same 
 | `tableHL7` | Error | Value not in an HL7 table |
 | `tableUser` | Warning | Value not in a User table, or in the table of a CWE (local values allowed) |
 | `tableClosed` | Error | Value not in a table closed by the profile, or in the table of a CNE (no local value) |
-| `tableUnavailable` | Info | Table absent from the profile, or without codes: no check done |
+| `tableUnavailable` | Info | Table absent from the profile, or without codes, or coding system of a coded element (CE, CNE, CWE) that names no table of the profile (`LN`, `I10`, `L`…): no check done |
 | `noDatatypeValidator` | Info | No validator for the data type: no check done |
 | `parseIssue` | Error | Problem met while parsing (character set, invalid bytes) |
 

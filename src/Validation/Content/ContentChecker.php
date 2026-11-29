@@ -103,9 +103,11 @@ use HL7v2\Validation\Value\TableMembership;
  * 2.A.13; HL7 v2.4 sections 2.9.3, 2.9.8, 2.9.11):
  * - component 1 against the table its coding system (component 3)
  *   designates: HL7nnnn is table nnnn, a table id of the profile is that
- *   table, any other coding system is not a table of the profile and
- *   component 1 is not checked; component 3 empty means the HL7 coding
- *   system: the table of the element;
+ *   table, any other coding system (an external terminology, LN, I10, SCT;
+ *   or a local code set, L, 99zzz) is not a table of the profile and
+ *   component 1 is not checked (tableUnavailable, as a table absent from the
+ *   profile); component 3 empty means the HL7 coding system: the table of
+ *   the element;
  * - component 4 against the table its coding system (component 6)
  *   designates, in the same way; component 6 empty: not checked;
  * - a coded element at the sub-component level has no component 3: the
@@ -874,7 +876,7 @@ final class ContentChecker
                     FindingType::TableClosed)
                 : $this->newCheck($element, 'Table', true,
                     "$label value ($value) not checked: coding system '{$table->codingSystem}' is not a table of the profile.",
-                    null));
+                    FindingType::TableUnavailable));
 
             return;
         }
