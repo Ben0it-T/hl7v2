@@ -6,6 +6,7 @@ namespace HL7v2\Tests\Corpus;
 use HL7v2\HL7Message;
 use HL7v2\Profile\ProfileDirectory;
 use HL7v2\Validation\Finding;
+use HL7v2\Validation\RecordedCheck;
 use HL7v2\Validation\Severity;
 use HL7v2\Validation\ValidationResult;
 use PHPUnit\Framework\TestCase;
@@ -70,7 +71,7 @@ abstract class CorpusTestCase extends TestCase
         $this->assertSame(
             $case->expectedValid,
             $result->isValid(),
-            $case->title . "\n" . $this->describe($result->getTestReport())
+            $case->title . "\n" . $this->describe($result->getChecks())
         );
     }
 
@@ -157,14 +158,20 @@ abstract class CorpusTestCase extends TestCase
     }
 
     /**
-     * @param array<int, array<string, mixed>> $report
+     * The failed checks, one per line.
+     *
+     * @param list<RecordedCheck> $checks
      */
-    private function describe(array $report): string
+    private function describe(array $checks): string
     {
         $lines = [];
-        foreach ($report as $entry) {
-            if (($entry['Result'] ?? true) === false) {
-                $lines[] = sprintf('- %s: %s', (string) ($entry['Location'] ?? ''), (string) ($entry['Description'] ?? ''));
+        foreach ($checks as $recorded) {
+            if (!$recorded->check->result) {
+                $lines[] = sprintf(
+                    '- %s: %s',
+                    $recorded->check->location?->toShortString() ?? $recorded->check->profilePath ?? '',
+                    $recorded->check->description
+                );
             }
         }
 

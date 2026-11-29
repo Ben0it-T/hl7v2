@@ -15,6 +15,7 @@ use HL7v2\Profile\ProfileDirectory;
 use HL7v2\Validation\CheckRecorder;
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\ProfiledMessage;
+use HL7v2\Validation\RecordedCheck;
 use HL7v2\Validation\Structure\GroupOccurrence;
 use HL7v2\Validation\Structure\SegmentOccurrence;
 use HL7v2\Validation\Structure\StructureChecker;
@@ -131,7 +132,15 @@ final class StructureCheckerTest extends TestCase
         $result = $this->check($root, ['MSH', 'PID']);
 
         $this->assertSame([], $result->getFindings());
-        $this->assertContains(['Location' => 'G', 'Description' => "Group 'G' usage is R; absent.", 'Type' => 'Usage', 'Result' => true], $result->getTestReport());
+        $this->assertContains(
+            ['G', "Group 'G' usage is R; absent.", 'Usage', true],
+            array_map(
+                static fn (RecordedCheck $recorded): array => [
+                    $recorded->check->profilePath, $recorded->check->description, $recorded->check->type, $recorded->check->result,
+                ],
+                $result->getChecks()
+            )
+        );
     }
 
     public function testNotAllowedSegmentGivesOneFindingPerOccurrence(): void

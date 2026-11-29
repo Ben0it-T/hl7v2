@@ -8,6 +8,7 @@ use HL7v2\Model\Message;
 use HL7v2\Profile\ProfileDirectory;
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\MessageValidator;
+use HL7v2\Validation\RecordedCheck;
 use HL7v2\Validation\ValidationOutcome;
 use PHPUnit\Framework\TestCase;
 
@@ -26,7 +27,7 @@ final class MessageValidatorTest extends TestCase
 
         $this->assertTrue($outcome->result->isValid());
         $this->assertSame([], $outcome->result->getFindings());
-        $this->assertNotSame([], $outcome->result->getTestReport());
+        $this->assertNotSame([], $outcome->result->getChecks());
         $this->assertSame('', $outcome->profiledMessage->root->path);
         $this->assertCount(4, $outcome->profiledMessage->root->segments());
     }
@@ -60,14 +61,11 @@ final class MessageValidatorTest extends TestCase
         $this->assertSame([$table], $msh18->repetitions[0]->findings());
         $this->assertSame([], $outcome->profiledMessage->findingsOf($msh));
 
-        $entries = array_values(array_filter(
-            $outcome->result->getTestReport(),
-            static fn (array $entry): bool => $entry['Type'] === 'Parse'
-        ));
-        $this->assertCount(1, $entries);
-        $this->assertSame('MSH-18', $entries[0]['Location']);
-        $this->assertFalse($entries[0]['Result']);
-        $this->assertSame('Error', $entries[0]['Severity'] ?? null);
+        $checks = self::parseChecks($outcome);
+        $this->assertCount(1, $checks);
+        $this->assertSame('MSH-18', $checks[0]->check->location?->toShortString());
+        $this->assertFalse($checks[0]->check->result);
+        $this->assertSame($parseIssue, $checks[0]->finding);
     }
 
     public function testParseIssueWithoutLocation(): void
@@ -77,14 +75,26 @@ final class MessageValidatorTest extends TestCase
 
         $this->assertSame(['Error parseIssue - segment=-'], self::summary($outcome));
 
-        $entries = array_values(array_filter(
-            $outcome->result->getTestReport(),
-            static fn (array $entry): bool => $entry['Type'] === 'Parse'
-        ));
-        $this->assertSame('ADT_A01', $entries[0]['Location']);
+        $checks = self::parseChecks($outcome);
+        $this->assertCount(1, $checks);
+        $this->assertNull($checks[0]->check->location);
+        $this->assertNull($checks[0]->check->segment);
         foreach ($outcome->profiledMessage->root->segments() as $segment) {
             $this->assertSame([], $outcome->profiledMessage->findingsOf($segment));
         }
+    }
+
+    /**
+     * The checks of the problems met while parsing.
+     *
+     * @return list<RecordedCheck>
+     */
+    private static function parseChecks(ValidationOutcome $outcome): array
+    {
+        return array_values(array_filter(
+            $outcome->result->getChecks(),
+            static fn (RecordedCheck $recorded): bool => $recorded->check->type === 'Parse'
+        ));
     }
 
     private function validate(string $hl7): ValidationOutcome

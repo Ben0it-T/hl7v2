@@ -8,6 +8,7 @@ use HL7v2\HL7Message;
 use HL7v2\Profile\ProfileDirectory;
 use HL7v2\Profile\Rules;
 use HL7v2\Validation\FindingType;
+use HL7v2\Validation\RecordedCheck;
 use HL7v2\Validation\Severity;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -169,7 +170,7 @@ final class RulesTest extends TestCase
      *
      * @param array<string, mixed> $rules Content of rules.json.
      *
-     * @return list<string> Descriptions of the TestReport.
+     * @return list<string> Descriptions of the checks.
      */
     private function validate(array $rules): array
     {
@@ -180,7 +181,7 @@ final class RulesTest extends TestCase
         $hl7->parse(self::ADT_A01);
         $result = $hl7->validate($path);
 
-        return array_column($result->getTestReport(), 'Description');
+        return array_map(static fn (RecordedCheck $recorded): string => $recorded->check->description, $result->getChecks());
     }
 
     /**

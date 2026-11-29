@@ -84,6 +84,8 @@ class ValidationResult
      * elementSeverity: highest severity of the findings of the element, Error
      * or Warning; null otherwise (Infos are read with the findings).
      *
+     * @internal Used by the facade, which builds the ValidationReport.
+     *
      * @param array<string, mixed> $entry
      *
      * @return int Index of the inserted entry.
@@ -97,29 +99,13 @@ class ValidationResult
     }
 
     /**
-     * Update validation report entry.
-     *
-     * @param int $reportIndex
-     * @param array<string,mixed> $elements
-     */
-    public function updateValidationReport(int $reportIndex, array $elements): void
-    {
-        if (!isset($this->validationReport[$reportIndex])) {
-            throw new \OutOfBoundsException("Validation report entry {$reportIndex} does not exist.");
-        }
-
-        $this->validationReport[$reportIndex] = array_merge(
-            $this->validationReport[$reportIndex],
-            $elements
-        );
-    }
-
-    /**
      * Get test report: every check done, as an array.
      *
      * Location: HL7 location of the check (short form), otherwise its path
      * in the profile, otherwise the message structure.
      * Severity: only on an entry that gives a finding.
+     *
+     * @deprecated Use getChecks(): each check, with the finding it gave.
      *
      * @return list<array{
      *     Location: string,
@@ -150,7 +136,13 @@ class ValidationResult
     }
 
     /**
-     * Get validation report.
+     * Get validation report: the elements of the profile, present in the
+     * message or not, each with its value and its checks, as a flat list.
+     *
+     * @deprecated Use HL7Message::getProfiledTree(): ProfiledMessage::childrenOf()
+     *             gives the child nodes of each group occurrence, present or not,
+     *             with their checks; ProfiledMessage::fieldsOf() the fields of
+     *             each segment, down to the sub-components, with their checks.
      *
      * @return array<int, array<string, mixed>>
      */

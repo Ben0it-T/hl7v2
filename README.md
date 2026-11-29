@@ -216,7 +216,13 @@ PV1: Segment 'PV1' is required (R, [1..1]).
 
 The segments without place (not expected, not defined) are not child nodes: they are read in the items of their group occurrence (`$occurrence->items`), at their place in the message. The value of a field is judged on each of its repetitions: the finding on the value of PID-8 is on `PID-8[1]`, the location `Location::parse('PID-8')` gives.
 
-The same results exist as arrays: every check made (TestReport), every element of the profile with its value and its checks (ValidationReport), and the profiled message:
+The same results still exist as arrays, **deprecated**: they remain for the applications that read them; new code uses their replacements.
+
+| Deprecated array | Replacement |
+|---|---|
+| `$result->getTestReport()`: every check made | `$result->getChecks()` |
+| `$result->getValidationReport()`: every element of the profile, present or not, with its value and its checks | `$hl7->getProfiledTree()`: `childrenOf()` for the groups and segments, `fieldsOf()` for the fields down to the sub-components |
+| `$hl7->getProfiledMessage()`: the profiled message | `$hl7->getProfiledTree()` |
 
 ```php
 $testReport = $result->getTestReport();

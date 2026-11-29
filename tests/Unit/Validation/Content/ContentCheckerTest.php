@@ -18,6 +18,7 @@ use HL7v2\Validation\Content\ContentChecker;
 use HL7v2\Validation\Element\SegmentElementBuilder;
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\ProfiledMessage;
+use HL7v2\Validation\RecordedCheck;
 use HL7v2\Validation\Structure\SegmentOccurrence;
 use HL7v2\Validation\Structure\StructureMatcher;
 use HL7v2\Validation\Structure\UnplacedSegment;
@@ -246,8 +247,9 @@ final class ContentCheckerTest extends TestCase
         [$outcome] = $this->check('PID|A|AB||||||X~Y');
 
         $entries = array_map(
-            static fn (array $entry): string => "{$entry['Type']} {$entry['Location']} " . ($entry['Result'] ? 'ok' : 'ko'),
-            $outcome->getTestReport()
+            static fn (RecordedCheck $recorded): string => "{$recorded->check->type} {$recorded->check->location?->toShortString()} "
+                . ($recorded->check->result ? 'ok' : 'ko'),
+            $outcome->getChecks()
         );
         $this->assertContains('Usage PID-1 ok', $entries);
         $this->assertContains('Cardinality PID-1 ok', $entries);
@@ -992,15 +994,16 @@ final class ContentCheckerTest extends TestCase
         );
     }
     /**
-     * TestReport entries as "Type Location ok|ko Description".
+     * Checks as "Type Location ok|ko Description".
      *
      * @return list<string>
      */
     private static function entries(ValidationResult $result): array
     {
         return array_map(
-            static fn (array $entry): string => "{$entry['Type']} {$entry['Location']} " . ($entry['Result'] ? 'ok' : 'ko') . " {$entry['Description']}",
-            $result->getTestReport()
+            static fn (RecordedCheck $recorded): string => "{$recorded->check->type} {$recorded->check->location?->toShortString()} "
+                . ($recorded->check->result ? 'ok' : 'ko') . " {$recorded->check->description}",
+            $result->getChecks()
         );
     }
 }

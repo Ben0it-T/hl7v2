@@ -301,8 +301,10 @@ class HL7Message
     }
 
     /**
-     * Get profiled message representation.
-     * Legacy equivalent of msgData.
+     * Get profiled message representation, as an array (the legacy msgData).
+     *
+     * @deprecated Use getProfiledTree(): the same Profiled message, as a
+     *             typed tree, each element with its checks and findings.
      *
      * @return array<string, mixed>
      */
