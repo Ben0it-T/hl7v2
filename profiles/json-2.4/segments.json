@@ -431,6 +431,30 @@
             }
         ]
     },
+    "BLG": {
+        "longName": "Billing",
+        "chapter": "4",
+        "fields": [
+            {
+                "field": "BLG.1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "BLG.2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "BLG.3",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
     "CTD": {
         "longName": "Contact Data",
         "chapter": "11",
@@ -3251,6 +3275,60 @@
             }
         ]
     },
+    "ODS": {
+        "longName": "Dietary Orders, Supplements, and Preferences",
+        "chapter": "4",
+        "fields": [
+            {
+                "field": "ODS.1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "ODS.2",
+                "usage": "O",
+                "min": "0",
+                "max": "10"
+            },
+            {
+                "field": "ODS.3",
+                "usage": "R",
+                "min": "1",
+                "max": "20"
+            },
+            {
+                "field": "ODS.4",
+                "usage": "O",
+                "min": "0",
+                "max": "2"
+            }
+        ]
+    },
+    "ODT": {
+        "longName": "Diet Tray Instructions",
+        "chapter": "4",
+        "fields": [
+            {
+                "field": "ODT.1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "ODT.2",
+                "usage": "O",
+                "min": "0",
+                "max": "10"
+            },
+            {
+                "field": "ODT.3",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
     "ORC": {
         "longName": "Common Order",
         "chapter": "4",
@@ -4649,6 +4727,270 @@
             },
             {
                 "field": "ROL.12",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "RQ1": {
+        "longName": "Requisition Detail-1",
+        "chapter": "4",
+        "fields": [
+            {
+                "field": "RQ1.1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RQ1.2",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RQ1.3",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RQ1.4",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RQ1.5",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RQ1.6",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RQ1.7",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "RQD": {
+        "longName": "Requisition Detail",
+        "chapter": "4",
+        "fields": [
+            {
+                "field": "RQD.1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RQD.2",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RQD.3",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RQD.4",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RQD.5",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RQD.6",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RQD.7",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RQD.8",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RQD.9",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RQD.10",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "RXO": {
+        "longName": "Pharmacy/Treatment Order",
+        "chapter": "4",
+        "fields": [
+            {
+                "field": "RXO.1",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.2",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.3",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.4",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.5",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.6",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "RXO.7",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "RXO.8",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.9",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.10",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.11",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.12",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.13",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.14",
+                "usage": "C",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "RXO.15",
+                "usage": "C",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "RXO.16",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.17",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.18",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.19",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.20",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "RXO.21",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.22",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.23",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "RXO.24",
                 "usage": "O",
                 "min": "0",
                 "max": "*"

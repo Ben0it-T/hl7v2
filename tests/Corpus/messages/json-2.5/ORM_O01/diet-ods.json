@@ -1,0 +1,14 @@
+{
+    "title": "Diet order: one ODS detail",
+    "tests": [
+        "structure: choice group, ODS alternative"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, ORM^O01 (4.4.1)"
+    ],
+    "basedOn": "HL7 2.5 ch. 4, 4.9.1 (diet values only; that example is an OMD message)",
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

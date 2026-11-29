@@ -1,0 +1,239 @@
+{
+    "ORM_O01": {
+        "elements": [
+            {
+                "segment": "MSH",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "NTE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "group": "PATIENT",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "group": "ORDER",
+                "usage": "R",
+                "min": "1",
+                "max": "*"
+            }
+        ]
+    },
+    "PATIENT_VISIT": {
+        "elements": [
+            {
+                "segment": "PV1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "PV2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "INSURANCE": {
+        "elements": [
+            {
+                "segment": "IN1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "IN2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "IN3",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "PATIENT": {
+        "elements": [
+            {
+                "segment": "PID",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "PD1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "NTE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "group": "PATIENT_VISIT",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "group": "INSURANCE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "GT1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "AL1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "CHOICE": {
+        "elements": [
+            {
+                "segment": "OBR",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "RQD",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "RQ1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "RXO",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "ODS",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "ODT",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            }
+        ],
+        "choice": true
+    },
+    "OBSERVATION": {
+        "elements": [
+            {
+                "segment": "OBX",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "NTE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "ORDER_DETAIL": {
+        "elements": [
+            {
+                "group": "CHOICE",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "NTE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "CTD",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "DG1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "group": "OBSERVATION",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "ORDER": {
+        "elements": [
+            {
+                "segment": "ORC",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "group": "ORDER_DETAIL",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "FT1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "CTI",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "BLG",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    }
+}

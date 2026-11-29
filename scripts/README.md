@@ -160,6 +160,8 @@ Generate XML profiles (`HL7v2xConformanceProfile`) from a JSON profile directory
 
 The 2002 profile schema does not allow some JSON values: usage B is written O, usage W is written X, an element `[0..0]` is written `Min="0" Max="1"`, and an empty `Length` or `ItemNo` is not written.
 
+A structure that holds a choice group (ORM_O01: `<OBR|RQD|RQ1|RXO|ODS|ODT>`) is not written: the 2002 profile schema cannot express a choice of segments. The script reports it on the standard error and goes on with the other messages.
+
 With `--xsd`, each XML profile is validated against the profile schema before it is written.
 
 ```bash

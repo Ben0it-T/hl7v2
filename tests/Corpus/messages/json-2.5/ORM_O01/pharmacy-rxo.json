@@ -1,0 +1,14 @@
+{
+    "title": "Pharmacy order: RXO detail",
+    "tests": [
+        "structure: choice group, RXO alternative"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, ORM^O01 (4.4.1)"
+    ],
+    "basedOn": "HL7 2.5 ch. 4, 4.15.1",
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

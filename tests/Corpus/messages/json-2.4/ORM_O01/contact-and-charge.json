@@ -1,0 +1,13 @@
+{
+    "title": "Order detail with contact data (CTD) and a financial transaction (FT1)",
+    "tests": [
+        "structure: CTD in ORDER_DETAIL and FT1 in ORDER (from HL7 2.4)"
+    ],
+    "references": [
+        "HL7 2.4 ch. 4, ORM^O01 (4.4.1)"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "title": "Hold request: ORC without order detail",
+    "tests": [
+        "structure: ORDER_DETAIL optional (ORM use note f)"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, ORM^O01 (4.4.1)",
+        "HL7 2.5 ch. 4, 4.4.1.1 f"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

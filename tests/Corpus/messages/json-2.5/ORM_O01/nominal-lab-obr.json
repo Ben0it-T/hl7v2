@@ -1,0 +1,15 @@
+{
+    "title": "General order: ORC with an OBR detail, its notes, diagnosis and observation",
+    "tests": [
+        "structure: choice group, OBR alternative",
+        "structure: ORDER_DETAIL with NTE, DG1 and OBSERVATION"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, ORM^O01 (4.4.1)"
+    ],
+    "basedOn": "HL7 2.5 ch. 4, EKG order example (4.6.1)",
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

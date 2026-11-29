@@ -527,6 +527,30 @@
         "longName": "Identification Date",
         "chapter": "3.4.6.6"
     },
+    "BLG.1": {
+        "item": "00234",
+        "dataType": "CCD",
+        "maxLength": "40",
+        "table": "0100",
+        "longName": "When to Charge",
+        "chapter": "4.5.2.1"
+    },
+    "BLG.2": {
+        "item": "00235",
+        "dataType": "ID",
+        "maxLength": "50",
+        "table": "0122",
+        "longName": "Charge Type",
+        "chapter": "4.5.2.2"
+    },
+    "BLG.3": {
+        "item": "00236",
+        "dataType": "CX",
+        "maxLength": "100",
+        "table": "",
+        "longName": "Account ID",
+        "chapter": "4.5.2.3"
+    },
     "CTD.1": {
         "item": "00196",
         "dataType": "CE",
@@ -4111,6 +4135,62 @@
         "longName": "Date/Time of the Analysis",
         "chapter": "7.4.2.19"
     },
+    "ODS.1": {
+        "item": "00269",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0159",
+        "longName": "Type",
+        "chapter": "4.8.1.1"
+    },
+    "ODS.2": {
+        "item": "00270",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Service Period",
+        "chapter": "4.8.1.2"
+    },
+    "ODS.3": {
+        "item": "00271",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Diet, Supplement, or Preference Code",
+        "chapter": "4.8.1.3"
+    },
+    "ODS.4": {
+        "item": "00272",
+        "dataType": "ST",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Text Instruction",
+        "chapter": "4.8.1.4"
+    },
+    "ODT.1": {
+        "item": "00273",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0160",
+        "longName": "Tray Type",
+        "chapter": "4.8.2.1"
+    },
+    "ODT.2": {
+        "item": "00270",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Service Period",
+        "chapter": "4.8.2.2"
+    },
+    "ODT.3": {
+        "item": "00272",
+        "dataType": "ST",
+        "maxLength": "80",
+        "table": "",
+        "longName": "Text Instruction",
+        "chapter": "4.8.2.3"
+    },
     "ORC.1": {
         "item": "00215",
         "dataType": "ID",
@@ -5910,6 +5990,334 @@
         "table": "",
         "longName": "Phone",
         "chapter": "12.4.3.12"
+    },
+    "RQ1.1": {
+        "item": "00285",
+        "dataType": "ST",
+        "maxLength": "10",
+        "table": "",
+        "longName": "Anticipated Price",
+        "chapter": "4.11.2.1"
+    },
+    "RQ1.2": {
+        "item": "00286",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "0385",
+        "longName": "Manufacturer Identifier",
+        "chapter": "4.11.2.2"
+    },
+    "RQ1.3": {
+        "item": "00287",
+        "dataType": "ST",
+        "maxLength": "16",
+        "table": "",
+        "longName": "Manufacturer's Catalog",
+        "chapter": "4.11.2.3"
+    },
+    "RQ1.4": {
+        "item": "00288",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Vendor ID",
+        "chapter": "4.11.2.4"
+    },
+    "RQ1.5": {
+        "item": "00289",
+        "dataType": "ST",
+        "maxLength": "16",
+        "table": "",
+        "longName": "Vendor Catalog",
+        "chapter": "4.11.2.5"
+    },
+    "RQ1.6": {
+        "item": "00290",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Taxable",
+        "chapter": "4.11.2.6"
+    },
+    "RQ1.7": {
+        "item": "00291",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Substitute Allowed",
+        "chapter": "4.11.2.7"
+    },
+    "RQD.1": {
+        "item": "00275",
+        "dataType": "SI",
+        "maxLength": "4",
+        "table": "",
+        "longName": "Requisition Line Number",
+        "chapter": "4.11.1.1"
+    },
+    "RQD.2": {
+        "item": "00276",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Item Code - Internal",
+        "chapter": "4.11.1.2"
+    },
+    "RQD.3": {
+        "item": "00277",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Item Code - External",
+        "chapter": "4.11.1.3"
+    },
+    "RQD.4": {
+        "item": "00278",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Hospital Item Code",
+        "chapter": "4.11.1.4"
+    },
+    "RQD.5": {
+        "item": "00279",
+        "dataType": "NM",
+        "maxLength": "6",
+        "table": "",
+        "longName": "Requisition Quantity",
+        "chapter": "4.11.1.5"
+    },
+    "RQD.6": {
+        "item": "00280",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Requisition Unit of Measure",
+        "chapter": "4.11.1.6"
+    },
+    "RQD.7": {
+        "item": "00281",
+        "dataType": "IS",
+        "maxLength": "30",
+        "table": "0319",
+        "longName": "Dept. Cost Center",
+        "chapter": "4.11.1.7"
+    },
+    "RQD.8": {
+        "item": "00282",
+        "dataType": "IS",
+        "maxLength": "30",
+        "table": "0320",
+        "longName": "Item Natural Account Code",
+        "chapter": "4.11.1.8"
+    },
+    "RQD.9": {
+        "item": "00283",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Deliver To ID",
+        "chapter": "4.11.1.9"
+    },
+    "RQD.10": {
+        "item": "00284",
+        "dataType": "DT",
+        "maxLength": "8",
+        "table": "",
+        "longName": "Date Needed",
+        "chapter": "4.11.1.10"
+    },
+    "RXO.1": {
+        "item": "00292",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Requested Give Code",
+        "chapter": "4.14.1.1"
+    },
+    "RXO.2": {
+        "item": "00293",
+        "dataType": "NM",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Requested Give Amount - Minimum",
+        "chapter": "4.14.1.2"
+    },
+    "RXO.3": {
+        "item": "00294",
+        "dataType": "NM",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Requested Give Amount - Maximum",
+        "chapter": "4.14.1.3"
+    },
+    "RXO.4": {
+        "item": "00295",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Requested Give Units",
+        "chapter": "4.14.1.4"
+    },
+    "RXO.5": {
+        "item": "00296",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Requested Dosage Form",
+        "chapter": "4.14.1.5"
+    },
+    "RXO.6": {
+        "item": "00297",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Provider's Pharmacy/Treatment Instructions",
+        "chapter": "4.14.1.6"
+    },
+    "RXO.7": {
+        "item": "00298",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Provider's Administration Instructions",
+        "chapter": "4.14.1.7"
+    },
+    "RXO.8": {
+        "item": "00299",
+        "dataType": "LA1",
+        "maxLength": "200",
+        "table": "",
+        "longName": "Deliver-To Location",
+        "chapter": "4.14.1.8"
+    },
+    "RXO.9": {
+        "item": "00300",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0161",
+        "longName": "Allow Substitutions",
+        "chapter": "4.14.1.9"
+    },
+    "RXO.10": {
+        "item": "00301",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Requested Dispense Code",
+        "chapter": "4.14.1.10"
+    },
+    "RXO.11": {
+        "item": "00302",
+        "dataType": "NM",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Requested Dispense Amount",
+        "chapter": "4.14.1.11"
+    },
+    "RXO.12": {
+        "item": "00303",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Requested Dispense Units",
+        "chapter": "4.14.1.12"
+    },
+    "RXO.13": {
+        "item": "00304",
+        "dataType": "NM",
+        "maxLength": "3",
+        "table": "",
+        "longName": "Number Of Refills",
+        "chapter": "4.14.1.13"
+    },
+    "RXO.14": {
+        "item": "00305",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Ordering Provider's DEA Number",
+        "chapter": "4.14.1.14"
+    },
+    "RXO.15": {
+        "item": "00306",
+        "dataType": "XCN",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Pharmacist/Treatment Supplier's Verifier ID",
+        "chapter": "4.14.1.15"
+    },
+    "RXO.16": {
+        "item": "00307",
+        "dataType": "ID",
+        "maxLength": "1",
+        "table": "0136",
+        "longName": "Needs Human Review",
+        "chapter": "4.14.1.16"
+    },
+    "RXO.17": {
+        "item": "00308",
+        "dataType": "ST",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Requested Give Per (Time Unit)",
+        "chapter": "4.14.1.17"
+    },
+    "RXO.18": {
+        "item": "01121",
+        "dataType": "NM",
+        "maxLength": "20",
+        "table": "",
+        "longName": "Requested Give Strength",
+        "chapter": "4.14.1.18"
+    },
+    "RXO.19": {
+        "item": "01122",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Requested Give Strength Units",
+        "chapter": "4.14.1.19"
+    },
+    "RXO.20": {
+        "item": "01123",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Indication",
+        "chapter": "4.14.1.20"
+    },
+    "RXO.21": {
+        "item": "01218",
+        "dataType": "ST",
+        "maxLength": "6",
+        "table": "",
+        "longName": "Requested Give Rate Amount",
+        "chapter": "4.14.1.21"
+    },
+    "RXO.22": {
+        "item": "01219",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Requested Give Rate Units",
+        "chapter": "4.14.1.22"
+    },
+    "RXO.23": {
+        "item": "00329",
+        "dataType": "CQ",
+        "maxLength": "10",
+        "table": "",
+        "longName": "Total Daily Dose",
+        "chapter": "4.14.1.23"
+    },
+    "RXO.24": {
+        "item": "01476",
+        "dataType": "CE",
+        "maxLength": "250",
+        "table": "",
+        "longName": "Supplementary Code",
+        "chapter": "4.14.1.24"
     },
     "SCH.1": {
         "item": "00860",

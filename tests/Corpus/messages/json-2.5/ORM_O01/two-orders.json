@@ -1,0 +1,13 @@
+{
+    "title": "Two orders: OBR detail then ODS detail",
+    "tests": [
+        "structure: ORDER repeated, a different alternative in each"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, ORM^O01 (4.4.1)"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

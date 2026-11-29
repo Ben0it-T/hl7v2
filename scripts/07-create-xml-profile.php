@@ -237,10 +237,6 @@ final class XmlProfileWriter
                 $name = stringOf($element, 'group', "{$where} {$group}");
                 $node = withAttributes($document->createElement('SegGroup'), ['Name' => $name, 'LongName' => $name] + $occurs);
 
-                if (($structure[$name]['choice'] ?? false) === true) {
-                    $node->setAttribute('kind', 'choice');
-                }
-
                 $parent->appendChild($node);
                 $this->addElements($document, $node, $structure, $name, $where);
                 continue;
@@ -419,6 +415,7 @@ foreach (glob($xmlDir . '/*.xml') ?: [] as $filename) {
 }
 
 $count = 0;
+$skipped = 0;
 
 foreach ($messageType as $type => $events) {
     foreach (entryOf($messageType, $type, 'messageType.json') as $event => $structureName) {
@@ -427,6 +424,19 @@ foreach ($messageType as $type => $events) {
         $structureName = is_string($structureName) ? $structureName : throw new RuntimeException("messageType.json: {$where}: string expected");
         $description = stringOf(entryOf($eventDesc, $type, 'eventDesc.json'), $event, "eventDesc.json: {$type}");
         $structure = loadJson("{$profileDir}/structures/{$type}-{$event}-{$structureName}.json");
+
+        // The 2002 profile schema has no construct for a choice of segments (ORM_O01:
+        // <OBR|RQD|RQ1|RXO|ODS|ODT>): its XML profile could not say that exactly one
+        // alternative is sent. Such a structure is not written.
+        $choices = array_keys(array_filter(
+            $structure,
+            static fn (mixed $entry): bool => is_array($entry) && ($entry['choice'] ?? false) === true
+        ));
+        if ($choices !== []) {
+            fwrite(STDERR, "Skipped {$where} ({$structureName}): choice group " . implode(', ', $choices) . ".\n");
+            $skipped++;
+            continue;
+        }
 
         $document = new DOMDocument('1.0', 'UTF-8');
         $document->preserveWhiteSpace = false;
@@ -498,4 +508,4 @@ foreach ($messageType as $type => $events) {
     }
 }
 
-echo "{$count} XML profiles.\nDone.\n";
+echo "{$count} XML profiles" . ($skipped > 0 ? ", {$skipped} skipped (choice group)" : '') . ".\nDone.\n";
