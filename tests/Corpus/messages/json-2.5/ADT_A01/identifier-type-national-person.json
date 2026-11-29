@@ -1,0 +1,13 @@
+{
+    "title": "National person identifier: identifier type NNFRA (pattern NNxxx of table 0203)",
+    "tests": [
+        "content: pattern NNxxx of table 0203 (NN and an ISO 3166 3-letter country code)"
+    ],
+    "references": [
+        "HL7 2.5 ch. 2A, 2.A.14.5, table 0203"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

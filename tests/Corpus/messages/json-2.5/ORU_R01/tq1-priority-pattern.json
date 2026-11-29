@@ -1,0 +1,13 @@
+{
+    "title": "Priority TH2 (pattern TH<integer> of table 0485) in TQ1-9",
+    "tests": [
+        "content: pattern TH<integer> of table 0485 (timing critical within <integer> hours)"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, 4.5.4.9, table 0485"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

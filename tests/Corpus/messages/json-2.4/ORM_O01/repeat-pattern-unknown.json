@@ -1,0 +1,20 @@
+{
+    "title": "Repeat pattern Q6X: no code nor pattern of table 0335",
+    "tests": [
+        "content: value outside table 0335 (User table), its patterns read"
+    ],
+    "references": [
+        "HL7 2.4 ch. 4, 4.3.2.1, table 0335"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": [
+            {
+                "severity": "Warning",
+                "segment": 3,
+                "location": "ORC-7.2.1",
+                "summary": "Repeat pattern not in table 0335"
+            }
+        ]
+    }
+}
