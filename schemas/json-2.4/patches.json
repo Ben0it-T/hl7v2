@@ -3,6 +3,36 @@
         "HL7": "HL7 Messaging Standard Version 2.4"
     },
     "dataTypes": {
+        "MO.2": {
+            "source": "HL7 2.9.26.2",
+            "comment": "Values of ISO 4217: \"The values for the denomination component are those specified in ISO-4217\"; the extract leaves the table blank. Not a table of the profile: the value is not checked.",
+            "Table": "ISO4217"
+        },
+        "CSU.4": {
+            "source": "HL7 7.14.1.5.4",
+            "comment": "Table 0396: \"Refer to User-defined table 0396 – Coding System for suggested values\"; the extract leaves the table blank.",
+            "Table": "HL70396"
+        },
+        "CSU.7": {
+            "source": "HL7 7.14.1.5.7",
+            "comment": "Table 0396: \"Refer to User-defined table 0396 – Coding System for suggested values\"; the extract leaves the table blank.",
+            "Table": "HL70396"
+        },
+        "DLD.1": {
+            "source": "HL7 3.4.3.37",
+            "comment": "Table 0113 of PV1-37 (<discharge location (IS)> ^ <effective date (TS)>): \"Refer to User-defined Table 0113 - Discharged to location for suggested values\"; the table of a composite field is not checked, its first component holds the code.",
+            "Table": "HL70113"
+        },
+        "OCD.1": {
+            "source": "HL7 6.5.10.16",
+            "comment": "Table 0350 of UB1-16 (<occurrence code (IS)> ^ <occurrence date (DT)>): \"Refer to User-defined Table 0350 - Occurrence code (see UB2-7) for suggested values\"; the table of a composite field is not checked, its first component holds the code.",
+            "Table": "HL70350"
+        },
+        "PI.2": {
+            "source": "HL7 15.4.5.6",
+            "comment": "Table 0338 of CTD-7 (<ID number (ST)> ^ <type of ID number (IS)> ^ <other qualifying info (ST)>), which refers to PRA-6 (11.6.4.7: \"Refer to Chapter 8 (Section 8.6.3.6, Practitioner ID numbers)\"): \"The practitioner ID number type (component 2) is a user-defined table (Table 0338)\".",
+            "Table": "HL70338"
+        },
         "CNE": {
             "source": "HL7 2.9.8.10",
             "comment": "CNE.1 R: \"The identifier is required and must be a valid code.\" CNE.7 C: \"If the coding system is any system other than HL7 coding system, version ID must be valued.\"",

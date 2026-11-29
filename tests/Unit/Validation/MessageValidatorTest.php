@@ -101,6 +101,20 @@ final class MessageValidatorTest extends TestCase
         $this->assertContains('Info tableUnavailable TQ1-3.10 segment=5', $summary);
     }
 
+    public function testTableOfTheFirstComponentOfACompositeField(): void
+    {
+        // HL7 v2.4: the table of PV1-37 (0113, no codes) is that of its first
+        // component, DLD.1; MO.2 (ISO 4217) in IN1-37.1.
+        $outcome = $this->validate("MSH|^~\\&|||||20260101120000||ADT^A01^ADT_A01|1|P|2.4\rEVN||20260101120000\rPID|1||123||DOE^JOHN\r"
+            . 'PV1|1|I' . str_repeat('|', 35) . "ISH^20260101\r"
+            . 'IN1|1|PLAN01^Plan one^L|INS01^^^HOSP^NII|ACME INSURANCE' . str_repeat('|', 33) . '500.00&EUR', 'json-2.4');
+
+        $this->assertTrue($outcome->result->isValid());
+        $summary = self::summary($outcome);
+        $this->assertContains('Info tableUnavailable PV1-37.1 segment=4', $summary);
+        $this->assertContains('Info tableUnavailable IN1-37.1.2 segment=5', $summary);
+    }
+
     /**
      * The checks of the problems met while parsing.
      *
@@ -114,10 +128,10 @@ final class MessageValidatorTest extends TestCase
         ));
     }
 
-    private function validate(string $hl7): ValidationOutcome
+    private function validate(string $hl7, string $profileDirectory = 'json-2.5'): ValidationOutcome
     {
         $message = $this->parse($hl7);
-        $profile = ProfileDirectory::open(self::PROFILES . '/json-2.5')
+        $profile = ProfileDirectory::open(self::PROFILES . '/' . $profileDirectory)
             ->messageProfile($message->getMessageCode(), $message->getTriggerEvent(), $message->getStructure());
 
         return (new MessageValidator())->validate($message, $profile);
