@@ -16,7 +16,6 @@ use HL7v2\Serializer\HL7StructuralXmlSerializer;
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\MessageValidator;
 use HL7v2\Validation\ProfiledMessage;
-use HL7v2\Validation\ValidationArrays;
 use HL7v2\Validation\ValidationResult;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
@@ -27,14 +26,6 @@ class HL7Message
     private HL7Parser $parser;
     private HL7Comparator $comparator;
     private ?ValidationResult $validationResult = null;
-
-    /**
-     * Profiled message representation.
-     * Legacy equivalent of msgData.
-     *
-     * @var array<string, mixed>
-     */
-    private array $profiledMessage = [];
 
     /**
      * Profiled message of the last validation, as a typed tree (null
@@ -90,7 +81,6 @@ class HL7Message
     public function parse(string $rawMessage, InputEncoding $inputEncoding = InputEncoding::Msh18): void
     {
         $this->message          = null;
-        $this->profiledMessage  = [];
         $this->profiledTree     = null;
         $this->validationResult = null;
         $this->message = $this->parser->parse($rawMessage, $inputEncoding);
@@ -160,13 +150,8 @@ class HL7Message
         );
 
         $outcome = (new MessageValidator($this->logger ?? new NullLogger(), $this->debug))->validate($message, $messageProfile);
-        $arrays = new ValidationArrays($outcome->profiledMessage, $messageProfile);
-        foreach ($arrays->validationReport() as $entry) {
-            $outcome->result->addValidationReport($entry);
-        }
 
         $this->validationResult = $outcome->result;
-        $this->profiledMessage = $arrays->profiledMessage();
         $this->profiledTree = $outcome->profiledMessage;
         $this->structure = $messageProfile->structure;
 
@@ -294,19 +279,6 @@ class HL7Message
     public function getMessage(): ?Message
     {
         return $this->message;
-    }
-
-    /**
-     * Get profiled message representation, as an array (the legacy msgData).
-     *
-     * @deprecated Use getProfiledTree(): the same Profiled message, as a
-     *             typed tree, each element with its checks and findings.
-     *
-     * @return array<string, mixed>
-     */
-    public function getProfiledMessage(): array
-    {
-        return $this->profiledMessage;
     }
 
     /**

@@ -64,7 +64,7 @@ final class MessageValidator
         $start = hrtime(true);
         $this->logBeginning($message, $profile);
 
-        $result = new ValidationResult($profile->structure);
+        $result = new ValidationResult();
         $recorder = new CheckRecorder($profile->directory->rules, $result, $this->debug ? $this->logger : null);
 
         $tree = (new StructureMatcher())->match($profile->root, $message);

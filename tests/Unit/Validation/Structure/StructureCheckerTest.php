@@ -326,7 +326,7 @@ final class StructureCheckerTest extends TestCase
      */
     private function profiled(GroupNode $root, array $segments): array
     {
-        $result = new ValidationResult('TEST');
+        $result = new ValidationResult();
         $rules = ProfileDirectory::open(self::PROFILES . '/json-2.5')->rules;
         $occurrence = (new StructureMatcher())->match($root, $this->message($segments));
         $profiled = (new StructureChecker())->check($occurrence, new CheckRecorder($rules, $result));

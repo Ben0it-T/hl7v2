@@ -950,7 +950,7 @@ final class ContentCheckerTest extends TestCase
         ]);
 
         $message = $this->parse("MSH|^~\\&|APP|FAC|APP|FAC|20260101120000||ADT^A01^ADT_A01|1|P|2.5\r" . $segments);
-        $result = new ValidationResult('ADT_A01');
+        $result = new ValidationResult();
         $profileDirectory = ProfileDirectory::open(str_starts_with($directory, '/') ? $directory : self::PROFILES . '/' . $directory);
         $recorder = new CheckRecorder($profileDirectory->rules, $result);
         $profiled = new ProfiledMessage((new StructureMatcher())->match($structure, $message));

@@ -5,29 +5,13 @@ namespace HL7v2\Validation;
 
 use HL7v2\Validation\Finding;
 use HL7v2\Validation\RecordedCheck;
-use HL7v2\Validation\ValidationArrays;
 
 class ValidationResult
 {
     /**
-     * @param string $structure Message structure (ADT_A01): TestReport location
-     *                          of a check that has no other position.
-     */
-    public function __construct(
-        private readonly string $structure
-    ) {
-        //
-    }
-
-    /**
      * @var list<RecordedCheck>
      */
     private array $checks = [];
-
-    /**
-     * @var array<int, array<string, mixed>>
-     */
-    private array $validationReport = [];
 
     /**
      * @var list<Finding>
@@ -76,61 +60,6 @@ class ValidationResult
     public function getFindings(): array
     {
         return $this->findings;
-    }
-
-    /**
-     * Add validation report entry.
-     *
-     * elementError: the element has a finding of severity Error.
-     * elementSeverity: highest severity of the findings of the element, Error
-     * or Warning; null otherwise (Infos are read with the findings).
-     *
-     * @internal Used by the facade, which builds the ValidationReport.
-     *
-     * @param array<string, mixed> $entry
-     *
-     * @return int Index of the inserted entry.
-     */
-    public function addValidationReport(array $entry): int
-    {
-        $index = count($this->validationReport);
-        $this->validationReport[$index] = $entry;
-
-        return $index;
-    }
-
-    /**
-     * Get test report: every check done, as an array (ValidationArrays::testReport()).
-     *
-     * @deprecated Use getChecks(): each check, with the finding it gave.
-     *
-     * @return list<array{
-     *     Location: string,
-     *     Description: string,
-     *     Type: string,
-     *     Result: bool,
-     *     Severity?: string
-     * }>
-     */
-    public function getTestReport(): array
-    {
-        return ValidationArrays::testReport($this->checks, $this->structure);
-    }
-
-    /**
-     * Get validation report: the elements of the profile, present in the
-     * message or not, each with its value and its checks, as a flat list.
-     *
-     * @deprecated Use HL7Message::getProfiledTree(): ProfiledMessage::childrenOf()
-     *             gives the child nodes of each group occurrence, present or not,
-     *             with their checks; ProfiledMessage::fieldsOf() the fields of
-     *             each segment, down to the sub-components, with their checks.
-     *
-     * @return array<int, array<string, mixed>>
-     */
-    public function getValidationReport(): array
-    {
-        return $this->validationReport;
     }
 
     /**

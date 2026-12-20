@@ -104,7 +104,7 @@ final class CheckRecorderTest extends TestCase
      */
     private function recorder(): array
     {
-        $result = new ValidationResult('ADT_A01');
+        $result = new ValidationResult();
         $rules = ProfileDirectory::open(self::PROFILES . '/json-2.5')->rules;
 
         return [new CheckRecorder($rules, $result), $result];
