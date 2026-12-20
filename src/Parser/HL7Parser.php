@@ -42,7 +42,7 @@ class HL7Parser
         // are not part of the HL7 message.
         $raw = ltrim($raw);
 
-        if (empty($raw)) {
+        if ($raw === '') {
             throw new HL7Exception('Message is empty.');
         }
 
