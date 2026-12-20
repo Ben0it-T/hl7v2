@@ -108,7 +108,7 @@ In the profile, the message profile is chosen by the message type (MSH-9).
 
 ### Profiles
 
-`profiles/` holds one profile directory per HL7 version or derived profile: `json-2.3`, `json-2.3.1`, `json-2.4`, `json-2.5` and `json-2.5-IHEPAMFR` (IHE PAM France). The profiles are generated from the HL7 schemas by the scripts of `scripts/` (see [scripts/README.md](scripts/README.md)); their format is described in [profiles/README.md](profiles/README.md). The XML profiles (`xml-<v>`, for Gazelle and HAPI) are produced by the same scripts and are not versioned.
+`profiles/` holds one profile directory per HL7 version or derived profile: `json-2.3`, `json-2.3.1`, `json-2.4`, `json-2.5` and `json-2.5-IHEPAMFR` (IHE PAM France). The profiles are generated from the HL7 schemas by the scripts of `scripts/` (see [scripts/README.md](scripts/README.md)); their format is described in [profiles/README.md](profiles/README.md). The XML profiles (`xml-<v>`) are produced by the same scripts and are not versioned.
 
 ### Read the validation result
 
