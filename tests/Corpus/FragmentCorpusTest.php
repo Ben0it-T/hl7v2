@@ -51,7 +51,6 @@ final class FragmentCorpusTest extends CorpusTestCase
                         'tests'      => $fragment['tests'] ?? [],
                         'references' => $data['references'] ?? [],
                         'expected'   => $fragment['expected'] ?? [],
-                        'knownBug'   => $fragment['knownBug'] ?? null,
                     ]
                 )];
             }

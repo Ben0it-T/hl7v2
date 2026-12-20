@@ -14,7 +14,7 @@ use Throwable;
  * Compares pairs of messages with the current Comparator.
  *
  * Layout: comparisons/<id>/left.hl7, right.hl7 and case.json (ignore rules,
- * expected result, known bug). The expected result states whether the
+ * expected result). The expected result states whether the
  * messages are identical and lists the differences (Location notation,
  * 1-based); expected.error means the ignore rules must be refused.
  *
@@ -50,7 +50,6 @@ final class ComparisonCorpusTest extends CorpusTestCase
     public function testResult(string $id, array $case): void
     {
         $expected = $case['expected'];
-        $knownBug = isset($case['knownBug']) ? (string) $case['knownBug'] : null;
 
         try {
             $result = $this->compare($id, $case);
@@ -83,9 +82,6 @@ final class ComparisonCorpusTest extends CorpusTestCase
             $wanted = ['error' => false, 'identical' => (bool) $expected['identical'], 'differences' => $differences];
         }
 
-        if ($actual !== $wanted && $knownBug !== null) {
-            $this->markTestIncomplete('Known bug: ' . $knownBug);
-        }
         $this->assertSame($wanted, $actual, (string) $case['title']);
     }
 

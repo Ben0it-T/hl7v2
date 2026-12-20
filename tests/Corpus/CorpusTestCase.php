@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * Validates corpus cases with the validator, by the facade, against the
  * profiles in profiles/, and compares the result with what the
- * specification requires (expected and knownBug in the case files).
+ * specification requires (expected in the case files).
  */
 abstract class CorpusTestCase extends TestCase
 {
@@ -58,16 +58,10 @@ abstract class CorpusTestCase extends TestCase
     }
 
     /**
-     * Compare the validity with the expected one. When they differ and the
-     * case documents a known bug, the test is marked incomplete instead of
-     * failing, so the bug is never frozen as expected.
+     * Compare the validity with the expected one.
      */
     protected function assertExpectedValidity(CorpusCase $case, ValidationResult $result): void
     {
-        if ($result->isValid() !== $case->expectedValid && $case->knownBug !== null) {
-            $this->markTestIncomplete('Known bug: ' . $case->knownBug);
-        }
-
         $this->assertSame(
             $case->expectedValid,
             $result->isValid(),
@@ -81,9 +75,7 @@ abstract class CorpusTestCase extends TestCase
      * must match one actual finding of the same severity, on the positions it
      * gives: location, and segment when given; an expected finding with only
      * a path matches a finding without location; the path is compared when
-     * the case gives it. An unexpected Error or Warning
-     * fails the test. When the findings differ and the case documents a known
-     * bug, the test is marked incomplete instead of failing.
+     * the case gives it. An unexpected Error or Warning fails the test.
      */
     protected function assertExpectedFindings(CorpusCase $case, ValidationResult $result): void
     {
@@ -103,10 +95,6 @@ abstract class CorpusTestCase extends TestCase
                 }
             }
             $missing[] = $expected;
-        }
-
-        if (($missing !== [] || $unexpected !== []) && $case->knownBug !== null) {
-            $this->markTestIncomplete('Known bug: ' . $case->knownBug);
         }
 
         $this->assertTrue(

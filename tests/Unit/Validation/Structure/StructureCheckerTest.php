@@ -37,7 +37,7 @@ final class StructureCheckerTest extends TestCase
     public function testValidMessagesGiveNoFinding(): void
     {
         $this->assertFindings($this->profile('json-2.5', 'ADT', 'A01', 'ADT_A01'), ['MSH', 'EVN', 'PID', 'PV1'], []);
-        // C1 and C5: rejected by the old validator.
+        // C1 and C5: the optional first child (ORC, PATIENT) is skipped.
         $oru = $this->profile('json-2.5', 'ORU', 'R01', 'ORU_R01');
         $this->assertFindings($oru, ['MSH', 'PID', 'OBR', 'OBX'], []);
         $this->assertFindings($oru, ['MSH', 'ORC', 'OBR', 'OBX'], []);

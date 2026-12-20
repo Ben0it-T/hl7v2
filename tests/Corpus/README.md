@@ -40,13 +40,11 @@ tests/Corpus/
 | `basedOn` | no | Example of the specification the message was modelled on (rewritten, never copied). |
 | `expected.valid` | yes | Validity according to the specification (only Errors make a message invalid). |
 | `expected.findings` | yes | Expected findings according to the specification (may be empty). |
-| `knownBug` | no | How the validator departs from the expected result (no case has one today). |
 
 A finding has a `severity` (`Error`, `Warning`, `Info`), a `summary`, and as many positions as apply:
 `segment` (1-based rank of the segment in the message), `path` (path in the profile, for example `PATIENT_RESULT[2]/ORDER_OBSERVATION`) and `location` (HL7 Location, 1-based, for example `OBR-4.1`).
 
-`expected` always describes what the specification requires, never what the current code does.
-When the validator disagrees, the case documents it in `knownBug`: the test is then marked incomplete instead of failing, and the bug is never frozen as the expected result.
+`expected` always describes what the specification requires, never what the current code does: when the validator disagrees, the test fails.
 
 The test compares the validity, then the findings. Only Errors and Warnings are compared: Infos (for example a datatype without validator) describe the tool, not the specification.
 Each expected finding must match one actual finding of the same severity, on the positions it gives: `location`, and `segment` when given. `summary` is free text and is not compared. `path` is compared when given; an expected finding with only a `path` matches a finding without location.
@@ -71,7 +69,7 @@ A fragment file lists values for one datatype and the location where each value 
 ```
 
 `location` is a field (`SEG-n`, first occurrence of the segment): each `value` replaces that field of the carrier message, which is valid on its own.
-`tests`, `expected` and `knownBug` have the same meaning as in a case file; `references` applies to every value of the file.
+`tests` and `expected` have the same meaning as in a case file; `references` applies to every value of the file.
 
 ## Comparisons
 
@@ -92,7 +90,7 @@ A comparison case is a pair of messages and a case file: `comparisons/<id>/left.
 }
 ```
 
-`ignore` lists the ignore rules passed to `compare()`. `expected` states whether the messages are identical and lists the differences, in the Location notation (1-based, a segment ranked among the segments of the same name); `"expected": { "error": true }` means the ignore rules must be refused. `knownBug` has the same meaning as in a case file.
+`ignore` lists the ignore rules passed to `compare()`. `expected` states whether the messages are identical and lists the differences, in the Location notation (1-based, a segment ranked among the segments of the same name); `"expected": { "error": true }` means the ignore rules must be refused.
 The test compares every expected difference with the actual one, in order: location (long or short form), type, left and right Raw values. The types are `ADDED`, `REMOVED`, `CHANGED` (data) and `EMPTY_ADDED`, `EMPTY_REMOVED` (form: empty element present on one side only).
 
 ## Running

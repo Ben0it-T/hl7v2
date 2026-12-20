@@ -27,8 +27,7 @@ final class CorpusCase
         public readonly array $tests,
         public readonly array $references,
         public readonly ?bool $expectedValid,
-        public readonly array $expectedFindings,
-        public readonly ?string $knownBug
+        public readonly array $expectedFindings
     ) {
     }
 
@@ -90,8 +89,7 @@ final class CorpusCase
             array_values(array_map('strval', $data['tests'] ?? [])),
             array_values(array_map('strval', $data['references'] ?? [])),
             $data['expected']['valid'] === null ? null : (bool) $data['expected']['valid'],
-            array_values($data['expected']['findings'] ?? []),
-            isset($data['knownBug']) ? (string) $data['knownBug'] : null
+            array_values($data['expected']['findings'] ?? [])
         );
     }
 }
