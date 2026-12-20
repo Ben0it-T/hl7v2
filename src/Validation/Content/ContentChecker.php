@@ -139,6 +139,14 @@ final class ContentChecker
     private CheckRecorder $recorder;
 
     /**
+     * Descriptions of the checks of the current call to check(), each kept
+     * once: a few hundred texts are shared by tens of thousands of checks.
+     *
+     * @var array<string, string>
+     */
+    private array $descriptions = [];
+
+    /**
      * Message of the current call to check(): separators and escape sequences.
      */
     private Message $message;
@@ -190,6 +198,7 @@ final class ContentChecker
     {
         $this->message = $message;
         $this->recorder = $recorder;
+        $this->descriptions = [];
 
         foreach ($profiled->root->segments() as $item) {
             $node = $item instanceof SegmentOccurrence ? $item->node : $item->nearest;
@@ -1031,7 +1040,7 @@ final class ContentChecker
         $item = $element->segment;
 
         return new Check(
-            $type, $result, $description, $finding, $element->location,
+            $type, $result, $this->descriptions[$description] ??= $description, $finding, $element->location,
             $item->path === '' ? null : $item->path, $item->position
         );
     }
