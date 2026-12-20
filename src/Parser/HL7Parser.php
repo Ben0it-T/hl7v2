@@ -147,7 +147,7 @@ class HL7Parser
 
                 if ($segmentName === "MSH" && $i === 1) {
                     // MSH-2 = '^~\&'
-                    $fieldRepeats = array( 0 => $fields[$i] );
+                    $fieldRepeats = [$fields[$i]];
                 }
 
                 foreach ($fieldRepeats as $rep => $fieldRepeatStr) {
@@ -159,7 +159,7 @@ class HL7Parser
 
                     if ($segmentName === "MSH" && $i === 1) {
                         // MSH-2 = '^~\&'
-                        $components = array( 0 => $fieldRepeatStr);
+                        $components = [$fieldRepeatStr];
                     }
 
                     foreach ($components as $componentStr) {
@@ -169,7 +169,7 @@ class HL7Parser
                         $subcomponents = explode($subComponentSeparator, $componentStr);
                         if ($segmentName === "MSH" && $i === 1) {
                             // MSH-2 = '^~\&'
-                            $subcomponents = array( 0 => $componentStr);
+                            $subcomponents = [$componentStr];
                         }
 
                         foreach ($subcomponents as $subcomponentStr) {
