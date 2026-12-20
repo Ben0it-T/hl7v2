@@ -1,0 +1,14 @@
+{
+    "title": "Supply order: RQD detail",
+    "tests": [
+        "structure: choice group, RQD alternative"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, ORM^O01 (4.4.1)"
+    ],
+    "basedOn": "HL7 2.5 ch. 4, 4.12",
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

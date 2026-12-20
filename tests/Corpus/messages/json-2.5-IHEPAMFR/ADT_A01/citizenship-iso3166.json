@@ -1,0 +1,15 @@
+{
+    "title": "Citizenship FRA (table 0399) and FR with its coding system ISO 3166 alpha-2 in PID-26",
+    "tests": [
+        "content: PID-26 against table 0399, the ISO 3166 alpha-3 codes of XAD-6",
+        "content: a code of ISO 3166 alpha-2 names its coding system, not checked"
+    ],
+    "references": [
+        "PAMFR 2.11.2 6.6.13",
+        "DTFR 1.8.2 XAD-6"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

@@ -1,0 +1,168 @@
+{
+    "SIU_S12": {
+        "elements": [
+            {
+                "segment": "MSH",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "SCH",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "NTE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "group": "PATIENT",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "group": "RESOURCES",
+                "usage": "R",
+                "min": "1",
+                "max": "*"
+            }
+        ]
+    },
+    "PATIENT": {
+        "elements": [
+            {
+                "segment": "PID",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "PV1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "PV2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "OBX",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "DG1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "SERVICE": {
+        "elements": [
+            {
+                "segment": "AIS",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "NTE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "GENERAL_RESOURCE": {
+        "elements": [
+            {
+                "segment": "AIG",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "NTE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "LOCATION_RESOURCE": {
+        "elements": [
+            {
+                "segment": "AIL",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "NTE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "PERSONNEL_RESOURCE": {
+        "elements": [
+            {
+                "segment": "AIP",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "NTE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "RESOURCES": {
+        "elements": [
+            {
+                "segment": "RGS",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "group": "SERVICE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "group": "GENERAL_RESOURCE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "group": "LOCATION_RESOURCE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "group": "PERSONNEL_RESOURCE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    }
+}

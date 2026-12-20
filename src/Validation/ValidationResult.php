@@ -3,148 +3,91 @@ declare(strict_types=1);
 
 namespace HL7v2\Validation;
 
+use HL7v2\Validation\Finding;
+use HL7v2\Validation\RecordedCheck;
+
 class ValidationResult
 {
     /**
-     * @var string[]
+     * @var list<RecordedCheck>
      */
-    private array $messages = [];
+    private array $checks = [];
 
     /**
-     * Add new message.
-     *
-     * @param string $message
+     * @var list<Finding>
      */
-    public function addMessage(string $message): void
+    private array $findings = [];
+
+    /**
+     * Add a check, with the finding it gave (also added to the findings).
+     *
+     * @param RecordedCheck $recorded
+     */
+    public function addCheck(RecordedCheck $recorded): void
     {
-        $this->messages[] = $message;
-    }
-
-    /**
-     * Get messages.
-     *
-     * @return string[]
-     */
-    public function getMessages(): array
-    {
-        return $this->messages;
-    }
-
-
-
-
-    /**
-     * @var array<int, array<string, mixed>>
-     */
-    private array $testReport = [];
-
-    /**
-     * @var array<int, array<string, mixed>>
-     */
-    private array $validationReport = [];
-
-    /**
-     * Validation error count.
-     */
-    private int $errorCount = 0;
-
-    /**
-     * Add test report entry.
-     *
-     * @param array<string, mixed> $entry
-     *
-     * Expected structure:
-     * array{
-     *     Location: string,
-     *     Description: string,
-     *     Type: string,
-     *     Result: bool
-     * }
-     */
-    public function addTestReport(array $entry): void
-    {
-        $this->testReport[] = $entry;
-
-        if (!$entry['Result']) {
-            $this->errorCount++;
+        $this->checks[] = $recorded;
+        if ($recorded->finding !== null) {
+            $this->addFinding($recorded->finding);
         }
     }
 
     /**
-     * Add validation report entry.
+     * Get every check done, passed or failed, in validation order, each
+     * with the finding it gave.
      *
-     * @param array<string, mixed> $entry
-     *
-     * @return int Index of the inserted entry.
+     * @return list<RecordedCheck>
      */
-    public function addValidationReport(array $entry): int
+    public function getChecks(): array
     {
-        $index = count($this->validationReport);
-        $this->validationReport[$index] = $entry;
-
-        return $index;
+        return $this->checks;
     }
 
     /**
-     * Update validation report entry.
+     * Add finding.
      *
-     * @param int $reportIndex
-     * @param array<string,mixed> $elements
+     * @param Finding $finding
      */
-    public function updateValidationReport(int $reportIndex, array $elements): void
+    private function addFinding(Finding $finding): void
     {
-        if (!isset($this->validationReport[$reportIndex])) {
-            throw new \OutOfBoundsException("Validation report entry {$reportIndex} does not exist.");
-        }
-
-        $this->validationReport[$reportIndex] = array_merge(
-            $this->validationReport[$reportIndex],
-            $elements
-        );
+        $this->findings[] = $finding;
     }
 
     /**
-     * Get test report.
+     * Get findings, in validation order.
      *
-     * @return array<int, array<string, mixed>>
+     * @return list<Finding>
      */
-    public function getTestReport(): array
+    public function getFindings(): array
     {
-        return $this->testReport;
+        return $this->findings;
     }
 
     /**
-     * Get validation report.
-     *
-     * @return array<int, array<string, mixed>>
-     */
-    public function getValidationReport(): array
-    {
-        return $this->validationReport;
-    }
-
-    /**
-     * Get validation error count.
+     * Get validation error count: the findings of severity Error.
      *
      * @return int
      */
     public function getErrorCount(): int
     {
-        return $this->errorCount;
+        return count(array_filter(
+            $this->findings,
+            static fn (Finding $finding): bool => $finding->isError()
+        ));
     }
 
     /**
-     * Check if message has errors according to profile.
+     * Check if message has errors according to profile (findings of severity Error).
      *
      * @return bool
      */
     public function hasErrors(): bool
     {
-        return $this->errorCount > 0;
+        return $this->getErrorCount() > 0;
     }
 
     /**
-     * Check if message is valid according to profile.
+     * Check if message is valid according to profile (no finding of severity Error;
+     * Warnings and Infos keep the message valid).
      *
      * @return bool
      */

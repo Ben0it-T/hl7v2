@@ -1,0 +1,13 @@
+{
+    "title": "Repeat pattern TID QJ135: two repeat values separated by a space",
+    "tests": [
+        "content: repeat values of table 0335 separated by a space, pattern Q<integer>J<day#> without integer"
+    ],
+    "references": [
+        "HL7 2.4 ch. 4, 4.3.2.1, table 0335"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

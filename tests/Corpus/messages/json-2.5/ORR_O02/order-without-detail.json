@@ -1,0 +1,19 @@
+{
+    "title": "ORC without its order detail segment",
+    "tests": [
+        "structure: the order detail choice is required after ORC in ORR"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, ORR^O02 (4.4.2)"
+    ],
+    "expected": {
+        "valid": false,
+        "findings": [
+            {
+                "severity": "Error",
+                "path": "RESPONSE[1]/ORDER[1]/CHOICE",
+                "summary": "Required order detail segment absent"
+            }
+        ]
+    }
+}

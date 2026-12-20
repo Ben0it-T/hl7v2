@@ -59,8 +59,7 @@
         "A55": "Cancel change attending doctor",
         "A60": "Update allergy information",
         "A61": "Change consulting doctor",
-        "A62": "Cancel change consulting doctor",
-        "Z99": "Update Patient Movement Information"
+        "A62": "Cancel change consulting doctor"
     },
     "MDM": {
         "T01": "Original document notification",
@@ -75,12 +74,17 @@
         "T10": "Document replacement notification and content",
         "T11": "Document cancel notification"
     },
+    "ORM": {
+        "O01": "Order message (also RDE, RDS, RGV, RAS)"
+    },
+    "ORR": {
+        "O02": "Order response (also RRE, RRD, RRG, RRA)"
+    },
     "ORU": {
         "R01": "Unsolicited transmission of an observation message",
         "R30": "Unsolicited Point-Of-Care Observation Message Without Existing Order – Place An Order",
         "R31": "Unsolicited New Point-Of-Care Observation Message - Search For An Order",
-        "R32": "Unsolicited Pre-Ordered Point-Of-Care Observation",
-        "W01": "Waveform result, unsolicited transmission of requested information"
+        "R32": "Unsolicited Pre-Ordered Point-Of-Care Observation"
     },
     "SIU": {
         "S12": "Notification of new appointment booking",

@@ -1,0 +1,140 @@
+{
+    "ORU_R01": {
+        "elements": [
+            {
+                "segment": "MSH",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "group": "PATIENT_RESULT",
+                "usage": "R",
+                "min": "1",
+                "max": "*"
+            },
+            {
+                "segment": "DSC",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "VISIT": {
+        "elements": [
+            {
+                "segment": "PV1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "PV2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "PATIENT": {
+        "elements": [
+            {
+                "segment": "PID",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "PD1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "NK1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "NTE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "group": "VISIT",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "OBSERVATION": {
+        "elements": [
+            {
+                "segment": "OBX",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "NTE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "ORDER_OBSERVATION": {
+        "elements": [
+            {
+                "segment": "ORC",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "OBR",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "NTE",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "group": "OBSERVATION",
+                "usage": "R",
+                "min": "1",
+                "max": "*"
+            },
+            {
+                "segment": "CTI",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "PATIENT_RESULT": {
+        "elements": [
+            {
+                "group": "PATIENT",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "group": "ORDER_OBSERVATION",
+                "usage": "R",
+                "min": "1",
+                "max": "*"
+            }
+        ]
+    }
+}

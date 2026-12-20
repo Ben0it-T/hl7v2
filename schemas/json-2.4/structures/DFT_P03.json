@@ -123,6 +123,26 @@
                 "group": "FINANCIAL_COMMON_ORDER",
                 "minOccurs": "0",
                 "maxOccurs": "unbounded"
+            },
+            {
+                "segment": "DG1",
+                "minOccurs": "0",
+                "maxOccurs": "unbounded"
+            },
+            {
+                "segment": "DRG",
+                "minOccurs": "0",
+                "maxOccurs": "1"
+            },
+            {
+                "segment": "GT1",
+                "minOccurs": "0",
+                "maxOccurs": "unbounded"
+            },
+            {
+                "group": "FINANCIAL_INSURANCE",
+                "minOccurs": "0",
+                "maxOccurs": "unbounded"
             }
         ]
     },
@@ -231,6 +251,30 @@
                 "segment": "ACC",
                 "minOccurs": "0",
                 "maxOccurs": "1"
+            }
+        ]
+    },
+    "FINANCIAL_INSURANCE": {
+        "elements": [
+            {
+                "segment": "IN1",
+                "minOccurs": "1",
+                "maxOccurs": "1"
+            },
+            {
+                "segment": "IN2",
+                "minOccurs": "0",
+                "maxOccurs": "1"
+            },
+            {
+                "segment": "IN3",
+                "minOccurs": "0",
+                "maxOccurs": "unbounded"
+            },
+            {
+                "segment": "ROL",
+                "minOccurs": "0",
+                "maxOccurs": "unbounded"
             }
         ]
     }

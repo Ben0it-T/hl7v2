@@ -5,14 +5,15 @@ PHP library to parse, validate, compare and serialize HL7 v2.x messages.
 ## Features
 
 - Parse HL7 v2.x messages
-- Validate messages against HL7 profiles
+- Validate messages against HL7 profiles (HL7 2.3 to 2.5, IHE PAM France)
 - Support HL7 standard and custom tables
 - Compare two HL7 messages
 - Ignore selected fields, repetitions, components or sub-components during comparison
 - Export messages to HL7 text format
 - Export messages to structural XML
 - Export messages to datatype-aware XML
-- Expose validation results and profiled messages
+- Report findings with a severity (Error, Warning, Info) and the location of the element
+- Expose validation reports and profiled messages
 
 ## Usage
 
@@ -64,61 +65,156 @@ echo $message
     ->getValue();   // ADT_A05
 ```
 
+The message is converted to UTF-8 based on MSH-18 (UTF-8 is assumed when MSH-18 is empty). The `toHl7()` method returns the message in the encoding it was received in.
+
+When the incoming message is already a UTF-8 string, for example from a web form or a JSON request, specify it explicitly regardless of the value declared in MSH-18 to avoid double encoding:
+
+```php
+use HL7v2\Parser\InputEncoding;
+
+$hl7->parse($_POST['message'], InputEncoding::Utf8);
+```
+
+Parsing issues (unknown character set, invalid bytes) do not stop parsing. They are returned by `$hl7->getMessage()->getParseIssues()`, each with its message and, when it concerns an element, its location (for example `MSH-18`). The validation reports them as findings of severity Error.
+
 ### Validate a message
 
-Validate using a profile directory:
+Validate one message (for example a web request). With the directory of the profiles, the profile of the version of the message (MSH-12) is used:
 
 ```php
-$result = $hl7->validate(
-    __DIR__ . '/profiles'
-);
+$result = $hl7->validate(__DIR__ . '/profiles');
 ```
 
-Or validate using already loaded objects:
+With a profile directory, the message is validated against that profile:
 
 ```php
-$result = $hl7->validateWith(
-    $profile,
-    $tables
-);
+$result = $hl7->validate(__DIR__ . '/profiles/json-2.5-IHEPAMFR');
 ```
 
-Check validation result:
+Validate a batch of messages: open the profile once and reuse it.
 
 ```php
-$validationReport = $result->getValidationReport();
-$testReport = $result->getTestReport();
+use HL7v2\Profile\ProfileDirectory;
 
-if ($result->hasErrors()) {
+$profile = ProfileDirectory::open(__DIR__ . '/profiles/json-2.5');
+
+foreach ($messages as $rawMessage) {
+    $hl7->parse($rawMessage);
+    $result = $hl7->validateWithProfile($profile);
+}
+```
+
+In the profile, the message profile is chosen by the message type (MSH-9).
+
+### Profiles
+
+`profiles/` holds one profile directory per HL7 version or derived profile: `json-2.3`, `json-2.3.1`, `json-2.4`, `json-2.5` and `json-2.5-IHEPAMFR` (IHE PAM France). The profiles are generated from the HL7 schemas by the scripts of `scripts/` (see [scripts/README.md](scripts/README.md)); their format is described in [profiles/README.md](profiles/README.md). The XML profiles (`xml-<v>`) are produced by the same scripts and are not versioned.
+
+### Read the validation result
+
+The message is valid when the validation gives no finding of severity Error: Warnings and Infos keep it valid.
+
+```php
+if (!$result->isValid()) {
     echo $result->getErrorCount();
 }
 ```
 
-Validation produces a profiled message.
+Each finding gives its severity, its type, its message and its positions:
 
 ```php
-$profiledMessage = $hl7->getProfiledMessage();
+foreach ($hl7->getFindings() as $finding) {
+    printf(
+        "%s %s %s: %s\n",
+        $finding->severity->value,
+        $finding->type->value,
+        $finding->location?->toShortString() ?? $finding->profilePath,
+        $finding->message
+    );
+}
 ```
 
-The profiled message contains:
-
 ```
-Group
- └─ Segment
-     └─ Field
-         └─ Component
-             └─ SubComponent
+Warning zSegmentNotDefined ZZA: Segment 'ZZA' is not defined in the message structure.
+Error requiredAbsent PV1: Segment 'PV1' is required (R, [1..1]).
+Error tableHL7 PID-3[2].5: Component 'Identifier Type Code' (CX.5) value (QQ) not in table 0203 (HL7 table).
+Error requiredAbsent PID-5: Field 'Patient Name' (PID.5) is required.
+Warning tableUser PID-8: Field 'Administrative Sex' (PID.8) value (Z) not in table 0001 (User table).
 ```
 
-with profile metadata:
+The positions of a finding:
+
+- `location`: the element in the message, counted from 1 (`PID-3[2].5`: component 5 of the second repetition of PID-3; `NK1[2]-3`: field 3 of the second NK1); null for a group, or for a segment absent from the message;
+- `profilePath`: the place in the message profile (`PATIENT_RESULT[1]/ORDER_OBSERVATION[2]/OBR[1]`);
+- `segment`: the position of the segment in the message, counted from 1.
+
+The severity of each finding type is set by the profile, in its `rules.json` (see [profiles/README.md](profiles/README.md#rulesjson)): for example, a value outside a User table is a Warning, a value outside an HL7 table an Error.
+
+The validation also gives every check made, passed or failed, each with the finding it gave (null when it gave none). The checks that gave an Error:
+
+```php
+foreach ($result->getChecks() as $recorded) {
+    if ($recorded->finding?->isError()) {
+        printf("%s: %s\n", $recorded->check->type, $recorded->check->description);
+    }
+}
+```
 
 ```
-Name
-LongName
-Datatype
-Comments
-Validation errors
+Required element: Segment 'PV1' is required (R, [1..1]).
+Table: Component 'Identifier Type Code' (CX.5) value (QQ) not in table 0203 (HL7 table).
+Required element: Field 'Patient Name' (PID.5) is required.
 ```
+
+### Read the profiled message
+
+The validation also gives the profiled message: the message in the structure of its profile, down to the sub-components, each element with its definition, its value and the checks made on it.
+
+```php
+use HL7v2\Model\Location;
+
+$tree = $hl7->getProfiledTree();
+
+$component = $tree->elementAt(Location::parse('PID-3[2].5'));
+echo $component->definition->longName; // Identifier Type Code
+echo $component->raw;                  // QQ
+foreach ($component->findings() as $finding) {
+    echo $finding->message;            // Component 'Identifier Type Code' (CX.5) value (QQ) not in table 0203 (HL7 table).
+}
+```
+
+The tree:
+
+```
+ProfiledMessage
+ ├─ root                    the group occurrences and segment occurrences of the message
+ │                          (GroupOccurrence, SegmentOccurrence, UnplacedSegment)
+ │                          root->segments(): the segments, in message order
+ ├─ childrenOf($group)      ChildNode: each child node of the profile in a group occurrence,
+ │                          present or not, with its occurrences
+ └─ fieldsOf($segment)      FieldElement: definition (field), data type, value
+     └─ repetitions         RepetitionElement: value, raw
+         └─ components      ComponentElement: definition, data type, value, raw
+             └─ subComponents   SubComponentElement: definition, value, raw
+```
+
+Each element holds its own checks (`checks()`) and findings (`findings()`), not those of its children: the finding on PID-3[2].5 is on that component, not on PID-3 nor on PID. The checks of a group or a segment occurrence are read with `$tree->checksOf($occurrence)` and `$tree->findingsOf($occurrence)`; the checks of a child node as a whole (usage of an absent node, required node absent, count of its occurrences) with `childrenOf()`:
+
+```php
+foreach ($tree->childrenOf($tree->root) as $child) {
+    if (!$child->isPresent()) {
+        foreach ($child->findings() as $finding) {
+            echo "{$child->path}: {$finding->message}\n";
+        }
+    }
+}
+```
+
+```
+PV1: Segment 'PV1' is required (R, [1..1]).
+```
+
+The segments without place (not expected, not defined) are not child nodes: they are read in the items of their group occurrence (`$occurrence->items`), at their place in the message. The value of a field is judged on each of its repetitions: the finding on the value of PID-8 is on `PID-8[1]`, the location `Location::parse('PID-8')` gives.
 
 ### Compare two messages
 
@@ -136,7 +232,7 @@ if ($result->isIdentical()) {
 }
 ```
 
-Ignore selected fields, repetitions, components or sub-components:
+Ignore selected segments, fields, repetitions, components or sub-components:
 
 ```php
 $result = $hl7a->compare(
@@ -149,31 +245,52 @@ $result = $hl7a->compare(
 );
 ```
 
-Comparison returns a ComparisonResult object containing all detected differences.
+Comparison returns a ComparisonResult object containing all detected differences, in message order.
 
 ```php
 foreach ($result->getDifferences() as $difference) {
     printf(
         "%s [%s] left='%s' right='%s'\n",
-        $difference->getPath(),
-        $difference->getType()->name,
+        $difference->getPath(),           // PID[1]-5[1].2.1
+        $difference->getType()->name,     // CHANGED
         $difference->getLeft(),
         $difference->getRight()
     );
 }
 ```
 
+Positions are counted from 1, and a segment is ranked among the segments of the same name (`NK1[2]` is the second NK1, whatever comes before it): a segment inserted in a message does not shift the following ones.
+`getPath()` returns the long form (`PID[1]-5[1].2.1`); `getLocation()->toShortString()` the short form (`PID-5.2.1`).
+
+Difference types:
+
+| Type            | Meaning                                                  |
+| --------------- | -------------------------------------------------------- |
+| `ADDED`         | value present in the right message only                  |
+| `REMOVED`       | value present in the left message only                   |
+| `CHANGED`       | different values                                         |
+| `EMPTY_ADDED`   | empty element present in the right message only (form)   |
+| `EMPTY_REMOVED` | empty element present in the left message only (form)    |
+
+Raw values are compared. An empty element and an absent one carry the same data, so they only give a form difference (for example trailing empty fields: `PID|1||` and `PID|1`); the explicit null `""` is a value.
+`isIdentical()` is true when there is no difference at all; `getDataDifferences()` returns the data differences only.
+
+Limitation: two messages with different encoding characters (MSH-2) may show differences on values that are identical once decoded.
+
 ### Ignore rule syntax
+
+Indexes start at 1; a missing index or `*` means every index. An index `0` is refused.
 
 | Rule              | Description                                                      |
 | ----------------- | ---------------------------------------------------------------- |
+| `NK1`             | Ignore every NK1 segment                                         |
+| `NK1[2]`          | Ignore the second NK1 segment                                    |
 | `MSH-7`           | Ignore field MSH-7                                               |
 | `PID-3`           | Ignore field PID-3 and all repetitions/components/sub-components |
 | `PID-3.4`         | Ignore component PID-3.4 and all sub-components                  |
 | `PID-3.4.1`       | Ignore sub-component PID-3.4.1                                   |
-| `PID[*]-3[*].4`   | Ignore component PID-3.4 and all its sub-components for all segment indexes and repetitions |
-| `PID[2]-3[0].4.1` | Ignore only a specific path                                      |
-
+| `PID[*]-3[*].4`   | Ignore component PID-3.4 in every PID segment and repetition     |
+| `PID[1]-3[2].4.1` | Ignore sub-component PID-3.4.1 of the second repetition of PID-3 in the first PID segment |
 
 ### Serialize to structural XML
 
@@ -229,6 +346,70 @@ Example:
 
 The datatype-aware XML uses HL7 datatypes from the profile and preserves segment groups.
 
+The XML follows the profile used for validation, **even when it does not conform to the HL7 XSD** of the version:
+
+- the groups are those of the profile: an A47 validated against IHE PAM France has the `ADT_A30.PATIENT` group of IHE (IHE ITI TF-2 3.30.6.5.2), which the HL7 2.5 XSD does not have; validated against HL7 2.5, it has none:
+
+  ```
+  IHE PAM France                HL7 2.5
+  <ADT_A30>                     <ADT_A30>
+    <MSH> <EVN>                   <MSH> <EVN>
+    <ADT_A30.PATIENT>             <PID>
+      <PID> <MRG>                 <MRG>
+    </ADT_A30.PATIENT>          </ADT_A30>
+  </ADT_A30>
+  ```
+
+- a segment without place (not expected, or not defined, such as a Z segment) is exported where the message has it;
+- an element beyond its definition is named after its position: a field `PID.40`, a component or sub-component `UNKNOWN.11`; the fields of a not defined segment are named `ZZA.1`, `ZZA.2`.
+
+The segments without place and the elements beyond their definition each have their finding in the validation result (`segmentNotExpected`, `segmentNotDefined`, `zSegmentNotDefined`, `elementInExcess`); a group of the profile has none.
+
+The XML can also be built from the profiled message:
+
+```php
+use HL7v2\Serializer\HL7DatatypeXmlSerializer;
+
+$xml = (new HL7DatatypeXmlSerializer())->serializeTree($hl7->getProfiledTree());
+```
+
+### Log the validation
+
+The validation can write a log to a PSR-3 logger (Monolog, for example). The log tells how the validation went; the TestReport (`getChecks()`) tells what was checked.
+
+```php
+use HL7v2\Log\LoggerFactory;
+
+$logger = LoggerFactory::createFileLogger(__DIR__ . '/validation.log');
+
+$hl7 = new HL7Message($logger);
+$hl7->parse($rawMessage);
+$hl7->validate(__DIR__ . '/profiles');
+```
+
+With a logger, each validation logs its beginning (message, version, profile and message profile chosen) and its outcome, at the info level:
+
+```
+[2026-11-29 08:31:30] INFO: Validation of ADT^A01 (HL7 2.5) against /path/to/profiles/json-2.5, message profile ADT-A01-ADT_A01
+[2026-11-29 08:31:30] INFO: Validation done in 7.5 ms: 231 checks, 3 Errors, 2 Warnings, 7 Infos: invalid
+```
+
+In debug mode, it also logs the place of each segment in the profile (or why it has none), then each check, at the debug level:
+
+```php
+$hl7->setDebug(true);
+```
+
+```
+[2026-11-29 08:31:30] DEBUG: Segment 3 PID placed at PID[1]
+[2026-11-29 08:31:30] DEBUG: Segment 4 ZZA not placed: not defined in the message structure, met in the root
+[2026-11-29 08:31:30] DEBUG: Check Usage MSH passed: Segment 'MSH' usage is R.
+[2026-11-29 08:31:30] DEBUG: Check Required element PV1 failed (Error requiredAbsent): Segment 'PV1' is required (R, [1..1]).
+[2026-11-29 08:31:30] DEBUG: Check Table PID-3[2].5 failed (Error tableHL7): Component 'Identifier Type Code' (CX.5) value (QQ) not in table 0203 (HL7 table).
+```
+
+Each line is written in full and carries a PSR-3 context (`errors`, `warnings`, `valid`, `segment`, `path`, `severity`...), for a structured handler. Without a logger, nothing is logged.
+
 ### Error handling
 
 Methods may throw `HL7Exception` when:
@@ -239,15 +420,3 @@ Methods may throw `HL7Exception` when:
 - exporting a message that has not been parsed
 - exporting datatype-aware XML before validation
 - loading invalid profile definitions
-
-### Debug logging
-
-```php
-use HL7v2\Log\LoggerFactory;
-
-$logger = LoggerFactory::createOutputLogger();
-
-$hl7 = new HL7Message($logger);
-
-$hl7->setDebug(true);
-```

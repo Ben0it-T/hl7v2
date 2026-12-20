@@ -1,0 +1,13 @@
+{
+    "title": "C1: ORU^R01 without ORC (optional first child of ORDER_OBSERVATION)",
+    "tests": [
+        "structure: entry segments of a group whose first child is optional"
+    ],
+    "references": [
+        "HL7 2.5 ch. 7, ORU^R01"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

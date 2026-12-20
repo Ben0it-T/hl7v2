@@ -1,25 +1,25 @@
 # General
 .DS_Store
 ._*
+.notes/
 __*.*
 *.sublime-project
 *.sublime-workspace
+build/
 
 # Resources
 /profiles/gazelle/
 /profiles/xml-*/
-/schemas/appendix*/
 /schemas/hl7*/
 /schemas/json-*-org/
 /schemas/json-*-sun/
-/scripts/06-create-json-profile.config.php
-/scripts/07-create-xml-profile.config.php
 
 # Composer
 composer.phar
 vendor/
 
 # Tools
+.phpunit.cache/
 phpstan.log
 phpstan.neon
 validator.log

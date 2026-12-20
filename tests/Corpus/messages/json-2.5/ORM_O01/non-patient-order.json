@@ -1,0 +1,14 @@
+{
+    "title": "Non-patient order: no PID",
+    "tests": [
+        "structure: PATIENT group optional (ORM use note d)"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, ORM^O01 (4.4.1)",
+        "HL7 2.5 ch. 4, 4.4.1.1 d"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

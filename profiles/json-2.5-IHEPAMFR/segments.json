@@ -1,0 +1,4375 @@
+{
+    "ACC": {
+        "longName": "Accident",
+        "chapter": "6.5.9",
+        "fields": [
+            {
+                "field": "ACC.1",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.12"
+            },
+            {
+                "field": "ACC.2",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "source": "PAMFR 6.12"
+            },
+            {
+                "field": "ACC.3",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ACC.4",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.12"
+            },
+            {
+                "field": "ACC.5",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ACC.6",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ACC.7",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ACC.8",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ACC.9",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ACC.10",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ACC.11",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "AL1": {
+        "longName": "Patient Allergy Information",
+        "chapter": "3.4.6",
+        "fields": [
+            {
+                "field": "AL1.1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "AL1.2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "AL1.3",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "AL1.4",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "AL1.5",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "AL1.6",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "ITI 3.30.5.8"
+            }
+        ]
+    },
+    "DB1": {
+        "longName": "Disability",
+        "chapter": "3.4.11",
+        "fields": [
+            {
+                "field": "DB1.1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "DB1.2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DB1.3",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "DB1.4",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DB1.5",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DB1.6",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DB1.7",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DB1.8",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "DG1": {
+        "longName": "Diagnosis",
+        "chapter": "6.5.2",
+        "fields": [
+            {
+                "field": "DG1.1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "DG1.2",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.3",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.4",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.5",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.6",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "DG1.7",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.8",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.9",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.10",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.11",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.12",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.13",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.14",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.15",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.16",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "DG1.17",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.18",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.19",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.20",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DG1.21",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "DRG": {
+        "longName": "Diagnosis Related Group",
+        "chapter": "6.5.3",
+        "fields": [
+            {
+                "field": "DRG.1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DRG.2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DRG.3",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DRG.4",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DRG.5",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DRG.6",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DRG.7",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DRG.8",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DRG.9",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DRG.10",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "DRG.11",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "ERR": {
+        "longName": "Error",
+        "chapter": "2.15.5",
+        "fields": [
+            {
+                "field": "ERR.1",
+                "usage": "B",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "ERR.2",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "ERR.3",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "ERR.4",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "ERR.5",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ERR.6",
+                "usage": "O",
+                "min": "0",
+                "max": "10"
+            },
+            {
+                "field": "ERR.7",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ERR.8",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ERR.9",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "ERR.10",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ERR.11",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "ERR.12",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "EVN": {
+        "longName": "Event Type",
+        "chapter": "3.4.1",
+        "fields": [
+            {
+                "field": "EVN.1",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "ITI 3.30.5.2"
+            },
+            {
+                "field": "EVN.2",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "EVN.3",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "source": "ITI 3.30.5.2"
+            },
+            {
+                "field": "EVN.4",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "EVN.5",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "EVN.6",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "source": "ITI 3.30.5.2"
+            },
+            {
+                "field": "EVN.7",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "ITI 3.30.5.2"
+            }
+        ]
+    },
+    "GT1": {
+        "longName": "Guarantor",
+        "chapter": "6.5.5",
+        "fields": [
+            {
+                "field": "GT1.1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "GT1.2",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "GT1.3",
+                "usage": "R",
+                "min": "1",
+                "max": "*"
+            },
+            {
+                "field": "GT1.4",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.20.3"
+            },
+            {
+                "field": "GT1.5",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "GT1.6",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "GT1.7",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "GT1.8",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.20.3"
+            },
+            {
+                "field": "GT1.9",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.20.3"
+            },
+            {
+                "field": "GT1.10",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.11",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.12",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.13",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.14",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.15",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.16",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "GT1.17",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "GT1.18",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "GT1.19",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "GT1.20",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.21",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "GT1.22",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.23",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.24",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.25",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.26",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.27",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.28",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.29",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.20.3"
+            },
+            {
+                "field": "GT1.30",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.31",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.32",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.33",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.20.3"
+            },
+            {
+                "field": "GT1.34",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.20.3"
+            },
+            {
+                "field": "GT1.35",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.20.3"
+            },
+            {
+                "field": "GT1.36",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.37",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.38",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.20.3"
+            },
+            {
+                "field": "GT1.39",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.20.3"
+            },
+            {
+                "field": "GT1.40",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.20.3"
+            },
+            {
+                "field": "GT1.41",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.20.3"
+            },
+            {
+                "field": "GT1.42",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.20.3"
+            },
+            {
+                "field": "GT1.43",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.44",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.20.3"
+            },
+            {
+                "field": "GT1.45",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "GT1.46",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "GT1.47",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.48",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.49",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.50",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.51",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.20.3"
+            },
+            {
+                "field": "GT1.52",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.20.3"
+            },
+            {
+                "field": "GT1.53",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.54",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.55",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.20.3"
+            },
+            {
+                "field": "GT1.56",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "GT1.57",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "IN1": {
+        "longName": "Insurance",
+        "chapter": "6.5.6",
+        "fields": [
+            {
+                "field": "IN1.1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "IN1.2",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "IN1.3",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "source": "PAMFR 6.20.1"
+            },
+            {
+                "field": "IN1.4",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN1.5",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN1.6",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN1.7",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN1.8",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.9",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN1.10",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN1.11",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN1.12",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.20.1"
+            },
+            {
+                "field": "IN1.13",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.20.1"
+            },
+            {
+                "field": "IN1.14",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.15",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.20.1"
+            },
+            {
+                "field": "IN1.16",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.20.1"
+            },
+            {
+                "field": "IN1.17",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "source": "PAMFR 6.20.1"
+            },
+            {
+                "field": "IN1.18",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.19",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.20.1"
+            },
+            {
+                "field": "IN1.20",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.20.1"
+            },
+            {
+                "field": "IN1.21",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.22",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.23",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.24",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.25",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.26",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.27",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.28",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.29",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.30",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN1.31",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.20.1"
+            },
+            {
+                "field": "IN1.32",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.33",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.34",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.35",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.20.1"
+            },
+            {
+                "field": "IN1.36",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.20.1"
+            },
+            {
+                "field": "IN1.37",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.38",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.39",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.40",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.41",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.42",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.43",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.44",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN1.45",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.20.1"
+            },
+            {
+                "field": "IN1.46",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.47",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.48",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.49",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.20.1"
+            },
+            {
+                "field": "IN1.50",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.51",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.52",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN1.53",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "IN2": {
+        "longName": "Insurance Additional Information",
+        "chapter": "6.5.7",
+        "fields": [
+            {
+                "field": "IN2.1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.3",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.4",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.5",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.6",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.7",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.8",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.9",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.10",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.11",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.12",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.13",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.14",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.15",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.16",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.17",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.18",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.19",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.20",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.21",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.22",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.23",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.24",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.25",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.26",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.27",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.28",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.29",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.30",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.31",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.32",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.33",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.34",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.35",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.36",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.37",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.38",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.39",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.40",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.41",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.42",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.43",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.44",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.45",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.46",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.47",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.48",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.49",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.50",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.51",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.52",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.53",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.54",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.55",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.56",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.57",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.58",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.59",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.60",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.61",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.62",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.63",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.20.1"
+            },
+            {
+                "field": "IN2.64",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.65",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.66",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.67",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.68",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN2.69",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.70",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.71",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN2.72",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "IN3": {
+        "longName": "Insurance Additional Information, Certification",
+        "chapter": "6.5.8",
+        "fields": [
+            {
+                "field": "IN3.1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "IN3.2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN3.3",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN3.4",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN3.5",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.20.1"
+            },
+            {
+                "field": "IN3.6",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN3.7",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN3.8",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN3.9",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN3.10",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN3.11",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN3.12",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN3.13",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN3.14",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN3.15",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN3.16",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN3.17",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN3.18",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN3.19",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN3.20",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN3.21",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN3.22",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN3.23",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "IN3.24",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "IN3.25",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "MRG": {
+        "longName": "Merge Patient Information",
+        "chapter": "3.4.9",
+        "fields": [
+            {
+                "field": "MRG.1",
+                "usage": "R",
+                "min": "1",
+                "max": "*"
+            },
+            {
+                "field": "MRG.2",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "ITI 3.30.5.5"
+            },
+            {
+                "field": "MRG.3",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "MRG.4",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "ITI 3.30.5.5"
+            },
+            {
+                "field": "MRG.5",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "ITI 3.30.5.5"
+            },
+            {
+                "field": "MRG.6",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "ITI 3.30.5.5"
+            },
+            {
+                "field": "MRG.7",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "MSA": {
+        "longName": "Message Acknowledgment",
+        "chapter": "2.15.8",
+        "fields": [
+            {
+                "field": "MSA.1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "MSA.2",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "MSA.3",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "MSA.4",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "MSA.5",
+                "usage": "W",
+                "min": "0",
+                "max": "0"
+            },
+            {
+                "field": "MSA.6",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "MSH": {
+        "longName": "Message Header",
+        "chapter": "2.15.9",
+        "fields": [
+            {
+                "field": "MSH.1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "MSH.2",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "MSH.3",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "source": "ITI 3.30.5.1"
+            },
+            {
+                "field": "MSH.4",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "source": "ITI 3.30.5.1"
+            },
+            {
+                "field": "MSH.5",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "source": "ITI 3.30.5.1"
+            },
+            {
+                "field": "MSH.6",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "source": "ITI 3.30.5.1"
+            },
+            {
+                "field": "MSH.7",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "MSH.8",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "ITI 3.30.5.1"
+            },
+            {
+                "field": "MSH.9",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "MSH.10",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "MSH.11",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "MSH.12",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "MSH.13",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "MSH.14",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "ITI 3.30.5.1"
+            },
+            {
+                "field": "MSH.15",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "MSH.16",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "MSH.17",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "ITI 3.30.5.1"
+            },
+            {
+                "field": "MSH.18",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "source": "ITI 3.30.5.1"
+            },
+            {
+                "field": "MSH.19",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "ITI 3.30.5.1"
+            },
+            {
+                "field": "MSH.20",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "ITI 3.30.5.1"
+            },
+            {
+                "field": "MSH.21",
+                "usage": "R",
+                "min": "1",
+                "max": "*",
+                "source": "PAMFR 6.5"
+            }
+        ]
+    },
+    "NK1": {
+        "longName": "Next of Kin / Associated Parties",
+        "chapter": "3.4.5",
+        "fields": [
+            {
+                "field": "NK1.1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "NK1.2",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "NK1.3",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.4",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "NK1.5",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "NK1.6",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "NK1.7",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.8",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.9",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.10",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.11",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.12",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.13",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "NK1.14",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.15",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.16",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.17",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "NK1.18",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "NK1.19",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "NK1.20",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.21",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.22",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.23",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.24",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.25",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.3"
+            },
+            {
+                "field": "NK1.26",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "NK1.27",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.28",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.3"
+            },
+            {
+                "field": "NK1.29",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "NK1.30",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "NK1.31",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "NK1.32",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "NK1.33",
+                "usage": "R",
+                "min": "1",
+                "max": "*",
+                "source": "PAMFR 6.9"
+            },
+            {
+                "field": "NK1.34",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.35",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.3"
+            },
+            {
+                "field": "NK1.36",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.37",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.38",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "NK1.39",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "OBX": {
+        "longName": "Observation/Result",
+        "chapter": "9.6.2",
+        "fields": [
+            {
+                "field": "OBX.1",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "source": "PAMFR 6.21"
+            },
+            {
+                "field": "OBX.2",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "source": "PAMFR 6.21"
+            },
+            {
+                "field": "OBX.3",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "OBX.4",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "OBX.5",
+                "usage": "C",
+                "min": "1",
+                "max": "1",
+                "source": "PAMFR 6.21"
+            },
+            {
+                "field": "OBX.6",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.21"
+            },
+            {
+                "field": "OBX.7",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "OBX.8",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "source": "ITI 3.30.5.7"
+            },
+            {
+                "field": "OBX.9",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "OBX.10",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "source": "ITI 3.30.5.7"
+            },
+            {
+                "field": "OBX.11",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "OBX.12",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "OBX.13",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "OBX.14",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.21"
+            },
+            {
+                "field": "OBX.15",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "OBX.16",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "source": "PAMFR 6.21"
+            },
+            {
+                "field": "OBX.17",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "source": "ITI 3.30.5.7"
+            },
+            {
+                "field": "OBX.18",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "source": "ITI 3.30.5.7"
+            },
+            {
+                "field": "OBX.19",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "PD1": {
+        "longName": "Patient Additional Demographic",
+        "chapter": "3.4.10",
+        "fields": [
+            {
+                "field": "PD1.1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PD1.2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PD1.3",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PD1.4",
+                "usage": "B",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PD1.5",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PD1.6",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PD1.7",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PD1.8",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PD1.9",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PD1.10",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PD1.11",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PD1.12",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PD1.13",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PD1.14",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PD1.15",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PD1.16",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PD1.17",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PD1.18",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PD1.19",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PD1.20",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PD1.21",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "PDA": {
+        "longName": "Patient Death and Autopsy",
+        "chapter": "3.4.12",
+        "fields": [
+            {
+                "field": "PDA.1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PDA.2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PDA.3",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PDA.4",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PDA.5",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PDA.6",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PDA.7",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PDA.8",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PDA.9",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "PID": {
+        "longName": "Patient Identification",
+        "chapter": "3.4.2",
+        "fields": [
+            {
+                "field": "PID.1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PID.2",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.6"
+            },
+            {
+                "field": "PID.3",
+                "usage": "R",
+                "min": "1",
+                "max": "*"
+            },
+            {
+                "field": "PID.4",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.6"
+            },
+            {
+                "field": "PID.5",
+                "usage": "R",
+                "min": "1",
+                "max": "*"
+            },
+            {
+                "field": "PID.6",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PID.7",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.6"
+            },
+            {
+                "field": "PID.8",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.6"
+            },
+            {
+                "field": "PID.9",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.6"
+            },
+            {
+                "field": "PID.10",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.3"
+            },
+            {
+                "field": "PID.11",
+                "usage": "C",
+                "min": "0",
+                "max": "*",
+                "source": "PAMFR 6.6"
+            },
+            {
+                "field": "PID.12",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.6"
+            },
+            {
+                "field": "PID.13",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PID.14",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PID.15",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PID.16",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PID.17",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.3"
+            },
+            {
+                "field": "PID.18",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.6"
+            },
+            {
+                "field": "PID.19",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.6"
+            },
+            {
+                "field": "PID.20",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.6"
+            },
+            {
+                "field": "PID.21",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PID.22",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.3"
+            },
+            {
+                "field": "PID.23",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PID.24",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PID.25",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.6"
+            },
+            {
+                "field": "PID.26",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PID.27",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PID.28",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.6"
+            },
+            {
+                "field": "PID.29",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PID.30",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PID.31",
+                "usage": "CE",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.6"
+            },
+            {
+                "field": "PID.32",
+                "usage": "R",
+                "min": "1",
+                "max": "*",
+                "source": "PAMFR 6.6"
+            },
+            {
+                "field": "PID.33",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.6"
+            },
+            {
+                "field": "PID.34",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PID.35",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PID.36",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PID.37",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PID.38",
+                "usage": "O",
+                "min": "0",
+                "max": "2"
+            },
+            {
+                "field": "PID.39",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "PR1": {
+        "longName": "Procedures",
+        "chapter": "6.5.4",
+        "fields": [
+            {
+                "field": "PR1.1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "PR1.2",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PR1.3",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "PR1.4",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PR1.5",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "PR1.6",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PR1.7",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PR1.8",
+                "usage": "B",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PR1.9",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PR1.10",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PR1.11",
+                "usage": "B",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PR1.12",
+                "usage": "B",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PR1.13",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PR1.14",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PR1.15",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PR1.16",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PR1.17",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PR1.18",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PR1.19",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PR1.20",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "PV1": {
+        "longName": "Patient Visit",
+        "chapter": "3.4.3",
+        "fields": [
+            {
+                "field": "PV1.1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.2",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "PV1.3",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.10"
+            },
+            {
+                "field": "PV1.4",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.5",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.10"
+            },
+            {
+                "field": "PV1.6",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.10"
+            },
+            {
+                "field": "PV1.7",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PV1.8",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PV1.9",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.10"
+            },
+            {
+                "field": "PV1.10",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.11",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.10"
+            },
+            {
+                "field": "PV1.12",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.13",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.14",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.15",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PV1.16",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.17",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PV1.18",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.19",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.10"
+            },
+            {
+                "field": "PV1.20",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PV1.21",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.22",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.23",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.24",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PV1.25",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PV1.26",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PV1.27",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PV1.28",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.29",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.30",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.31",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.32",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.33",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.34",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.35",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.36",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.37",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.38",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.39",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.40",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.10"
+            },
+            {
+                "field": "PV1.41",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.42",
+                "usage": "C",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.10"
+            },
+            {
+                "field": "PV1.43",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.44",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.45",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.10"
+            },
+            {
+                "field": "PV1.46",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.47",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.48",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.49",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.50",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.51",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV1.52",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.10"
+            }
+        ]
+    },
+    "PV2": {
+        "longName": "Patient Visit - Additional Information",
+        "chapter": "3.4.4",
+        "fields": [
+            {
+                "field": "PV2.1",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.3",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "PAMFR 6.11"
+            },
+            {
+                "field": "PV2.4",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.5",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PV2.6",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.7",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PV2.8",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.9",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.10",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.11",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.12",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.13",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PV2.14",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.15",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.16",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.17",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.18",
+                "usage": "RE",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.11"
+            },
+            {
+                "field": "PV2.19",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.20",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.21",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.22",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.23",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PV2.24",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.25",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.26",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.27",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.28",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.29",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.30",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.31",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.32",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.33",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.34",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.35",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.36",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.37",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.38",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.39",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PV2.40",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.41",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PV2.42",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.43",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.44",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.45",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "PV2.46",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.47",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.48",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "PV2.49",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "ROL": {
+        "longName": "Role",
+        "chapter": "15.4.7",
+        "fields": [
+            {
+                "field": "ROL.1",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ROL.2",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "ROL.3",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "ROL.4",
+                "usage": "R",
+                "min": "1",
+                "max": "*"
+            },
+            {
+                "field": "ROL.5",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ROL.6",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ROL.7",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ROL.8",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ROL.9",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.8"
+            },
+            {
+                "field": "ROL.10",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ROL.11",
+                "usage": "O",
+                "min": "0",
+                "max": "1",
+                "source": "PAMFR 6.8"
+            },
+            {
+                "field": "ROL.12",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            }
+        ]
+    },
+    "SFT": {
+        "longName": "Software Segment",
+        "chapter": "2.15.12",
+        "fields": [
+            {
+                "field": "SFT.1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "SFT.2",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "SFT.3",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "SFT.4",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "SFT.5",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "SFT.6",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "UB1": {
+        "longName": "UB82",
+        "chapter": "6.5.10",
+        "fields": [
+            {
+                "field": "UB1.1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.2",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.3",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.4",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.5",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.6",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.7",
+                "usage": "O",
+                "min": "0",
+                "max": "5"
+            },
+            {
+                "field": "UB1.8",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.9",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.10",
+                "usage": "O",
+                "min": "0",
+                "max": "8"
+            },
+            {
+                "field": "UB1.11",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.12",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.13",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.14",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.15",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.16",
+                "usage": "O",
+                "min": "0",
+                "max": "5"
+            },
+            {
+                "field": "UB1.17",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.18",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.19",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.20",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.21",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.22",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB1.23",
+                "usage": "B",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "UB2": {
+        "longName": "UB92 Data",
+        "chapter": "6.5.11",
+        "fields": [
+            {
+                "field": "UB2.1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB2.2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB2.3",
+                "usage": "O",
+                "min": "0",
+                "max": "7"
+            },
+            {
+                "field": "UB2.4",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB2.5",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB2.6",
+                "usage": "O",
+                "min": "0",
+                "max": "12"
+            },
+            {
+                "field": "UB2.7",
+                "usage": "O",
+                "min": "0",
+                "max": "8"
+            },
+            {
+                "field": "UB2.8",
+                "usage": "O",
+                "min": "0",
+                "max": "2"
+            },
+            {
+                "field": "UB2.9",
+                "usage": "O",
+                "min": "0",
+                "max": "2"
+            },
+            {
+                "field": "UB2.10",
+                "usage": "O",
+                "min": "0",
+                "max": "2"
+            },
+            {
+                "field": "UB2.11",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB2.12",
+                "usage": "O",
+                "min": "0",
+                "max": "3"
+            },
+            {
+                "field": "UB2.13",
+                "usage": "O",
+                "min": "0",
+                "max": "23"
+            },
+            {
+                "field": "UB2.14",
+                "usage": "O",
+                "min": "0",
+                "max": "5"
+            },
+            {
+                "field": "UB2.15",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "UB2.16",
+                "usage": "O",
+                "min": "0",
+                "max": "2"
+            },
+            {
+                "field": "UB2.17",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "ZBE": {
+        "longName": "Movement segment",
+        "chapter": "6.13",
+        "source": "PAMFR 6.13",
+        "fields": [
+            {
+                "field": "ZBE.1",
+                "usage": "R",
+                "min": "1",
+                "max": "*"
+            },
+            {
+                "field": "ZBE.2",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "ZBE.3",
+                "usage": "X",
+                "min": "0",
+                "max": "0"
+            },
+            {
+                "field": "ZBE.4",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "ZBE.5",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "ZBE.6",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZBE.7",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZBE.8",
+                "usage": "C",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZBE.9",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            }
+        ]
+    },
+    "ZFA": {
+        "longName": "Statut DMP",
+        "chapter": "6.14",
+        "source": "PAMFR 6.14",
+        "fields": [
+            {
+                "field": "ZFA.1",
+                "usage": "RE",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFA.2",
+                "usage": "RE",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFA.3",
+                "usage": "RE",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFA.4",
+                "usage": "X",
+                "min": "0",
+                "max": "0"
+            },
+            {
+                "field": "ZFA.5",
+                "usage": "X",
+                "min": "0",
+                "max": "0"
+            },
+            {
+                "field": "ZFA.6",
+                "usage": "X",
+                "min": "0",
+                "max": "0"
+            },
+            {
+                "field": "ZFA.7",
+                "usage": "X",
+                "min": "0",
+                "max": "0"
+            },
+            {
+                "field": "ZFA.8",
+                "usage": "X",
+                "min": "0",
+                "max": "0"
+            },
+            {
+                "field": "ZFA.9",
+                "usage": "RE",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFA.10",
+                "usage": "RE",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFA.11",
+                "usage": "RE",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFA.12",
+                "usage": "RE",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "ZFD": {
+        "longName": "Complément démographique",
+        "chapter": "6.18",
+        "source": "PAMFR 6.18",
+        "fields": [
+            {
+                "field": "ZFD.1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFD.2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFD.3",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFD.4",
+                "usage": "RE",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFD.5",
+                "usage": "RE",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFD.6",
+                "usage": "RE",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFD.7",
+                "usage": "RE",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFD.8",
+                "usage": "RE",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "ZFM": {
+        "longName": "Mouvement PMSI",
+        "chapter": "6.17",
+        "source": "PAMFR 6.17",
+        "fields": [
+            {
+                "field": "ZFM.1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFM.2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFM.3",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFM.4",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFM.5",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "ZFP": {
+        "longName": "Situation professionnelle",
+        "chapter": "6.15",
+        "source": "PAMFR 6.15",
+        "fields": [
+            {
+                "field": "ZFP.1",
+                "usage": "RE",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFP.2",
+                "usage": "RE",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "ZFS": {
+        "longName": "Mode légal de soins en psychiatrie",
+        "chapter": "6.19",
+        "source": "PAMFR 6.19",
+        "fields": [
+            {
+                "field": "ZFS.1",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "ZFS.2",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "ZFS.3",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "ZFS.4",
+                "usage": "RE",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFS.5",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "ZFS.6",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "field": "ZFS.7",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFS.8",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    },
+    "ZFV": {
+        "longName": "Complément d'information sur la venue",
+        "chapter": "6.16",
+        "source": "PAMFR 6.16",
+        "fields": [
+            {
+                "field": "ZFV.1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFV.2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFV.3",
+                "usage": "X",
+                "min": "0",
+                "max": "0"
+            },
+            {
+                "field": "ZFV.4",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFV.5",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFV.6",
+                "usage": "O",
+                "min": "0",
+                "max": "2"
+            },
+            {
+                "field": "ZFV.7",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFV.8",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "field": "ZFV.9",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFV.10",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "field": "ZFV.11",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            }
+        ]
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "title": "Order detail segment without ORC",
+    "tests": [
+        "structure: ORC opens ORDER (\"if a RQ1 is present, it must be preceded by an ORC\")",
+        "recovery: Not expected segment"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, ORR^O02 (4.4.2)"
+    ],
+    "expected": {
+        "valid": false,
+        "findings": [
+            {
+                "severity": "Error",
+                "path": "RESPONSE[1]/ORDER",
+                "summary": "Required group ORDER absent"
+            },
+            {
+                "severity": "Error",
+                "segment": 4,
+                "location": "OBR",
+                "summary": "Not expected segment"
+            }
+        ]
+    }
+}

@@ -21,7 +21,7 @@
                 "maxOccurs": "1"
             },
             {
-                "segment": "OBR",
+                "group": "CHOICE",
                 "minOccurs": "0",
                 "maxOccurs": "1"
             },
@@ -94,5 +94,40 @@
                 "maxOccurs": "1"
             }
         ]
+    },
+    "CHOICE": {
+        "elements": [
+            {
+                "segment": "OBR",
+                "minOccurs": "1",
+                "maxOccurs": "1"
+            },
+            {
+                "segment": "RQD",
+                "minOccurs": "1",
+                "maxOccurs": "1"
+            },
+            {
+                "segment": "RQ1",
+                "minOccurs": "1",
+                "maxOccurs": "1"
+            },
+            {
+                "segment": "RXO",
+                "minOccurs": "1",
+                "maxOccurs": "1"
+            },
+            {
+                "segment": "ODS",
+                "minOccurs": "1",
+                "maxOccurs": "1"
+            },
+            {
+                "segment": "ODT",
+                "minOccurs": "1",
+                "maxOccurs": "1"
+            }
+        ],
+        "type": "choice"
     }
 }

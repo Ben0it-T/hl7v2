@@ -1,0 +1,114 @@
+{
+    "ADT_A09": {
+        "elements": [
+            {
+                "segment": "MSH",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "SFT",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "EVN",
+                "usage": "R",
+                "min": "1",
+                "max": "1"
+            },
+            {
+                "segment": "PID",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "fields": {
+                    "PID.11": {
+                        "usage": "O",
+                        "min": "0",
+                        "max": "*",
+                        "source": "ITI 3.30.5.3"
+                    },
+                    "PID.18": {
+                        "usage": "R",
+                        "min": "1",
+                        "max": "1",
+                        "source": "PAMFR 6.6.9"
+                    },
+                    "PID.31": {
+                        "usage": "O",
+                        "min": "0",
+                        "max": "1",
+                        "source": "ITI 3.30.5.3"
+                    }
+                }
+            },
+            {
+                "segment": "PD1",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "PV1",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "fields": {
+                    "PV1.3": {
+                        "usage": "RE",
+                        "min": "0",
+                        "max": "1",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.6": {
+                        "usage": "O",
+                        "min": "0",
+                        "max": "1",
+                        "source": "ITI 3.30.5.4"
+                    },
+                    "PV1.42": {
+                        "usage": "O",
+                        "min": "0",
+                        "max": "1",
+                        "source": "ITI 3.30.5.4"
+                    }
+                }
+            },
+            {
+                "segment": "PV2",
+                "usage": "O",
+                "min": "0",
+                "max": "1"
+            },
+            {
+                "segment": "ZBE",
+                "usage": "R",
+                "min": "1",
+                "max": "1",
+                "source": "PAMFR 5.2"
+            },
+            {
+                "segment": "DB1",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "OBX",
+                "usage": "O",
+                "min": "0",
+                "max": "*"
+            },
+            {
+                "segment": "DG1",
+                "usage": "X",
+                "min": "0",
+                "max": "0",
+                "source": "ITI 3.31.7.2.2"
+            }
+        ]
+    }
+}

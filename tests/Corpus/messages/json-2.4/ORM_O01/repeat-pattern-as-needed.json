@@ -1,0 +1,13 @@
+{
+    "title": "Repeat pattern PRNQ6H (PRNxxx of table 0335) in ORC-7",
+    "tests": [
+        "content: pattern PRNxxx of table 0335 (PRN followed by a frequency, Q<integer>H)"
+    ],
+    "references": [
+        "HL7 2.4 ch. 4, 4.3.2.1, table 0335"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

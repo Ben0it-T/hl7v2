@@ -3,7 +3,7 @@
         "id": "0001",
         "name": "Administrative Sex",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Ambiguous"
@@ -34,7 +34,7 @@
         "id": "0002",
         "name": "Marital Status",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Separated"
@@ -103,9 +103,9 @@
     },
     "0003": {
         "id": "0003",
-        "name": "Event",
+        "name": "Event type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A01",
                 "description": "ADT/ACK - Admit/visit notification"
@@ -411,10 +411,6 @@
                 "description": "CSU - Update/correction of patient order/result information"
             },
             {
-                "code": "CNQ",
-                "description": "QRY/EQQ/SPQ/VQQ/RQQ - Cancel query"
-            },
-            {
                 "code": "I01",
                 "description": "RQI/RPI - Request for insurance information"
             },
@@ -481,6 +477,18 @@
             {
                 "code": "J02",
                 "description": "QSX/ACK - Cancel subscription/acknowledge message"
+            },
+            {
+                "code": "K11",
+                "description": "RSP - Segment pattern response"
+            },
+            {
+                "code": "K13",
+                "description": "RTB - Tabular response"
+            },
+            {
+                "code": "K15",
+                "description": "RDY - Display response"
             },
             {
                 "code": "K21",
@@ -641,6 +649,10 @@
             {
                 "code": "O21",
                 "description": "OML - Laboratory order"
+            },
+            {
+                "code": "O22",
+                "description": "ORL - General laboratory order response message to any OML"
             },
             {
                 "code": "P01",
@@ -827,6 +839,30 @@
                 "description": "QBP - Personnel Information by Segment Query"
             },
             {
+                "code": "Q26",
+                "description": "ROR - Pharmacy/treatment order response"
+            },
+            {
+                "code": "Q27",
+                "description": "RAR - Pharmacy/treatment administration information"
+            },
+            {
+                "code": "Q28",
+                "description": "RDR - Pharmacy/treatment dispense information"
+            },
+            {
+                "code": "Q29",
+                "description": "RER- Pharmacy/treatment encoded order information"
+            },
+            {
+                "code": "Q30",
+                "description": "RGR - Pharmacy/treatment dose information"
+            },
+            {
+                "code": "QNC",
+                "description": "Varies - Query cancellation"
+            },
+            {
                 "code": "R01",
                 "description": "ORU/ACK - Unsolicited transmission of an observation message"
             },
@@ -843,14 +879,6 @@
                 "description": "ORF - Response to query; transmission of requested observation"
             },
             {
-                "code": "R05",
-                "description": "QRY/DSR - query for display results (See Q01)"
-            },
-            {
-                "code": "R06",
-                "description": "UDM - unsolicited update/display results (See Q05)"
-            },
-            {
                 "code": "R07",
                 "description": "EDR - enhanced display response"
             },
@@ -863,28 +891,8 @@
                 "description": "ERP - event replay response"
             },
             {
-                "code": "R0R",
-                "description": ""
-            },
-            {
                 "code": "R21",
                 "description": "OUL - Unsolicited laboratory observation"
-            },
-            {
-                "code": "RAR",
-                "description": "RAR - Pharmacy administration information query response"
-            },
-            {
-                "code": "RDR",
-                "description": "RDR - Pharmacy dispense information query response"
-            },
-            {
-                "code": "RER",
-                "description": "RER - Pharmacy encoded order information query response"
-            },
-            {
-                "code": "RGR",
-                "description": "RGR - Pharmacy dose information query response"
             },
             {
                 "code": "ROR",
@@ -1121,10 +1129,6 @@
             {
                 "code": "W02",
                 "description": "QRF - Waveform result, response to query"
-            },
-            {
-                "code": "X01",
-                "description": ""
             }
         ]
     },
@@ -1132,7 +1136,7 @@
         "id": "0004",
         "name": "Patient Class",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "B",
                 "description": "Obstetrics"
@@ -1175,7 +1179,7 @@
         "id": "0005",
         "name": "Race",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "1002-5",
                 "description": "American Indian or Alaska Native"
@@ -1206,7 +1210,7 @@
         "id": "0006",
         "name": "Religion",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "ABC",
                 "description": "Christian: American Baptist Church"
@@ -1545,7 +1549,7 @@
         "id": "0007",
         "name": "Admission Type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Accident"
@@ -1580,7 +1584,7 @@
         "id": "0008",
         "name": "Acknowledgment Code",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AA",
                 "description": "Original mode: Application Accept - Enhanced mode: Application acknowledgment: Accept"
@@ -1611,7 +1615,7 @@
         "id": "0009",
         "name": "Ambulatory Status",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A0",
                 "description": "No functional limitations"
@@ -1682,13 +1686,13 @@
         "id": "0010",
         "name": "Physician ID",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0017": {
         "id": "0017",
         "name": "Transaction Type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AJ",
                 "description": "Adjustment"
@@ -1715,31 +1719,31 @@
         "id": "0018",
         "name": "Patient Type",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0019": {
         "id": "0019",
         "name": "Anesthesia Code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0021": {
         "id": "0021",
         "name": "Bad debt agency code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0022": {
         "id": "0022",
         "name": "Billing Status",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0023": {
         "id": "0023",
         "name": "Admit Source",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "1",
                 "description": "Physician referral"
@@ -1782,13 +1786,13 @@
         "id": "0024",
         "name": "Fee Schedule",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0027": {
         "id": "0027",
         "name": "Priority",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "As soon as possible (a priority lower than stat)"
@@ -1815,13 +1819,13 @@
         "id": "0032",
         "name": "Charge/price indicator",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0038": {
         "id": "0038",
         "name": "Order status",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Some, but not all, results available"
@@ -1864,13 +1868,13 @@
         "id": "0042",
         "name": "Company plan code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0043": {
         "id": "0043",
         "name": "Condition code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "01",
                 "description": "Military service related"
@@ -2105,25 +2109,25 @@
         "id": "0044",
         "name": "Contract code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0045": {
         "id": "0045",
         "name": "Courtesy code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0046": {
         "id": "0046",
         "name": "Credit rating",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0048": {
         "id": "0048",
         "name": "What subject filter",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "ADV",
                 "description": "Advice/diagnosis"
@@ -2278,25 +2282,25 @@
         "id": "0049",
         "name": "Department code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0050": {
         "id": "0050",
         "name": "Accident code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0051": {
         "id": "0051",
         "name": "Diagnosis code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0052": {
         "id": "0052",
         "name": "Diagnosis type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Admitting"
@@ -2315,31 +2319,31 @@
         "id": "0053",
         "name": "Diagnosis coding method",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0055": {
         "id": "0055",
         "name": "Diagnosis related group",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0056": {
         "id": "0056",
         "name": "DRG grouper review code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0059": {
         "id": "0059",
         "name": "Consent code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0061": {
         "id": "0061",
         "name": "Check digit scheme",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "ISO",
                 "description": "ISO 7064: 1983"
@@ -2362,7 +2366,7 @@
         "id": "0062",
         "name": "Event reason",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "01",
                 "description": "Patient request"
@@ -2381,7 +2385,7 @@
         "id": "0063",
         "name": "Relationship",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "ASC",
                 "description": "Associate"
@@ -2516,13 +2520,13 @@
         "id": "0064",
         "name": "Financial class",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0065": {
         "id": "0065",
         "name": "Specimen action code",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Add ordered tests to the existing specimen"
@@ -2557,7 +2561,7 @@
         "id": "0066",
         "name": "Employment status",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "1",
                 "description": "Full time employed"
@@ -2620,13 +2624,13 @@
         "id": "0068",
         "name": "Guarantor type",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0069": {
         "id": "0069",
         "name": "Hospital service",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "CAR",
                 "description": "Cardiac Service"
@@ -2653,7 +2657,7 @@
         "id": "0070",
         "name": "Specimen source codes",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "ABS",
                 "description": "Abscess"
@@ -3172,19 +3176,19 @@
         "id": "0072",
         "name": "Insurance plan ID",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0073": {
         "id": "0073",
         "name": "Interest rate code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0074": {
         "id": "0074",
         "name": "Diagnostic service section ID",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AU",
                 "description": "Audiology"
@@ -3363,7 +3367,7 @@
         "id": "0076",
         "name": "Message type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "ACK",
                 "description": "General acknowledgment message"
@@ -3830,7 +3834,7 @@
         "id": "0078",
         "name": "Abnormal flags",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "<",
                 "description": "Below absolute low-off instrument scale"
@@ -3913,7 +3917,7 @@
         "id": "0080",
         "name": "Nature of abnormal testing",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "An age-based population"
@@ -3936,7 +3940,7 @@
         "id": "0083",
         "name": "Outlier type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "C",
                 "description": "Outlier cost"
@@ -3951,13 +3955,13 @@
         "id": "0084",
         "name": "Performed by",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0085": {
         "id": "0085",
         "name": "Observation result status codes interpretation",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "C",
                 "description": "Record coming over is a correction and thus replaces a final result"
@@ -4012,31 +4016,31 @@
         "id": "0086",
         "name": "Plan ID",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0087": {
         "id": "0087",
         "name": "Pre-admit test indicator",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0088": {
         "id": "0088",
         "name": "Procedure Code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0089": {
         "id": "0089",
         "name": "Procedure coding method",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0091": {
         "id": "0091",
         "name": "Query priority",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "D",
                 "description": "Deferred"
@@ -4051,7 +4055,7 @@
         "id": "0092",
         "name": "Re-admission indicator",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "R",
                 "description": "Re-admission"
@@ -4062,7 +4066,7 @@
         "id": "0093",
         "name": "Release information",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "N",
                 "description": "No"
@@ -4077,7 +4081,7 @@
         "id": "0098",
         "name": "Type of agreement",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "M",
                 "description": "Maternity"
@@ -4096,13 +4100,13 @@
         "id": "0099",
         "name": "VIP indicator",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0100": {
         "id": "0100",
         "name": "When to charge",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "D",
                 "description": "On discharge"
@@ -4129,7 +4133,7 @@
         "id": "0102",
         "name": "Delayed acknowledgment type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "D",
                 "description": "Message received, stored for later processing"
@@ -4144,7 +4148,7 @@
         "id": "0103",
         "name": "Processing ID",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "D",
                 "description": "Debugging"
@@ -4163,7 +4167,7 @@
         "id": "0104",
         "name": "Version ID",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "2.0",
                 "description": "Release 2.0"
@@ -4198,7 +4202,7 @@
         "id": "0105",
         "name": "Source of comment",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "L",
                 "description": "Ancillary (filler) department is source of comment"
@@ -4217,7 +4221,7 @@
         "id": "0106",
         "name": "Query/response format code",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "D",
                 "description": "Response is in display format"
@@ -4236,7 +4240,7 @@
         "id": "0107",
         "name": "Deferred response type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "B",
                 "description": "Before the Date/Time specified"
@@ -4251,7 +4255,7 @@
         "id": "0108",
         "name": "Query results level",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "O",
                 "description": "Order plus order status"
@@ -4274,7 +4278,7 @@
         "id": "0109",
         "name": "Report priority",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "R",
                 "description": "Routine"
@@ -4289,19 +4293,19 @@
         "id": "0110",
         "name": "Transfer to bad debt code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0111": {
         "id": "0111",
         "name": "Delete account code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0112": {
         "id": "0112",
         "name": "Discharge disposition",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "01",
                 "description": "Discharged to home or self care (routine discharge)"
@@ -4343,7 +4347,7 @@
                 "description": ""
             },
             {
-                "code": "10 \u0085 19",
+                "code": "10 ... 19",
                 "description": "Discharge to be defined at state level, if necessary"
             },
             {
@@ -4488,25 +4492,25 @@
         "id": "0113",
         "name": "Discharged to location",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0114": {
         "id": "0114",
         "name": "Diet type",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0115": {
         "id": "0115",
         "name": "Servicing facility",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0116": {
         "id": "0116",
         "name": "Bed status",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "C",
                 "description": "Closed"
@@ -4537,19 +4541,19 @@
         "id": "0117",
         "name": "Account status",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0118": {
         "id": "0118",
         "name": "Major diagnostic category",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0119": {
         "id": "0119",
         "name": "Order Control codes",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AF",
                 "description": "Order/service refill request approval"
@@ -4748,7 +4752,7 @@
         "id": "0121",
         "name": "Response flag",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "D",
                 "description": "Same as R, also other associated segments"
@@ -4775,7 +4779,7 @@
         "id": "0122",
         "name": "Charge type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "CH",
                 "description": "Charge"
@@ -4814,7 +4818,7 @@
         "id": "0123",
         "name": "Result status",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Some, but not all, results available"
@@ -4865,7 +4869,7 @@
         "id": "0124",
         "name": "Transportation mode",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "CART",
                 "description": "Cart - patient travels on cart or gurney"
@@ -4888,7 +4892,7 @@
         "id": "0125",
         "name": "Value type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AD",
                 "description": "Address"
@@ -4995,7 +4999,7 @@
         "id": "0126",
         "name": "Quantity limited request",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "CH",
                 "description": "Characters"
@@ -5022,7 +5026,7 @@
         "id": "0127",
         "name": "Allergen type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AA",
                 "description": "Animal Allergy"
@@ -5061,7 +5065,7 @@
         "id": "0128",
         "name": "Allergy severity",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "MI",
                 "description": "Mild"
@@ -5084,13 +5088,13 @@
         "id": "0129",
         "name": "Accommodation code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0130": {
         "id": "0130",
         "name": "Visit user code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "HO",
                 "description": "Home"
@@ -5113,19 +5117,19 @@
         "id": "0131",
         "name": "Contact Role",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0132": {
         "id": "0132",
         "name": "Transaction code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0133": {
         "id": "0133",
         "name": "Procedure practitioner identifier code type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AN",
                 "description": "Anesthesiologist/Anesthetist"
@@ -5168,7 +5172,7 @@
         "id": "0135",
         "name": "Assignment of benefits",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "M",
                 "description": "Modified assignment"
@@ -5187,7 +5191,7 @@
         "id": "0136",
         "name": "Yes/no indicator",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "N",
                 "description": "No"
@@ -5202,7 +5206,7 @@
         "id": "0137",
         "name": "Mail claim party",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "E",
                 "description": "Employer"
@@ -5229,13 +5233,13 @@
         "id": "0139",
         "name": "Employer information data",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0140": {
         "id": "0140",
         "name": "Military service",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AUSA",
                 "description": "Australian Army"
@@ -5286,7 +5290,7 @@
         "id": "0141",
         "name": "Military rank/grade",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "E1",
                 "description": "Enlisted"
@@ -5397,7 +5401,7 @@
         "id": "0142",
         "name": "Military status",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "ACT",
                 "description": "Active duty"
@@ -5416,13 +5420,13 @@
         "id": "0143",
         "name": "Non-covered insurance code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0144": {
         "id": "0144",
         "name": "Eligibility source",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "1",
                 "description": "Insurance company"
@@ -5457,7 +5461,7 @@
         "id": "0145",
         "name": "Room type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "2ICU",
                 "description": "Second intensive care unit"
@@ -5488,7 +5492,7 @@
         "id": "0146",
         "name": "Amount type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "DF",
                 "description": "Differential"
@@ -5515,7 +5519,7 @@
         "id": "0147",
         "name": "Policy type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "2ANC",
                 "description": "Second ancillary"
@@ -5542,7 +5546,7 @@
         "id": "0148",
         "name": "Penalty type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AT",
                 "description": "Currency amount"
@@ -5557,7 +5561,7 @@
         "id": "0149",
         "name": "Day type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AP",
                 "description": "Approved"
@@ -5576,7 +5580,7 @@
         "id": "0150",
         "name": "Pre-certification patient type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "ER",
                 "description": "Emergency"
@@ -5599,19 +5603,19 @@
         "id": "0151",
         "name": "Second opinion status",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0152": {
         "id": "0152",
         "name": "Second opinion documentation received",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0153": {
         "id": "0153",
         "name": "Value code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "01",
                 "description": "Most common semi-private rate"
@@ -5866,7 +5870,7 @@
         "id": "0155",
         "name": "Accept/application acknowledgment conditions",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AL",
                 "description": "Always"
@@ -5889,7 +5893,7 @@
         "id": "0156",
         "name": "Which date/time qualifier",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "ANY",
                 "description": "Any date/time within a range"
@@ -5920,7 +5924,7 @@
         "id": "0157",
         "name": "Which date/time status qualifier",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "ANY",
                 "description": "Any status"
@@ -5951,7 +5955,7 @@
         "id": "0158",
         "name": "Date/time selection qualifier",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "1ST",
                 "description": "First value within range"
@@ -5974,7 +5978,7 @@
         "id": "0159",
         "name": "Diet code specification type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "D",
                 "description": "Diet"
@@ -5993,7 +5997,7 @@
         "id": "0160",
         "name": "Tray type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "EARLY",
                 "description": "Early tray"
@@ -6020,7 +6024,7 @@
         "id": "0161",
         "name": "Allow substitution",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "G",
                 "description": "Allow generic substitutions."
@@ -6039,7 +6043,7 @@
         "id": "0162",
         "name": "Route of administration",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AP",
                 "description": "Apply Externally"
@@ -6234,7 +6238,7 @@
         "id": "0163",
         "name": "Body site",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "BE",
                 "description": "Bilateral Ears"
@@ -6457,7 +6461,7 @@
         "id": "0164",
         "name": "Administration device",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AP",
                 "description": "Applicator"
@@ -6500,7 +6504,7 @@
         "id": "0165",
         "name": "Administration method",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "CH",
                 "description": "Chew"
@@ -6567,7 +6571,7 @@
         "id": "0166",
         "name": "RX component type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Additive"
@@ -6582,7 +6586,7 @@
         "id": "0167",
         "name": "Substitution status",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "0",
                 "description": "No product selection indicated"
@@ -6633,7 +6637,7 @@
         "id": "0168",
         "name": "Processing priority",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "As soon as possible (a priority lower than stat)"
@@ -6668,7 +6672,7 @@
         "id": "0169",
         "name": "Reporting priority",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "C",
                 "description": "Call back results"
@@ -6683,7 +6687,7 @@
         "id": "0170",
         "name": "Derived specimen",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "C",
                 "description": "Child Observation"
@@ -6702,19 +6706,19 @@
         "id": "0171",
         "name": "Citizenship",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0172": {
         "id": "0172",
         "name": "Veterans military status",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0173": {
         "id": "0173",
         "name": "Coordination of benefits",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "CO",
                 "description": "Coordination"
@@ -6729,7 +6733,7 @@
         "id": "0174",
         "name": "Nature of service/test/observation",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Atomic service/test/observation (test code or treatment code)"
@@ -6756,7 +6760,7 @@
         "id": "0175",
         "name": "Master file identifier code",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "CDM",
                 "description": "Charge description master file"
@@ -6811,7 +6815,7 @@
         "id": "0177",
         "name": "Confidentiality code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AID",
                 "description": "AIDS patient"
@@ -6858,7 +6862,7 @@
         "id": "0178",
         "name": "File level event code",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "REP",
                 "description": "Replace current version of this master file with the version contained in this message"
@@ -6873,7 +6877,7 @@
         "id": "0179",
         "name": "Response level",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AL",
                 "description": "Always. All MFA segments (whether denoting errors or not) must be returned via the application-level acknowledgment message"
@@ -6896,7 +6900,7 @@
         "id": "0180",
         "name": "Record-level event code",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "MAC",
                 "description": "Reactivate deactivated record"
@@ -6923,7 +6927,7 @@
         "id": "0181",
         "name": "MFN record-level error return",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "S",
                 "description": "Successful posting of the record defined by the MFE segment"
@@ -6938,13 +6942,13 @@
         "id": "0182",
         "name": "Staff type",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0183": {
         "id": "0183",
         "name": "Active/inactive",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Active Staff"
@@ -6959,13 +6963,13 @@
         "id": "0184",
         "name": "Department",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0185": {
         "id": "0185",
         "name": "Preferred method of contact",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "B",
                 "description": "Beeper Number"
@@ -6996,13 +7000,13 @@
         "id": "0186",
         "name": "Practitioner category",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0187": {
         "id": "0187",
         "name": "Provider billing",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "I",
                 "description": "Institution bills for provider"
@@ -7017,13 +7021,13 @@
         "id": "0188",
         "name": "Operator ID",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0189": {
         "id": "0189",
         "name": "Ethnic group",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "H",
                 "description": "Hispanic or Latino"
@@ -7042,7 +7046,7 @@
         "id": "0190",
         "name": "Address type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "B",
                 "description": "Firm/Business"
@@ -7101,7 +7105,7 @@
         "id": "0191",
         "name": "Type of referenced data",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AP",
                 "description": "Other application data, typically uninterpreted binary data  (HL7 V2.3 and later)"
@@ -7148,7 +7152,7 @@
         "id": "0193",
         "name": "Amount class",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AT",
                 "description": "Amount"
@@ -7171,7 +7175,7 @@
         "id": "0200",
         "name": "Name type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Alias Name"
@@ -7230,7 +7234,7 @@
         "id": "0201",
         "name": "Telecommunication use code",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "ASN",
                 "description": "Answering Service Number"
@@ -7269,7 +7273,7 @@
         "id": "0202",
         "name": "Telecommunication equipment type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "BP",
                 "description": "Beeper"
@@ -7304,7 +7308,7 @@
         "id": "0203",
         "name": "Identifier type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AM",
                 "description": "American Express"
@@ -7495,7 +7499,7 @@
         "id": "0204",
         "name": "Organizational name type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Alias name"
@@ -7518,7 +7522,7 @@
         "id": "0205",
         "name": "Price type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AP",
                 "description": "administrative price or handling fee"
@@ -7553,7 +7557,7 @@
         "id": "0206",
         "name": "Segment action code",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Add/Insert"
@@ -7572,7 +7576,7 @@
         "id": "0207",
         "name": "Processing mode",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Archive"
@@ -7599,7 +7603,7 @@
         "id": "0208",
         "name": "Query response status",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AE",
                 "description": "Application error"
@@ -7622,7 +7626,7 @@
         "id": "0209",
         "name": "Relational operator",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "CT",
                 "description": "Contains"
@@ -7661,7 +7665,7 @@
         "id": "0210",
         "name": "Relational conjunction",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AND",
                 "description": "Default"
@@ -7676,7 +7680,7 @@
         "id": "0211",
         "name": "Alternate character sets",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "8859/1",
                 "description": "The printable characters from the ISO 8859/1 Character set"
@@ -7739,13 +7743,13 @@
         "id": "0212",
         "name": "Nationality",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0213": {
         "id": "0213",
         "name": "Purge status code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "D",
                 "description": "The visit is marked for deletion and the user cannot enter new data against it."
@@ -7764,25 +7768,25 @@
         "id": "0214",
         "name": "Special Program Codes",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0215": {
         "id": "0215",
         "name": "Publicity code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0216": {
         "id": "0216",
         "name": "Patient Status",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0217": {
         "id": "0217",
         "name": "Visit priority code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "1",
                 "description": "Emergency"
@@ -7801,19 +7805,19 @@
         "id": "0218",
         "name": "Patient charge adjustment",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0219": {
         "id": "0219",
         "name": "Recurring Service",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0220": {
         "id": "0220",
         "name": "Living arrangement",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Alone"
@@ -7844,13 +7848,13 @@
         "id": "0222",
         "name": "Contact reason",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0223": {
         "id": "0223",
         "name": "Living dependency",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "C",
                 "description": "Small Children Dependent"
@@ -7889,7 +7893,7 @@
         "id": "0224",
         "name": "Transport arranged",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Arranged"
@@ -7908,7 +7912,7 @@
         "id": "0225",
         "name": "Escort required",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "N",
                 "description": "Not Required"
@@ -7927,7 +7931,7 @@
         "id": "0227",
         "name": "Manufacturers of vaccines (code=MVX)",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AB",
                 "description": "Abbott Laboratories (includes Ross Products Division)"
@@ -8102,7 +8106,7 @@
         "id": "0228",
         "name": "Diagnosis classification",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "C",
                 "description": "Consultation"
@@ -8141,7 +8145,7 @@
         "id": "0229",
         "name": "DRG payor",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "C",
                 "description": "Champus"
@@ -8160,7 +8164,7 @@
         "id": "0230",
         "name": "Procedure functional type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Anesthesia"
@@ -8183,7 +8187,7 @@
         "id": "0231",
         "name": "Student status",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "F",
                 "description": "Full-time student"
@@ -8202,7 +8206,7 @@
         "id": "0232",
         "name": "Insurance company contact reason",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "01",
                 "description": "Medicare claim status"
@@ -8221,13 +8225,13 @@
         "id": "0233",
         "name": "Non-concur code/description",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0234": {
         "id": "0234",
         "name": "Report timing",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "10D",
                 "description": "10 day report"
@@ -8274,7 +8278,7 @@
         "id": "0235",
         "name": "Report source",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "C",
                 "description": "Clinical trial"
@@ -8321,7 +8325,7 @@
         "id": "0236",
         "name": "Event reported to",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "D",
                 "description": "Distributor"
@@ -8344,7 +8348,7 @@
         "id": "0237",
         "name": "Event qualification",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Abuse"
@@ -8383,7 +8387,7 @@
         "id": "0238",
         "name": "Event seriousness",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "N",
                 "description": "No"
@@ -8402,7 +8406,7 @@
         "id": "0239",
         "name": "Event expected",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "N",
                 "description": "No"
@@ -8421,7 +8425,7 @@
         "id": "0240",
         "name": "Event consequence",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "C",
                 "description": "Congenital anomaly/birth defect"
@@ -8464,7 +8468,7 @@
         "id": "0241",
         "name": "Patient outcome",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "D",
                 "description": "Died"
@@ -8499,7 +8503,7 @@
         "id": "0242",
         "name": "Primary observer's qualification",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "C",
                 "description": "Health care consumer/patient"
@@ -8534,7 +8538,7 @@
         "id": "0243",
         "name": "Identity may be divulged",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "N",
                 "description": "No"
@@ -8553,25 +8557,25 @@
         "id": "0244",
         "name": "Single use device",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0245": {
         "id": "0245",
         "name": "Product problem",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0246": {
         "id": "0246",
         "name": "Product available for inspection",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0247": {
         "id": "0247",
         "name": "Status of evaluation",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Evaluation anticipated, but not yet begun"
@@ -8626,7 +8630,7 @@
         "id": "0248",
         "name": "Product source",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Actual product involved in incident was evaluated"
@@ -8649,13 +8653,13 @@
         "id": "0249",
         "name": "Generic product",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0250": {
         "id": "0250",
         "name": "Relatedness assessment",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "H",
                 "description": "Highly probable"
@@ -8682,7 +8686,7 @@
         "id": "0251",
         "name": "Action taken in response to the event",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "DI",
                 "description": "Product dose or frequency of use increased"
@@ -8713,7 +8717,7 @@
         "id": "0252",
         "name": "Causality observations",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AW",
                 "description": "Abatement of event after product withdrawn"
@@ -8764,7 +8768,7 @@
         "id": "0253",
         "name": "Indirect exposure mechanism",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "B",
                 "description": "Breast milk"
@@ -8791,7 +8795,7 @@
         "id": "0254",
         "name": "Kind of quantity",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "ABS",
                 "description": "Absorbance"
@@ -9206,7 +9210,7 @@
         "id": "0255",
         "name": "Duration categories",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "*",
                 "description": "(asterisk) Life of the \"unit.\"  Used for blood products."
@@ -9317,7 +9321,7 @@
         "id": "0256",
         "name": "Time delay post challenge",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "10D",
                 "description": "10 days"
@@ -9500,7 +9504,7 @@
         "id": "0257",
         "name": "Nature of challenge",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "CFST",
                 "description": "Fasting (no calorie intake) for the period specified in the time component of the term, e.g., 1H POST CFST"
@@ -9519,7 +9523,7 @@
         "id": "0258",
         "name": "Relationship modifier",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "BPU",
                 "description": "Blood product unit"
@@ -9542,7 +9546,7 @@
         "id": "0259",
         "name": "Modality",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AS",
                 "description": "Angioscopy"
@@ -9653,7 +9657,7 @@
         "id": "0260",
         "name": "Patient location type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "B",
                 "description": "Bed"
@@ -9692,7 +9696,7 @@
         "id": "0261",
         "name": "Location equipment",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "EEG",
                 "description": "Electro-Encephalogram"
@@ -9731,7 +9735,7 @@
         "id": "0262",
         "name": "Privacy level",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "F",
                 "description": "Isolation"
@@ -9762,7 +9766,7 @@
         "id": "0263",
         "name": "Level of care",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Ambulatory"
@@ -9797,13 +9801,13 @@
         "id": "0264",
         "name": "Location department",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0265": {
         "id": "0265",
         "name": "Specialty type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "ALC",
                 "description": "Allergy"
@@ -9914,7 +9918,7 @@
         "id": "0267",
         "name": "Days of the week",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "FRI",
                 "description": "Friday"
@@ -9949,7 +9953,7 @@
         "id": "0268",
         "name": "Override",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Override allowed"
@@ -9968,7 +9972,7 @@
         "id": "0269",
         "name": "Charge on indicator",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "O",
                 "description": "Charge on Order"
@@ -9983,7 +9987,7 @@
         "id": "0270",
         "name": "Document type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AR",
                 "description": "Autopsy report"
@@ -10046,7 +10050,7 @@
         "id": "0271",
         "name": "Document completion status",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AU",
                 "description": "Authenticated"
@@ -10081,7 +10085,7 @@
         "id": "0272",
         "name": "Document confidentiality status",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "R",
                 "description": "Restricted"
@@ -10100,7 +10104,7 @@
         "id": "0273",
         "name": "Document availability status",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AV",
                 "description": "Available for patient care"
@@ -10123,7 +10127,7 @@
         "id": "0275",
         "name": "Document storage status",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AA",
                 "description": "Active and archived"
@@ -10146,7 +10150,7 @@
         "id": "0276",
         "name": "Appointment reason codes",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "CHECKUP",
                 "description": "A routine check-up, such as an annual physical"
@@ -10173,7 +10177,7 @@
         "id": "0277",
         "name": "Appointment type codes",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "Complete",
                 "description": "A request to add a completed appointment, used to maintain records of completed appointments that did not appear in the schedule (e.g., STAT, walk-in, etc.)"
@@ -10192,7 +10196,7 @@
         "id": "0278",
         "name": "Filler status codes",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "Blocked",
                 "description": "The indicated time slot(s) is(are) blocked"
@@ -10210,12 +10214,12 @@
                 "description": "The indicated appointment has completed normally (was not discontinued, canceled, or deleted)"
             },
             {
-                "code": "Deleted",
-                "description": "The indicated appointment was deleted from the filler application"
+                "code": "Dc",
+                "description": "The indicated appointment was discontinued (DC'ed while in progress, discontinued parent appointment, or discontinued child appointment)"
             },
             {
-                "code": "Discontinued",
-                "description": "The indicated appointment was discontinued (DC'ed while in progress, discontinued parent appointment, or discontinued child appointment)"
+                "code": "Deleted",
+                "description": "The indicated appointment was deleted from the filler application"
             },
             {
                 "code": "Overbook",
@@ -10239,7 +10243,7 @@
         "id": "0279",
         "name": "Allow substitution codes",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "Confirm",
                 "description": "Contact the Placer Contact Person prior to making any substitutions of this resource"
@@ -10262,7 +10266,7 @@
         "id": "0280",
         "name": "Referral priority",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "ASAP"
@@ -10281,7 +10285,7 @@
         "id": "0281",
         "name": "Referral type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "Hom",
                 "description": "Home Care"
@@ -10312,7 +10316,7 @@
         "id": "0282",
         "name": "Referral disposition",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AM",
                 "description": "Assume Management"
@@ -10335,7 +10339,7 @@
         "id": "0283",
         "name": "Referral status",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Accepted"
@@ -10358,7 +10362,7 @@
         "id": "0284",
         "name": "Referral category",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Ambulatory"
@@ -10381,13 +10385,13 @@
         "id": "0285",
         "name": "Insurance Company ID Codes",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0286": {
         "id": "0286",
         "name": "Provider role",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "CP",
                 "description": "Consulting Provider"
@@ -10410,7 +10414,7 @@
         "id": "0287",
         "name": "Problem/goal action code",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AD",
                 "description": "ADD"
@@ -10445,19 +10449,19 @@
         "id": "0288",
         "name": "Census tract",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0289": {
         "id": "0289",
         "name": "County/parish",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0290": {
         "id": "0290",
         "name": "MIME base64 encoding characters",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "(pad)",
                 "description": "="
@@ -10724,7 +10728,7 @@
         "id": "0291",
         "name": "Subtype of Referenced Data",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "BASIC",
                 "description": "ISDN PCM audio data"
@@ -10789,9 +10793,9 @@
     },
     "0292": {
         "id": "0292",
-        "name": "Vaccines administered",
+        "name": "Vaccines administered (code = CVX)(parenteral, unless oral is noted)",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "01",
                 "description": "diphtheria, tetanus toxoids and pertussis vaccine"
@@ -11206,13 +11210,13 @@
         "id": "0293",
         "name": "Billing category",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0294": {
         "id": "0294",
         "name": "Time selection criteria parameter class codes",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "Fri",
                 "description": "An indicator that Friday is or is not preferred for the day on which the appointment will occur.  OK = Preferred appointment day; NO = Day is not preferred"
@@ -11255,25 +11259,25 @@
         "id": "0295",
         "name": "Handicap",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0296": {
         "id": "0296",
         "name": "Primary language",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0297": {
         "id": "0297",
         "name": "CN ID source",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0298": {
         "id": "0298",
         "name": "CP Range Type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "F",
                 "description": "Flat-rate.  Apply the entire price to this interval, do not pro-rate the price if the full interval has not occurred/been consumed"
@@ -11288,7 +11292,7 @@
         "id": "0299",
         "name": "Encoding",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "No encoding - data are displayable ASCII characters."
@@ -11307,13 +11311,13 @@
         "id": "0300",
         "name": "Namespace ID",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0301": {
         "id": "0301",
         "name": "Universal ID type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "DNS",
                 "description": "An Internet dotted name. Either in ASCII or as integers"
@@ -11372,25 +11376,25 @@
         "id": "0302",
         "name": "Point of care",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0303": {
         "id": "0303",
         "name": "Room",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0304": {
         "id": "0304",
         "name": "Bed",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0305": {
         "id": "0305",
         "name": "Person location type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "C",
                 "description": "Clinic"
@@ -11425,25 +11429,25 @@
         "id": "0306",
         "name": "Location status",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0307": {
         "id": "0307",
         "name": "Building",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0308": {
         "id": "0308",
         "name": "Floor",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0309": {
         "id": "0309",
         "name": "Coverage type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "B",
                 "description": "Both hospital and physician"
@@ -11462,7 +11466,7 @@
         "id": "0311",
         "name": "Job status",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "O",
                 "description": "Other"
@@ -11485,19 +11489,19 @@
         "id": "0312",
         "name": "Policy scope",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0313": {
         "id": "0313",
         "name": "Policy source",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0315": {
         "id": "0315",
         "name": "Living will code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "F",
                 "description": "Yes, patient has a living will but it is not on file"
@@ -11524,7 +11528,7 @@
         "id": "0316",
         "name": "Organ donor code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "F",
                 "description": "Yes, patient is a documented donor, but documentation is not on file"
@@ -11559,7 +11563,7 @@
         "id": "0317",
         "name": "Annotations",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "9900",
                 "description": "Pace spike"
@@ -11586,19 +11590,19 @@
         "id": "0319",
         "name": "Department Cost Center",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0320": {
         "id": "0320",
         "name": "Item Natural Account Code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0321": {
         "id": "0321",
         "name": "Dispense method",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AD",
                 "description": "Automatic Dispensing"
@@ -11621,7 +11625,7 @@
         "id": "0322",
         "name": "Completion status",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "CP",
                 "description": "Complete"
@@ -11644,7 +11648,7 @@
         "id": "0323",
         "name": "Action code",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Add/Insert"
@@ -11663,7 +11667,7 @@
         "id": "0324",
         "name": "Location characteristic ID",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "GEN",
                 "description": "Gender of patient(s)"
@@ -11718,7 +11722,7 @@
         "id": "0325",
         "name": "Location relationship ID",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "ALI",
                 "description": "Location Alias(es)"
@@ -11753,7 +11757,7 @@
         "id": "0326",
         "name": "Visit indicator",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Account level (default)"
@@ -11768,19 +11772,19 @@
         "id": "0327",
         "name": "Job code/class",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0328": {
         "id": "0328",
         "name": "Employee classification",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0329": {
         "id": "0329",
         "name": "Quantity method",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Actual count"
@@ -11795,7 +11799,7 @@
         "id": "0330",
         "name": "Marketing basis",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "510E",
                 "description": "510 (K) exempt"
@@ -11826,7 +11830,7 @@
         "id": "0331",
         "name": "Facility type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Agent for a foreign manufacturer"
@@ -11849,7 +11853,7 @@
         "id": "0332",
         "name": "Source type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Accept"
@@ -11862,15 +11866,15 @@
     },
     "0333": {
         "id": "0333",
-        "name": "Driver\u0092s license issuing authority",
+        "name": "Driver's license issuing authority",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0334": {
         "id": "0334",
         "name": "Disabled person",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AP",
                 "description": "Associated party"
@@ -11893,7 +11897,7 @@
         "id": "0335",
         "name": "Repeat pattern",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Ante (before)"
@@ -11920,7 +11924,7 @@
             },
             {
                 "code": "Meal Related Timings",
-                "description": "C (\"cum\")"
+                "description": "<timing>C (\"cum\")<meal>"
             },
             {
                 "code": "Once",
@@ -11940,31 +11944,31 @@
             },
             {
                 "code": "Q<integer>D",
-                "description": "every  days"
+                "description": "every <integer> days"
             },
             {
                 "code": "Q<integer>H",
-                "description": "every  hours"
+                "description": "every <integer> hours"
             },
             {
                 "code": "Q<integer>J<day#>",
-                "description": "repeats on a particular day of the week, from the French jour (day).  If  is missing, the repeat rate is assumed to be 1.  Day numbers are counted from 1=Monday to 7=Sunday.  So Q2J2 means every second Tuesday; Q1J6 means every Saturday."
+                "description": "repeats on a particular day of the week, from the French jour (day).  If <integer> is missing, the repeat rate is assumed to be 1.  Day numbers are counted from 1=Monday to 7=Sunday.  So Q2J2 means every second Tuesday; Q1J6 means every Saturday."
             },
             {
                 "code": "Q<integer>L",
-                "description": "every  months (Lunar cycle)"
+                "description": "every <integer> months (Lunar cycle)"
             },
             {
                 "code": "Q<integer>M",
-                "description": "every  minutes"
+                "description": "every <integer> minutes"
             },
             {
                 "code": "Q<integer>S",
-                "description": "every  seconds"
+                "description": "every <integer> seconds"
             },
             {
                 "code": "Q<integer>W",
-                "description": "every  weeks"
+                "description": "every <integer> weeks"
             },
             {
                 "code": "QAM",
@@ -11996,7 +12000,7 @@
             },
             {
                 "code": "U <spec>",
-                "description": "for future use, where  is an interval specification as defined by the UNIX cron specification."
+                "description": "for future use, where <spec> is an interval specification as defined by the UNIX cron specification."
             },
             {
                 "code": "V",
@@ -12012,7 +12016,7 @@
         "id": "0336",
         "name": "Referral reason",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "O",
                 "description": "Provider Ordered"
@@ -12035,7 +12039,7 @@
         "id": "0337",
         "name": "Certification status",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "C",
                 "description": "Certified"
@@ -12050,7 +12054,7 @@
         "id": "0338",
         "name": "Practitioner ID number type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "CY",
                 "description": "County number"
@@ -12101,7 +12105,7 @@
         "id": "0339",
         "name": "Advanced beneficiary notice code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "1",
                 "description": "Service is subject to medical necessity procedures"
@@ -12124,31 +12128,31 @@
         "id": "0340",
         "name": "Procedure Code modifier",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0341": {
         "id": "0341",
         "name": "Guarantor credit rating code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0342": {
         "id": "0342",
         "name": "Military recipient",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0343": {
         "id": "0343",
         "name": "Military handicapped program code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0344": {
         "id": "0344",
         "name": "Patient's relationship to insured",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "01",
                 "description": "Patient is insured"
@@ -12231,25 +12235,25 @@
         "id": "0345",
         "name": "Appeal reason",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0346": {
         "id": "0346",
         "name": "Certification agency",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0347": {
         "id": "0347",
         "name": "Auto accident state",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0348": {
         "id": "0348",
         "name": "Special program indicator",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "01",
                 "description": "EPSDT-CHAP"
@@ -12288,7 +12292,7 @@
         "id": "0349",
         "name": "PSRO/UR approval indicator",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "1",
                 "description": "Approved by the PSRO/UR as billed"
@@ -12315,7 +12319,7 @@
         "id": "0350",
         "name": "Occurrence code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "01",
                 "description": "Auto accident"
@@ -12630,7 +12634,7 @@
         "id": "0351",
         "name": "Occurrence span",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "70",
                 "description": "Qualifying stay dates for SNF"
@@ -12681,7 +12685,7 @@
         "id": "0353",
         "name": "CWE statuses",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "NA",
                 "description": "Not applicable"
@@ -12708,7 +12712,7 @@
         "id": "0354",
         "name": "Message structure",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "ACK",
                 "description": "Varies"
@@ -13142,6 +13146,10 @@
                 "description": "J01, J02"
             },
             {
+                "code": "QRF_W02",
+                "description": "W02"
+            },
+            {
                 "code": "QRY_A19",
                 "description": "A19"
             },
@@ -13200,10 +13208,6 @@
             {
                 "code": "RDS_O13",
                 "description": "O13"
-            },
-            {
-                "code": "RDY_K11",
-                "description": "K11"
             },
             {
                 "code": "RDY_K15",
@@ -13270,12 +13274,20 @@
                 "description": "Q09"
             },
             {
+                "code": "RRA_O02",
+                "description": "O02 (backwards compatibility)"
+            },
+            {
                 "code": "RRA_O18",
                 "description": "O18"
             },
             {
                 "code": "RRD_O14",
                 "description": "O14"
+            },
+            {
+                "code": "RRE_O02",
+                "description": "O02 (backwards compatibility)"
             },
             {
                 "code": "RRE_O12",
@@ -13288,6 +13300,10 @@
             {
                 "code": "RRI_I12",
                 "description": "I12, I13, I14, I15"
+            },
+            {
+                "code": "RSP_K11",
+                "description": "K11"
             },
             {
                 "code": "RSP_K21",
@@ -13387,7 +13403,7 @@
         "id": "0355",
         "name": "Primary key value type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "CE",
                 "description": "Coded element"
@@ -13402,7 +13418,7 @@
         "id": "0356",
         "name": "Alternate character set handling scheme",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "2.3",
                 "description": "The character set switching mode specified in HL7 2.3, sections 2.8.28.6.1, and 2.9.2.  Note that the escape sequences used in this mode do not use the ASCII \"esc\" character. They are \"HL7 escape sequences\" as defined in HL7 2.3, sec.  2.9 as defined in I"
@@ -13421,7 +13437,7 @@
         "id": "0357",
         "name": "Message error condition codes",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "0",
                 "description": "Message accepted"
@@ -13480,13 +13496,13 @@
         "id": "0358",
         "name": "Practitioner group",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0359": {
         "id": "0359",
         "name": "Diagnosis priority",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "0",
                 "description": "Not included in diagnosis ranking"
@@ -13505,7 +13521,7 @@
         "id": "0360",
         "name": "Degree",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AA",
                 "description": "Associate of Arts"
@@ -13672,19 +13688,19 @@
         "id": "0361",
         "name": "Sending/receiving application",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0362": {
         "id": "0362",
         "name": "Sending/receiving facility",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0363": {
         "id": "0363",
         "name": "Assigning authority",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AUSDVA",
                 "description": "Australia - Dept. of Veterans Affairs"
@@ -13767,7 +13783,7 @@
         "id": "0364",
         "name": "Comment type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "1R",
                 "description": "Primary Reason"
@@ -13806,7 +13822,7 @@
         "id": "0365",
         "name": "Equipment state",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "CL",
                 "description": "Clearing"
@@ -13849,7 +13865,7 @@
         "id": "0366",
         "name": "Local/remote control state",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "L",
                 "description": "Local"
@@ -13864,7 +13880,7 @@
         "id": "0367",
         "name": "Alert level",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "C",
                 "description": "Critical"
@@ -13887,7 +13903,7 @@
         "id": "0368",
         "name": "Remote control command",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AB",
                 "description": "Abort"
@@ -13970,7 +13986,7 @@
         "id": "0369",
         "name": "Specimen role",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "B",
                 "description": "Blind Sample"
@@ -13997,7 +14013,7 @@
         "id": "0370",
         "name": "Container status",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "I",
                 "description": "Identified"
@@ -14036,7 +14052,7 @@
         "id": "0371",
         "name": "Additive",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "BOR",
                 "description": "Borate"
@@ -14075,7 +14091,7 @@
         "id": "0372",
         "name": "Specimen component",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "BLD",
                 "description": "Whole blood, homogeneous"
@@ -14114,7 +14130,7 @@
         "id": "0373",
         "name": "Treatment",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "ACID",
                 "description": "Acidification"
@@ -14153,7 +14169,7 @@
         "id": "0374",
         "name": "System induced contaminants",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "CNTM",
                 "description": "Present, type of contamination unspecified"
@@ -14164,7 +14180,7 @@
         "id": "0375",
         "name": "Artificial blood",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "FLUR",
                 "description": "Fluorocarbons"
@@ -14179,7 +14195,7 @@
         "id": "0376",
         "name": "Special handling considerations",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "C37",
                 "description": "Critical maintain at 37C (e.g., cryoglobulin specimen"
@@ -14210,7 +14226,7 @@
         "id": "0377",
         "name": "Other environmental factors",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A60",
                 "description": "Opened container, indoor atmosphere, 60 minutes duration"
@@ -14225,37 +14241,37 @@
         "id": "0378",
         "name": "Carrier type",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0379": {
         "id": "0379",
         "name": "Tray type",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0380": {
         "id": "0380",
         "name": "Separator type",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0381": {
         "id": "0381",
         "name": "Cap type",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0382": {
         "id": "0382",
         "name": "Drug interference",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0383": {
         "id": "0383",
         "name": "Substance status",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "CE",
                 "description": "Calibration Error"
@@ -14306,7 +14322,7 @@
         "id": "0384",
         "name": "Substance type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "CO",
                 "description": "Control"
@@ -14361,19 +14377,19 @@
         "id": "0385",
         "name": "Manufacturer identifier",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0386": {
         "id": "0386",
         "name": "Supplier identifier",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0387": {
         "id": "0387",
         "name": "Command response",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "ER",
                 "description": "Command cannot be completed because of error condition (see response parameters)"
@@ -14400,7 +14416,7 @@
         "id": "0388",
         "name": "Processing type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "E",
                 "description": "Evaluation"
@@ -14415,7 +14431,7 @@
         "id": "0389",
         "name": "Analyte repeat status",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "D",
                 "description": "Repeated with dilution"
@@ -14438,7 +14454,7 @@
         "id": "0391",
         "name": "Segment group",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "OBRG",
                 "description": "OBR group"
@@ -14477,7 +14493,7 @@
         "id": "0392",
         "name": "Match reason",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "DB",
                 "description": "Match on Date of Birth"
@@ -14500,7 +14516,7 @@
         "id": "0393",
         "name": "Match algorithms",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "LINKSOFT_2.01",
                 "description": ""
@@ -14515,7 +14531,7 @@
         "id": "0394",
         "name": "Response modality",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "B",
                 "description": "Batch"
@@ -14534,7 +14550,7 @@
         "id": "0395",
         "name": "Modify indicator",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "M",
                 "description": "Modified Subscription"
@@ -14549,10 +14565,18 @@
         "id": "0396",
         "name": "Coding System",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "99zzz or L",
                 "description": "Local general code (where z is an alphanumeric character)"
+            },
+            {
+                "code": "99zzz",
+                "description": "Local general code (where z is an alphanumeric character)"
+            },
+            {
+                "code": "L",
+                "description": "Local general code"
             },
             {
                 "code": "ACR",
@@ -14868,7 +14892,7 @@
         "id": "0397",
         "name": "Sequencing",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Ascending"
@@ -14895,7 +14919,7 @@
         "id": "0398",
         "name": "Continuation style code",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "F",
                 "description": "Fragmentation"
@@ -14910,7 +14934,7 @@
         "id": "0399",
         "name": "Country code",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "ABW",
                 "description": "ARUBA"
@@ -15869,7 +15893,7 @@
         "id": "0401",
         "name": "Government reimbursement program",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "C",
                 "description": "Medi-Cal"
@@ -15884,7 +15908,7 @@
         "id": "0402",
         "name": "School type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "D",
                 "description": "Dental"
@@ -15907,7 +15931,7 @@
         "id": "0403",
         "name": "Language ability",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "1",
                 "description": "Read"
@@ -15934,7 +15958,7 @@
         "id": "0404",
         "name": "Language proficiency",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "1",
                 "description": "Excellent"
@@ -15965,13 +15989,13 @@
         "id": "0405",
         "name": "Organization unit",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0406": {
         "id": "0406",
-        "name": "Participant Organization Unit Type",
+        "name": "Organization unit type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "1",
                 "description": "Hospital"
@@ -16006,7 +16030,7 @@
         "id": "0409",
         "name": "Application change type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "M",
                 "description": "Migrates to different CPU"
@@ -16025,7 +16049,7 @@
         "id": "0411",
         "name": "Supplemental service information values",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "1ST",
                 "description": "First"
@@ -16152,25 +16176,25 @@
         "id": "0412",
         "name": "Category identifier",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0413": {
         "id": "0413",
         "name": "Consent identifier",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0414": {
         "id": "0414",
         "name": "Units of time",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0415": {
         "id": "0415",
         "name": "DRG transfer type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "E",
                 "description": "DRG Exempt"
@@ -16185,7 +16209,7 @@
         "id": "0416",
         "name": "Procedure DRG type",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "1",
                 "description": "1st non-Operative"
@@ -16212,7 +16236,7 @@
         "id": "0417",
         "name": "Tissue type code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "0",
                 "description": "No tissue expected"
@@ -16271,7 +16295,7 @@
         "id": "0418",
         "name": "Procedure priority",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "0",
                 "description": "the admitting procedure"
@@ -16281,7 +16305,7 @@
                 "description": "the primary procedure"
             },
             {
-                "code": "2",
+                "code": "2 ...",
                 "description": "for ranked secondary procedures"
             }
         ]
@@ -16290,7 +16314,7 @@
         "id": "0421",
         "name": "Severity of illness code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "MI",
                 "description": "Mild"
@@ -16309,7 +16333,7 @@
         "id": "0422",
         "name": "Triage code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "1",
                 "description": "Non-acute"
@@ -16340,7 +16364,7 @@
         "id": "0423",
         "name": "Case category code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "D",
                 "description": "Doctor's Office Closed"
@@ -16351,7 +16375,7 @@
         "id": "0424",
         "name": "Gestation category code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "1",
                 "description": "Premature / Pre-term"
@@ -16370,7 +16394,7 @@
         "id": "0425",
         "name": "Newborn code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "1",
                 "description": "Born in facility"
@@ -16397,7 +16421,7 @@
         "id": "0426",
         "name": "Blood product code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "CRYO",
                 "description": "Cryoprecipitated AHF"
@@ -16464,7 +16488,7 @@
         "id": "0427",
         "name": "Risk management incident code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "B",
                 "description": "Body fluid exposure"
@@ -16527,7 +16551,7 @@
         "id": "0428",
         "name": "Incident type code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "O",
                 "description": "Other"
@@ -16546,7 +16570,7 @@
         "id": "0429",
         "name": "Production class Code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "BR",
                 "description": "Breeding/genetic stock"
@@ -16601,7 +16625,7 @@
         "id": "0430",
         "name": "Mode of arrival code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Ambulance"
@@ -16636,7 +16660,7 @@
         "id": "0431",
         "name": "Recreational drug use code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Alcohol"
@@ -16671,7 +16695,7 @@
         "id": "0432",
         "name": "Admission level of care code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AC",
                 "description": "Acute"
@@ -16702,7 +16726,7 @@
         "id": "0433",
         "name": "Precaution code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Aggressive"
@@ -16745,7 +16769,7 @@
         "id": "0434",
         "name": "Patient condition code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Satisfactory"
@@ -16776,7 +16800,7 @@
         "id": "0435",
         "name": "Advance directive code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "DNR",
                 "description": "Do not resuscitate"
@@ -16787,7 +16811,7 @@
         "id": "0436",
         "name": "Sensitivity to Causative Agent code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AD",
                 "description": "Adverse Reaction (Not otherwise classified)"
@@ -16810,7 +16834,7 @@
         "id": "0437",
         "name": "Alert device code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "B",
                 "description": "Bracelet"
@@ -16829,7 +16853,7 @@
         "id": "0438",
         "name": "Allergy clinical status",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "C",
                 "description": "Confirmed or verified"
@@ -16864,7 +16888,7 @@
         "id": "0440",
         "name": "Data types",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AD",
                 "description": "Address"
@@ -17091,7 +17115,7 @@
         "id": "0441",
         "name": "Immunization registry status",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Active"
@@ -17126,7 +17150,7 @@
         "id": "0442",
         "name": "Location service code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "D",
                 "description": "Diagnostic"
@@ -17149,7 +17173,7 @@
         "id": "0443",
         "name": "Provider role",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "AD",
                 "description": "Admitting"
@@ -17184,7 +17208,7 @@
         "id": "0444",
         "name": "Name assembly order",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "F",
                 "description": "Prefix Family Middle Given Suffix"
@@ -17199,7 +17223,7 @@
         "id": "0445",
         "name": "Identity Reliability Code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "AL",
                 "description": "Patient/Person Name is an Alias"
@@ -17222,31 +17246,31 @@
         "id": "0446",
         "name": "Species Code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0447": {
         "id": "0447",
         "name": "Breed Code",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0448": {
         "id": "0448",
         "name": "Name context",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0449": {
         "id": "0449",
         "name": "Conformance statements",
         "type": "HL7",
-        "elements": []
+        "codes": []
     },
     "0450": {
         "id": "0450",
         "name": "Event type",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "LOG",
                 "description": "Log Event"
@@ -17261,7 +17285,7 @@
         "id": "0451",
         "name": "Substance identifier",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "ALL",
                 "description": "Used for query of all inventory items"
@@ -17272,7 +17296,7 @@
         "id": "0452",
         "name": "Health care provider type code",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "SUGGESTION",
                 "description": "ANSI ASC X12 Health Care Provider Taxonomy, Level 1 - Type"
@@ -17283,7 +17307,7 @@
         "id": "0453",
         "name": "Health care provider classification",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "SUGGESTION",
                 "description": "ANSI ASC X12 Health Care Provider Taxonomy, Level 2 -  Classification"
@@ -17294,7 +17318,7 @@
         "id": "0454",
         "name": "Health care provider area of specialization",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "SUGGESTION",
                 "description": "ANSI ASC X12 Health Care Provider Taxonomy, Level 3 - specialization"
@@ -17305,7 +17329,7 @@
         "id": "0455",
         "name": "Type of bill code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "131",
                 "description": "Hospital - Outpatient - Admit thru Discharge Claim"
@@ -17320,7 +17344,7 @@
         "id": "0456",
         "name": "Revenue code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "260",
                 "description": "IV Therapy"
@@ -17351,7 +17375,7 @@
         "id": "0457",
         "name": "Overall claim disposition code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "0",
                 "description": "No edits present on claim"
@@ -17378,7 +17402,7 @@
         "id": "0458",
         "name": "OCE edit code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "1",
                 "description": "Invalid diagnosis code"
@@ -17553,7 +17577,7 @@
         "id": "0459",
         "name": "Reimbursement Action Code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "0",
                 "description": "OCE line item denial or rejection is not ignored"
@@ -17576,7 +17600,7 @@
         "id": "0460",
         "name": "Denial or rejection code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "0",
                 "description": "Line item not denied or rejected"
@@ -17595,31 +17619,31 @@
         "id": "0461",
         "name": "License number",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0462": {
         "id": "0462",
         "name": "Location cost center",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0463": {
         "id": "0463",
         "name": "Inventory number",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0464": {
         "id": "0464",
         "name": "Facility ID",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0465": {
         "id": "0465",
         "name": "Name/address representation",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Alphabetic (i.e., Default or some single-byte)"
@@ -17638,7 +17662,7 @@
         "id": "0466",
         "name": "Ambulatory payment classification code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "031",
                 "description": "Dental procedures"
@@ -17657,7 +17681,7 @@
         "id": "0467",
         "name": "Modifier edit code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "0",
                 "description": "Modifier does NOT exist"
@@ -17688,7 +17712,7 @@
         "id": "0468",
         "name": "Payment adjustment code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "1",
                 "description": "No payment adjustment"
@@ -17715,7 +17739,7 @@
         "id": "0469",
         "name": "Packaging status code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "0",
                 "description": "Not packaged"
@@ -17734,7 +17758,7 @@
         "id": "0470",
         "name": "Reimbursement type code",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "Crnl",
                 "description": "Corneal Tissue APC"
@@ -17781,13 +17805,13 @@
         "id": "0471",
         "name": "Query name",
         "type": "User",
-        "elements": []
+        "codes": []
     },
     "0472": {
         "id": "0472",
         "name": "TQ Conjunction ID",
         "type": "HL7",
-        "elements": [
+        "codes": [
             {
                 "code": "A",
                 "description": "Asynchronous: Do the next specification in parallel with this one (unless otherwise constrained by the following components: ORC-7^4-start date/time and ORC-7^5-end date/time).  The conjunction of \"A\" specifies two parallel instructions, as are sometimes"
@@ -17806,7 +17830,7 @@
         "id": "0473",
         "name": "Formulary status",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "G",
                 "description": "This observation/service is on the formulary, and has guidelines"
@@ -17827,9 +17851,9 @@
     },
     "0474": {
         "id": "0474",
-        "name": "Practitioner Organization Unit Type",
+        "name": "Organization unit type - ORG",
         "type": "User",
-        "elements": [
+        "codes": [
             {
                 "code": "D",
                 "description": "Department"
@@ -17864,6 +17888,6 @@
         "id": "9999",
         "name": "for unknown CE data elements",
         "type": "HL7",
-        "elements": []
+        "codes": []
     }
 }

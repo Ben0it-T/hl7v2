@@ -1,0 +1,26 @@
+{
+    "title": "Order detail segment without ORC",
+    "tests": [
+        "structure: ORC opens ORDER",
+        "recovery: Not expected segment (OBR before any ORC)"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, ORM^O01 (4.4.1)"
+    ],
+    "expected": {
+        "valid": false,
+        "findings": [
+            {
+                "severity": "Error",
+                "path": "ORDER",
+                "summary": "Required group ORDER absent"
+            },
+            {
+                "severity": "Error",
+                "segment": 3,
+                "location": "OBR",
+                "summary": "Not expected segment"
+            }
+        ]
+    }
+}

@@ -1,0 +1,2821 @@
+{
+    "documents": {
+        "HL7": "HL7 Messaging Standard Version 2.3"
+    },
+    "dataTypes": {
+        "CM_RI.1": {
+            "source": "HL7 2.8.33.1",
+            "comment": "Table 0335 of the repeat pattern: RI \"is equivalent to the definition of the Interval component of the Quantity/Timing field given in Chapter 4, Section 4.4.2\" (CM_RI), and \"The first component is defined by user-defined table 0335 - Repeat pattern\"; section 4.4.2.1 titles its list \"User-defined table 4001 - Repeat pattern\", a number the Appendix A does not give.",
+            "Table": "HL70335"
+        },
+        "CM_MSG.1": {
+            "source": "HL7 2.24.1.9",
+            "comment": "Table 0076 of MSH-9: \"The first component is the message type edited by HL7 table 0076 - Message type\"; the table of a composite field is not checked, its component holds the code.",
+            "Table": "HL70076"
+        },
+        "CM_MSG.2": {
+            "source": "HL7 2.24.1.9",
+            "comment": "Table 0003 of MSH-9: \"second is the trigger event code edited by HL7 table 0003 - Event type\"; the table of a composite field is not checked, its component holds the code.",
+            "Table": "HL70003"
+        },
+        "AD.6": {
+            "source": "HL7 2.8.1.6",
+            "comment": "Values of ISO 3166: \"ISO 3166 provides a list of country codes that may be used\"; the extract leaves the table blank. Not a table of the profile: the value is not checked.",
+            "Table": "ISO3166"
+        },
+        "XAD.6": {
+            "source": "HL7 2.8.45.6",
+            "comment": "Values of ISO 3166: \"ISO 3166 provides a list of country codes that may be used\"; the extract leaves the table blank. Not a table of the profile: the value is not checked.",
+            "Table": "ISO3166"
+        },
+        "MO.2": {
+            "source": "HL7 2.8.23.2",
+            "comment": "Values of ISO 4217: \"The values for the denomination component are those specified in ISO-4217\"; the extract leaves the table blank. Not a table of the profile: the value is not checked.",
+            "Table": "ISO4217"
+        },
+        "CM_PEN.1": {
+            "source": "HL7 6.4.8.5",
+            "comment": "Table 0148 of IN3-5 (<penalty type (IS)> ^ <penalty amount (NM)>): \"Refer to user-defined table 0148 - Penalty type for suggested values\"; the table of a composite field is not checked, its component holds the code.",
+            "Table": "HL70148"
+        },
+        "CM_DTN.1": {
+            "source": "HL7 6.4.8.11",
+            "comment": "Table 0149 of IN3-11 (<day type (IS)> ^ <number of days (NM)>): \"Refer to user-defined table 0149 - Day type for suggested values\"; the table of a composite field is not checked, its component holds the code.",
+            "Table": "HL70149"
+        },
+        "CM_PCF.1": {
+            "source": "HL7 6.4.8.20",
+            "comment": "Table 0150 of IN3-20: \"pre-certification patient type refers to user-defined table 0150 - Pre-certification patient type for suggested values\".",
+            "Table": "HL70150"
+        },
+        "CM_PCF.2": {
+            "source": "HL7 6.4.8.20",
+            "comment": "Table 0136 of IN3-20: \"pre-certification required refers to HL7 table 0136 - Yes/no indicator for valid values\".",
+            "Table": "HL70136"
+        },
+        "CM_RMC.2": {
+            "source": "HL7 6.4.7.28",
+            "comment": "Table 0146 of IN2-28 (<room type (IS)> ^ <amount type (IS)> ^ <coverage amount (NM)>): \"Refer to user-defined tables 0145 - Room type and 0146 - Amount type for suggested values\".",
+            "Table": "HL70146"
+        },
+        "CM_UVC.1": {
+            "source": "HL7 6.4.11.6",
+            "comment": "Table 0153 of UB1-10 (6.4.10.10) and UB2-6 (<value code (IS)> ^ <value amount (NM)>): \"Refer to user-defined table 0153 - Value code for suggested values\"; the table of a composite field is not checked, its component holds the code.",
+            "Table": "HL70153"
+        },
+        "CE.1": {
+            "source": "HL7 2.8.3",
+            "comment": "Type of the CE definition (2.8.3.1, identifier ST); the CE fields of 2.3 write identifier (ID), as the XSD and the standard extract.",
+            "Type": "ST"
+        },
+        "CE.4": {
+            "source": "HL7 2.8.3",
+            "comment": "Type of the CE definition (2.8.3.4, alternate components defined analogously); the CE fields of 2.3 write alternate identifier (ID).",
+            "Type": "ST"
+        },
+        "CM_ABS_RANGE.3": {
+            "Type": "NM",
+            "Table": "",
+            "LongName": "%/a change",
+            "maxLength": "",
+            "source": "HL7 8.7.4.8",
+            "comment": "Name of the components of OM2-8."
+        },
+        "CM_AUI.2": {
+            "Type": "DT",
+            "Table": "",
+            "LongName": "date",
+            "maxLength": "",
+            "source": "HL7 6.4.6.14",
+            "comment": "DT, as the components of IN1-14 (<date (DT)>)."
+        },
+        "CM_CCP": {
+            "source": "HL7 7.15.3.4",
+            "comment": "Channel calibration parameters of CD: sensitivity correction factor, baseline, time skew (NM, 7.15.3.4.1 to 7.15.3.4.3); the XSD give the type without components.",
+            "dataType": null,
+            "components": [
+                {
+                    "dataType": "CM_CCP.1",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_CCP.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_CCP.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                }
+            ]
+        },
+        "CM_CCP.1": {
+            "source": "HL7 7.15.3.4",
+            "comment": "Channel calibration parameters of CD: sensitivity correction factor, baseline, time skew (NM, 7.15.3.4.1 to 7.15.3.4.3); the XSD give the type without components.",
+            "Type": "NM",
+            "Table": "",
+            "LongName": "sensitivity correction factor",
+            "maxLength": ""
+        },
+        "CM_CCP.2": {
+            "source": "HL7 7.15.3.4",
+            "comment": "Channel calibration parameters of CD: sensitivity correction factor, baseline, time skew (NM, 7.15.3.4.1 to 7.15.3.4.3); the XSD give the type without components.",
+            "Type": "NM",
+            "Table": "",
+            "LongName": "baseline",
+            "maxLength": ""
+        },
+        "CM_CCP.3": {
+            "source": "HL7 7.15.3.4",
+            "comment": "Channel calibration parameters of CD: sensitivity correction factor, baseline, time skew (NM, 7.15.3.4.1 to 7.15.3.4.3); the XSD give the type without components.",
+            "Type": "NM",
+            "Table": "",
+            "LongName": "time skew",
+            "maxLength": ""
+        },
+        "CM_CD_ELECTRODE": {
+            "source": "HL7 7.15.3.2",
+            "comment": "Waveform source of CD (<source1> & <source2>, the two waveform sources connected to the channel); the XSD give the type without components.",
+            "dataType": null,
+            "components": [
+                {
+                    "dataType": "CM_CD_ELECTRODE.1",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_CD_ELECTRODE.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                }
+            ]
+        },
+        "CM_CD_ELECTRODE.1": {
+            "source": "HL7 7.15.3.2",
+            "comment": "Waveform source of CD (<source1> & <source2>, the two waveform sources connected to the channel); the XSD give the type without components.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "source name 1",
+            "maxLength": ""
+        },
+        "CM_CD_ELECTRODE.2": {
+            "source": "HL7 7.15.3.2",
+            "comment": "Waveform source of CD (<source1> & <source2>, the two waveform sources connected to the channel); the XSD give the type without components.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "source name 2",
+            "maxLength": ""
+        },
+        "CM_CSU": {
+            "source": "HL7 7.15.3.3",
+            "comment": "Channel sensitivity and units of CD: sensitivity (NM), then the units as the six components of a CE; the XSD give the type without components.",
+            "dataType": null,
+            "components": [
+                {
+                    "dataType": "CM_CSU.1",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_CSU.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_CSU.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_CSU.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_CSU.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_CSU.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_CSU.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                }
+            ]
+        },
+        "CM_CSU.1": {
+            "source": "HL7 7.15.3.3",
+            "comment": "Channel sensitivity and units of CD: sensitivity (NM), then the units as the six components of a CE; the XSD give the type without components.",
+            "Type": "NM",
+            "Table": "",
+            "LongName": "sensitivity",
+            "maxLength": ""
+        },
+        "CM_CSU.2": {
+            "source": "HL7 7.15.3.3",
+            "comment": "Channel sensitivity and units of CD: sensitivity (NM), then the units as the six components of a CE; the XSD give the type without components.",
+            "Type": "ID",
+            "Table": "",
+            "LongName": "unit identifier",
+            "maxLength": ""
+        },
+        "CM_CSU.3": {
+            "source": "HL7 7.15.3.3",
+            "comment": "Channel sensitivity and units of CD: sensitivity (NM), then the units as the six components of a CE; the XSD give the type without components.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "unit text",
+            "maxLength": ""
+        },
+        "CM_CSU.4": {
+            "source": "HL7 7.15.3.3",
+            "comment": "Channel sensitivity and units of CD: sensitivity (NM), then the units as the six components of a CE; the XSD give the type without components.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "units name of coding system",
+            "maxLength": ""
+        },
+        "CM_CSU.5": {
+            "source": "HL7 7.15.3.3",
+            "comment": "Channel sensitivity and units of CD: sensitivity (NM), then the units as the six components of a CE; the XSD give the type without components.",
+            "Type": "ID",
+            "Table": "",
+            "LongName": "units alternate identifier",
+            "maxLength": ""
+        },
+        "CM_CSU.6": {
+            "source": "HL7 7.15.3.3",
+            "comment": "Channel sensitivity and units of CD: sensitivity (NM), then the units as the six components of a CE; the XSD give the type without components.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "units alternate text",
+            "maxLength": ""
+        },
+        "CM_CSU.7": {
+            "source": "HL7 7.15.3.3",
+            "comment": "Channel sensitivity and units of CD: sensitivity (NM), then the units as the six components of a CE; the XSD give the type without components.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "units name of alternate coding system",
+            "maxLength": ""
+        },
+        "CM_DLD.1": {
+            "Type": "IS",
+            "Table": "HL70113",
+            "LongName": "discharge location",
+            "maxLength": "",
+            "source": "HL7 3.3.3.37",
+            "comment": "IS, as the components of PV1-37 (<discharge location (IS)>). Table 0113: \"Refer to user-defined table 0113 - Discharged to location for suggested values\"; the table of a composite field is not checked, its first component holds the code."
+        },
+        "CM_LA1": {
+            "source": "HL7 4.8.2.8",
+            "comment": "Nine components, the last one an address (AD), as the components of RXO-8; the XSD give the 16 components of an address written out, which RXE-8, RXD-13, RXG-11 and RXA-11 use (CM_LA2).",
+            "components": [
+                {
+                    "dataType": "CM_LA1.1",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA1.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA1.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA1.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA1.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA1.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA1.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA1.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA1.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                }
+            ]
+        },
+        "CM_LA1.1": {
+            "Type": "ST",
+            "Table": "",
+            "LongName": "point of care",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA1.10": null,
+        "CM_LA1.11": null,
+        "CM_LA1.12": null,
+        "CM_LA1.13": null,
+        "CM_LA1.14": null,
+        "CM_LA1.15": null,
+        "CM_LA1.16": null,
+        "CM_LA1.2": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "room",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA1.3": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "bed",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA1.4": {
+            "Type": "HD",
+            "Table": "",
+            "LongName": "facility",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA1.5": {
+            "Type": "ID",
+            "Table": "",
+            "LongName": "location status",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA1.6": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "patient location type",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA1.7": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "building",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA1.8": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "floor",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA1.9": {
+            "Type": "AD",
+            "Table": "",
+            "LongName": "address",
+            "maxLength": "",
+            "source": "HL7 4.8.2.8",
+            "comment": "Component of RXO-8."
+        },
+        "CM_LA2": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
+            "components": [
+                {
+                    "dataType": "CM_LA2.1",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA2.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA2.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA2.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA2.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA2.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA2.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA2.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA2.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA2.10",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA2.11",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA2.12",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA2.13",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA2.14",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA2.15",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_LA2.16",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                }
+            ]
+        },
+        "CM_LA2.1": {
+            "Type": "ST",
+            "Table": "",
+            "LongName": "point of care",
+            "maxLength": "",
+            "source": "HL7 4.8.10.13",
+            "comment": "As the components of RXE-8, RXD-13 and RXG-11; RXA-11 (4.8.14.11) gives point of care (IS) and location status (IS)."
+        },
+        "CM_LA2.10": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "other designation",
+            "maxLength": ""
+        },
+        "CM_LA2.11": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "city",
+            "maxLength": ""
+        },
+        "CM_LA2.12": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "state or province",
+            "maxLength": ""
+        },
+        "CM_LA2.13": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "zip or postal code",
+            "maxLength": ""
+        },
+        "CM_LA2.14": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
+            "Type": "ID",
+            "Table": "",
+            "LongName": "country",
+            "maxLength": ""
+        },
+        "CM_LA2.15": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
+            "Type": "ID",
+            "Table": "",
+            "LongName": "address type",
+            "maxLength": ""
+        },
+        "CM_LA2.16": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "other geographic designation",
+            "maxLength": ""
+        },
+        "CM_LA2.2": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
+            "Type": "IS",
+            "Table": "",
+            "LongName": "room",
+            "maxLength": ""
+        },
+        "CM_LA2.3": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
+            "Type": "IS",
+            "Table": "",
+            "LongName": "bed",
+            "maxLength": ""
+        },
+        "CM_LA2.4": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
+            "Type": "HD",
+            "Table": "",
+            "LongName": "facility",
+            "maxLength": ""
+        },
+        "CM_LA2.5": {
+            "Type": "ID",
+            "Table": "",
+            "LongName": "location status",
+            "maxLength": "",
+            "source": "HL7 4.8.10.13",
+            "comment": "As the components of RXE-8, RXD-13 and RXG-11; RXA-11 (4.8.14.11) gives point of care (IS) and location status (IS)."
+        },
+        "CM_LA2.6": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "patient location type",
+            "maxLength": "",
+            "source": "HL7 4.8.10.13",
+            "comment": "As the components of RXE-8, RXD-13 and RXG-11; RXA-11 (4.8.14.11) gives point of care (IS) and location status (IS)."
+        },
+        "CM_LA2.7": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
+            "Type": "IS",
+            "Table": "",
+            "LongName": "building",
+            "maxLength": ""
+        },
+        "CM_LA2.8": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
+            "Type": "IS",
+            "Table": "",
+            "LongName": "floor",
+            "maxLength": ""
+        },
+        "CM_LA2.9": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the 16 components of a location with its address written out (RXE-8, RXD-13, RXG-11, RXA-11); absent from the XSD, which give CM_LA1 to every location field.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "street address",
+            "maxLength": ""
+        },
+        "CM_MDV": {
+            "source": "HL7 7.15.3.6",
+            "comment": "Minimum and maximum data values of CD (NM); the XSD give the type without components.",
+            "dataType": null,
+            "components": [
+                {
+                    "dataType": "CM_MDV.1",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_MDV.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                }
+            ]
+        },
+        "CM_MDV.1": {
+            "source": "HL7 7.15.3.6",
+            "comment": "Minimum and maximum data values of CD (NM); the XSD give the type without components.",
+            "Type": "NM",
+            "Table": "",
+            "LongName": "minimum value",
+            "maxLength": ""
+        },
+        "CM_MDV.2": {
+            "source": "HL7 7.15.3.6",
+            "comment": "Minimum and maximum data values of CD (NM); the XSD give the type without components.",
+            "Type": "NM",
+            "Table": "",
+            "LongName": "maximum value",
+            "maxLength": ""
+        },
+        "CM_NDL.11": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "floor",
+            "maxLength": "",
+            "source": "HL7 4.5.1.32",
+            "comment": "IS, as the components of OBR-32 to OBR-35 (<floor (IS)>)."
+        },
+        "CM_NDL.9": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "patient location type",
+            "maxLength": "",
+            "source": "HL7 4.5.1.32",
+            "comment": "Name of the components of OBR-32 to OBR-35."
+        },
+        "CM_OSD": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
+            "dataType": null,
+            "components": [
+                {
+                    "dataType": "CM_OSD.1",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_OSD.2",
+                    "minOccurs": "1",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_OSD.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_OSD.4",
+                    "minOccurs": "1",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_OSD.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_OSD.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_OSD.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_OSD.8",
+                    "minOccurs": "1",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_OSD.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_OSD.10",
+                    "minOccurs": "1",
+                    "maxOccurs": "1"
+                },
+                {
+                    "dataType": "CM_OSD.11",
+                    "minOccurs": "0",
+                    "maxOccurs": "1"
+                }
+            ]
+        },
+        "CM_OSD.1": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
+            "Type": "ID",
+            "Table": "",
+            "LongName": "sequence/results flag",
+            "maxLength": ""
+        },
+        "CM_OSD.10": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "filler order number: universal ID",
+            "maxLength": ""
+        },
+        "CM_OSD.11": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
+            "Type": "ID",
+            "Table": "",
+            "LongName": "filler order number: universal ID type",
+            "maxLength": ""
+        },
+        "CM_OSD.2": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "placer order number: entity identifier",
+            "maxLength": ""
+        },
+        "CM_OSD.3": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
+            "Type": "IS",
+            "Table": "",
+            "LongName": "placer order number: namespace ID",
+            "maxLength": ""
+        },
+        "CM_OSD.4": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "filler order number: entity identifier",
+            "maxLength": ""
+        },
+        "CM_OSD.5": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
+            "Type": "IS",
+            "Table": "",
+            "LongName": "filler order number: namespace ID",
+            "maxLength": ""
+        },
+        "CM_OSD.6": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "sequence condition value",
+            "maxLength": ""
+        },
+        "CM_OSD.7": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
+            "Type": "NM",
+            "Table": "",
+            "LongName": "maximum number of repeats",
+            "maxLength": ""
+        },
+        "CM_OSD.8": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "placer order number: universal ID",
+            "maxLength": ""
+        },
+        "CM_OSD.9": {
+            "source": "HL7 4.4.10",
+            "comment": "Order sequencing component of TQ (TQ.10): sequence/results flag, placer and filler order numbers as the components of their EI, sequence condition value, maximum number of repeats; the XSD give the type without components.",
+            "Type": "ID",
+            "Table": "",
+            "LongName": "placer order number: universal ID type",
+            "maxLength": ""
+        },
+        "CM_PCF.3": {
+            "Type": "TS",
+            "Table": "",
+            "LongName": "pre-certification window",
+            "maxLength": "",
+            "source": "HL7 6.4.8.20",
+            "comment": "Name of the components of IN3-20."
+        },
+        "CM_RANGE.1": {
+            "source": "HL7 8.7.4.6",
+            "comment": "Low value and high value of a range (8.7.4.6.1: <low value & high value>, types not written); ST, as the values are written in the reporting units (the XSD give CE).",
+            "Type": "ST"
+        },
+        "CM_RANGE.2": {
+            "source": "HL7 8.7.4.6",
+            "comment": "Low value and high value of a range (8.7.4.6.1: <low value & high value>, types not written); ST, as the values are written in the reporting units (the XSD give CE).",
+            "Type": "ST"
+        },
+        "CM_SPD.3": {
+            "Type": "IS",
+            "Table": "",
+            "LongName": "eligible or certified",
+            "maxLength": "",
+            "source": "HL7 8.6.3.5",
+            "comment": "IS, as the components of PRA-5 (<eligible or certified (IS)>)."
+        },
+        "CM_SPS.6": {
+            "Type": "CE",
+            "Table": "",
+            "LongName": "collection method modifier code",
+            "maxLength": "",
+            "source": "HL7 4.5.1.15",
+            "comment": "Name of the components of OBR-15."
+        },
+        "CM_VR.2": {
+            "Type": "ST",
+            "Table": "",
+            "LongName": "last data code value",
+            "maxLength": "",
+            "source": "HL7 2.24.4.11",
+            "comment": "Name of the components of QRD-11."
+        },
+        "CP": {
+            "source": "HL7 2.8.8",
+            "comment": "CP.1 R: the price is \"The only required component\". CP.5 C: the range units are \"required if <from value> and <to value> are present\".",
+            "components": [
+                {
+                    "dataType": "CP.1",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "dataType": "CP.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "CP.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "CP.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "CP.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "dataType": "CP.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                }
+            ]
+        },
+        "DTM": {
+            "source": "HL7 2.8.42",
+            "comment": "Type of TS.1, named after the DTM of HL7 v2.5 (2.A.22): HL7 does not name the type of the time of a TS before v2.5. Format: YYYY[MM[DD[HH[MM[SS[.S[S[S[S]]]]]]]]][+/-ZZZZ]: the format line writes HHMM, but the text lists \"YYYYMMDDHH is used to specify a precision of hour\", as v2.5 does.",
+            "dataType": "STRING"
+        },
+        "HD": {
+            "source": "HL7 2.8.18",
+            "comment": "HD.2 and HD.3 C: \"If the third component is present, then the second must also be present\"; \"The second and third components must either both be valued (both non-null), or both be not valued (both null)\".",
+            "components": [
+                {
+                    "dataType": "HD.1",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "HD.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "dataType": "HD.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                }
+            ]
+        },
+        "PPN": {
+            "source": "HL7 2.8.27",
+            "comment": "PPN.8 and PPN.9 C: \"If the first component is present, either the source table or the assigning authority must be valued\".",
+            "components": [
+                {
+                    "dataType": "PPN.1",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "PPN.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "PPN.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "PPN.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "PPN.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "PPN.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "PPN.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "PPN.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "dataType": "PPN.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "dataType": "PPN.10",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "PPN.11",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "PPN.12",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "PPN.13",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "PPN.14",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "PPN.15",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                }
+            ]
+        },
+        "TS": {
+            "source": "HL7 2.8.42",
+            "comment": "TS.2 B: the degree of precision \"is retained only for purposes of backward compatibility\" (as in v2.4, where TS.2 is B).",
+            "components": [
+                {
+                    "dataType": "TS.1",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "TS.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                }
+            ]
+        },
+        "TS.1": {
+            "source": "HL7 2.8.42",
+            "comment": "The time of an event, YYYY[MM[DD[HH[MM[SS[.S[S[S[S]]]]]]]]][+/-ZZZZ] (see DTM), not an ST.",
+            "Type": "DTM"
+        },
+        "XCN": {
+            "source": "HL7 2.8.46",
+            "comment": "XCN.8 and XCN.9 C: \"If the first component is present, either the source table or the assigning authority must be valued\".",
+            "components": [
+                {
+                    "dataType": "XCN.1",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "XCN.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "XCN.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "XCN.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "XCN.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "XCN.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "XCN.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "XCN.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "dataType": "XCN.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "dataType": "XCN.10",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "XCN.11",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "XCN.12",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "XCN.13",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "dataType": "XCN.14",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                }
+            ]
+        }
+    },
+    "fields": {
+        "MSH.17": {
+            "source": "HL7 2.24.1.17",
+            "comment": "Values of ISO 3166: \"ISO 3166 provides a list of country codes that may be used\"; the extract leaves the table blank. Not a table of the profile: the value is not checked.",
+            "Table": "ISO3166"
+        },
+        "PID.12": {
+            "source": "HL7 3.3.2.12",
+            "comment": "Table 0289: \"Refer to user-defined table 0289 - County/parish for suggested values\"; the extract leaves the table blank.",
+            "Table": "HL70289"
+        },
+        "IN2.49": {
+            "source": "HL7 6.4.7.49",
+            "comment": "No table: the attribute table leaves TBL# blank; the XSD give 0311.",
+            "Table": ""
+        },
+        "IN3.20": {
+            "source": "HL7 6.4.8.20",
+            "comment": "No table on the field: table 0150 is that of its first component (pre-certification patient type); the XSD give it to the field.",
+            "Table": ""
+        },
+        "UB2.7": {
+            "source": "HL7 6.4.11.7",
+            "comment": "No table: the attribute table leaves TBL# blank; the XSD give 0153.",
+            "Table": ""
+        },
+        "AIG.2": {
+            "source": "HL7 10.5.5.2",
+            "comment": "Table 0206: the attribute table gives none; the field definition refers to HL7 table 0206 - Segment action code.",
+            "Table": "HL70206"
+        },
+        "APR.1": {
+            "source": "HL7 10.5.8",
+            "comment": "SCV: the attribute table and the field definition give \"SVC\", which is not a data type; the components listed, <parameter class (IS)> ^ <parameter value (ST)>, are those of SCV (2.8.35).",
+            "Type": "SCV"
+        },
+        "APR.2": {
+            "source": "HL7 10.5.8",
+            "comment": "SCV: the attribute table and the field definition give \"SVC\", which is not a data type; the components listed, <parameter class (IS)> ^ <parameter value (ST)>, are those of SCV (2.8.35).",
+            "Type": "SCV"
+        },
+        "APR.3": {
+            "source": "HL7 10.5.8",
+            "comment": "SCV: the attribute table and the field definition give \"SVC\", which is not a data type; the components listed, <parameter class (IS)> ^ <parameter value (ST)>, are those of SCV (2.8.35).",
+            "Type": "SCV"
+        },
+        "APR.5": {
+            "source": "HL7 10.5.8",
+            "comment": "SCV: the attribute table and the field definition give \"SVC\", which is not a data type; the components listed, <parameter class (IS)> ^ <parameter value (ST)>, are those of SCV (2.8.35).",
+            "Type": "SCV"
+        },
+        "DB1.2": {
+            "source": "HL7 3.3.10.2",
+            "comment": "Table 0334: the attribute table prints 33; the field definition refers to user-defined table 0334 - Disabled person.",
+            "Table": "HL70334"
+        },
+        "ERR.1": {
+            "source": "HL7 2.24.3.1",
+            "comment": "No table: the fourth component references \"a locally-defined error table\"; the XSD give HL70060, a table HL7 2.3 does not define.",
+            "Table": ""
+        },
+        "NSC.9": {
+            "source": "HL7 C.2.3.9",
+            "comment": "Field of the NSC attribute table (Appendix C), absent from the XSD.",
+            "Item": "01196",
+            "Type": "ST",
+            "Table": "",
+            "LongName": "New Facility",
+            "maxLength": "30",
+            "Chapter": "C"
+        },
+        "NST.3": {
+            "source": "HL7 C.2.2.3",
+            "comment": "Table 0332: the attribute table gives none; the field definition refers to HL7 table 0332 - Network source type.",
+            "Table": "HL70332"
+        },
+        "OBX.2": {
+            "source": "HL7 7.3.2.2",
+            "comment": "Length 3, as HL7 v2.3.1 (7.3.2.2): HL7 v2.3 gives 2, but table 0125 has codes of 3 letters (XAD, XCN, XON, XPN, XTN), which a length of 2 would refuse.",
+            "maxLength": "3"
+        },
+        "PD1.11": {
+            "source": "HL7 3.3.9.11",
+            "comment": "Table 0215: the attribute table gives 0125; the field definition refers to user-defined table 0215 - Publicity code.",
+            "Table": "HL70215"
+        },
+        "PD1.12": {
+            "source": "HL7 3.3.9.12",
+            "comment": "Table 0136 and item 01293: the attribute table prints 0129 and 01283; the field definition (3.3.9.12, item 01293) refers to HL7 table 0136 - Yes/no indicator.",
+            "Table": "HL70136",
+            "Item": "01293"
+        },
+        "PRA.8": {
+            "source": "HL7 8.6.3.8",
+            "comment": "Field of the PRA attribute table (8.6.3), absent from the XSD.",
+            "Item": "01296",
+            "Type": "DT",
+            "Table": "",
+            "LongName": "Date Entered Practice",
+            "maxLength": "8",
+            "Chapter": "8.6.3.8"
+        },
+        "QRD.11": {
+            "source": "HL7 2.24.4.11",
+            "comment": "CM_VR: the attribute table gives ST, the field definition gives CM with two components, <first data code value (ST)> ^ <last data code value (ST)>.",
+            "Type": "CM_VR"
+        },
+        "RGS.2": {
+            "source": "HL7 10.5.3.2",
+            "comment": "Table 0206: the attribute table gives none; the field definition refers to HL7 table 0206 - Segment action code.",
+            "Table": "HL70206"
+        },
+        "RXA.11": {
+            "source": "HL7 4.8.14.11",
+            "comment": "CM_LA2: the field definition lists the 16 components of a location with its address written out (the XSD give CM_LA1 to every location field).",
+            "Type": "CM_LA2"
+        },
+        "RXD.13": {
+            "source": "HL7 4.8.10.13",
+            "comment": "CM_LA2: the field definition lists the 16 components of a location with its address written out (the XSD give CM_LA1 to every location field).",
+            "Type": "CM_LA2"
+        },
+        "RXE.8": {
+            "source": "HL7 4.8.7.8",
+            "comment": "CM_LA2: the field definition lists the 16 components of a location with its address written out (the XSD give CM_LA1 to every location field).",
+            "Type": "CM_LA2"
+        },
+        "RXG.11": {
+            "source": "HL7 4.8.12.11",
+            "comment": "CM_LA2: the field definition lists the 16 components of a location with its address written out (the XSD give CM_LA1 to every location field).",
+            "Type": "CM_LA2"
+        },
+        "TXA.22": {
+            "source": "HL7 9.5.1.22",
+            "comment": "PPN: the attribute table and the field definition give \"PTS\", which is not a data type; the components listed are those of PPN (2.8.27).",
+            "Type": "PPN"
+        }
+    },
+    "segments": {
+        "AIG": {
+            "source": "HL7 10.5.5.2",
+            "comment": "AIG.2 C: the attribute table leaves R/O/C blank; the segment action code is C in AIS, AIL and AIP (chapter 10) and in AIG from HL7 v2.3.1.",
+            "fields": [
+                {
+                    "field": "AIG.1",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "AIG.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "field": "AIG.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "field": "AIG.4",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "AIG.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "O"
+                },
+                {
+                    "field": "AIG.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "AIG.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "AIG.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "field": "AIG.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "field": "AIG.10",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "field": "AIG.11",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "AIG.12",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "AIG.13",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                },
+                {
+                    "field": "AIG.14",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "C"
+                }
+            ]
+        },
+        "DB1": {
+            "source": "HL7 3.3.10",
+            "comment": "Name and chapter of the segment (3.3.10 DB1 - Disability segment); absent from the XSD.",
+            "LongName": "Disability Segment",
+            "Chapter": "3"
+        },
+        "DG1": {
+            "source": "HL7 6.4.2.2",
+            "comment": "DG1.2 B: the attribute table gives \"(B) R\", a required field kept for backward compatibility only (\"This field has been retained for backward compatibility only\").",
+            "fields": [
+                {
+                    "field": "DG1.1",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "DG1.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "DG1.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "DG1.6",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "DG1.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.10",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.11",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.12",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.13",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.14",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.15",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "DG1.16",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "O"
+                },
+                {
+                    "field": "DG1.17",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "DG1.18",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "DG1.19",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                }
+            ]
+        },
+        "GOL": {
+            "source": "HL7 12.3.1",
+            "comment": "Name and chapter of the segment (12.3.1 GOL - goal detail segment); absent from the XSD.",
+            "LongName": "Goal detail segment",
+            "Chapter": "12"
+        },
+        "NCK": {
+            "source": "HL7 C.2.1",
+            "comment": "Name and chapter of the segment (C.2.1 NCK - system clock segment, Appendix C); absent from the XSD.",
+            "LongName": "System clock segment",
+            "Chapter": "C"
+        },
+        "NSC": {
+            "fields": [
+                {
+                    "field": "NSC.1",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "NSC.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NSC.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NSC.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NSC.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NSC.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NSC.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NSC.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NSC.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                }
+            ],
+            "LongName": "Status change segment",
+            "Chapter": "C",
+            "source": "HL7 C.2.3",
+            "comment": "NSC.2 to NSC.9 O: the attribute table leaves OPT blank; the usage notes say these fields are \"not applicable\" when the change is a start-up or a shut-down."
+        },
+        "NST": {
+            "LongName": "Statistics segment",
+            "Chapter": "C",
+            "source": "HL7 C.2.2",
+            "comment": "NST.2 to NST.15 O: the attribute table leaves OPT blank; the usage notes say \"These are all marked optional\".",
+            "fields": [
+                {
+                    "field": "NST.1",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "NST.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.10",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.11",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.12",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.13",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.14",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "NST.15",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                }
+            ]
+        },
+        "PR1": {
+            "source": "HL7 6.4.4.2",
+            "comment": "PR1.2 B: the attribute table gives \"(B) R\", a required field kept for backward compatibility only (\"This field has been retained for backward compatibility only\").",
+            "fields": [
+                {
+                    "field": "PR1.1",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "PR1.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "PR1.3",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "PR1.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "B"
+                },
+                {
+                    "field": "PR1.5",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "PR1.6",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "PR1.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PR1.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "B"
+                },
+                {
+                    "field": "PR1.9",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PR1.10",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PR1.11",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "B"
+                },
+                {
+                    "field": "PR1.12",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "B"
+                },
+                {
+                    "field": "PR1.13",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PR1.14",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PR1.15",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                }
+            ]
+        },
+        "PRA": {
+            "source": "HL7 8.6.3",
+            "comment": "Eight fields and their usages, as the PRA attribute table; the XSD have seven fields and no usage.",
+            "fields": [
+                {
+                    "field": "PRA.1",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "usage": "R"
+                },
+                {
+                    "field": "PRA.2",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "O"
+                },
+                {
+                    "field": "PRA.3",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "O"
+                },
+                {
+                    "field": "PRA.4",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                },
+                {
+                    "field": "PRA.5",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "O"
+                },
+                {
+                    "field": "PRA.6",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "O"
+                },
+                {
+                    "field": "PRA.7",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "usage": "O"
+                },
+                {
+                    "field": "PRA.8",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "usage": "O"
+                }
+            ]
+        },
+        "PRB": {
+            "source": "HL7 12.3.2",
+            "comment": "Name and chapter of the segment (12.3.2 PRB - problem detail segment); absent from the XSD.",
+            "LongName": "Problem detail segment",
+            "Chapter": "12"
+        },
+        "PSH": {
+            "source": "HL7 7.11.4",
+            "comment": "Name and chapter of the segment (7.11.4 PSH - product summary header segment); absent from the XSD.",
+            "LongName": "Product summary header segment",
+            "Chapter": "7"
+        },
+        "PTH": {
+            "source": "HL7 12.3.4",
+            "comment": "Name and chapter of the segment (12.3.4 PTH - pathway segment); absent from the XSD.",
+            "LongName": "Pathway segment",
+            "Chapter": "12"
+        },
+        "RGS": {
+            "source": "HL7 10.5.3",
+            "comment": "Name and chapter of the segment (10.5.3 RGS - resource group segment); absent from the XSD.",
+            "LongName": "Resource group segment",
+            "Chapter": "10"
+        },
+        "ROL": {
+            "source": "HL7 12.3.3",
+            "comment": "Name and chapter of the segment (12.3.3 ROL - role segment); absent from the XSD.",
+            "LongName": "Role segment",
+            "Chapter": "12"
+        },
+        "VAR": {
+            "source": "HL7 12.3.5",
+            "comment": "Name and chapter of the segment (12.3.5 VAR - variance segment); absent from the XSD.",
+            "LongName": "Variance segment",
+            "Chapter": "12"
+        }
+    },
+    "structures": {
+        "MFN_M01": {
+            "source": "HL7 8.3.1",
+            "comment": "Z segments after MFE, as the message grammar of 8.3.1 (\"{MFE [Z..]}\"; the XSD give MFE alone).",
+            "MF": {
+                "elements": [
+                    {
+                        "segment": "MFE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "anyZSegment",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "MFN_M09": {
+            "source": "HL7 8.7.2",
+            "comment": "OM1 after MFE, as the message grammar of 8.7.2 (\"{MFE OM1 [other segments]}\", OMB: \"[OM3 [{OM4}]]\"; the XSD give MFE alone).",
+            "MF_TEST_CATEGORICAL": {
+                "elements": [
+                    {
+                        "segment": "MFE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "OM1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "MF_TEST_CAT_DETAIL",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "MFN_M10": {
+            "source": "HL7 8.7.2",
+            "comment": "MFE and OM1 before OM5, as the message grammar of 8.7.2 (\"{MFE OM1 [other segments]}\", OMC: \"[OM5 [{OM4}]]\"; the XSD give neither MFE nor OM1).",
+            "MF_TEST_BATTERIES": {
+                "elements": [
+                    {
+                        "segment": "MFE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "OM1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "MF_TEST_BATT_DETAIL",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "ORM_O01": {
+            "source": "HL7 4.2.1",
+            "comment": "CTI repeated, as the message grammar of 4.2.1 (\"{[CTI]}\"; the XSD give [CTI]).",
+            "ORDER": {
+                "elements": [
+                    {
+                        "segment": "ORC",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "ORDER_DETAIL",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "CTI",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "BLG",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "ORR_O02": {
+            "source": "HL7 4.2.2",
+            "comment": "Order detail segment optional, as the message grammar of 4.2.2 (\"[Order Detail Segment]\"; the XSD give it required).",
+            "ORDER": {
+                "elements": [
+                    {
+                        "segment": "ORC",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "CTI",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "OSR_Q06": {
+            "source": "HL7 4.2.3",
+            "comment": "Optional order detail segment, any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 4.2.3 (\"[Order Detail Segment] OBR, etc.\"; the XSD give [OBR]).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER": {
+                "elements": [
+                    {
+                        "segment": "ORC",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "CTI",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PGL_PC6": {
+            "source": "HL7 12.2.1",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.1 (\"OBR, etc. Order Detail Segment, etc.\"; the XSD give OBR).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PPG_PCG": {
+            "source": "HL7 12.2.4",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.4 (\"OBR, etc. Order Detail Segment, etc.\"; the XSD give OBR).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PPP_PCB": {
+            "source": "HL7 12.2.3",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.3 (\"OBR, etc. Order Detail Segment, etc.\"; the XSD give OBR).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PPR_PC1": {
+            "source": "HL7 12.2.2",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.2 (\"OBR, etc. Order Detail Segment, etc.\"; the XSD give OBR).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PPT_PCL": {
+            "source": "HL7 12.2.12",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.12 (\"OBR, etc. Order Detail Segment, etc.\"; the XSD give OBR).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PPV_PCA": {
+            "source": "HL7 12.2.8",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.8 (\"OBR, etc. Order Detail Segment, etc.\"; the XSD give OBR).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PRR_PC5": {
+            "source": "HL7 12.2.6",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.6 (\"OBR, etc. Order Detail Segment, etc.\"; the XSD give OBR).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "PTR_PCF": {
+            "source": "HL7 12.2.10",
+            "comment": "Order detail segment any of OBR, RQD, RQ1, RXO, ODS, ODT, as the message grammar of 12.2.10 (\"OBR, etc. Order Detail Segment, etc.\"; the XSD give OBR).",
+            "CHOICE": {
+                "elements": [
+                    {
+                        "segment": "OBR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQD",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RQ1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXO",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODS",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "ODT",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ],
+                "type": "choice"
+            },
+            "ORDER_DETAIL": {
+                "elements": [
+                    {
+                        "group": "CHOICE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "VAR",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "ORDER_OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "RAR_RAR": {
+            "source": "HL7 4.8.18",
+            "comment": "RXR after the RXA segments, as the message grammar of 4.8.18 (\"{RXA} RXR\"; the XSD has no RXR).",
+            "ORDER": {
+                "elements": [
+                    {
+                        "segment": "ORC",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "ENCODING",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXA",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "RXR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        },
+        "RDE_O01": {
+            "source": "HL7 4.8.6",
+            "comment": "CTI repeated, as the message grammar of 4.8.6 (\"{[CTI]}\"; the XSD give [CTI]).",
+            "ORDER": {
+                "elements": [
+                    {
+                        "segment": "ORC",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "ORDER_DETAIL",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXR",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "RXC",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "OBSERVATION",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "CTI",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "RDR_RDR": {
+            "source": "HL7 4.8.19",
+            "comment": "RXR repeated after RXE, as the message grammar of 4.8.19 (\"RXE {RXR}\"; the XSD give RXE RXR).",
+            "ENCODING": {
+                "elements": [
+                    {
+                        "segment": "RXE",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXR",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "RXC",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "RGV_O01": {
+            "source": "HL7 4.8.11",
+            "comment": "OBSERVATION required and repeated, OBX optional, as the message grammar of 4.8.11 (\"{[OBX] [{NTE}]}\"; the XSD give [{OBX [{NTE}]}]).",
+            "OBSERVATION": {
+                "elements": [
+                    {
+                        "segment": "OBX",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            },
+            "GIVE": {
+                "elements": [
+                    {
+                        "segment": "RXG",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RXR",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "RXC",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "OBSERVATION",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "RPA_I08": {
+            "source": "HL7 11.3.1",
+            "comment": "NTE after the visit group, as the message grammar of 11.3.1 (\"[PV1 [PV2]] [{NTE}]\"; the XSD puts NTE in the visit group).",
+            "VISIT": {
+                "elements": [
+                    {
+                        "segment": "PV1",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "PV2",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            },
+            "RPA_I08": {
+                "elements": [
+                    {
+                        "segment": "MSH",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "MSA",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "RF1",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "AUTHORIZATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "PROVIDER",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "PID",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NK1",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "GT1",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "INSURANCE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "ACC",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "DG1",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "DRG",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "AL1",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "PROCEDURE",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "OBSERVATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "group": "VISIT",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "segment": "NTE",
+                        "minOccurs": "0",
+                        "maxOccurs": "unbounded"
+                    }
+                ]
+            }
+        },
+        "RRA_O02": {
+            "source": "HL7 4.8.13",
+            "comment": "RXA repeated and RXR once, in an optional group, as the message grammar of 4.8.13 (\"[{RXA} RXR]\"; the XSD give [{RXA RXR}]).",
+            "ADMINISTRATION": {
+                "elements": [
+                    {
+                        "segment": "RXA",
+                        "minOccurs": "1",
+                        "maxOccurs": "unbounded"
+                    },
+                    {
+                        "segment": "RXR",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    }
+                ]
+            },
+            "ORDER": {
+                "elements": [
+                    {
+                        "segment": "ORC",
+                        "minOccurs": "1",
+                        "maxOccurs": "1"
+                    },
+                    {
+                        "group": "ADMINISTRATION",
+                        "minOccurs": "0",
+                        "maxOccurs": "1"
+                    }
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "title": "Acknowledgment with MSH and MSA only",
+    "tests": [
+        "structure: RESPONSE optional (\"a response ORR might include only the MSH and MSA\")"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, ORR^O02 (4.4.2)"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

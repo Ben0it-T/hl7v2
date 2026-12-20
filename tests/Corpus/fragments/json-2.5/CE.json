@@ -1,0 +1,62 @@
+{
+    "location": "PID-15",
+    "references": [
+        "HL7 2.5 ch. 2.A.8 CE",
+        "HL7 2.5 tables 0296, 0396"
+    ],
+    "cases": [
+        {
+            "value": "fr^French^ISO639",
+            "tests": [
+                "CE: identifier, text, coding system"
+            ],
+            "expected": {
+                "valid": true,
+                "findings": []
+            }
+        },
+        {
+            "value": "fr^French^HL70296",
+            "tests": [
+                "CE.3 coding system HL7nnnn (table 0396 pattern)"
+            ],
+            "expected": {
+                "valid": true,
+                "findings": []
+            }
+        },
+        {
+            "value": "fr^French^ZZZ",
+            "tests": [
+                "CE.3 coding system not in table 0396"
+            ],
+            "expected": {
+                "valid": false,
+                "findings": [
+                    {
+                        "severity": "Error",
+                        "location": "PID-15.3",
+                        "summary": "value ZZZ not in table 0396"
+                    }
+                ]
+            }
+        },
+        {
+            "value": "fr^^ISO 3166 alpha-2",
+            "tests": [
+                "CE.3 coding system written as in the PAM FR example: not in table 0396 of HL7 2.5"
+            ],
+            "expected": {
+                "valid": false,
+                "findings": [
+                    {
+                        "severity": "Error",
+                        "segment": 3,
+                        "location": "PID-15.3",
+                        "summary": "not in table 0396"
+                    }
+                ]
+            }
+        }
+    ]
+}

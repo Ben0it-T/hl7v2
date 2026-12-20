@@ -1,0 +1,20 @@
+{
+    "title": "Priority TX2: no code nor pattern of table 0485",
+    "tests": [
+        "content: value outside table 0485 (User table, CWE), its patterns read"
+    ],
+    "references": [
+        "HL7 2.5 ch. 4, 4.5.4.9, table 0485"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": [
+            {
+                "severity": "Warning",
+                "segment": 5,
+                "location": "TQ1-9.1",
+                "summary": "Priority not in table 0485"
+            }
+        ]
+    }
+}

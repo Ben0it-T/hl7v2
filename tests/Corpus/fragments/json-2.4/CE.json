@@ -1,0 +1,45 @@
+{
+    "location": "PID-15",
+    "references": [
+        "HL7 2.4 ch. 2.9.3 CE",
+        "HL7 2.4 table 0396"
+    ],
+    "cases": [
+        {
+            "value": "fr^French^L",
+            "tests": [
+                "CE.3 local coding system L"
+            ],
+            "expected": {
+                "valid": true,
+                "findings": []
+            }
+        },
+        {
+            "value": "fr^French^99LOC",
+            "tests": [
+                "CE.3 local coding system 99zzz"
+            ],
+            "expected": {
+                "valid": true,
+                "findings": []
+            }
+        },
+        {
+            "value": "fr^French^ZZZ",
+            "tests": [
+                "CE.3 coding system not in table 0396"
+            ],
+            "expected": {
+                "valid": true,
+                "findings": [
+                    {
+                        "severity": "Warning",
+                        "location": "PID-15.3",
+                        "summary": "value ZZZ not in User table 0396"
+                    }
+                ]
+            }
+        }
+    ]
+}

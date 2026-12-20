@@ -113,7 +113,7 @@
         "elements": [
             {
                 "segment": "OBX",
-                "minOccurs": "1",
+                "minOccurs": "0",
                 "maxOccurs": "1"
             },
             {
@@ -152,7 +152,7 @@
             },
             {
                 "group": "OBSERVATION",
-                "minOccurs": "0",
+                "minOccurs": "1",
                 "maxOccurs": "unbounded"
             },
             {

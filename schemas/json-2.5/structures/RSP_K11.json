@@ -1,18 +1,4 @@
 {
-    "ROW_DEFINITION": {
-        "elements": [
-            {
-                "segment": "RDF",
-                "minOccurs": "1",
-                "maxOccurs": "1"
-            },
-            {
-                "segment": "RDT",
-                "minOccurs": "0",
-                "maxOccurs": "unbounded"
-            }
-        ]
-    },
     "RSP_K11": {
         "elements": [
             {
@@ -46,12 +32,21 @@
                 "maxOccurs": "1"
             },
             {
-                "group": "ROW_DEFINITION",
+                "group": "SEGMENT_PATTERN",
                 "minOccurs": "0",
                 "maxOccurs": "1"
             },
             {
                 "segment": "DSC",
+                "minOccurs": "0",
+                "maxOccurs": "1"
+            }
+        ]
+    },
+    "SEGMENT_PATTERN": {
+        "elements": [
+            {
+                "group": "anyHL7Segment",
                 "minOccurs": "0",
                 "maxOccurs": "1"
             }

@@ -4,12 +4,16 @@ declare(strict_types=1);
 namespace HL7v2\Parser;
 
 use HL7v2\Exception\HL7Exception;
+use HL7v2\Model\Location;
 use HL7v2\Model\Message;
+use HL7v2\Model\ParseIssue;
 use HL7v2\Model\Segment;
 use HL7v2\Model\Field;
 use HL7v2\Model\FieldRepeat;
 use HL7v2\Model\Component;
 use HL7v2\Model\SubComponent;
+use HL7v2\Parser\InputEncoding;
+use HL7v2\Parser\CharacterSet;
 
 class HL7Parser
 {
@@ -27,17 +31,18 @@ class HL7Parser
      *                     └── SubComponent
      *
      * @param string $raw the HL7 message string
+     * @param InputEncoding $inputEncoding Encoding of $raw (default: as declared by MSH-18).
      * @return Message
      * @throws HL7Exception
      */
-    public function parse(string $raw): Message
+    public function parse(string $raw, InputEncoding $inputEncoding = InputEncoding::Msh18): Message
     {
         // Remove any leading CR/LF or whitespace that may precede the
         // first MSH segment. Such characters are transport artefacts and
         // are not part of the HL7 message.
         $raw = ltrim($raw);
 
-        if (empty($raw)) {
+        if ($raw === '') {
             throw new HL7Exception('Message is empty.');
         }
 
@@ -86,9 +91,20 @@ class HL7Parser
         $escapeChar            = $matches[5];   // '\'
         $subComponentSeparator = $matches[6];   // '&'
 
+        // Convert to UTF-8 before splitting: in some multi-byte character
+        // sets (BIG-5), a byte of a character may equal a separator.
+        [$raw, $characterSet, $sourceEncoding, $parseIssues] =
+            $this->toUtf8($raw, $matches[2], $matches[4], $inputEncoding);
+
         $message = new Message();
 
+        $message->setCharacterSet($characterSet->value, $sourceEncoding);
+        foreach ($parseIssues as $issue) {
+            $message->addParseIssue($issue);
+        }
+
         $message->setSeparators($fieldSeparator, $componentSeparator, $fieldRepeatSeparator, $escapeChar, $subComponentSeparator);
+        $escapeSequences = $message->getEscapeSequences();
 
         // Split message to segments (CR / LF)
         $segments = preg_split("/[\n\r" . $this->segmentSeparator . ']/', $raw, -1, PREG_SPLIT_NO_EMPTY);
@@ -102,13 +118,9 @@ class HL7Parser
         $messageType = explode($componentSeparator, $MSH[8] ?? ''); // MSH-9
         $messageVersionID = explode($componentSeparator, $MSH[11] ?? ''); // MSH-12
 
-        $type = $messageType[0];
-        if ($type === "ACK") {
-            $message->setMetadata("ACK", "ACK", "ACK", $messageVersionID[0], $messageVersionID[1] ?? '', $messageVersionID[2] ?? '');
-        }
-        else {
-            $message->setMetadata($type, $messageType[1] ?? '', $messageType[2] ?? '', $messageVersionID[0], $messageVersionID[1] ?? '', $messageVersionID[2] ?? '');
-        }
+        // Message type, trigger event and structure as written in MSH-9
+        // (the structure is empty in HL7 2.3 and 2.3.1).
+        $message->setMetadata($messageType[0], $messageType[1] ?? '', $messageType[2] ?? '', $messageVersionID[0], $messageVersionID[1] ?? '', $messageVersionID[2] ?? '');
 
         // Parse raw message (naively)
         foreach ($segments as $segmentStr) {
@@ -135,7 +147,7 @@ class HL7Parser
 
                 if ($segmentName === "MSH" && $i === 1) {
                     // MSH-2 = '^~\&'
-                    $fieldRepeats = array( 0 => $fields[$i] );
+                    $fieldRepeats = [$fields[$i]];
                 }
 
                 foreach ($fieldRepeats as $rep => $fieldRepeatStr) {
@@ -147,7 +159,7 @@ class HL7Parser
 
                     if ($segmentName === "MSH" && $i === 1) {
                         // MSH-2 = '^~\&'
-                        $components = array( 0 => $fieldRepeatStr);
+                        $components = [$fieldRepeatStr];
                     }
 
                     foreach ($components as $componentStr) {
@@ -157,12 +169,16 @@ class HL7Parser
                         $subcomponents = explode($subComponentSeparator, $componentStr);
                         if ($segmentName === "MSH" && $i === 1) {
                             // MSH-2 = '^~\&'
-                            $subcomponents = array( 0 => $componentStr);
+                            $subcomponents = [$componentStr];
                         }
 
                         foreach ($subcomponents as $subcomponentStr) {
+                            // MSH-2 holds the encoding characters: never decoded.
                             $component->addSubComponent(
-                                new SubComponent($subcomponentStr)
+                                new SubComponent(
+                                    $subcomponentStr,
+                                    $segmentName === "MSH" && $i === 1 ? null : $escapeSequences
+                                )
                             );
                         }
 
@@ -180,6 +196,67 @@ class HL7Parser
         }
 
         return $message;
+    }
+
+    /**
+     * Convert the message to UTF-8 according to MSH-18 (first repetition).
+     *
+     * A character set that is unknown or not supported is read as UTF-8.
+     * Bytes that are invalid for the encoding are replaced by U+FFFD.
+     * Each problem is returned as a parse issue: parsing never stops.
+     *
+     * @param non-empty-string $fieldSeparator
+     * @param non-empty-string $repetitionSeparator
+     *
+     * @return array{string, CharacterSet, string, list<ParseIssue>}
+     *         UTF-8 message, character set, source encoding, parse issues.
+     */
+    private function toUtf8(string $raw, string $fieldSeparator, string $repetitionSeparator, InputEncoding $inputEncoding): array
+    {
+        $issues = [];
+
+        $mshSegment = (string) strtok($raw, "\r\n");
+        $msh18 = explode($repetitionSeparator, explode($fieldSeparator, $mshSegment)[17] ?? '')[0];
+        $characterSet = CharacterSet::fromMsh18($msh18);
+
+        if (!$characterSet->isSupported()) {
+            $issues[] = new ParseIssue(
+                sprintf(
+                    "MSH-18: %s character set '%s'; the message is read as UTF-8.",
+                    $characterSet->known ? 'unsupported' : 'unknown',
+                    $characterSet->value
+                ),
+                new Location('MSH', 1, 18)
+            );
+        }
+
+        $sourceEncoding = $inputEncoding === InputEncoding::Utf8
+            ? 'UTF-8'
+            : ($characterSet->encoding ?? 'UTF-8');
+
+        if (!mb_check_encoding($raw, $sourceEncoding)) {
+            $issues[] = new ParseIssue(
+                sprintf(
+                    'The message is not valid %s%s; invalid bytes are replaced by U+FFFD.',
+                    $sourceEncoding,
+                    $inputEncoding === InputEncoding::Utf8 ? ' (input declared UTF-8)' : ''
+                )
+            );
+        }
+
+        $substitute = mb_substitute_character();
+        mb_substitute_character(0xFFFD);
+        try {
+            $utf8 = mb_convert_encoding($raw, 'UTF-8', $sourceEncoding);
+        } finally {
+            mb_substitute_character($substitute);
+        }
+
+        if ($utf8 === false) {
+            throw new HL7Exception(sprintf('Unable to convert the message from %s to UTF-8.', $sourceEncoding));
+        }
+
+        return [$utf8, $characterSet, $sourceEncoding, $issues];
     }
 
     /**

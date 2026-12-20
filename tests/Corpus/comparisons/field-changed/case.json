@@ -1,0 +1,22 @@
+{
+    "title": "PID-5.2 changed",
+    "tests": [
+        "comparison: CHANGED at component level",
+        "location: 1-based, segment ranked among segments of the same name"
+    ],
+    "references": [
+        "README, Compare two messages"
+    ],
+    "ignore": [],
+    "expected": {
+        "identical": false,
+        "differences": [
+            {
+                "location": "PID[1]-5[1].2.1",
+                "type": "CHANGED",
+                "left": "JANE",
+                "right": "JOAN"
+            }
+        ]
+    }
+}
