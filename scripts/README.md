@@ -114,7 +114,7 @@ Review the result with `git diff ../schemas/json-<v>`.
 
 Generate a derived schema (e.g. IHE PAM FR) from a base schema (e.g. HL7 2.5).
 
-The profile directory holds the sources of the derived schema. The script writes `segments.json`, `fields.json`, `dataTypes.json` and `structures/` in the profile directory, and stops on any invalid source entry: unknown key or document, inconsistent usage and cardinality, path that does not select exactly one element, field defined twice for a message.
+The profile directory holds the sources of the derived schema. The script writes `segments.json`, `fields.json`, `dataTypes.json` and `structures/` in the profile directory, and stops on any invalid source entry: unknown key or document, inconsistent usage and cardinality, path that does not select exactly one element, field defined twice for a message. The format of the sources is described in [constraints-format.md](constraints-format.md).
 
 ```bash
 php 05-derive-schemas.php \

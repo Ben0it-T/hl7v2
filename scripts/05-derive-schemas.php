@@ -9,12 +9,12 @@ declare(strict_types=1);
  * - messageType.json, eventDesc.json: messages of the derived profile;
  * - extensions.json: segments and fields added by the specification (Z segments);
  * - constraints.json: differences with the base schema, each with its source;
- * - deviations.json: accepted deviations (checked here, read by the profile audit);
- * - hl7tables.json: tables (not read by this script).
+ * - deviations.json: accepted deviations (checked here);
+ * - profile.json, hl7tables.json: manifest and tables (not read by this script).
  *
  * The script writes segments.json, fields.json, dataTypes.json and structures/ in the
  * profile directory. It never writes a source. The format of the sources is described
- * in .notes/constraints-format.md.
+ * in constraints-format.md, next to this script.
  *
  * Usage:
  * php 05-derive-schemas.php \
