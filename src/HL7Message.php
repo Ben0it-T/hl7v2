@@ -83,8 +83,8 @@ class HL7Message
         $this->message          = null;
         $this->profiledTree     = null;
         $this->validationResult = null;
-        $this->message = $this->parser->parse($rawMessage, $inputEncoding);
         $this->structure        = '';
+        $this->message = $this->parser->parse($rawMessage, $inputEncoding);
     }
 
     /**

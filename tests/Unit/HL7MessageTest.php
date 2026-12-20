@@ -50,6 +50,26 @@ final class HL7MessageTest extends TestCase
         $this->assertNull($hl7->getValidationResult());
     }
 
+    public function testFailedParseResetsState(): void
+    {
+        $hl7 = new HL7Message();
+        $hl7->parse(self::ADT_A01);
+        $hl7->validate(self::PROFILES);
+
+        try {
+            $hl7->parse('');
+            $this->fail('An empty message must be refused.');
+        } catch (HL7Exception) {
+            // Expected: the previous message and its validation are discarded anyway.
+        }
+
+        $this->assertNull($hl7->getMessage());
+        $this->assertNull($hl7->getValidationResult());
+        $this->expectException(HL7Exception::class);
+        $this->expectExceptionMessage('No profiled message available');
+        $hl7->getProfiledTree();
+    }
+
     public function testDatatypeXmlRequiresValidationAfterNewParse(): void
     {
         $hl7 = new HL7Message();
