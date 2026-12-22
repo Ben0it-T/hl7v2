@@ -25,7 +25,7 @@
         },
         "OCD.1": {
             "source": "HL7 6.5.10.16",
-            "comment": "Table 0350 of UB1-16 (<occurrence code (IS)> ^ <occurrence date (DT)>): \"Refer to User-defined Table 0350 - Occurrence code (see UB2-7) for suggested values\"; the table of a composite field is not checked, its first component holds the code.",
+            "comment": "Table 0350 of UB1-16 (<occurrence code (IS)> ^ <occurrence date (DT)>): \"Refer to User-defined Table 0350 - Occurrence code (see UB2-7) for suggested values\"; the table of a composite field is not checked, its first component holds the code. UB2-7 gives <occurrence code (CE)> ^ <occurrence date (DT)> (6.5.11.7): accepted deviation, OCD is the data type of both fields, as the XSD give it; its first component follows UB1-16 (IS, as the XSD).",
             "Table": "HL70350"
         },
         "PI.2": {
