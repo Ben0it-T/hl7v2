@@ -256,4 +256,4 @@ Finding types, with their severity in the profiles of this repository (the same 
 | `noDatatypeValidator` | Info | No validator for the data type: no check done |
 | `parseIssue` | Error | Problem met while parsing (character set, invalid bytes) |
 
-Closed tables: none in the HL7 profiles; 50 in IHE PAM FR, the tables whose values are given by PAM FR or DTFR (DTFR: no list can be extended without a new revision), except the lists declared non-limitative by PAM FR. Local codes: tables 0003 (event type), 0076 (message type) and 0354 (message structure), in every profile.
+Closed tables: none in the HL7 profiles; 49 in IHE PAM FR, the tables whose values are given by PAM FR or DTFR (DTFR: no list can be extended without a new revision), except the lists declared non-limitative by PAM FR. Local codes: tables 0003 (event type), 0076 (message type), 0291 (subtype of referenced data: private subtypes) and 0354 (message structure), in every profile.
