@@ -111,13 +111,14 @@ final class ContentCheckerTest extends TestCase
 
     /**
      * Fields of the OBX segment used by the tests, all optional: 1 SI, 2 ID of
-     * table 0125, 3 CE, 4 ST, 5 varies [0..*] (its data type given by OBX-2).
+     * table 0125, 3 CE, 4 ST, 5 varies [0..*] (its data type given by OBX-2),
+     * of the symbolic length 99999 as in HL7 v2.5.
      */
     private static function obx(): SegmentDefinition
     {
-        $field = static fn (int $position, string $type, ?int $max = 1, ?string $table = null): SegmentField =>
+        $field = static fn (int $position, string $type, ?int $max = 1, ?string $table = null, ?int $length = null): SegmentField =>
             new SegmentField($position, Usage::Optional, new Cardinality(0, $max), new FieldDefinition(
-                "OBX.$position", '00000', $type, null, $table, "Field $position", '7'
+                "OBX.$position", '00000', $type, $length, $table, "Field $position", '7'
             ));
 
         return new SegmentDefinition('OBX', 'Observation/Result', '7', [
@@ -125,7 +126,7 @@ final class ContentCheckerTest extends TestCase
             $field(2, 'ID', 1, '0125'),
             $field(3, 'CE'),
             $field(4, 'ST'),
-            $field(5, 'varies', null),
+            $field(5, 'varies', null, null, 99999),
         ]);
     }
 
@@ -240,6 +241,27 @@ final class ContentCheckerTest extends TestCase
         [$outcome] = $this->check('PID|A|ABCDE\F\~A^B&C||||||X~Y');
         $this->assertSame(['Error length PID-2', 'Error elementInExcess PID-2[2].2'], self::summary($outcome));
         $this->assertStringContainsString('length (6) exceeds', $outcome->getFindings()[0]->message);
+    }
+
+    public function testSymbolicLengthIsNotChecked(): void
+    {
+        // OBX-5 (99999, the length varies with OBX-2) is not checked;
+        // the length of its ED.5 (65536) is.
+        $data = str_repeat('A', 99999);
+        [$outcome] = $this->check(self::pidWith([]) . "\rOBX|1|ED|||^AP^PDF^Base64^$data");
+
+        $this->assertSame(['Error length OBX-5.5'], self::summary($outcome, array_values(array_filter(
+            $outcome->getFindings(),
+            static fn (Finding $finding): bool => $finding->type->value === 'length'
+        ))));
+        $this->assertStringContainsString('length (99999) exceeds the length defined in the message profile (65536)', implode("\n", array_map(
+            static fn (Finding $finding): string => $finding->message,
+            $outcome->getFindings()
+        )));
+        $this->assertSame([], array_values(array_filter(
+            self::entries($outcome),
+            static fn (string $entry): bool => str_starts_with($entry, 'Length OBX-5 ')
+        )));
     }
 
     public function testPassingChecksAreInTheTestReport(): void

@@ -168,6 +168,13 @@ final class ContentChecker
     private const CODED_TYPES = ['CE', 'CNE', 'CWE'];
 
     /**
+     * Symbolic maximum length of a field whose data type varies (HL7 v2.4 2.7.2,
+     * v2.5 2.5.3.2: "the symbolic number 99999"): not a maximum, the length is
+     * that of the data type the field takes.
+     */
+    private const VARIABLE_LENGTH = 99999;
+
+    /**
      * @param ProfileDirectory $directory Profile directory of the message
      *        profile: definitions of the data types, tables and rules.
      */
@@ -708,6 +715,7 @@ final class ContentChecker
 
     /**
      * Check the HL7 length of a Raw value against a maximum length.
+     * The symbolic length 99999 is not checked.
      *
      * @param Element $element The element checked.
      * @param string $raw Raw value of the element.
@@ -722,6 +730,10 @@ final class ContentChecker
         int $maxLength,
         string $label
     ): void {
+        if ($maxLength === self::VARIABLE_LENGTH) {
+            return;
+        }
+
         $length = $this->message->getEscapeSequences()->length($raw);
         $result = $length <= $maxLength;
 
