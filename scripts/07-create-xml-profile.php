@@ -14,6 +14,7 @@ declare(strict_types=1);
  * - usage B is written O, usage W is written X;
  * - an element [0..0] is written Min="0" Max="1" (its usage X says it must not be sent);
  * - an empty Length or ItemNo is not written.
+ * The event of the general acknowledgment (ACK^ACK) is written ALL, as in the Gazelle profiles.
  * With --xsd, each XML profile is validated against the schema before it is written.
  *
  * Usage:
@@ -469,9 +470,13 @@ foreach ($messageType as $type => $events) {
             'MsgAckMode' => 'Deferred',
         ]));
 
+        // The general acknowledgment answers any event (MSH-9.2 is the event acknowledged):
+        // its event is written ALL, as in the Gazelle profiles. The file keeps the JSON name.
+        $profileEvent = $type === 'ACK' && $event === 'ACK' ? 'ALL' : $event;
+
         $staticDef = withAttributes($document->createElement('HL7v2xStaticDef'), [
             'MsgType' => $type,
-            'EventType' => $event,
+            'EventType' => $profileEvent,
             'MsgStructID' => $structureName,
             'EventDesc' => $description,
             'Role' => 'Sender',
@@ -482,7 +487,7 @@ foreach ($messageType as $type => $events) {
             'OrgName' => 'IHE',
             'Version' => $hl7Version,
             'Status' => 'DRAFT',
-            'Topics' => "confsig-IHE-{$hl7Version}-static-{$type}-{$event}-null-{$structureName}-{$hl7Version}-DRAFT-Sender",
+            'Topics' => "confsig-IHE-{$hl7Version}-static-{$type}-{$profileEvent}-null-{$structureName}-{$hl7Version}-DRAFT-Sender",
         ]));
 
         $writer->addElements($document, $staticDef, $structure, $structureName, $where);
