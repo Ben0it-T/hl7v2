@@ -214,7 +214,7 @@ The validation rules of the profile: the severity of each finding type, the tabl
     "backwardPresent": "Info"
   },
   "closedTables": [],
-  "localCodeTables": ["0003", "0076", "0354"]
+  "localCodeTables": ["0003", "0076", "0291", "0354"]
 }
 ```
 

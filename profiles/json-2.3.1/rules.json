@@ -1,6 +1,6 @@
 {
     "source": "HL7 v2: usage, cardinality, data types, lengths and tables",
-    "comment": "Usage RE and CE behave as O and C. Values outside a User table give a Warning: HL7 only suggests the values of a User table.",
+    "comment": "Usage RE and CE behave as O and C. Values outside a User table give a Warning: HL7 only suggests the values of a User table. Local codes (Z...): message types, trigger events and message structures (0003, 0076, 0354), and the private subtypes of table 0291 (\"All private, non-standard subtypes should begin with the letter Z\").",
     "severities": {
         "requiredAbsent": "Error",
         "notAllowedPresent": "Error",
@@ -28,6 +28,7 @@
     "localCodeTables": [
         "0003",
         "0076",
+        "0291",
         "0354"
     ]
 }

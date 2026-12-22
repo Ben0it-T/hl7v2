@@ -1,6 +1,6 @@
 {
     "source": "HL7 v2: usage, cardinality, data types, lengths and tables; IHE PAM FR 2.11.2 and DTFR 1.8.2: closed tables",
-    "comment": "Usage RE and CE behave as O and C. Values outside a User table give a Warning: HL7 only suggests the values of a User table. Closed tables: the tables whose values are given by PAM FR or DTFR (DTFR: no list can be extended without a new revision), except the lists declared non-limitative by PAM FR: 0023, 0063, 0129, 0131, 0214, IHE-FRANCE-ZFS-6.",
+    "comment": "Usage RE and CE behave as O and C. Values outside a User table give a Warning: HL7 only suggests the values of a User table. Closed tables: the tables whose values are given by PAM FR or DTFR (DTFR: no list can be extended without a new revision), except the lists declared non-limitative by PAM FR: 0023, 0063, 0129, 0131, 0214, IHE-FRANCE-ZFS-6. Local codes (Z...): message types, trigger events and message structures (0003, 0076, 0354), and the private subtypes of table 0291 (\"All private, non-standard subtypes should begin with the letter Z\").",
     "severities": {
         "requiredAbsent": "Error",
         "notAllowedPresent": "Error",
@@ -78,6 +78,7 @@
     "localCodeTables": [
         "0003",
         "0076",
+        "0291",
         "0354"
     ]
 }

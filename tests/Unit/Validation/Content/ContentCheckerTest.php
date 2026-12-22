@@ -707,6 +707,16 @@ final class ContentCheckerTest extends TestCase
         $this->assertSame(['Error tableHL7 PID-15'], self::summary($outcome));
     }
 
+    public function testPrivateSubtypeOfTable0291IsALocalCode(): void
+    {
+        // ED.3 (table 0291): a private subtype begins with Z; another value
+        // outside the table stays an Error.
+        [$outcome] = $this->check(self::pidWith([]) . "\rOBX|1|ED|||^AP^ZPDF^Base64^QUJD\rOBX|2|ED|||^AP^PDF^Base64^QUJD");
+
+        $this->assertSame(['Error tableHL7 OBX[2]-5.3'], self::summary($outcome));
+        $this->assertContains("Table OBX-5.3 ok Component 'Data Subtype' (ED.3) value (ZPDF) accepted as a local code of table 0291 (HL7 table).", self::entries($outcome));
+    }
+
     public function testTableUnavailable(): void
     {
         [$outcome] = $this->check(self::pidWith([19 => 'X', 20 => 'X']));
