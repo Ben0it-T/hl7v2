@@ -53,8 +53,8 @@ final class ComparisonResult
     /**
      * Get the data differences.
      *
-     * Differences of data only (ADDED, REMOVED, CHANGED), without the form
-     * differences (EMPTY_ADDED, EMPTY_REMOVED).
+     * Differences of data only (ADDED, REMOVED, CHANGED, MOVED), without the
+     * form differences (EMPTY_ADDED, EMPTY_REMOVED).
      *
      * @return list<Difference>
      */
@@ -94,7 +94,8 @@ final class ComparisonResult
     /**
      * Check whether both messages are identical.
      *
-     * Identical in data and in form: true when no difference was found.
+     * Identical in data, segment order included, and in form: true when no
+     * difference was found.
      *
      * @return bool
      */

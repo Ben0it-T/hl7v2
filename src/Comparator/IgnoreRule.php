@@ -17,7 +17,9 @@ namespace HL7v2\Comparator;
  * - PID[*]-3[*].4    component 4 of every repetition of PID-3
  * - PID[1]-3[2].4.1  one sub-component
  *
- * A null property matches every index.
+ * A null property matches every index. A segment rank is the one of the
+ * location of the difference (Difference::getLocation()): in the left
+ * message, or in the right one for an element absent from the left one.
  */
 final readonly class IgnoreRule
 {

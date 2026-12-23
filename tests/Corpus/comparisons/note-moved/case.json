@@ -1,0 +1,21 @@
+{
+    "title": "NTE moved from the first OBR to the second one",
+    "tests": [
+        "comparison: a segment with the same values at another place is MOVED"
+    ],
+    "references": [
+        "README, Compare two messages"
+    ],
+    "ignore": [],
+    "expected": {
+        "identical": false,
+        "differences": [
+            {
+                "location": "NTE[1]",
+                "type": "MOVED",
+                "left": null,
+                "right": null
+            }
+        ]
+    }
+}

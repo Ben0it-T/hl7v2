@@ -259,8 +259,7 @@ foreach ($result->getDifferences() as $difference) {
 }
 ```
 
-Positions are counted from 1, and a segment is ranked among the segments of the same name (`NK1[2]` is the second NK1, whatever comes before it): a segment inserted in a message does not shift the following ones.
-`getPath()` returns the long form (`PID[1]-5[1].2.1`); `getLocation()->toShortString()` the short form (`PID-5.2.1`).
+Positions are counted from 1, and a segment is ranked among the segments of the same name (`NK1[2]` is the second NK1, whatever comes before it). `getPath()` returns the long form (`PID[1]-5[1].2.1`); `getLocation()->toShortString()` the short form (`PID-5.2.1`).
 
 Difference types:
 
@@ -269,17 +268,51 @@ Difference types:
 | `ADDED`         | value present in the right message only                  |
 | `REMOVED`       | value present in the left message only                   |
 | `CHANGED`       | different values                                         |
+| `MOVED`         | segment at another place in the right message            |
 | `EMPTY_ADDED`   | empty element present in the right message only (form)   |
 | `EMPTY_REMOVED` | empty element present in the left message only (form)    |
 
 Raw values are compared. An empty element and an absent one carry the same data, so they only give a form difference (for example trailing empty fields: `PID|1||` and `PID|1`); the explicit null `""` is a value.
 `isIdentical()` is true when there is no difference at all; `getDataDifferences()` returns the data differences only.
 
-Limitation: two messages with different encoding characters (MSH-2) may show differences on values that are identical once decoded.
+#### Order of the segments
+
+The place of a segment says what it is about: a role after PID concerns the patient, after PV1 the visit; a note concerns the segment before it. The segments of both messages are therefore associated in message order, like the lines of a diff, keeping the most data in common:
+
+- a segment inserted or deleted is reported as added or removed, and the following ones keep their counterpart;
+- a segment with the same values at another place is reported as `MOVED`;
+- a segment both moved and changed is reported as removed and added: another note under another observation is another note. Only a segment alone of its name in both messages (PID, PV1), other than NTE, ROL and CTD, is reported as moved and changed.
+
+When two segments are swapped, only one of them is reported: the NTE, ROL or CTD, else the one with less data.
+
+A `MOVED` difference is located on the segment, without values. `getPreviousLeft()` and `getPreviousRight()` give the segment just before it in each message:
+
+```php
+use HL7v2\Comparator\DifferenceType;
+
+foreach ($result->getDifferences() as $difference) {
+    if ($difference->getType() === DifferenceType::MOVED) {
+        echo "{$difference->getPath()}: after {$difference->getPreviousLeft()}, then after {$difference->getPreviousRight()}\n";
+    }
+}
+```
+
+```
+NTE[1]: after OBR[1], then after OBR[2]
+```
+
+After an insertion, the same segment has another rank in each message. `getLeftLocation()` and `getRightLocation()` give both locations (null when the element is absent); `getLocation()` and `getPath()` give the left one, or the right one for an element absent from the left message.
+
+#### Limitations
+
+- Two messages with different encoding characters (MSH-2) may show differences on values that are identical once decoded.
+- In very large messages, a long series of segments (about 1,400 or more) without any segment in common is associated by name and rank, to limit the time spent.
 
 ### Ignore rule syntax
 
 Indexes start at 1; a missing index or `*` means every index. An index `0` is refused.
+A segment rank (`NK1[2]`) is the one of `getLocation()`: in the left message, or in the right one for an element absent from the left message.
+A rule without segment rank is applied before the segments are associated: with `OBX-1`, renumbered results are still recognised. An invalid rule throws an `InvalidArgumentException`.
 
 | Rule              | Description                                                      |
 | ----------------- | ---------------------------------------------------------------- |
@@ -416,6 +449,7 @@ Methods may throw `HL7Exception` when:
 
 - parsing invalid HL7 content
 - validating before parsing a message
+- validating a message that the profile does not support (`Message type OML^O21 is not supported.`)
 - comparing messages before parsing them
 - exporting a message that has not been parsed
 - exporting datatype-aware XML before validation

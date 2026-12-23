@@ -1,0 +1,21 @@
+{
+    "title": "PID and PV1 swapped",
+    "tests": [
+        "comparison: the order of the segments is compared; of two swapped segments, the one with less data is MOVED"
+    ],
+    "references": [
+        "README, Compare two messages"
+    ],
+    "ignore": [],
+    "expected": {
+        "identical": false,
+        "differences": [
+            {
+                "location": "PV1[1]",
+                "type": "MOVED",
+                "left": null,
+                "right": null
+            }
+        ]
+    }
+}

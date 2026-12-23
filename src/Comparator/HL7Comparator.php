@@ -9,14 +9,21 @@ use HL7v2\Comparator\DifferenceType;
 use HL7v2\Comparator\IgnoreRule;
 use HL7v2\Comparator\IgnoreRuleMatcher;
 use HL7v2\Comparator\IgnoreRuleParser;
-use HL7v2\Comparator\MessageFlattener;
+use HL7v2\Comparator\SegmentAligner;
+use HL7v2\Comparator\SegmentFlattener;
 use HL7v2\Model\Location;
 use HL7v2\Model\Message;
+use HL7v2\Model\Segment;
 
 use InvalidArgumentException;
 
 /**
  * Compare two HL7 messages.
+ *
+ * Segments: the place of a segment says what it is about, so the segments of
+ * both messages are associated in message order, like the lines of a diff
+ * (see SegmentAligner). A segment without counterpart is added or removed;
+ * a segment associated at another place is reported as MOVED.
  *
  * Data: the Raw values of the sub-components are compared; an empty element
  * and an absent one are equal (HL7: not present), the explicit null "" is a
@@ -26,13 +33,34 @@ use InvalidArgumentException;
  * on both sides, is reported as EMPTY_ADDED or EMPTY_REMOVED (for example
  * trailing empty fields).
  *
- * Segments are ranked among the segments of the same name: a segment
- * inserted in a message does not shift the following ones. Differences are
- * listed in message order: the elements of the right message only are
- * inserted after the element that precedes them in the right message.
+ * Ignore rules: a rule without segment rank is applied before the segments
+ * are associated, so that an ignored value has no effect on it. A rule with
+ * a rank (NK1[2]) is applied to the location of each difference
+ * (Difference::getLocation()).
+ *
+ * Differences are listed in message order: the elements of the right message
+ * only are inserted after the element that precedes them in the right message.
+ *
+ * @phpstan-type FlatSegment array{
+ *     elements: array<string, array{location: Location, parent: ?string, empty: bool}>,
+ *     values: array<string, string>
+ * }
+ * @phpstan-type RankedSegment array{segment: Segment, location: Location, previous: ?Location}
  */
 final class HL7Comparator
 {
+    private SegmentFlattener $flattener;
+    private IgnoreRuleMatcher $matcher;
+
+    /** @var list<IgnoreRule> */
+    private array $rules = [];
+
+    public function __construct()
+    {
+        $this->flattener = new SegmentFlattener();
+        $this->matcher = new IgnoreRuleMatcher();
+    }
+
     /**
      * Compare two HL7 messages.
      *
@@ -46,29 +74,189 @@ final class HL7Comparator
      */
     public function compare(Message $left, Message $right, array $ignoreRules = []): ComparisonResult
     {
-        $flattener = new MessageFlattener();
-        $leftFlat  = $flattener->flatten($left);
-        $rightFlat = $flattener->flatten($right);
-
         $parser = new IgnoreRuleParser();
-        $rules = array_values(array_map(
+        $this->rules = array_values(array_map(
             static fn (string $rule): IgnoreRule => $parser->parse($rule),
             $ignoreRules
         ));
-        $matcher = new IgnoreRuleMatcher();
+        $everyRank = array_values(array_filter(
+            $this->rules,
+            static fn (IgnoreRule $rule): bool => $rule->segmentRank === null
+        ));
 
-        $result = new ComparisonResult(count($leftFlat['values'] + $rightFlat['values']));
+        $leftSegments  = $this->comparedSegments($left, $everyRank);
+        $rightSegments = $this->comparedSegments($right, $everyRank);
+        ['pairs' => $pairs, 'moved' => $moved] = (new SegmentAligner())->align(
+            $this->alignedValues($leftSegments, $everyRank),
+            $this->alignedValues($rightSegments, $everyRank)
+        );
 
-        foreach ($this->mergedKeys($leftFlat['elements'], $rightFlat['elements']) as $key) {
-            $element = $leftFlat['elements'][$key] ?? $rightFlat['elements'][$key];
-            $location = $element['location'];
-            if ($this->isIgnored($location, $rules, $matcher)) {
-                continue;
+        $comparedPaths = 0;
+        $differences = [];
+        foreach ($this->mergedSegments($leftSegments, $rightSegments, $pairs, $moved) as [$leftIndex, $rightIndex]) {
+            $leftSegment  = $leftIndex === null ? null : $leftSegments[$leftIndex];
+            $rightSegment = $rightIndex === null ? null : $rightSegments[$rightIndex];
+
+            if ($leftSegment !== null && $rightSegment !== null && isset($moved[$leftIndex])) {
+                $differences[] = new Difference(
+                    $leftSegment['location'],
+                    $rightSegment['location'],
+                    null,
+                    null,
+                    DifferenceType::MOVED,
+                    $leftSegment['previous'],
+                    $rightSegment['previous']
+                );
             }
 
+            $leftFlat  = $this->flatten($leftSegment);
+            $rightFlat = $this->flatten($rightSegment);
+            $comparedPaths += count($leftFlat['values'] + $rightFlat['values']);
+            foreach ($this->segmentDifferences($leftFlat, $rightFlat) as $difference) {
+                $differences[] = $difference;
+            }
+        }
+
+        $result = new ComparisonResult($comparedPaths);
+        foreach ($differences as $difference) {
+            if (!$this->isIgnored($difference->getLocation(), $this->rules)) {
+                $result->addDifference($difference);
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * Get the segments of a message with their location and the location of the
+     * segment just before, without those that a rule ignores as a whole,
+     * whatever their rank.
+     *
+     * @param Message $message
+     * @param list<IgnoreRule> $everyRank Rules without segment rank.
+     *
+     * @return list<RankedSegment>
+     */
+    private function comparedSegments(Message $message, array $everyRank): array
+    {
+        $segments = [];
+        $ranks = [];
+        $previous = null;
+        foreach ($message->getSegments() as $segment) {
+            $name = $segment->getName();
+            $ranks[$name] = ($ranks[$name] ?? 0) + 1;
+            $location = new Location($name, $ranks[$name]);
+            if (!$this->isIgnored($location, $everyRank)) {
+                $segments[] = ['segment' => $segment, 'location' => $location, 'previous' => $previous];
+            }
+            $previous = $location;
+        }
+
+        return $segments;
+    }
+
+    /**
+     * Get the name and the values of each segment, without the values that a
+     * rule ignores whatever the rank of the segment.
+     *
+     * @param list<RankedSegment> $segments
+     * @param list<IgnoreRule> $everyRank Rules without segment rank.
+     *
+     * @return list<array{name: string, values: array<string, string>}>
+     */
+    private function alignedValues(array $segments, array $everyRank): array
+    {
+        $aligned = [];
+        foreach ($segments as $segment) {
+            $flat = $this->flatten($segment);
+            $values = $flat['values'];
+            if ($everyRank !== []) {
+                $values = array_filter(
+                    $values,
+                    fn (string $key): bool => !$this->isIgnored($flat['elements'][$key]['location'], $everyRank),
+                    ARRAY_FILTER_USE_KEY
+                );
+            }
+            $aligned[] = ['name' => $segment['location']->segment, 'values' => $values];
+        }
+
+        return $aligned;
+    }
+
+    /**
+     * @param RankedSegment|null $segment
+     *
+     * @return FlatSegment Nothing for a segment absent.
+     */
+    private function flatten(?array $segment): array
+    {
+        return $segment === null
+            ? ['elements' => [], 'values' => []]
+            : $this->flattener->flatten($segment['segment'], $segment['location']);
+    }
+
+    /**
+     * Get the segments of both messages, in message order.
+     *
+     * The segments of the left message keep their order. Each segment of the
+     * right message only is inserted after the last segment before it that is
+     * associated in order.
+     *
+     * @param list<RankedSegment> $left
+     * @param list<RankedSegment> $right
+     * @param array<int, int> $pairs Right index by left index.
+     * @param array<int, true> $moved Left indexes of the moved segments.
+     *
+     * @return list<array{?int, ?int}> Left and right indexes; null for a segment absent.
+     */
+    private function mergedSegments(array $left, array $right, array $pairs, array $moved): array
+    {
+        $lefts = array_flip($pairs);
+        $inserted = [];
+        $anchor = -1;
+        foreach (array_keys($right) as $rightIndex) {
+            $leftIndex = $lefts[$rightIndex] ?? null;
+            if ($leftIndex === null) {
+                $inserted[$anchor][] = $rightIndex;
+            } elseif (!isset($moved[$leftIndex])) {
+                $anchor = $leftIndex;
+            }
+        }
+
+        $merged = [];
+        for ($leftIndex = -1; $leftIndex < count($left); $leftIndex++) {
+            if ($leftIndex >= 0) {
+                $merged[] = [$leftIndex, $pairs[$leftIndex] ?? null];
+            }
+            foreach ($inserted[$leftIndex] ?? [] as $rightIndex) {
+                $merged[] = [null, $rightIndex];
+            }
+        }
+
+        return $merged;
+    }
+
+    /**
+     * Get the differences between two segments associated, or of a segment
+     * present on one side only.
+     *
+     * @param FlatSegment $left
+     * @param FlatSegment $right
+     *
+     * @return list<Difference>
+     */
+    private function segmentDifferences(array $left, array $right): array
+    {
+        $differences = [];
+        foreach ($this->mergedKeys($left['elements'], $right['elements']) as $key) {
+            $leftElement  = $left['elements'][$key] ?? null;
+            $rightElement = $right['elements'][$key] ?? null;
+            $leftLocation  = $leftElement['location'] ?? null;
+            $rightLocation = $rightElement['location'] ?? null;
+
             // Data: a non-empty value on at least one side.
-            $leftValue  = $leftFlat['values'][$key] ?? null;
-            $rightValue = $rightFlat['values'][$key] ?? null;
+            $leftValue  = $left['values'][$key] ?? null;
+            $rightValue = $right['values'][$key] ?? null;
             if ($leftValue !== null || $rightValue !== null) {
                 $type = match (true) {
                     $leftValue === null        => DifferenceType::ADDED,
@@ -77,49 +265,47 @@ final class HL7Comparator
                     default                    => null,
                 };
                 if ($type !== null) {
-                    $result->addDifference(new Difference($location, $leftValue, $rightValue, $type));
+                    $differences[] = new Difference($leftLocation, $rightLocation, $leftValue, $rightValue, $type);
                 }
                 continue;
             }
 
             // Form: an empty element present on one side only.
-            $inLeft  = isset($leftFlat['elements'][$key]);
-            $inRight = isset($rightFlat['elements'][$key]);
-            if ($inLeft === $inRight || !$element['empty']) {
+            $element = $leftElement ?? $rightElement;
+            if ($element === null || ($leftElement !== null && $rightElement !== null) || !$element['empty']) {
                 continue;
             }
 
             // Report only the highest empty element: its parent is on both sides.
-            $parent = $element['parent'];
-            $other = $inLeft ? $rightFlat : $leftFlat;
-            if ($parent !== null && !isset($other['elements'][$parent])) {
+            $other = $leftElement !== null ? $right : $left;
+            if ($element['parent'] !== null && !isset($other['elements'][$element['parent']])) {
                 continue;
             }
 
-            $result->addDifference(new Difference(
-                $location,
+            $differences[] = new Difference(
+                $leftLocation,
+                $rightLocation,
                 null,
                 null,
-                $inLeft ? DifferenceType::EMPTY_REMOVED : DifferenceType::EMPTY_ADDED
-            ));
+                $leftElement !== null ? DifferenceType::EMPTY_REMOVED : DifferenceType::EMPTY_ADDED
+            );
         }
 
-        return $result;
+        return $differences;
     }
 
     /**
-     * Check whether a location matches one of the ignore rules.
+     * Check whether a location matches one of the rules.
      *
      * @param Location $location
      * @param list<IgnoreRule> $rules
-     * @param IgnoreRuleMatcher $matcher
      *
      * @return bool
      */
-    private function isIgnored(Location $location, array $rules, IgnoreRuleMatcher $matcher): bool
+    private function isIgnored(Location $location, array $rules): bool
     {
         foreach ($rules as $rule) {
-            if ($matcher->matches($rule, $location)) {
+            if ($this->matcher->matches($rule, $location)) {
                 return true;
             }
         }
@@ -128,38 +314,43 @@ final class HL7Comparator
     }
 
     /**
-     * Get the keys of the elements of both messages, in message order.
+     * Get the keys of the elements of both segments, in message order.
      *
-     * The elements of the left message keep their order. Each element of
-     * the right message only is inserted after its anchor: the last element
-     * present in both messages that precedes it in the right message.
+     * The elements of the left segment keep their order. Each element of
+     * the right segment only is inserted after its anchor: the last element
+     * present in both segments that precedes it in the right segment.
      *
      * Example:
-     *     left:   PID[1]-8[1].1.1, PV1[1]
-     *     right:  PID[1]-8[1].1.1, PID[1]-9, PV1[1]
-     *     merged: PID[1]-8[1].1.1, PID[1]-9, PV1[1]
+     *     left:   -8[1].1.1, -10
+     *     right:  -8[1].1.1, -9, -10
+     *     merged: -8[1].1.1, -9, -10
      *
-     * @param array<string, mixed> $left Elements of the left message, by key.
-     * @param array<string, mixed> $right Elements of the right message, by key.
+     * @param array<string, mixed> $left Elements of the left segment, by key.
+     * @param array<string, mixed> $right Elements of the right segment, by key.
      *
      * @return list<string>
      */
     private function mergedKeys(array $left, array $right): array
     {
-        // Elements of the right message only, by anchor ('' before any common element).
+        // A segment present on one side only.
+        if ($left === [] || $right === []) {
+            return array_map('strval', array_keys($left + $right));
+        }
+
+        // Elements of the right segment only, by anchor (the segment itself is common).
         $inserted = [];
         $anchor = '';
         foreach (array_keys($right) as $key) {
             if (isset($left[$key])) {
                 $anchor = $key;
             } else {
-                $inserted[$anchor][] = $key;
+                $inserted[$anchor][] = (string) $key;
             }
         }
 
-        $keys = $inserted[''] ?? [];
+        $keys = [];
         foreach (array_keys($left) as $key) {
-            $keys[] = $key;
+            $keys[] = (string) $key;
             foreach ($inserted[$key] ?? [] as $rightKey) {
                 $keys[] = $rightKey;
             }

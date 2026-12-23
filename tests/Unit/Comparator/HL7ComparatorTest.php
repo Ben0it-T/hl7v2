@@ -110,6 +110,166 @@ final class HL7ComparatorTest extends TestCase
     }
 
     /**
+     * @return iterable<string, array{list<string>, list<string>, list<array{string, string, ?string, ?string}>, 3?: list<string>}>
+     */
+    public static function movedSegments(): iterable
+    {
+        // left, right, [location, type, previous on the left, previous on the right], ignore rules
+        yield 'swapped segments' => [
+            ['PID|1||X', 'PV1|1'],
+            ['PV1|1', 'PID|1||X'],
+            [['PV1', 'MOVED', 'PID[1]', 'MSH[1]']],
+        ];
+        yield 'note moved to another observation' => [
+            ['OBR|1', 'NTE|1||N', 'OBX|1', 'OBR|2', 'OBX|1'],
+            ['OBR|1', 'OBX|1', 'OBR|2', 'NTE|1||N', 'OBX|1'],
+            [['NTE', 'MOVED', 'OBR[1]', 'OBR[2]']],
+        ];
+        yield 'segment alone of its name moved and changed' => [
+            ['PID|1||X', 'PV1|1|I', 'AL1|1'],
+            ['PV1|1|O', 'PID|1||X', 'AL1|1'],
+            [['PV1', 'MOVED', 'PID[1]', 'MSH[1]'], ['PV1-2.1.1', 'CHANGED', null, null]],
+        ];
+        yield 'note alone of its name moved and changed: another note' => [
+            ['OBR|1', 'NTE|1||N', 'OBR|2'],
+            ['OBR|1', 'OBR|2', 'NTE|1||M'],
+            [
+                ['NTE-1.1.1', 'REMOVED', null, null],
+                ['NTE-3.1.1', 'REMOVED', null, null],
+                ['NTE-1.1.1', 'ADDED', null, null],
+                ['NTE-3.1.1', 'ADDED', null, null],
+            ],
+        ];
+        yield 'note changed at its place' => [
+            ['OBR|1', 'NTE|1||N', 'OBR|2'],
+            ['OBR|1', 'NTE|1||M', 'OBR|2'],
+            [['NTE-3.1.1', 'CHANGED', null, null]],
+        ];
+        yield 'role moved from the patient to the visit' => [
+            ['PID|1', 'ROL|A', 'PV1|1'],
+            ['PID|1', 'PV1|1', 'ROL|A'],
+            [['ROL', 'MOVED', 'PID[1]', 'PV1[1]']],
+        ];
+        yield 'role moved, another one added' => [
+            ['PID|1', 'ROL|A', 'PV1|1'],
+            ['PID|1', 'PV1|1', 'ROL|A', 'ROL|B'],
+            [['ROL', 'MOVED', 'PID[1]', 'PV1[1]'], ['ROL[2]-1.1.1', 'ADDED', null, null]],
+        ];
+        yield 'role of the patient removed, the one of the visit unchanged' => [
+            ['PID|1', 'ROL|A', 'PV1|1', 'ROL|B'],
+            ['PID|1', 'PV1|1', 'ROL|B'],
+            [['ROL-1.1.1', 'REMOVED', null, null]],
+        ];
+        yield 'role added to the patient, the one of the visit unchanged' => [
+            ['PID|1', 'PV1|1', 'ROL|A'],
+            ['PID|1', 'ROL|B', 'PV1|1', 'ROL|A'],
+            [['ROL-1.1.1', 'ADDED', null, null]],
+        ];
+        yield 'role moved and changed: another role' => [
+            ['PID|1', 'ROL|A', 'PV1|1'],
+            ['PID|1', 'PV1|1', 'ROL|X', 'ROL|Y'],
+            [['ROL-1.1.1', 'REMOVED', null, null], ['ROL-1.1.1', 'ADDED', null, null], ['ROL[2]-1.1.1', 'ADDED', null, null]],
+        ];
+        yield 'result added to the first observation' => [
+            ['OBR|1', 'OBX|A', 'OBR|2', 'OBX|B'],
+            ['OBR|1', 'OBX|A', 'OBX|C', 'OBR|2', 'OBX|B'],
+            [['OBX[2]-1.1.1', 'ADDED', null, null]],
+        ];
+        yield 'result inserted, the following ones renumbered' => [
+            ['OBR|1', 'OBX|1|ST|NA||140', 'OBX|2|ST|K||4'],
+            ['OBR|1', 'OBX|1|ST|NA||140', 'OBX|2|ST|CL||100', 'OBX|3|ST|K||4'],
+            [
+                ['OBX[2]-1.1.1', 'ADDED', null, null],
+                ['OBX[2]-2.1.1', 'ADDED', null, null],
+                ['OBX[2]-3.1.1', 'ADDED', null, null],
+                ['OBX[2]-5.1.1', 'ADDED', null, null],
+                ['OBX[2]-1.1.1', 'CHANGED', null, null],
+            ],
+        ];
+        yield 'same notes under changed observations' => [
+            ['OBR|1|A', 'NTE|1||N', 'OBR|2|B', 'NTE|1||N'],
+            ['OBR|1|C', 'NTE|1||N', 'OBR|2|D', 'NTE|1||M'],
+            [['OBR-2.1.1', 'CHANGED', null, null], ['OBR[2]-2.1.1', 'CHANGED', null, null], ['NTE[2]-3.1.1', 'CHANGED', null, null]],
+        ];
+        yield 'moved segment ignored' => [
+            ['OBR|1', 'NTE|1', 'OBR|2'],
+            ['OBR|1', 'OBR|2', 'NTE|1'],
+            [],
+            ['NTE'],
+        ];
+        yield 'field rule: the order is still judged' => [
+            ['OBR|1', 'NTE|1', 'OBR|2'],
+            ['OBR|1', 'OBR|2', 'NTE|1'],
+            [['NTE', 'MOVED', 'OBR[1]', 'OBR[2]']],
+            ['NTE-1'],
+        ];
+    }
+
+    /**
+     * @param list<string> $left
+     * @param list<string> $right
+     * @param list<array{string, string, ?string, ?string}> $expected
+     * @param list<string> $rules
+     */
+    #[DataProvider('movedSegments')]
+    public function testMovedSegments(array $left, array $right, array $expected, array $rules = []): void
+    {
+        $result = $this->compare(implode("\r", $left), implode("\r", $right), $rules);
+
+        $this->assertSame($expected, array_map(
+            static fn (Difference $difference): array => [
+                $difference->getLocation()->toShortString(),
+                $difference->getType()->name,
+                $difference->getPreviousLeft()?->toLongString(),
+                $difference->getPreviousRight()?->toLongString(),
+            ],
+            $result->getDifferences()
+        ));
+        $this->assertSame($expected === [], $result->isIdentical());
+        $this->assertCount(count($expected), $result->getDataDifferences());
+    }
+
+    public function testLocationsOfBothMessages(): void
+    {
+        $result = $this->compare("PID|1\rPV1|1\rROL|A|X", "PID|1\rROL|B\rPV1|1\rROL|A|Y|Z");
+
+        $this->assertSame(
+            [
+                ['ADDED', 'ROL[1]-1[1].1.1', null, 'ROL[1]-1[1].1.1'],
+                ['CHANGED', 'ROL[1]-2[1].1.1', 'ROL[1]-2[1].1.1', 'ROL[2]-2[1].1.1'],
+                ['ADDED', 'ROL[2]-3[1].1.1', null, 'ROL[2]-3[1].1.1'],
+            ],
+            array_map(
+                static fn (Difference $difference): array => [
+                    $difference->getType()->name,
+                    $difference->getPath(),
+                    $difference->getLeftLocation()?->toLongString(),
+                    $difference->getRightLocation()?->toLongString(),
+                ],
+                $result->getDifferences()
+            )
+        );
+    }
+
+    public function testIgnoredValueHasNoEffectOnTheAssociation(): void
+    {
+        // Without OBX-1 (renumbered), the results are the same but the inserted one.
+        $result = $this->compare("OBR|1\rOBX|1||NA\rOBX|2||K", "OBR|1\rOBX|1||CL\rOBX|2||NA\rOBX|3||K", ['OBX-1']);
+
+        $this->assertSame([['OBX-3.1.1', 'ADDED']], $this->summary($result));
+    }
+
+    public function testRankedRuleAppliesToTheLocationOfTheDifference(): void
+    {
+        // Left ROL[1] is right ROL[2]: its difference is located on ROL[1].
+        $left = "PID|1\rPV1|1\rROL|A|X";
+        $right = "PID|1\rROL|B\rPV1|1\rROL|A|Y";
+
+        $this->assertSame([], $this->summary($this->compare($left, $right, ['ROL[1]'])));
+        $this->assertCount(2, $this->compare($left, $right, ['ROL[2]'])->getDifferences());
+    }
+
+    /**
      * @return iterable<string, array{string, int}>
      */
     public static function ignoreRules(): iterable
