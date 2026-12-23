@@ -47,78 +47,101 @@ final class SegmentFlattener
      * Flatten a segment into its elements and its values.
      *
      * @param Segment $segment
-     * @param Location $location Location of the segment.
      *
      * @return array{
-     *     elements: array<string, array{location: Location, parent: ?string, empty: bool}>,
+     *     elements: array<string, array{parent: ?string, empty: bool}>,
      *     values: array<string, string>
      * } Elements by key; Raw values of the non-empty sub-components by key.
      */
-    public function flatten(Segment $segment, Location $location): array
+    public function flatten(Segment $segment): array
     {
-        $name = $location->segment;
-        $rank = $location->segmentRank;
-
-        /** @var array<string, Location> $locations */
-        $locations = ['' => $location];
-        /** @var array<string, ?string> $parents */
-        $parents = ['' => null];
-        $nonEmpty = [];
+        $elements = ['' => ['parent' => null, 'empty' => true]];
         $values = [];
 
         foreach (array_values($segment->getFields()) as $f => $field) {
-            $fieldNumber = $f + 1;
-            $fieldKey = "-{$fieldNumber}";
-            $locations[$fieldKey] = new Location($name, $rank, $fieldNumber);
-            $parents[$fieldKey] = '';
+            $fieldKey = '-' . ($f + 1);
+            $elements[$fieldKey] = ['parent' => '', 'empty' => true];
 
             foreach (array_values($field->getRepeats()) as $r => $repeat) {
-                $repetition = $r + 1;
-                $repeatKey = "{$fieldKey}[{$repetition}]";
-                $locations[$repeatKey] = new Location($name, $rank, $fieldNumber, $repetition);
-                $parents[$repeatKey] = $fieldKey;
+                $repeatKey = $fieldKey . '[' . ($r + 1) . ']';
+                $elements[$repeatKey] = ['parent' => $fieldKey, 'empty' => true];
 
                 foreach (array_values($repeat->getComponents()) as $c => $component) {
-                    $componentNumber = $c + 1;
-                    $componentKey = "{$repeatKey}.{$componentNumber}";
-                    $locations[$componentKey] = new Location($name, $rank, $fieldNumber, $repetition, $componentNumber);
-                    $parents[$componentKey] = $repeatKey;
+                    $componentKey = $repeatKey . '.' . ($c + 1);
+                    $elements[$componentKey] = ['parent' => $repeatKey, 'empty' => true];
 
                     foreach (array_values($component->getSubComponents()) as $s => $subComponent) {
-                        $subComponentNumber = $s + 1;
-                        $subComponentKey = "{$componentKey}.{$subComponentNumber}";
-                        $locations[$subComponentKey] = new Location(
-                            $name,
-                            $rank,
-                            $fieldNumber,
-                            $repetition,
-                            $componentNumber,
-                            $subComponentNumber
-                        );
-                        $parents[$subComponentKey] = $componentKey;
-
+                        $subComponentKey = $componentKey . '.' . ($s + 1);
                         $value = $subComponent->getRawValue();
+                        $elements[$subComponentKey] = ['parent' => $componentKey, 'empty' => $value === ''];
                         if ($value !== '') {
                             $values[$subComponentKey] = $value;
-                            // A value makes the sub-component and all its ancestors non-empty.
-                            for ($key = $subComponentKey; $key !== null; $key = $parents[$key]) {
-                                $nonEmpty[$key] = true;
-                            }
+                            // A value makes all the ancestors of the sub-component non-empty.
+                            $elements[$componentKey] = ['parent' => $repeatKey, 'empty' => false];
+                            $elements[$repeatKey] = ['parent' => $fieldKey, 'empty' => false];
+                            $elements[$fieldKey] = ['parent' => '', 'empty' => false];
+                            $elements[''] = ['parent' => null, 'empty' => false];
                         }
                     }
                 }
             }
         }
 
-        $elements = [];
-        foreach ($locations as $key => $elementLocation) {
-            $elements[$key] = [
-                'location' => $elementLocation,
-                'parent'   => $parents[$key],
-                'empty'    => !isset($nonEmpty[$key]),
-            ];
+        return ['elements' => $elements, 'values' => $values];
+    }
+
+    /**
+     * Get the values of a segment only (same keys as flatten()).
+     *
+     * @param Segment $segment
+     *
+     * @return array<string, string> Raw values of the non-empty sub-components by key.
+     */
+    public function values(Segment $segment): array
+    {
+        $values = [];
+        foreach (array_values($segment->getFields()) as $f => $field) {
+            foreach (array_values($field->getRepeats()) as $r => $repeat) {
+                foreach (array_values($repeat->getComponents()) as $c => $component) {
+                    foreach (array_values($component->getSubComponents()) as $s => $subComponent) {
+                        $value = $subComponent->getRawValue();
+                        if ($value !== '') {
+                            $values['-' . ($f + 1) . '[' . ($r + 1) . '].' . ($c + 1) . '.' . ($s + 1)] = $value;
+                        }
+                    }
+                }
+            }
         }
 
-        return ['elements' => $elements, 'values' => $values];
+        return $values;
+    }
+
+    /**
+     * Get the location of an element from its key.
+     *
+     * The levels absent from the key stay null: a field and its first
+     * repetition have different locations.
+     *
+     * @param Location $segment Location of the segment.
+     * @param string $key Key of the element (-3[2].4).
+     *
+     * @return Location
+     */
+    public function locate(Location $segment, string $key): Location
+    {
+        if ($key === '') {
+            return $segment;
+        }
+
+        $indexes = array_map('intval', preg_split('/\D+/', $key, -1, PREG_SPLIT_NO_EMPTY) ?: []);
+
+        return new Location(
+            $segment->segment,
+            $segment->segmentRank,
+            $indexes[0] ?? null,
+            $indexes[1] ?? null,
+            $indexes[2] ?? null,
+            $indexes[3] ?? null
+        );
     }
 }

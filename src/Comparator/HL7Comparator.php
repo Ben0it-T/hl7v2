@@ -20,10 +20,9 @@ use InvalidArgumentException;
 /**
  * Compare two HL7 messages.
  *
- * Segments: the place of a segment says what it is about, so the segments of
- * both messages are associated in message order, like the lines of a diff
- * (see SegmentAligner). A segment without counterpart is added or removed;
- * a segment associated at another place is reported as MOVED.
+ * Segments: associated in message order (see SegmentAligner). A segment
+ * without counterpart is added or removed; a segment associated at another
+ * place is reported as MOVED.
  *
  * Data: the Raw values of the sub-components are compared; an empty element
  * and an absent one are equal (HL7: not present), the explicit null "" is a
@@ -42,13 +41,16 @@ use InvalidArgumentException;
  * only are inserted after the element that precedes them in the right message.
  *
  * @phpstan-type FlatSegment array{
- *     elements: array<string, array{location: Location, parent: ?string, empty: bool}>,
+ *     elements: array<string, array{parent: ?string, empty: bool}>,
  *     values: array<string, string>
  * }
  * @phpstan-type RankedSegment array{segment: Segment, location: Location, previous: ?Location}
  */
 final class HL7Comparator
 {
+    /** A segment absent, flattened. */
+    private const ABSENT = ['elements' => [], 'values' => []];
+
     private SegmentFlattener $flattener;
     private IgnoreRuleMatcher $matcher;
 
@@ -109,10 +111,15 @@ final class HL7Comparator
                 );
             }
 
-            $leftFlat  = $this->flatten($leftSegment);
-            $rightFlat = $this->flatten($rightSegment);
+            $leftFlat  = $leftSegment === null ? self::ABSENT : $this->flattener->flatten($leftSegment['segment']);
+            $rightFlat = $rightSegment === null ? self::ABSENT : $this->flattener->flatten($rightSegment['segment']);
             $comparedPaths += count($leftFlat['values'] + $rightFlat['values']);
-            foreach ($this->segmentDifferences($leftFlat, $rightFlat) as $difference) {
+            foreach ($this->segmentDifferences(
+                $leftFlat,
+                $rightFlat,
+                $leftSegment['location'] ?? null,
+                $rightSegment['location'] ?? null
+            ) as $difference) {
                 $differences[] = $difference;
             }
         }
@@ -168,31 +175,23 @@ final class HL7Comparator
     {
         $aligned = [];
         foreach ($segments as $segment) {
-            $flat = $this->flatten($segment);
-            $values = $flat['values'];
-            if ($everyRank !== []) {
+            $location = $segment['location'];
+            $values = $this->flattener->values($segment['segment']);
+            $rules = array_values(array_filter(
+                $everyRank,
+                static fn (IgnoreRule $rule): bool => $rule->segment === $location->segment
+            ));
+            if ($rules !== []) {
                 $values = array_filter(
                     $values,
-                    fn (string $key): bool => !$this->isIgnored($flat['elements'][$key]['location'], $everyRank),
+                    fn (string $key): bool => !$this->isIgnored($this->flattener->locate($location, $key), $rules),
                     ARRAY_FILTER_USE_KEY
                 );
             }
-            $aligned[] = ['name' => $segment['location']->segment, 'values' => $values];
+            $aligned[] = ['name' => $location->segment, 'values' => $values];
         }
 
         return $aligned;
-    }
-
-    /**
-     * @param RankedSegment|null $segment
-     *
-     * @return FlatSegment Nothing for a segment absent.
-     */
-    private function flatten(?array $segment): array
-    {
-        return $segment === null
-            ? ['elements' => [], 'values' => []]
-            : $this->flattener->flatten($segment['segment'], $segment['location']);
     }
 
     /**
@@ -242,17 +241,21 @@ final class HL7Comparator
      *
      * @param FlatSegment $left
      * @param FlatSegment $right
+     * @param Location|null $leftSegment Location of the left segment; null when absent.
+     * @param Location|null $rightSegment Location of the right segment; null when absent.
      *
      * @return list<Difference>
      */
-    private function segmentDifferences(array $left, array $right): array
+    private function segmentDifferences(array $left, array $right, ?Location $leftSegment, ?Location $rightSegment): array
     {
+        if ($left === $right) {
+            return [];
+        }
+
         $differences = [];
         foreach ($this->mergedKeys($left['elements'], $right['elements']) as $key) {
             $leftElement  = $left['elements'][$key] ?? null;
             $rightElement = $right['elements'][$key] ?? null;
-            $leftLocation  = $leftElement['location'] ?? null;
-            $rightLocation = $rightElement['location'] ?? null;
 
             // Data: a non-empty value on at least one side.
             $leftValue  = $left['values'][$key] ?? null;
@@ -265,7 +268,13 @@ final class HL7Comparator
                     default                    => null,
                 };
                 if ($type !== null) {
-                    $differences[] = new Difference($leftLocation, $rightLocation, $leftValue, $rightValue, $type);
+                    $differences[] = new Difference(
+                        $leftElement === null ? null : $this->locate($leftSegment, $key),
+                        $rightElement === null ? null : $this->locate($rightSegment, $key),
+                        $leftValue,
+                        $rightValue,
+                        $type
+                    );
                 }
                 continue;
             }
@@ -283,8 +292,8 @@ final class HL7Comparator
             }
 
             $differences[] = new Difference(
-                $leftLocation,
-                $rightLocation,
+                $leftElement === null ? null : $this->locate($leftSegment, $key),
+                $rightElement === null ? null : $this->locate($rightSegment, $key),
                 null,
                 null,
                 $leftElement !== null ? DifferenceType::EMPTY_REMOVED : DifferenceType::EMPTY_ADDED
@@ -292,6 +301,17 @@ final class HL7Comparator
         }
 
         return $differences;
+    }
+
+    /**
+     * @param Location|null $segment Location of the segment; null when absent.
+     * @param string $key Key of the element in the segment.
+     *
+     * @return Location|null
+     */
+    private function locate(?Location $segment, string $key): ?Location
+    {
+        return $segment === null ? null : $this->flattener->locate($segment, $key);
     }
 
     /**
