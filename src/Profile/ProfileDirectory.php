@@ -81,20 +81,28 @@ final readonly class ProfileDirectory
     /**
      * Load the message profile of a message.
      *
-     * Structure: MSH-9.3, else ACK for an acknowledgement, else messageType.json.
-     * A single ACK profile, chosen by structure, whatever the trigger event.
+     * The messages supported and their structure are those of
+     * messageType.json; MSH-9.3, when given, must be that structure.
+     * A single ACK profile, whatever the trigger event.
      *
-     * @throws HL7Exception If the message is unknown or its structure file
-     *                      is missing or malformed.
+     * @throws HL7Exception If the message type or its structure is not
+     *                      supported, or if the structure file is missing or
+     *                      malformed.
      */
     public function messageProfile(string $messageCode, string $triggerEvent, string $structure = ''): MessageProfile
     {
-        if ($structure === '') {
-            $structure = $messageCode === 'ACK'
-                ? 'ACK'
-                : ($this->messageTypes[$messageCode][$triggerEvent]
-                    ?? throw new HL7Exception(sprintf('Message structure not found for %s^%s.', $messageCode, $triggerEvent)));
+        if ($messageCode === '' && $triggerEvent === '') {
+            throw new HL7Exception('Message type is missing (MSH-9).');
         }
+
+        $messageType = $triggerEvent === '' ? $messageCode : "$messageCode^$triggerEvent";
+        $expected = $this->messageTypes[$messageCode][$messageCode === 'ACK' ? 'ACK' : $triggerEvent]
+            ?? throw new HL7Exception("Message type $messageType is not supported.");
+
+        if ($structure !== '' && $structure !== $expected) {
+            throw new HL7Exception("Message structure $structure is not supported for $messageType (expected: $expected).");
+        }
+        $structure = $expected;
 
         $name = $messageCode === 'ACK'
             ? "ACK-ACK-$structure"

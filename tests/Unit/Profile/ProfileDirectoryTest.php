@@ -171,7 +171,7 @@ final class ProfileDirectoryTest extends TestCase
     public function testUnknownMessageIsRefused(): void
     {
         $this->expectException(HL7Exception::class);
-        $this->expectExceptionMessage('Message structure not found for ADT^A99.');
+        $this->expectExceptionMessage('Message type ADT^A99 is not supported.');
 
         ProfileDirectory::open(self::PROFILES . '/json-2.5')->messageProfile('ADT', 'A99');
     }
@@ -179,7 +179,7 @@ final class ProfileDirectoryTest extends TestCase
     public function testWrongStructureIsRefused(): void
     {
         $this->expectException(HL7Exception::class);
-        $this->expectExceptionMessage('Profile not found: ADT-A04-ADT_A04');
+        $this->expectExceptionMessage('Message structure ADT_A04 is not supported for ADT^A04 (expected: ADT_A01).');
 
         ProfileDirectory::open(self::PROFILES . '/json-2.5')->messageProfile('ADT', 'A04', 'ADT_A04');
     }

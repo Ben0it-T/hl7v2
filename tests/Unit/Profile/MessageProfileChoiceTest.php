@@ -11,8 +11,8 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Message metadata kept by the parser, and structure resolved in the
- * profile (ProfileDirectory::messageProfile()): MSH-9.3, else ACK for an
- * acknowledgement, else messageType.json.
+ * profile (ProfileDirectory::messageProfile()): the one of
+ * messageType.json, which MSH-9.3 must match when it is given.
  */
 final class MessageProfileChoiceTest extends TestCase
 {
@@ -62,7 +62,7 @@ final class MessageProfileChoiceTest extends TestCase
     public function testWrongStructureInMsh9IsNotCorrected(): void
     {
         $this->expectException(HL7Exception::class);
-        $this->expectExceptionMessage('Profile not found: ADT-A44-ADT_A30');
+        $this->expectExceptionMessage('Message structure ADT_A30 is not supported for ADT^A44 (expected: ADT_A43).');
 
         ProfileDirectory::open(self::PROFILES . '/json-2.5')->messageProfile('ADT', 'A44', 'ADT_A30');
     }
@@ -70,17 +70,38 @@ final class MessageProfileChoiceTest extends TestCase
     public function testAcknowledgementWithAnotherStructureHasNoProfile(): void
     {
         $this->expectException(HL7Exception::class);
-        $this->expectExceptionMessage('Profile not found: ACK-ACK-ACK_A01');
+        $this->expectExceptionMessage('Message structure ACK_A01 is not supported for ACK^A01 (expected: ACK).');
 
         ProfileDirectory::open(self::PROFILES . '/json-2.5')->messageProfile('ACK', 'A01', 'ACK_A01');
     }
 
-    public function testUnknownEventWithoutStructure(): void
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function unsupportedMessages(): iterable
     {
-        $this->expectException(HL7Exception::class);
-        $this->expectExceptionMessage('Message structure not found for ADT^Z42.');
+        // MSH-9, error
+        yield 'unknown type'                    => ['OML^O21^OML_O21', 'Message type OML^O21 is not supported.'];
+        yield 'unknown type, without structure' => ['OML^O21', 'Message type OML^O21 is not supported.'];
+        yield 'unknown event'                   => ['ADT^Z42', 'Message type ADT^Z42 is not supported.'];
+        yield 'unknown event, known structure'  => ['ADT^Z42^ADT_A01', 'Message type ADT^Z42 is not supported.'];
+        yield 'no event'                        => ['ADT', 'Message type ADT is not supported.'];
+        yield 'empty MSH-9'                     => ['', 'Message type is missing (MSH-9).'];
+        yield 'wrong structure'                 => [
+            'ADT^A04^ADT_A04',
+            'Message structure ADT_A04 is not supported for ADT^A04 (expected: ADT_A01).',
+        ];
+    }
 
-        ProfileDirectory::open(self::PROFILES . '/json-2.3')->messageProfile('ADT', 'Z42');
+    #[DataProvider('unsupportedMessages')]
+    public function testUnsupportedMessageIsRefused(string $msh9, string $error): void
+    {
+        $hl7 = new HL7Message();
+        $hl7->parse($this->message('2.5', $msh9));
+
+        $this->expectExceptionObject(new HL7Exception($error));
+
+        $hl7->validate(self::PROFILES);
     }
 
     public function testStructuralXmlRootBeforeAndAfterValidation(): void
