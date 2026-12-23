@@ -575,6 +575,11 @@
         }
     },
     "fields": {
+        "MSH.9": {
+            "source": "HL7 2.24.1.9",
+            "comment": "Length 15: the attribute table gives 7, but MSH-9 has three components, <message type (ID)> ^ <trigger event (ID)> ^ <message structure (ID)>, and \"ADT^A01^ADT_A01\" has 15 characters.",
+            "maxLength": "15"
+        },
         "MSH.17": {
             "source": "HL7 2.24.1.17",
             "comment": "Values of ISO 3166: \"ISO 3166 provides a list of country codes that may be used\"; the extract leaves the table blank. Not a table of the profile: the value is not checked. Length 3: \"HL7 specifies that the 3-character (alphabetic) form be used for the country code\"; the attribute table gives 2, which would refuse it.",

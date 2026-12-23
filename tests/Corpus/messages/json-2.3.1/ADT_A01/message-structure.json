@@ -1,0 +1,15 @@
+{
+    "title": "ADT^A01 with its message structure, HL7 2.3.1",
+    "tests": [
+        "message type ADT^A01^ADT_A01 (three components, 15 characters)",
+        "length: MSH-9 holds the message structure"
+    ],
+    "references": [
+        "HL7 2.3.1 2.24.1.9, MSH-9 Message type",
+        "HL7 2.3.1 table 0354"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}
