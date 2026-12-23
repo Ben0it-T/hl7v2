@@ -6,14 +6,11 @@ namespace HL7v2\Comparator;
 /**
  * Associate the segments of two messages, in message order.
  *
- * The place of a segment says what it is about (a role after PID or after
- * PV1, a note after an OBR), so the messages are aligned as a whole, like
- * the lines of a diff: among the associations of segments of the same name
- * that keep the order of both messages, the one with the most data in
- * common is chosen. A segment identical on both sides weighs all its values;
- * a segment changed weighs less, in proportion of what is left unchanged. A
- * note, a role or a contact (ATTACHED) is about the segments before it: it
- * weighs little, so that it is the one moved when it changes place with them.
+ * The messages are aligned as a whole, like the lines of a diff: among the
+ * associations of segments of the same name that keep the order of both
+ * messages, the one with the most data in common is chosen. A segment
+ * identical on both sides weighs all its values; a segment changed weighs
+ * less, in proportion of what is left unchanged.
  *
  * Two kinds of segments left without counterpart are then associated, as
  * moved:
@@ -27,18 +24,31 @@ namespace HL7v2\Comparator;
  *     right: PID, PV1, ROL b, ROL a
  *     PID, PV1 and ROL b are associated in order, ROL a is moved.
  *
- * Large messages: above SPLIT_CELLS, a block is first split at the segments
+ * Large messages: a cell is a left segment against a right one. Above
+ * SPLIT_CELLS cells, a block is first split at the segments
  * unique and identical on both sides, field 1 excepted (the Set ID, which an
- * insertion changes in all the following segments); above MAX_CELLS, a block that cannot
- * be split is associated by name and rank, which bounds the time spent.
+ * insertion changes in all the following segments).
+ *
+ * The work is limited for the whole comparison, not for each block: a block
+ * that would exceed what is left of MAX_WORK is associated by name and rank.
  */
 final class SegmentAligner
 {
-    /** Segments used in many places, about the segments before them. */
+    /**
+     * Notes, roles and contacts, about the segments before them: they weigh
+     * little, to be the ones moved when they change place with them.
+     */
     private const ATTACHED = ['NTE' => true, 'ROL' => true, 'CTD' => true];
 
     private const SPLIT_CELLS = 250_000;
-    private const MAX_CELLS   = 2_000_000;
+
+    /**
+     * Work allowed for one comparison, in operations, not in time, so that
+     * the result is the same on every machine: 1 for each value in common
+     * counted, CELL_WORK for each cell (a cell costs about 5 times more).
+     */
+    private const MAX_WORK  = 25_000_000;
+    private const CELL_WORK = 5;
 
     /** @var list<string> */
     private array $leftNames = [];
@@ -67,6 +77,9 @@ final class SegmentAligner
     /** @var array<int, int> Right index by left index. */
     private array $pairs = [];
 
+    /** What is left of MAX_WORK. */
+    private int $work = self::MAX_WORK;
+
     /**
      * Associate the segments of two messages.
      *
@@ -83,6 +96,7 @@ final class SegmentAligner
         [$this->leftNames, $this->leftValues, $this->leftSignatures, $this->leftLandmarks] = $this->index($left, $numbers);
         [$this->rightNames, $this->rightValues, $this->rightSignatures, $this->rightLandmarks] = $this->index($right, $numbers);
         $this->pairs = [];
+        $this->work = self::MAX_WORK;
 
         $this->alignBlock(0, count($left), 0, count($right));
         $moved = $this->associateMoved();
@@ -110,7 +124,7 @@ final class SegmentAligner
             $set = [];
             $landmark = [];
             foreach ($segment['values'] as $position => $value) {
-                $number = $numbers["$position=$value"] ??= count($numbers);
+                $number = $numbers["{$segment['name']}$position=$value"] ??= count($numbers);
                 $set[$number] = true;
                 if (!str_starts_with($position, '-1[')) {
                     $landmark[] = $number;
@@ -148,26 +162,31 @@ final class SegmentAligner
         if ($cells === 0) {
             return;
         }
-        if ($cells <= self::SPLIT_CELLS) {
-            $this->alignBySimilarity($leftStart, $leftEnd, $rightStart, $rightEnd);
-            return;
-        }
 
-        $anchors = $this->anchors($leftStart, $leftEnd, $rightStart, $rightEnd);
-        if ($anchors !== []) {
-            foreach ($anchors as $left => $right) {
-                $this->alignBlock($leftStart, $left, $rightStart, $right);
-                $this->pairs[$left] = $right;
-                $leftStart = $left + 1;
-                $rightStart = $right + 1;
+        if ($cells > self::SPLIT_CELLS) {
+            // Reading the block has a cost too, when it is split again and again.
+            $this->work -= ($leftEnd - $leftStart) + ($rightEnd - $rightStart);
+            $anchors = $this->work > 0 ? $this->anchors($leftStart, $leftEnd, $rightStart, $rightEnd) : [];
+            if ($anchors !== []) {
+                foreach ($anchors as $left => $right) {
+                    $this->alignBlock($leftStart, $left, $rightStart, $right);
+                    $this->pairs[$left] = $right;
+                    $leftStart = $left + 1;
+                    $rightStart = $right + 1;
+                }
+                $this->alignBlock($leftStart, $leftEnd, $rightStart, $rightEnd);
+                return;
             }
-            $this->alignBlock($leftStart, $leftEnd, $rightStart, $rightEnd);
-            return;
         }
 
-        if ($cells <= self::MAX_CELLS) {
-            $this->alignBySimilarity($leftStart, $leftEnd, $rightStart, $rightEnd);
-            return;
+        if ($cells * self::CELL_WORK <= $this->work) {
+            $holders = $this->holders($rightStart, $rightEnd);
+            $work = $cells * self::CELL_WORK + $this->countingWork($leftStart, $leftEnd, $holders);
+            if ($work <= $this->work) {
+                $this->work -= $work;
+                $this->alignBySimilarity($leftStart, $leftEnd, $rightStart, $rightEnd, $holders);
+                return;
+            }
         }
 
         $this->pairs += $this->inOrder(
@@ -177,41 +196,98 @@ final class SegmentAligner
     }
 
     /**
+     * Get the segments of the right block that hold each value.
+     *
+     * @return array<int, list<int>> Positions in the block, by value number.
+     */
+    private function holders(int $rightStart, int $rightEnd): array
+    {
+        $holders = [];
+        for ($right = $rightStart; $right < $rightEnd; $right++) {
+            foreach ($this->rightValues[$right] as $number => $_) {
+                $holders[$number][] = $right - $rightStart;
+            }
+        }
+
+        return $holders;
+    }
+
+    /**
+     * Count the operations needed to count the values in common of a block.
+     *
+     * @param array<int, list<int>> $holders
+     */
+    private function countingWork(int $leftStart, int $leftEnd, array $holders): int
+    {
+        $sizes = array_map('count', $holders);
+        $work = 0;
+        for ($left = $leftStart; $left < $leftEnd; $left++) {
+            foreach ($this->leftValues[$left] as $number => $_) {
+                $work += $sizes[$number] ?? 0;
+            }
+        }
+
+        return $work;
+    }
+
+    /**
      * Align a block on the most data in common.
      *
      * $best[j]: score of the best alignment of the left segments seen so far
-     * with the first j right segments. $steps keeps the choice of each cell:
+     * with the first j right segments. The score of a pair is the number of
+     * values in common, reduced by the share of values that differ. Never 0:
+     * two segments of the same name at the same place are associated, even
+     * without any value in common. $steps keeps the choice of each cell:
      * P (pair), L (left segment alone), R (right segment alone).
+     *
+     * @param array<int, list<int>> $holders Right segments of the block that hold each value.
      */
-    private function alignBySimilarity(int $leftStart, int $leftEnd, int $rightStart, int $rightEnd): void
+    private function alignBySimilarity(int $leftStart, int $leftEnd, int $rightStart, int $rightEnd, array $holders): void
     {
         $width = $rightEnd - $rightStart;
+        $names = array_slice($this->rightNames, $rightStart, $width);
+        $sizes = array_map('count', array_slice($this->rightValues, $rightStart, $width));
+        $none = array_fill(0, $width, 0);
+        $alone = str_repeat('L', $width);
         $best = array_fill(0, $width + 1, 0);
         $steps = [];
 
         for ($left = $leftStart; $left < $leftEnd; $left++) {
             $name = $this->leftNames[$left];
-            $row = [0];
-            $line = '';
-            for ($j = 0; $j < $width; $j++) {
-                $score = $best[$j + 1];
-                $step = 'L';
-                if ($row[$j] > $score) {
-                    $score = $row[$j];
-                    $step = 'R';
+            $size = count($this->leftValues[$left]);
+            $weight = isset(self::ATTACHED[$name]) ? 20 : 2000;
+
+            // Values in common with each right segment.
+            $common = $none;
+            foreach ($this->leftValues[$left] as $number => $_) {
+                foreach ($holders[$number] ?? [] as $j) {
+                    $common[$j]++;
                 }
-                if ($this->rightNames[$rightStart + $j] === $name) {
-                    $paired = $best[$j] + $this->similarity($left, $rightStart + $j);
+            }
+
+            // $best is updated in place: $diagonal is its value before the update.
+            $line = $alone;
+            $diagonal = 0;
+            $score = 0;
+            foreach ($common as $j => $shared) {
+                $above = $best[$j + 1];
+                if ($above >= $score) {
+                    $score = $above;
+                } else {
+                    $line[$j] = 'R';
+                }
+                if ($names[$j] === $name) {
+                    $paired = $diagonal + 1
+                        + ($shared === 0 ? 0 : intdiv($weight * $shared * $shared, $size + $sizes[$j]));
                     if ($paired > $score) {
                         $score = $paired;
-                        $step = 'P';
+                        $line[$j] = 'P';
                     }
                 }
-                $row[] = $score;
-                $line .= $step;
+                $diagonal = $above;
+                $best[$j + 1] = $score;
             }
             $steps[] = $line;
-            $best = $row;
         }
 
         $i = $leftEnd - $leftStart;
@@ -226,24 +302,6 @@ final class SegmentAligner
                 $j--;
             }
         }
-    }
-
-    /**
-     * Score the association of two segments of the same name: the number of
-     * values in common, reduced by the share of values that differ. Never 0:
-     * two segments of the same name at the same place are associated, even
-     * without any value in common.
-     */
-    private function similarity(int $left, int $right): int
-    {
-        $common = count(array_intersect_key($this->leftValues[$left], $this->rightValues[$right]));
-        if ($common === 0) {
-            return 1;
-        }
-
-        $weight = isset(self::ATTACHED[$this->leftNames[$left]]) ? 20 : 2000;
-
-        return 1 + intdiv($weight * $common * $common, count($this->leftValues[$left]) + count($this->rightValues[$right]));
     }
 
     /**
@@ -368,7 +426,10 @@ final class SegmentAligner
         }
 
         $moved = [];
-        $inOrder = $this->pairs;
+        // Pairs in order: both lists are increasing.
+        ksort($this->pairs);
+        $lefts = array_keys($this->pairs);
+        $rights = array_values($this->pairs);
         foreach ($this->leftNames as $left => $name) {
             if (isset($this->pairs[$left])) {
                 continue;
@@ -380,10 +441,12 @@ final class SegmentAligner
 
             $right = array_shift($candidates[$identity]);
             $this->pairs[$left] = $right;
-            if ($this->crosses($left, $right, $inOrder)) {
-                $moved[$left] = true;
+            $place = $this->placeOf($left, $lefts);
+            if (($rights[$place - 1] ?? -1) < $right && $right < ($rights[$place] ?? PHP_INT_MAX)) {
+                array_splice($lefts, $place, 0, [$left]);
+                array_splice($rights, $place, 0, [$right]);
             } else {
-                $inOrder[$left] = $right;
+                $moved[$left] = true;
             }
         }
 
@@ -391,18 +454,23 @@ final class SegmentAligner
     }
 
     /**
-     * Check whether a pair is in another order than one of the pairs given.
+     * Get the number of values lower than a value in an increasing list.
      *
-     * @param array<int, int> $pairs
+     * @param list<int> $values
      */
-    private function crosses(int $left, int $right, array $pairs): bool
+    private function placeOf(int $value, array $values): int
     {
-        foreach ($pairs as $otherLeft => $otherRight) {
-            if (($left < $otherLeft) !== ($right < $otherRight)) {
-                return true;
+        $low = 0;
+        $high = count($values);
+        while ($low < $high) {
+            $middle = intdiv($low + $high, 2);
+            if ($values[$middle] < $value) {
+                $low = $middle + 1;
+            } else {
+                $high = $middle;
             }
         }
 
-        return false;
+        return $low;
     }
 }

@@ -92,6 +92,28 @@ final class SegmentAlignerTest extends TestCase
         $this->assertSame([], $result['moved']);
     }
 
+    public function testWorkIsLimitedForTheWholeMessage(): void
+    {
+        // Six series of 1200 changed segments, each one below the limit, between common segments.
+        $left = $right = [];
+        for ($series = 0; $series < 6; $series++) {
+            for ($i = 0; $i < 1200; $i++) {
+                $left[] = "OBX $i left$series-$i";
+                $right[] = "OBX $i right$series-$i";
+            }
+            $left[] = $right[] = "ZZA 1 end$series";
+        }
+
+        $aligner = new SegmentAligner();
+        $result = $aligner->align(self::segments($left), self::segments($right));
+
+        $this->assertSame(range(0, count($left) - 1), $result['pairs']);
+        $this->assertSame([], $result['moved']);
+
+        // The limit is the one of a comparison: the next one starts again.
+        $this->assertSame($result, $aligner->align(self::segments($left), self::segments($right)));
+    }
+
     /**
      * @param list<string> $segments Name and values, separated by spaces.
      *

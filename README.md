@@ -306,7 +306,7 @@ After an insertion, the same segment has another rank in each message. `getLeftL
 #### Limitations
 
 - Two messages with different encoding characters (MSH-2) may show differences on values that are identical once decoded.
-- In very large messages, a long series of segments (about 1,400 or more) without any segment in common is associated by name and rank, to limit the time spent.
+- The work spent on associating the segments is limited for each comparison. In very large messages with more than about 1,400 changed segments in a row, or several long series of them, those beyond the limit are associated by name and rank: every difference is still reported, but a segment may be compared with another one than its best counterpart.
 
 ### Ignore rule syntax
 
