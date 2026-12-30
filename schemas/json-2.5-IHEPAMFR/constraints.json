@@ -1809,6 +1809,14 @@
                     "source": "ITI 3.31.7.7.2"
                 },
                 {
+                    "update": "ADT_A05/NK1",
+                    "usage": "RE",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "source": "PAMFR 5.2",
+                    "comment": "The ADT_A05 table of PAMFR 5.2 gives NK1 RE [0..*]; PAMFR 6.9 does not list A05 and IHE ITI TF-2 3.31.7.7.2 gives NK1 O."
+                },
+                {
                     "update": "ADT_A05/PV2",
                     "usage": "O",
                     "minOccurs": "0",
@@ -2106,7 +2114,7 @@
                     "minOccurs": "0",
                     "maxOccurs": "unbounded",
                     "source": "PAMFR 6.9",
-                    "comment": "NK1 is RE in A28, A01, A04 and Z99 (PAMFR 6.9). It is also sent in A31 and A05 (PAMFR 6.9.2) with usage O; a NK1 for a trusted person (NK1-7 = K) is only sent in ITI-31."
+                    "comment": "NK1 is RE in A28, A01, A04 and Z99 (PAMFR 6.9). It is also sent in A31 with usage O and in A05 with usage RE (PAMFR 6.9.2, 5.2); a NK1 for a trusted person (NK1-7 = K) is only sent in ITI-31."
                 },
                 {
                     "update": "ADT_A05/PV2",
