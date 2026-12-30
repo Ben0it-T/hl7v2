@@ -7411,12 +7411,16 @@
                 "description": "Second semi-private room"
             },
             {
+                "code": "FRJ",
+                "description": "Forfait journalier"
+            },
+            {
                 "code": "ICU",
                 "description": "Intensive care unit"
             },
             {
                 "code": "PRI",
-                "description": "Private room"
+                "description": "Chambre particulière"
             },
             {
                 "code": "SPR",
@@ -7434,8 +7438,16 @@
                 "description": "Differential"
             },
             {
+                "code": "L",
+                "description": "Limité"
+            },
+            {
                 "code": "LM",
                 "description": "Limit"
+            },
+            {
+                "code": "N",
+                "description": "Non couvert"
             },
             {
                 "code": "PC",
@@ -7448,6 +7460,10 @@
             {
                 "code": "UL",
                 "description": "Unlimited"
+            },
+            {
+                "code": "Y",
+                "description": "Couvert"
             }
         ]
     },
