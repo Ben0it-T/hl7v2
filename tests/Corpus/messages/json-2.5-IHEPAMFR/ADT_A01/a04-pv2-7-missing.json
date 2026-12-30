@@ -1,0 +1,20 @@
+{
+    "title": "ADT^A04 with PV2 but without PV2-7",
+    "tests": [
+        "IHE PAM FR: coordinated care indicator required for outpatients (A04, A07)"
+    ],
+    "references": [
+        "PAMFR 2.11.2 6.11.3"
+    ],
+    "expected": {
+        "valid": false,
+        "findings": [
+            {
+                "severity": "Error",
+                "segment": 5,
+                "location": "PV2-7",
+                "summary": "required field PV2-7 missing (R, [1..*])"
+            }
+        ]
+    }
+}

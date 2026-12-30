@@ -1664,11 +1664,11 @@
             ],
             "fields": {
                 "PV2.7": {
-                    "usage": "RE",
-                    "minOccurs": "0",
+                    "usage": "R",
+                    "minOccurs": "1",
                     "maxOccurs": "unbounded",
                     "source": "PAMFR 6.11.3",
-                    "comment": "The coordinated care indicator is required by the regulation in A04 and A07, i.e. for outpatients (PAMFR 6.11.3); RE in the PAMFR 6.20.1 table. Cardinality [0..*] from the PV2 segment table (PAMFR 6.11); the PAMFR 6.20.1 table gives [0..1]. In Z99, it depends on ZBE-6 (checked at validation time)."
+                    "comment": "The coordinated care indicator is required in A04 and A07, i.e. for outpatients (PAMFR 6.11.3); the PAMFR 6.20.1 table gives RE [0..1] and refers to the PV2 segment. No upper limit, as in the PV2 segment table (PAMFR 6.11). In Z99, PAMFR 6.11.3 only allows its correction: O."
                 }
             }
         },
