@@ -2,7 +2,8 @@
     "documents": {
         "PAMFR": "IHE PAM FR 2.11.2 (IHE France, PAM National Extension)",
         "DTFR": "IHE ITI TF-2 Appendix N.FR 1.8.2 (IHE France, Constraints on common HL7 v2.5 data types for ITI Integration Profiles in France)",
-        "ITI": "IHE ITI TF-2 Revision 20.0 (IHE International, IT Infrastructure Technical Framework Volume 2)"
+        "ITI": "IHE ITI TF-2 Revision 20.0 (IHE International, IT Infrastructure Technical Framework Volume 2)",
+        "HL7": "HL7 Version 2.5 (Health Level Seven, Final Standard, July 2003)"
     },
     "groups": {
         "iti30Zsegments": {
@@ -2075,7 +2076,16 @@
                     ],
                     "after": "ADT_A21/PV2"
                 }
-            ]
+            ],
+            "fields": {
+                "PV2.1": {
+                    "usage": "R",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "source": "HL7 3.4.4.1",
+                    "comment": "Prior pending location, required for the cancellation of a pending transfer (HL7 3.4.4.1); C in the PAMFR 6.11 table, international usage unchanged. PV2 itself is optional in A26: the field is required when PV2 is present."
+                }
+            }
         },
         "ADT^A27": {
             "structure": [

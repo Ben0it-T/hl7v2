@@ -88,7 +88,15 @@
             {
                 "segment": "PV2",
                 "minOccurs": "0",
-                "maxOccurs": "1"
+                "maxOccurs": "1",
+                "fields": {
+                    "PV2.1": {
+                        "usage": "R",
+                        "minOccurs": "1",
+                        "maxOccurs": "1",
+                        "source": "HL7 3.4.4.1"
+                    }
+                }
             },
             {
                 "segment": "ZBE",

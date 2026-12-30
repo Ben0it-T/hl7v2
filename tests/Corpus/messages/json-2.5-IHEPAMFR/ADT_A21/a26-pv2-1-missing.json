@@ -1,0 +1,20 @@
+{
+    "title": "ADT^A26 with PV2, without PV2-1",
+    "tests": [
+        "IHE PAM FR: prior pending location mandatory in A26 when PV2 is present"
+    ],
+    "references": [
+        "HL7 2.5 3.4.4.1"
+    ],
+    "expected": {
+        "valid": false,
+        "findings": [
+            {
+                "severity": "Error",
+                "segment": 5,
+                "location": "PV2-1",
+                "summary": "required field PV2-1 missing (R, [1..1])"
+            }
+        ]
+    }
+}
