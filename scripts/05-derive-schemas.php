@@ -346,7 +346,7 @@ function applyExtensions(array $segments, array $fields, array $extensions, arra
     foreach (objectAt($extensions['fields'], "{$file}: fields") as $id => $definition) {
         $where = "{$file}: fields.{$id}";
         $definition = objectAt($definition, $where);
-        checkKeys($definition, ['Item', 'Type', 'Table', 'LongName', 'maxLength', 'Chapter', 'comment'], ['Type', 'Chapter'], $where);
+        checkKeys($definition, ['Item', 'Type', 'Table', 'LongName', 'maxLength', 'Chapter', 'comment'], ['Item', 'Type', 'Table', 'LongName', 'maxLength', 'Chapter'], $where);
 
         if (isset($fields[$id])) {
             fail($where, 'field already defined in the base schema');
@@ -360,7 +360,7 @@ function applyExtensions(array $segments, array $fields, array $extensions, arra
     foreach (objectAt($extensions['segments'], "{$file}: segments") as $name => $definition) {
         $where = "{$file}: segments.{$name}";
         $definition = objectAt($definition, $where);
-        checkKeys($definition, ['fields', 'LongName', 'Chapter', 'comment'], ['fields', 'Chapter'], $where);
+        checkKeys($definition, ['fields', 'LongName', 'Chapter', 'comment'], ['fields', 'LongName', 'Chapter'], $where);
 
         if (isset($segments[$name])) {
             fail($where, 'segment already defined in the base schema');
