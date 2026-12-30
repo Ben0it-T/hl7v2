@@ -1431,24 +1431,9 @@
         },
         {
             "messages": [
-                "ADT^A01",
-                "ADT^A03",
-                "ADT^A04",
                 "ADT^A05",
-                "ADT^A06",
-                "ADT^A07",
                 "ADT^A09",
                 "ADT^A10",
-                "ADT^A11",
-                "ADT^A13",
-                "ADT^A14",
-                "ADT^A15",
-                "ADT^A16",
-                "ADT^A21",
-                "ADT^A22",
-                "ADT^A25",
-                "ADT^A26",
-                "ADT^A27",
                 "ADT^A32",
                 "ADT^A33",
                 "ADT^A38",
@@ -1463,21 +1448,38 @@
                     "usage": "RE",
                     "minOccurs": "0",
                     "maxOccurs": "1",
-                    "source": "ITI 3.30.5.4"
+                    "source": "ITI 3.30.5.4",
+                    "comment": "Events for which PAMFR 5.1.1 does not require the ward in PV1-3. In Z99, the wards required depend on ZBE-9 (condition not evaluated)."
                 }
             }
         },
         {
             "messages": [
+                "ADT^A01",
                 "ADT^A02",
-                "ADT^A12"
+                "ADT^A03",
+                "ADT^A04",
+                "ADT^A06",
+                "ADT^A07",
+                "ADT^A11",
+                "ADT^A12",
+                "ADT^A13",
+                "ADT^A14",
+                "ADT^A15",
+                "ADT^A16",
+                "ADT^A21",
+                "ADT^A22",
+                "ADT^A25",
+                "ADT^A26",
+                "ADT^A27"
             ],
             "fields": {
                 "PV1.3": {
                     "usage": "R",
                     "minOccurs": "1",
                     "maxOccurs": "1",
-                    "source": "ITI 3.30.5.4"
+                    "source": "PAMFR 5.1.1",
+                    "comment": "The ward of accommodation (first component of PV1-3) is mandatory for these events. ITI 3.30.5.4 requires PV1-3 in A02 and A12 only."
                 }
             }
         },

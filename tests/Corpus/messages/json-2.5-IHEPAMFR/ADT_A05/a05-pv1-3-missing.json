@@ -1,0 +1,14 @@
+{
+    "title": "ADT^A05 without PV1-3",
+    "tests": [
+        "IHE PAM FR: ward of accommodation not mandatory in A05 (RE)"
+    ],
+    "references": [
+        "PAMFR 2.11.2 5.1.1",
+        "ITI TF-2 3.30.5.4"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}

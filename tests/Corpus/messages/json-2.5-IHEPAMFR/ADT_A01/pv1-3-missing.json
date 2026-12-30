@@ -1,0 +1,20 @@
+{
+    "title": "ADT^A01 without PV1-3",
+    "tests": [
+        "IHE PAM FR: ward of accommodation mandatory in A01"
+    ],
+    "references": [
+        "PAMFR 2.11.2 5.1.1"
+    ],
+    "expected": {
+        "valid": false,
+        "findings": [
+            {
+                "severity": "Error",
+                "segment": 4,
+                "location": "PV1-3",
+                "summary": "required field PV1-3 missing (R, [1..1])"
+            }
+        ]
+    }
+}
