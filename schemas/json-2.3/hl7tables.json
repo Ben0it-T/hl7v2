@@ -56,75 +56,75 @@
         "codes": [
             {
                 "code": "A01",
-                "description": "ADT/ACK - Admit a patient"
+                "description": "ADT/ACK - Admit/visit notification"
             },
             {
                 "code": "A02",
-                "description": "ADT/ACK -  Transfer a patient"
+                "description": "ADT/ACK - Transfer a patient"
             },
             {
                 "code": "A03",
-                "description": "ADT/ACK -  Discharge a patient"
+                "description": "ADT/ACK - Discharge/end visit"
             },
             {
                 "code": "A04",
-                "description": "ADT/ACK -  Register a patient"
+                "description": "ADT/ACK - Register a patient"
             },
             {
                 "code": "A05",
-                "description": "ADT/ACK -  Preadmit a patient"
+                "description": "ADT/ACK - Pre-admit a patient"
             },
             {
                 "code": "A06",
-                "description": "ADT/ACK -  Transfer an outpatient to inpatient"
+                "description": "ADT/ACK - Change an outpatient to an inpatient"
             },
             {
                 "code": "A07",
-                "description": "ADT/ACK -  Transfer an inpatient to outpatient"
+                "description": "ADT/ACK - Change an inpatient to an outpatient"
             },
             {
                 "code": "A08",
-                "description": "ADT/ACK -  Update patient information"
+                "description": "ADT/ACK - Update patient information"
             },
             {
                 "code": "A09",
-                "description": "ADT/ACK -  Patient departing"
+                "description": "ADT/ACK - Patient departing - tracking"
             },
             {
                 "code": "A10",
-                "description": "ADT/ACK -  Patient arriving"
+                "description": "ADT/ACK - Patient arriving - tracking"
             },
             {
                 "code": "A11",
-                "description": "ADT/ACK -  Cancel admit"
+                "description": "ADT/ACK - Cancel admit/visit notification"
             },
             {
                 "code": "A12",
-                "description": "ADT/ACK -  Cancel transfer"
+                "description": "ADT/ACK - Cancel transfer"
             },
             {
                 "code": "A13",
-                "description": "ADT/ACK -  Cancel discharge"
+                "description": "ADT/ACK - Cancel discharge/end visit"
             },
             {
                 "code": "A14",
-                "description": "ADT/ACK -  Pending admit"
+                "description": "ADT/ACK - Pending admit"
             },
             {
                 "code": "A15",
-                "description": "ADT/ACK -  Pending transfer"
+                "description": "ADT/ACK - Pending transfer"
             },
             {
                 "code": "A16",
-                "description": "ADT/ACK -  Pending discharge"
+                "description": "ADT/ACK - Pending discharge"
             },
             {
                 "code": "A17",
-                "description": "ADT/ACK -  Swap patients"
+                "description": "ADT/ACK - Swap patients"
             },
             {
                 "code": "A18",
-                "description": "ADT/ACK -  Merge patient information"
+                "description": "ADT/ACK - Merge patient information"
             },
             {
                 "code": "A19",
@@ -132,75 +132,75 @@
             },
             {
                 "code": "A20",
-                "description": "ADT/ACK -  Bed status update"
+                "description": "ADT/ACK - Bed status update"
             },
             {
                 "code": "A21",
-                "description": "ADT/ACK -  Leave of absence - out (leaving)"
+                "description": "ADT/ACK - Patient goes on a \"leave of absence\""
             },
             {
                 "code": "A22",
-                "description": "ADT/ACK -  Leave of absence - in (returning)"
+                "description": "ADT/ACK - Patient returns from a \"leave of absence\""
             },
             {
                 "code": "A23",
-                "description": "ADT/ACK -  Delete a patient record"
+                "description": "ADT/ACK - Delete a patient record"
             },
             {
                 "code": "A24",
-                "description": "ADT/ACK -  Link patient information"
+                "description": "ADT/ACK - Link patient information"
             },
             {
                 "code": "A25",
-                "description": "ADT/ACK -  Cancel pending discharge"
+                "description": "ADT/ACK - Cancel pending discharge"
             },
             {
                 "code": "A26",
-                "description": "ADT/ACK -  Cancel pending transfer"
+                "description": "ADT/ACK - Cancel pending transfer"
             },
             {
                 "code": "A27",
-                "description": "ADT/ACK -  Cancel pending admit"
+                "description": "ADT/ACK - Cancel pending admit"
             },
             {
                 "code": "A28",
-                "description": "ADT/ACK -  Add person information"
+                "description": "ADT/ACK - Add person information"
             },
             {
                 "code": "A29",
-                "description": "ADT/ACK -  Delete person information"
+                "description": "ADT/ACK - Delete person information"
             },
             {
                 "code": "A30",
-                "description": "ADT/ACK -  Merge person information"
+                "description": "ADT/ACK - Merge person information"
             },
             {
                 "code": "A31",
-                "description": "ADT/ACK -  Update person information"
+                "description": "ADT/ACK - Update person information"
             },
             {
                 "code": "A32",
-                "description": "ADT/ACK -  Cancel patient arriving"
+                "description": "ADT/ACK - Cancel patient arriving - tracking"
             },
             {
                 "code": "A33",
-                "description": "ADT/ACK -  Cancel patient departing"
+                "description": "ADT/ACK - Cancel patient departing - tracking"
             },
             {
                 "code": "A34",
-                "description": "ADT/ACK -  Merge patient information - patient ID only"
+                "description": "ADT/ACK - Merge patient information - patient ID only"
             },
             {
                 "code": "A35",
-                "description": "ADT/ACK -  Merge patient information - account number only"
+                "description": "ADT/ACK - Merge patient information - account number only"
             },
             {
                 "code": "A36",
-                "description": "ADT/ACK -  Merge patient information - patient ID and account number"
+                "description": "ADT/ACK - Merge patient information - patient ID and account number"
             },
             {
                 "code": "A37",
-                "description": "ADT/ACK -  Unlink patient information"
+                "description": "ADT/ACK - Unlink patient information"
             },
             {
                 "code": "A38",
@@ -380,11 +380,11 @@
             },
             {
                 "code": "M03",
-                "description": "MFN/MFK - Master file - Test/Observation"
+                "description": "MFN/MFK - Master file - Test/Observation (for backward compatibility only)"
             },
             {
                 "code": "M04",
-                "description": "MFD/ACK - Master files delayed application acknowledgment"
+                "description": "MFN/MFK - Master files charge description"
             },
             {
                 "code": "M05",
@@ -392,7 +392,7 @@
             },
             {
                 "code": "M06",
-                "description": "MFN/MFK - Charge description master file"
+                "description": "MFN/MFK - Clinical study with phases and schedules master file"
             },
             {
                 "code": "M07",
@@ -416,19 +416,19 @@
             },
             {
                 "code": "O01",
-                "description": "ORM - Order message (also RDE, RDS, RGV, RAS,"
+                "description": "ORM - Order message (also RDE, RDS, RGV, RAS)"
             },
             {
                 "code": "O02",
-                "description": "ORR - Order response (also RRE, RRD, RRG, RRA,"
+                "description": "ORR - Order response (also RRE, RRD, RRG, RRA)"
             },
             {
                 "code": "P01",
-                "description": "BAR/ACK - Add and update patient account"
+                "description": "BAR/ACK - Add patient accounts"
             },
             {
                 "code": "P02",
-                "description": "BAR/ACK - Purge patient account"
+                "description": "BAR/ACK - Purge patient accounts"
             },
             {
                 "code": "P03",
@@ -544,7 +544,7 @@
             },
             {
                 "code": "Q02",
-                "description": "QRY/ACK - Query sent for deferred response"
+                "description": "QRY/QCK - Query sent for deferred response"
             },
             {
                 "code": "Q03",
@@ -552,7 +552,7 @@
             },
             {
                 "code": "Q05",
-                "description": "UDM/ACK - Unsolicited display update"
+                "description": "UDM/ACK - Unsolicited display update message"
             },
             {
                 "code": "Q06",
@@ -560,7 +560,7 @@
             },
             {
                 "code": "R01",
-                "description": "ORU/ACK - Unsolicited transmission of an observation"
+                "description": "ORU/ACK - Unsolicited transmission of an observation message"
             },
             {
                 "code": "R02",
@@ -568,7 +568,7 @@
             },
             {
                 "code": "R03",
-                "description": "Display-oriented results, query/unsol. update (for backward compatibility only)"
+                "description": "QRY/DSR Display-oriented results, query/unsol. update (for backward compatibility only)"
             },
             {
                 "code": "R04",
@@ -700,15 +700,15 @@
             },
             {
                 "code": "S24",
-                "description": "SIU/ACK - Notification of open (\"unblocked\") schedule time slot(s)"
+                "description": "SIU/ACK - Notification of opened (\"unblocked\") schedule time slot(s)"
             },
             {
                 "code": "S25",
-                "description": "SQM/SQR - Query schedule information"
+                "description": "SQM/SQR - Schedule query message and response"
             },
             {
                 "code": "S26",
-                "description": "notification that patient did not show up for schedule appointment"
+                "description": "Notification that patient did not show up for schedule appointment"
             },
             {
                 "code": "T01",
@@ -736,15 +736,15 @@
             },
             {
                 "code": "T07",
-                "description": "MDM/ACK - Document replace notification"
+                "description": "MDM/ACK - Document edit notification"
             },
             {
                 "code": "T08",
-                "description": "MDM/ACK - Document replace notification and content"
+                "description": "MDM/ACK - Document edit notification and content"
             },
             {
                 "code": "T09",
-                "description": "MDM/ACK - Document cancel notification"
+                "description": "MDM/ACK - Document replacement notification"
             },
             {
                 "code": "T10",
