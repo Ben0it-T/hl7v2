@@ -1987,11 +1987,11 @@
             ],
             "fields": {
                 "PV2.47": {
-                    "usage": "RE",
-                    "minOccurs": "0",
+                    "usage": "R",
+                    "minOccurs": "1",
                     "maxOccurs": "1",
                     "source": "PAMFR 6.11.11",
-                    "comment": "Expected return date of the leave of absence, sent with A21 (PAMFR 6.11.11); C in the PAMFR 6.11 table, no value given for the other messages."
+                    "comment": "Expected return date of the leave of absence, valued with A21 (PAMFR 6.11.11, ITI 3.31.7.21.3); C in the PAMFR 6.11 table, no value given for the other messages. PV2 itself is optional in A21: the field is required when PV2 is present."
                 }
             }
         },

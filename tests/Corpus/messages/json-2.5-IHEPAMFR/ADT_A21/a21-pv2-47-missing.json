@@ -1,0 +1,21 @@
+{
+    "title": "ADT^A21 with PV2, without PV2-47",
+    "tests": [
+        "IHE PAM FR: expected return date mandatory in A21 when PV2 is present"
+    ],
+    "references": [
+        "PAMFR 2.11.2 6.11.11",
+        "ITI TF-2 3.31.7.21.3"
+    ],
+    "expected": {
+        "valid": false,
+        "findings": [
+            {
+                "severity": "Error",
+                "segment": 5,
+                "location": "PV2-47",
+                "summary": "required field PV2-47 missing (R, [1..1])"
+            }
+        ]
+    }
+}
