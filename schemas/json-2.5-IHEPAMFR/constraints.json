@@ -1223,6 +1223,13 @@
         },
         "ROL": {
             "fields": {
+                "ROL.1": {
+                    "usage": "O",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "source": "ITI 3.30.5.6",
+                    "comment": "C without a condition in PAMFR 6.8; IHE ITI TF-2 3.30.5.6: optional in the context of ADT messages, like HL7 2.5 15.4.7.1."
+                },
                 "ROL.9": {
                     "usage": "O",
                     "minOccurs": "0",
