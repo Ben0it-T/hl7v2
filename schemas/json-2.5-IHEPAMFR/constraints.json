@@ -620,7 +620,7 @@
                     "minOccurs": "0",
                     "maxOccurs": "1",
                     "source": "ITI 3.30.5.2",
-                    "comment": "IHE ITI TF-2 3.30.5.2: not populated in pending events and their cancellations (X in A14, A15, A16, A25, A26, A27, set per message); populated with the real date/time in effective events (inserts and updates), checked at validation time."
+                    "comment": "IHE ITI TF-2 3.30.5.2: not populated in pending events and their cancellations (X in A14, A15, A16, A25, A26, A27, set per message); populated with the real date/time in effective events, and with the date/time of the cancelled event in cancellations (R in 22 messages, set per message). C is kept in Z99, A28, A31, A40, A47 and A49; the condition is not evaluated."
                 },
                 "EVN.7": {
                     "usage": "RE",
@@ -1285,6 +1285,41 @@
                     "maxOccurs": "0",
                     "source": "ITI 3.30.5.2",
                     "comment": "EVN-6 shall not be populated in messages communicating pending events (A14, A15, A16) and their cancellations (A27, A26, A25) (ITI 3.30.5.2)."
+                }
+            }
+        },
+        {
+            "messages": [
+                "ADT^A01",
+                "ADT^A02",
+                "ADT^A03",
+                "ADT^A04",
+                "ADT^A05",
+                "ADT^A06",
+                "ADT^A07",
+                "ADT^A09",
+                "ADT^A10",
+                "ADT^A11",
+                "ADT^A12",
+                "ADT^A13",
+                "ADT^A21",
+                "ADT^A22",
+                "ADT^A32",
+                "ADT^A33",
+                "ADT^A38",
+                "ADT^A44",
+                "ADT^A52",
+                "ADT^A53",
+                "ADT^A54",
+                "ADT^A55"
+            ],
+            "fields": {
+                "EVN.6": {
+                    "usage": "R",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "source": "ITI 3.30.5.2",
+                    "comment": "EVN-6 shall be populated in messages communicating effective events and their cancellations (ITI 3.30.5.2). Z99 keeps C: it can also correct a pending movement (ZBE-6 A14, A15 or A16), for which EVN-6 is not populated."
                 }
             }
         },

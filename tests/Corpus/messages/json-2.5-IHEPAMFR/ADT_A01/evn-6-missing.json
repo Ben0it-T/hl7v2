@@ -1,0 +1,20 @@
+{
+    "title": "ADT^A01 without EVN-6",
+    "tests": [
+        "IHE PAM: date/time of the event mandatory in an effective event"
+    ],
+    "references": [
+        "ITI TF-2 3.30.5.2"
+    ],
+    "expected": {
+        "valid": false,
+        "findings": [
+            {
+                "severity": "Error",
+                "segment": 2,
+                "location": "EVN-6",
+                "summary": "required field EVN-6 missing (R, [1..1])"
+            }
+        ]
+    }
+}
