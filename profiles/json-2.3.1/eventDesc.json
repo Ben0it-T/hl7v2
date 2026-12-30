@@ -3,7 +3,7 @@
         "ACK": "General acknowledgment"
     },
     "ADT": {
-        "A01": "Admit / visit notification",
+        "A01": "Admit/visit notification",
         "A02": "Transfer a patient",
         "A03": "Discharge/end visit",
         "A04": "Register a patient",
@@ -40,15 +40,15 @@
         "A36": "Merge patient information - patient ID and account number",
         "A37": "Unlink patient information",
         "A38": "Cancel pre-admit",
-        "A39": "Merge person - external ID",
-        "A40": "Merge patient - internal ID",
+        "A39": "Merge person - patient ID",
+        "A40": "Merge patient - patient identifier list",
         "A41": "Merge account - patient account number",
         "A42": "Merge visit - visit number",
-        "A43": "Move patient information - internal ID",
+        "A43": "Move patient information - patient identifier list",
         "A44": "Move account information - patient account number",
         "A45": "Move visit information - visit number",
-        "A46": "Change external ID",
-        "A47": "Change internal ID",
+        "A46": "Change patient ID",
+        "A47": "Change patient identifier list",
         "A48": "Change alternate patient ID",
         "A49": "Change patient account number",
         "A50": "Change visit number",
@@ -63,12 +63,12 @@
         "T06": "Document addendum notification and content",
         "T07": "Document edit notification",
         "T08": "Document edit notification and content",
-        "T09": "Document replace notification",
+        "T09": "Document replacement notification",
         "T10": "Document replacement notification and content",
         "T11": "Document cancel notification"
     },
     "ORU": {
-        "R01": "Unsolicited transmission of an observation"
+        "R01": "Unsolicited transmission of an observation message"
     },
     "SIU": {
         "S12": "Notification of new appointment booking",
@@ -83,7 +83,7 @@
         "S21": "Notification of discontinuation of service/resource on appointment",
         "S22": "Notification of deletion of service/resource on appointment",
         "S23": "Notification of blocked schedule time slot(s)",
-        "S24": "Notification of open (unblocked) schedule time slot(s)",
+        "S24": "Notification of opened (unblocked) schedule time slot(s)",
         "S26": "Notification that patient did not show up for schedule appointment"
     }
 }
