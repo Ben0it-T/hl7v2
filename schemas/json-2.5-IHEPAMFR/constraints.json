@@ -1528,6 +1528,47 @@
         {
             "messages": [
                 "ADT^A01",
+                "ADT^A02",
+                "ADT^A03",
+                "ADT^A04",
+                "ADT^A05",
+                "ADT^A06",
+                "ADT^A07",
+                "ADT^A09",
+                "ADT^A10",
+                "ADT^A11",
+                "ADT^A12",
+                "ADT^A13",
+                "ADT^A14",
+                "ADT^A15",
+                "ADT^A16",
+                "ADT^A21",
+                "ADT^A22",
+                "ADT^A25",
+                "ADT^A26",
+                "ADT^A27",
+                "ADT^A32",
+                "ADT^A33",
+                "ADT^A38",
+                "ADT^A52",
+                "ADT^A53",
+                "ADT^A54",
+                "ADT^A55",
+                "ADT^Z99"
+            ],
+            "fields": {
+                "PV1.19": {
+                    "usage": "R",
+                    "minOccurs": "1",
+                    "maxOccurs": "1",
+                    "source": "PAMFR 6.10.11",
+                    "comment": "PV1-19 (visit number) is required in France in the context of ITI-31, for the patient classes I, O, R, E and V (PAMFR 6.10.11). The class N, without a visit, is only used in ITI-30."
+                }
+            }
+        },
+        {
+            "messages": [
+                "ADT^A01",
                 "ADT^A03",
                 "ADT^A04",
                 "ADT^A05",

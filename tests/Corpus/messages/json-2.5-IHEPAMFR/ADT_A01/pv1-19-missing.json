@@ -1,0 +1,20 @@
+{
+    "title": "ADT^A01 without PV1-19",
+    "tests": [
+        "IHE PAM FR: visit number mandatory in ITI-31"
+    ],
+    "references": [
+        "PAMFR 2.11.2 6.10.11"
+    ],
+    "expected": {
+        "valid": false,
+        "findings": [
+            {
+                "severity": "Error",
+                "segment": 4,
+                "location": "PV1-19",
+                "summary": "required field PV1-19 missing (R, [1..1])"
+            }
+        ]
+    }
+}
