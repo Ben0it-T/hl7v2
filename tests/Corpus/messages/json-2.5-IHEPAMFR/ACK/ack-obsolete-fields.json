@@ -1,0 +1,40 @@
+{
+    "title": "ACK with MSA-3, MSA-5, MSA-6 and ERR-1",
+    "tests": [
+        "IHE PAM FR: MSA-3, MSA-5 and MSA-6 are not supported",
+        "IHE PAM FR: ERR-1 is not supported"
+    ],
+    "references": [
+        "ITI TF-2 C.2.3.1",
+        "ITI TF-2 C.2.3.2"
+    ],
+    "expected": {
+        "valid": false,
+        "findings": [
+            {
+                "severity": "Error",
+                "segment": 2,
+                "location": "MSA-3",
+                "summary": "field MSA-3 not supported (X)"
+            },
+            {
+                "severity": "Error",
+                "segment": 2,
+                "location": "MSA-5",
+                "summary": "field MSA-5 not supported (X)"
+            },
+            {
+                "severity": "Error",
+                "segment": 2,
+                "location": "MSA-6",
+                "summary": "field MSA-6 not supported (X)"
+            },
+            {
+                "severity": "Error",
+                "segment": 3,
+                "location": "ERR-1",
+                "summary": "field ERR-1 not supported (X)"
+            }
+        ]
+    }
+}

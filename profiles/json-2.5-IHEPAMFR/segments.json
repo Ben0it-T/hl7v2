@@ -381,15 +381,17 @@
         "fields": [
             {
                 "field": "ERR.1",
-                "usage": "B",
+                "usage": "X",
                 "min": "0",
-                "max": "*"
+                "max": "0",
+                "source": "ITI C.2.3.2"
             },
             {
                 "field": "ERR.2",
-                "usage": "O",
+                "usage": "RE",
                 "min": "0",
-                "max": "*"
+                "max": "*",
+                "source": "ITI C.2.3.2"
             },
             {
                 "field": "ERR.3",
@@ -1872,9 +1874,10 @@
             },
             {
                 "field": "MSA.3",
-                "usage": "B",
+                "usage": "X",
                 "min": "0",
-                "max": "1"
+                "max": "0",
+                "source": "ITI C.2.3.1"
             },
             {
                 "field": "MSA.4",
@@ -1884,15 +1887,17 @@
             },
             {
                 "field": "MSA.5",
-                "usage": "W",
+                "usage": "X",
                 "min": "0",
-                "max": "0"
+                "max": "0",
+                "source": "ITI C.2.3.1"
             },
             {
                 "field": "MSA.6",
-                "usage": "B",
+                "usage": "X",
                 "min": "0",
-                "max": "1"
+                "max": "0",
+                "source": "ITI C.2.3.1"
             }
         ]
     },

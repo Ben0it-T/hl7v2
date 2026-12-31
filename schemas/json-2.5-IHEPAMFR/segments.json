@@ -2720,14 +2720,16 @@
             {
                 "field": "ERR.1",
                 "minOccurs": "0",
-                "maxOccurs": "unbounded",
-                "usage": "B"
+                "maxOccurs": "0",
+                "usage": "X",
+                "source": "ITI C.2.3.2"
             },
             {
                 "field": "ERR.2",
                 "minOccurs": "0",
                 "maxOccurs": "unbounded",
-                "usage": "O"
+                "usage": "RE",
+                "source": "ITI C.2.3.2"
             },
             {
                 "field": "ERR.3",
@@ -5663,8 +5665,9 @@
             {
                 "field": "MSA.3",
                 "minOccurs": "0",
-                "maxOccurs": "1",
-                "usage": "B"
+                "maxOccurs": "0",
+                "usage": "X",
+                "source": "ITI C.2.3.1"
             },
             {
                 "field": "MSA.4",
@@ -5676,13 +5679,15 @@
                 "field": "MSA.5",
                 "minOccurs": "0",
                 "maxOccurs": "0",
-                "usage": "W"
+                "usage": "X",
+                "source": "ITI C.2.3.1"
             },
             {
                 "field": "MSA.6",
                 "minOccurs": "0",
-                "maxOccurs": "1",
-                "usage": "B"
+                "maxOccurs": "0",
+                "usage": "X",
+                "source": "ITI C.2.3.1"
             }
         ],
         "LongName": "Message Acknowledgment",

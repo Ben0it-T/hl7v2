@@ -8,7 +8,7 @@
     "groups": {
         "iti30Zsegments": {
             "source": "PAMFR 4.3",
-            "comment": "PAMFR 4.3 adds ZFA, ZFD and ZFS to ITI-30 but does not say where. They are inserted after PV2 in A28 and A31, as in the ADT_A05 table of PAMFR 5.2. A40 and A47 have no PV2 and do not receive them until the position is clarified (InteropSanté point 12). Usage O (CP-ITI-FR-2016-126 and CP-ITI-FR-2016-127).",
+            "comment": "PAMFR 4.3 adds ZFA, ZFD and ZFS to ITI-30 but does not say where. They are inserted after PV2 in A28 and A31, as in the ADT_A05 table of PAMFR 5.2. A40 and A47 have no PV2 and do not receive them until the position is clarified. Usage O (CP-ITI-FR-2016-126 and CP-ITI-FR-2016-127).",
             "elements": [
                 {
                     "segment": "ZFA",
@@ -80,7 +80,7 @@
         },
         "pda": {
             "source": "PAMFR 5.2",
-            "comment": "PDA is in the ADT_A05 tables of IHE ITI TF-2 and PAMFR 5.2, but not in HL7 2.5 ADT_A05: accepted deviation.",
+            "comment": "PDA is in the ADT_A05 tables of IHE ITI TF-2 and PAMFR 5.2, but not in HL7 2.5 ADT_A05.",
             "elements": [
                 {
                     "segment": "PDA",
@@ -930,6 +930,44 @@
                     "maxOccurs": "unbounded",
                     "source": "PAMFR 6.5",
                     "comment": "The message profile identifier must be sent (PAMFR 6.5); IHE ITI TF-2 3.30.5.1 gives RE [0..*]. One repetition is expected to be 2.11^IHE_FRANCE-2.11-PAM: checked at validation time."
+                }
+            }
+        },
+        "MSA": {
+            "fields": {
+                "MSA.3": {
+                    "usage": "X",
+                    "minOccurs": "0",
+                    "maxOccurs": "0",
+                    "source": "ITI C.2.3.1"
+                },
+                "MSA.5": {
+                    "usage": "X",
+                    "minOccurs": "0",
+                    "maxOccurs": "0",
+                    "source": "ITI C.2.3.1"
+                },
+                "MSA.6": {
+                    "usage": "X",
+                    "minOccurs": "0",
+                    "maxOccurs": "0",
+                    "source": "ITI C.2.3.1"
+                }
+            }
+        },
+        "ERR": {
+            "fields": {
+                "ERR.1": {
+                    "usage": "X",
+                    "minOccurs": "0",
+                    "maxOccurs": "0",
+                    "source": "ITI C.2.3.2"
+                },
+                "ERR.2": {
+                    "usage": "RE",
+                    "minOccurs": "0",
+                    "maxOccurs": "unbounded",
+                    "source": "ITI C.2.3.2"
                 }
             }
         },
