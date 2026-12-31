@@ -179,7 +179,7 @@
             "comment": "Valid values in France are a subset of HL7 table 0190 (Address Type), listed in DTFR N.6."
         },
         "XAD.9": {
-            "comment": "Required when the INS is sent with a qualified identity: condition on the message content, evaluated at validation time (DTFR N.6)."
+            "comment": "Required when the INS is sent with a qualified identity: condition on the message content, not evaluated (DTFR N.6)."
         },
         "SAD": {
             "components": {
@@ -246,7 +246,7 @@
                     "minOccurs": "0",
                     "maxOccurs": "1",
                     "source": "DTFR N.8",
-                    "comment": "Condition: required as soon as at least one of XCN-2 and XCN-3 is valued (DTFR N.8). Evaluated at validation time."
+                    "comment": "Condition: required as soon as at least one of XCN-2 and XCN-3 is valued (DTFR N.8)."
                 },
                 "XCN.11": {
                     "usage": "X",
@@ -500,7 +500,7 @@
                     "minOccurs": "0",
                     "maxOccurs": "1",
                     "source": "DTFR N.11",
-                    "comment": "Condition: valued with an email address when XTN-2 is NET (network email address) (DTFR N.11). Evaluated at validation time."
+                    "comment": "Condition: valued with an email address when XTN-2 is NET (network email address) (DTFR N.11)."
                 },
                 "XTN.5": {
                     "usage": "X",
@@ -542,7 +542,7 @@
             }
         },
         "XTN.12": {
-            "comment": "Condition: valued when XTN-2 is not NET or is empty (DTFR N.11). Contains the full telephone number, digits only with no separator, e.g. 0148587200 or +33607080910. DTFR N.11 gives +3360708091, which has 8 digits after +33 instead of 9. Evaluated at validation time."
+            "comment": "Condition: valued when XTN-2 is not NET or is empty (DTFR N.11). Contains the full telephone number, digits only with no separator, e.g. 0148587200 or +33607080910. DTFR N.11 gives +3360708091, which has 8 digits after +33 instead of 9."
         },
         "VID": {
             "components": {
@@ -929,7 +929,7 @@
                     "minOccurs": "1",
                     "maxOccurs": "unbounded",
                     "source": "PAMFR 6.5",
-                    "comment": "The message profile identifier must be sent (PAMFR 6.5); IHE ITI TF-2 3.30.5.1 gives RE [0..*]. One repetition is expected to be 2.11^IHE_FRANCE-2.11-PAM: checked at validation time."
+                    "comment": "The message profile identifier must be sent (PAMFR 6.5); IHE ITI TF-2 3.30.5.1 gives RE [0..*]. One repetition is expected to be 2.11^IHE_FRANCE-2.11-PAM: not checked."
                 }
             }
         },
@@ -1082,14 +1082,14 @@
                     "minOccurs": "0",
                     "maxOccurs": "1",
                     "source": "PAMFR 6.6",
-                    "comment": "C in PAMFR 6.6 (CE in IHE ITI TF-2 3.30.5.3). Conditions, checked at validation time: required if known in A28, A31, A01, A04 (ITI 3.30.5.3), optional in the other messages; required when the INS is sent with a qualified identity (PAMFR 6.6.4)."
+                    "comment": "C in PAMFR 6.6 (CE in IHE ITI TF-2 3.30.5.3). Conditions, not evaluated: required if known in A28, A31, A01, A04 (ITI 3.30.5.3), optional in the other messages; required when the INS is sent with a qualified identity (PAMFR 6.6.4)."
                 },
                 "PID.8": {
                     "usage": "C",
                     "minOccurs": "0",
                     "maxOccurs": "1",
                     "source": "PAMFR 6.6",
-                    "comment": "C in PAMFR 6.6 (CE [1..1] in IHE ITI TF-2 3.30.5.3). Conditions, checked at validation time: required if known in A28, A31, A01, A04 (ITI 3.30.5.3), optional in the other messages; required when the INS is sent with a qualified identity (PAMFR 6.6.5)."
+                    "comment": "C in PAMFR 6.6 (CE [1..1] in IHE ITI TF-2 3.30.5.3). Conditions, not evaluated: required if known in A28, A31, A01, A04 (ITI 3.30.5.3), optional in the other messages; required when the INS is sent with a qualified identity (PAMFR 6.6.5)."
                 },
                 "PID.9": {
                     "usage": "X",
@@ -1176,7 +1176,7 @@
                     "minOccurs": "0",
                     "maxOccurs": "1",
                     "source": "PAMFR 6.6",
-                    "comment": "C in PAMFR 6.6 (CE in IHE ITI TF-2 3.30.5.3). RE in A28, A31, A01, A04, set per message (ITI 3.30.5.3); ITI gives no value for the other messages, which keep C. In A31, equal to EVN-6 (checked at validation time)."
+                    "comment": "C in PAMFR 6.6 (CE in IHE ITI TF-2 3.30.5.3). RE in A28, A31, A01, A04, set per message (ITI 3.30.5.3); ITI gives no value for the other messages, which keep C. In A31, equal to EVN-6 (not checked)."
                 }
             }
         },
@@ -1502,7 +1502,7 @@
                         "minOccurs": "0",
                         "maxOccurs": "0",
                         "source": "ITI 3.30.5.4",
-                        "comment": "Pseudo-PV1: in ITI-30 only PV1-2 (Patient Class) is valued, with value N (checked at validation time)."
+                        "comment": "Pseudo-PV1: in ITI-30 only PV1-2 (Patient Class) is valued, with value N (not checked)."
                     },
                     "except": [
                         "PV1.2"
@@ -2418,10 +2418,10 @@
                     "minOccurs": "0",
                     "maxOccurs": "unbounded",
                     "source": "PAMFR 6.9",
-                    "comment": "Condition: RE when the corrected movement was created by A01 or A04 (ZBE-6), O otherwise. Evaluated at validation time."
+                    "comment": "Condition: RE when the corrected movement was created by A01 or A04 (ZBE-6), O otherwise."
                 }
             ],
-            "comment": "ROL (after PID/PD1) and PV2 keep usage O (IHE ITI TF-2 3.31.7.30.2); NK1 is C (PAMFR 6.9). Their use depends on the original trigger event of the corrected movement (ZBE-6), checked at validation time: ROL is required if known when ZBE-6 is A01 or A04 (PAMFR 6.8.6); NK1 is required if known when ZBE-6 is A01 or A04 (PAMFR 6.9); PV2 follows its usage in the message of the original event (X for A03, A06; RE for A16; O for A05, A07, A14)."
+            "comment": "ROL (after PID/PD1) and PV2 keep usage O (IHE ITI TF-2 3.31.7.30.2); NK1 is C (PAMFR 6.9). Their use depends on the original trigger event of the corrected movement (ZBE-6). Conditions, not evaluated: NK1 is required if known when ZBE-6 is A01 or A04 (PAMFR 6.9). Deduced from the message of the original event, not written for Z99: ROL is required if known when ZBE-6 is A01 or A04 (PAMFR 6.8.6); PV2 follows its usage in that message (X for A03, A06; RE for A16; O for the others)."
         }
     }
 }
