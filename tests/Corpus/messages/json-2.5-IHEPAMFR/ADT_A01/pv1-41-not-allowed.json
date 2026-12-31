@@ -1,0 +1,20 @@
+{
+    "title": "ADT^A01 with PV1-41",
+    "tests": [
+        "IHE PAM FR: account status only in A03 and Z99"
+    ],
+    "references": [
+        "PAMFR 2.11.2 6.10.18"
+    ],
+    "expected": {
+        "valid": false,
+        "findings": [
+            {
+                "severity": "Error",
+                "segment": 4,
+                "location": "PV1-41",
+                "summary": "field PV1-41 not supported (X)"
+            }
+        ]
+    }
+}

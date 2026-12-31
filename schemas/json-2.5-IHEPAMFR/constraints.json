@@ -1724,6 +1724,59 @@
                     "source": "PAMFR 6.11.10"
                 }
             }
+        },
+        {
+            "messages": [
+                "ADT^Z99"
+            ],
+            "fields": {
+                "PV2.38": {
+                    "usage": "C",
+                    "minOccurs": "0",
+                    "maxOccurs": "1",
+                    "source": "PAMFR 6.11.10",
+                    "comment": "Condition: RE when the corrected movement was created by A01 or A14 (ZBE-6), O otherwise."
+                }
+            }
+        },
+        {
+            "messages": [
+                "ADT^A01",
+                "ADT^A02",
+                "ADT^A04",
+                "ADT^A05",
+                "ADT^A06",
+                "ADT^A07",
+                "ADT^A09",
+                "ADT^A10",
+                "ADT^A11",
+                "ADT^A12",
+                "ADT^A13",
+                "ADT^A14",
+                "ADT^A15",
+                "ADT^A16",
+                "ADT^A21",
+                "ADT^A22",
+                "ADT^A25",
+                "ADT^A26",
+                "ADT^A27",
+                "ADT^A32",
+                "ADT^A33",
+                "ADT^A38",
+                "ADT^A52",
+                "ADT^A53",
+                "ADT^A54",
+                "ADT^A55"
+            ],
+            "fields": {
+                "PV1.41": {
+                    "usage": "X",
+                    "minOccurs": "0",
+                    "maxOccurs": "0",
+                    "source": "PAMFR 6.10.18",
+                    "comment": "PV1-41 is only valued in A03 and in Z99 (correction of the last discharge); the PAMFR 6.10 table gives O."
+                }
+            }
         }
     ],
     "messages": {

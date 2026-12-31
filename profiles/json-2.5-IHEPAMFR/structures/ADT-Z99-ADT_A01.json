@@ -100,7 +100,15 @@
                 "segment": "PV2",
                 "usage": "O",
                 "min": "0",
-                "max": "1"
+                "max": "1",
+                "fields": {
+                    "PV2.38": {
+                        "usage": "C",
+                        "min": "0",
+                        "max": "1",
+                        "source": "PAMFR 6.11.10"
+                    }
+                }
             },
             {
                 "segment": "ZBE",

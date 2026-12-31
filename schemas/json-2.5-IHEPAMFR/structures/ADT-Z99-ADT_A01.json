@@ -132,7 +132,15 @@
             {
                 "segment": "PV2",
                 "minOccurs": "0",
-                "maxOccurs": "1"
+                "maxOccurs": "1",
+                "fields": {
+                    "PV2.38": {
+                        "usage": "C",
+                        "minOccurs": "0",
+                        "maxOccurs": "1",
+                        "source": "PAMFR 6.11.10"
+                    }
+                }
             },
             {
                 "segment": "ZBE",
