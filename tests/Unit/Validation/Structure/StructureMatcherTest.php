@@ -441,6 +441,45 @@ final class StructureMatcherTest extends TestCase
         );
     }
 
+    /**
+     * @return iterable<string, array{int, int}>
+     */
+    public static function notSupportedPlacesProvider(): iterable
+    {
+        foreach ([2, 3, 4, 6] as $places) {
+            for ($present = 1; $present <= $places; $present++) {
+                yield "place $present of $places" => [$places, $present];
+            }
+        }
+    }
+
+    #[DataProvider('notSupportedPlacesProvider')]
+    public function testSegmentNotSupportedAtSeveralPlacesIsPlacedWhereItIs(int $places, int $present): void
+    {
+        // ZXS is X [0..0] after each ZA<n>: it is placed on the node where it
+        // is met, and does not hide the ZA<n> that follow.
+        $children = [self::segment('MSH', 1, 1)];
+        $segments = ['MSH'];
+        $expected = ['MSH[1]'];
+
+        for ($place = 1; $place <= $places; $place++) {
+            $children[] = self::segment("ZA$place", 1, 1);
+            $children[] = self::segment('ZXS', 0, 0);
+            $segments[] = "ZA$place";
+            $expected[] = "ZA{$place}[1]";
+
+            if ($place === $present) {
+                $segments[] = 'ZXS';
+                $expected[] = ($place === 1 ? 'ZXS' : "ZXS$place") . '[1]';
+            }
+        }
+
+        $this->assertSame(
+            $expected,
+            self::placement((new StructureMatcher())->match(self::group('TEST', 1, 1, $children), $this->message($segments)))
+        );
+    }
+
     public function testGroupThatCannotTakeItsEntrySegmentDoesNotLoop(): void
     {
         // ZXX [0..0] is an entry segment of NOT_USED, but an occurrence of

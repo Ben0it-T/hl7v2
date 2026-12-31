@@ -233,8 +233,8 @@ final class StructureMatcher
      * occurrence), at any level, or of a new occurrence of the current
      * element of an enclosing level.
      *
-     * @param bool $withinCardinality False to accept a new occurrence of a
-     *                                full enclosing element.
+     * @param bool $withinCardinality False to accept a following child [0..0],
+     *                                or a new occurrence of a full enclosing element.
      */
     private function expectedLater(string $name, bool $withinCardinality): bool
     {
@@ -245,7 +245,10 @@ final class StructureMatcher
 
             if (!$frame->group->choice) {
                 for ($i = $frame->childIndex + 1; $i < count($children); $i++) {
-                    if (in_array($name, $children[$i]->entrySegments, true)) {
+                    if (
+                        in_array($name, $children[$i]->entrySegments, true)
+                        && (!$withinCardinality || !self::isFull($children[$i], 0))
+                    ) {
                         return true;
                     }
                 }
