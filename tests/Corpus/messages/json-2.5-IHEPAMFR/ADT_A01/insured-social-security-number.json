@@ -1,0 +1,13 @@
+{
+    "title": "ADT^A01 with the social security number of the insured",
+    "tests": [
+        "IHE PAM FR: identifier type SS of IN1-49 (table 0203)"
+    ],
+    "references": [
+        "PAMFR 2.11.2 6.6.1"
+    ],
+    "expected": {
+        "valid": true,
+        "findings": []
+    }
+}
